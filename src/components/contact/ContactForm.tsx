@@ -10,12 +10,13 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
 /*
- * Zelfde randbehandeling als Card/Button (sectie 7: geen afgeronde
- * kaarten/velden als standaard REZA-vorm) en dezelfde
- * interactive-motion/focus-ring als de rest van het design system.
+ * Zelfde randbehandeling als Card/Button (--radius-control, zie
+ * globals.css) en dezelfde interactive-motion/focus-ring als de rest van
+ * het design system — velden ogen daardoor bij hetzelfde warme,
+ * consistente afrondingsritme in plaats van scherpe losse hoeken.
  */
 const fieldClass =
-  "interactive-motion w-full rounded-[2px] border border-border bg-background px-4 py-3 text-[0.9375rem] " +
+  "interactive-motion w-full rounded-[var(--radius-control)] border border-border bg-background px-4 py-3 text-[0.9375rem] " +
   "text-foreground placeholder:text-subtle-foreground focus-visible:border-gold-border focus-visible:outline-none " +
   "focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
 
