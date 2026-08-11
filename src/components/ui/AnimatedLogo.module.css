@@ -1,0 +1,77 @@
+/*
+ * Hero-logo: eenmalige, rijke entree (fade + subtiele scale, ease-out —
+ * "entering" per Tip #002 §3) plus een trage, doorlopende schittering.
+ * De schittering is bewust traag (4.4s) en zeer subtiel — dit is een
+ * hero-element dat één keer per bezoek prominent in beeld komt, geen
+ * knop of navigatie-item dat tientallen keren per dag wordt gezien
+ * (emil-design-eng: animatiefrequentie bepaalt hoeveel beweging gepast is).
+ */
+.heroMark {
+  position: relative;
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+.heroMark[data-visible="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.shimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 47%,
+    rgba(255, 255, 255, 0.55) 53%,
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+  background-size: 260% 260%;
+  background-position: -40% -40%;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroMark[data-visible="true"] .shimmer {
+    opacity: 1;
+    animation: shimmer-sweep 4400ms var(--ease-in-out) 900ms infinite;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -40% -40%;
+  }
+  55%,
+  100% {
+    background-position: 140% 140%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroMark {
+    transition: opacity 400ms ease;
+    transform: none;
+  }
+}
+
+/* Nav-logo: bewust géén doorlopende animatie — dit element is op elke
+   pagina zichtbaar (hoge frequentie), dus alleen een subtiele hover-
+   feedback (emil-design-eng: nooit animeren op hoog-frequente elementen). */
+.navMark {
+  display: inline-flex;
+  transition: opacity 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navMark:hover {
+    opacity: 0.85;
+  }
+}
