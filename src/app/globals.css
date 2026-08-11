@@ -26,6 +26,7 @@
   --color-gold-border: var(--gold-border);
   --color-border: var(--border);
   --color-divider: var(--divider);
+  --color-error: var(--error);
   --font-sans: var(--font-inter-tight), "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 
@@ -64,6 +65,17 @@
 
   --border: #343434;
   --divider: #2b2b2b;
+
+  /*
+   * Foutstatus (formuliervalidatie). Bewust een gedempte, warme
+   * koraalrood i.p.v. een felle alarmkleur — moet passen bij het
+   * premium zwart/goud-palet, niet concurreren met goud als enige
+   * accent (sectie 7: "overmatig goud", maar evenzeer geldt dat er geen
+   * tweede, schreeuwerige accentkleur bij moet komen). Contrast tegen
+   * --background (5,6:1) en --surface (4,9:1) ruim boven WCAG AA voor
+   * normale tekst.
+   */
+  --error: #e2665c;
 
   --gradient-gold: linear-gradient(135deg, #e2be4c 0%, #d4af37 55%, #9e7f1e 100%);
 

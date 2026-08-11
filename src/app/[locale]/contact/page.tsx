@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { PageStub } from "@/components/PageStub";
+import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Reveal } from "@/components/ui/Reveal";
+import { Section } from "@/components/ui/Section";
+import { ContactForm } from "@/components/contact/ContactForm";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 
@@ -10,13 +15,52 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
-  return { title: d.nav.contact, description: d.home.cta.lead };
+  return { title: d.nav.contact, description: d.contact.hero.lead };
 }
 
+/**
+ * Contact / kennismaking (sitemap-item 7, Notulen 10 augustus 2026).
+ * Eerste van de zes overige sitemap-pagina's die van PageStub naar
+ * echte inhoud gaat (Fase 5), en tegelijk het contactformulier zelf
+ * (Fase 7: server-side validatie + koppeling aan een apart
+ * REZA-e-mailaccount — zie ContactForm + app/[locale]/contact/actions.ts
+ * + lib/mailer.ts voor de volledige flow en de bewuste "wacht op
+ * Zoho"-tussenstand).
+ */
 export default async function Contact({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const dictionary = getDictionary(locale);
+  const { contact } = dictionary;
+
   return (
-    <PageStub label={dictionary.nav.contact} titel={dictionary.nav.contact} locale={locale} dictionary={dictionary} />
+    <Section>
+      <Container width="wide" className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-start">
+        <div>
+          <Eyebrow>{contact.hero.eyebrow}</Eyebrow>
+          <h1 className="mt-3 max-w-xl">{contact.hero.title}</h1>
+          <p className="text-lead mt-4 max-w-lg">{contact.hero.lead}</p>
+
+          <div className="hairline-fade mt-10" />
+
+          <Reveal className="mt-10">
+            <h3 className="!text-base">{contact.reassurance.title}</h3>
+            <ul className="mt-5 grid gap-5">
+              {contact.reassurance.points.map((point) => (
+                <li key={point.title}>
+                  <p className="font-medium text-foreground">{point.title}</p>
+                  <p className="mt-1 text-muted-foreground">{point.description}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+
+        <Reveal delayMs={60}>
+          <Card className="relative overflow-hidden">
+            <ContactForm locale={locale} dictionary={dictionary} />
+          </Card>
+        </Reveal>
+      </Container>
+    </Section>
   );
 }

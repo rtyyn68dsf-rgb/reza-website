@@ -13,13 +13,17 @@ merk-tokens (zwart + metallic/champagne goud).
 
 ## Status
 
-Fase 0 (technisch fundament) — zie 🗺️ REZA — Website Plan van Aanpak in Notion.
-De 7 pagina's uit de sitemap (Notulen, 10 augustus 2026) staan als tijdelijke
-placeholders klaar: Home, Over REZA, Begeleiding & Diensten, Werkwijze,
-REZA Strength Log, Onderzoeken, Contact. Inhoud, design system en homepage
-volgen in Fase 3-6 — zie de REZA Website-briefing en Foutenpreventie &
-Quality Control in Notion voor de volledige merk- en kwaliteitsregels
-voordat er functionele content bij komt.
+Alle 7 sitemap-pagina's (NL + EN) hebben nu echte content: Home, Over REZA,
+Begeleiding & Diensten, Werkwijze, REZA Strength Log, Onderzoeken en Contact.
+Contact bevat een volledige, server-side gevalideerde contactflow met
+spambescherming (zie `src/lib/mailer.ts` en `.env.example`) — e-mailverzending
+staat nog uit tot Zoho Mail Lite is ingericht; tot die tijd landen aanvragen
+veilig in de servelogs. Bewust nog open: Over REZA mist het persoonlijke
+achtergrondverhaal (placeholder in de brontekst, niet verzonnen), REZA
+Strength Log noemt bewust geen status/lanceerdatum, en de Onderzoeken-selectie
+is een eerste versie (4 van de 29 onderwerpen uit de kennisbibliotheek).
+Zie 🗺️ REZA — Website Plan van Aanpak en 📝 Notulen in Notion voor de volledige
+voortgang en openstaande punten.
 
 ## Development
 

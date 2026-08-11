@@ -139,10 +139,188 @@ export const nl = {
       ctaSecondary: "Bekijk onze werkwijze",
     },
   },
-  stub: {
-    inDevelopment: "Deze pagina is nog in ontwikkeling.",
-    backNote: "Inhoud volgt in een latere bouwfase, conform het REZA Website Plan van Aanpak.",
-    backHome: "Terug naar home",
+  contact: {
+    hero: {
+      eyebrow: "Contact",
+      title: "Een persoonlijke kennismaking begint met een gesprek",
+      lead: "Vertel ons kort wie u bent en waar u naartoe wilt. We nemen persoonlijk contact met u op om een geschikt moment voor een kennismaking af te stemmen.",
+    },
+    reassurance: {
+      title: "Wat u kunt verwachten",
+      points: [
+        {
+          title: "Geen verplichtingen",
+          description: "Een kennismaking is vrijblijvend en geen verkooppraatje.",
+        },
+        {
+          title: "Persoonlijk contact",
+          description: "U spreekt rechtstreeks met REZA, niet met een callcenter.",
+        },
+        {
+          title: "Persoonlijke reactie",
+          description: "We nemen zelf contact met u op om een moment af te stemmen dat u uitkomt.",
+        },
+      ],
+    },
+    form: {
+      name: "Naam",
+      email: "E-mailadres",
+      phone: "Telefoonnummer",
+      optionalLabel: "optioneel",
+      interest: "Waarin bent u geïnteresseerd?",
+      interestPlaceholder: "Kies een onderwerp",
+      interestOptions: {
+        pt1op1: "Personal Training 1-op-1",
+        pt1op2: "Personal Training 1-op-2",
+        voeding: "Voedingsbegeleiding",
+        mentaal: "Mentale coaching",
+        herstel: "Prestatie & herstel",
+        anders: "Anders",
+      },
+      message: "Uw bericht",
+      consent:
+        "Ik ga ermee akkoord dat REZA Health & Performance deze gegevens gebruikt om contact met mij op te nemen naar aanleiding van dit bericht.",
+      submit: "Verstuur bericht",
+      submitting: "Bezig met versturen…",
+      successTitle: "Bedankt voor uw bericht.",
+      successBody: "We hebben uw aanvraag ontvangen en nemen persoonlijk contact met u op.",
+      errors: {
+        required: "Dit veld is verplicht.",
+        invalidEmail: "Vul een geldig e-mailadres in.",
+        tooShort: "Dit veld is nog te kort.",
+        tooLong: "Dit veld is te lang.",
+        invalidPhone: "Vul een geldig telefoonnummer in.",
+        rateLimited: "U heeft recent al een bericht verstuurd. Probeert u het over enkele minuten opnieuw.",
+        sendFailed: "Er ging iets mis bij het versturen. Probeert u het later nogmaals.",
+      },
+    },
+  },
+  /*
+   * Bron: Notion "✍️ REZA — Websiteteksten aanmaken (Concepten, 11
+   * augustus 2026)". De persoonlijke achtergrondsectie op Over REZA
+   * ("Perfectie in begeleiding, als persoonlijke overtuiging") staat in
+   * die bron bewust als open placeholder — Roberto's eigen verhaal is
+   * nog niet vastgelegd. Bewust niet verzonnen en bewust niet op de
+   * pagina gezet (zie OverReza.tsx); volgt zodra Roberto dit aanlevert.
+   */
+  overReza: {
+    eyebrow: "Over REZA",
+    title: "Over REZA",
+    nameSection: {
+      title: "De naam die alles vertelt",
+      body: "REZA Health & Performance is vernoemd naar de mensen voor wie dit werk bestaat: Roberto, Esra en Zeynep Ayah. Kracht, gezondheid en familie zijn bij REZA nooit twee aparte dingen geweest. Wat thuis belangrijk is, komt terug in de begeleiding die u hier krijgt.",
+    },
+    values: {
+      title: "Vijf waarden, iedere dag",
+      items: [
+        { title: "Krachtig", description: "Fysiek en mentaal sterker worden, op uw tempo." },
+        { title: "Prestatiegericht", description: "Resultaat dat u voelt, in uw dagelijks leven en daarbuiten." },
+        { title: "Familie", description: "Gezondheid die ook aan de mensen om u heen ten goede komt." },
+        { title: "Gezondheid", description: "Duurzame vitaliteit, geen quick fix." },
+        { title: "Wetenschap", description: "Onderbouwd, niet aangenomen." },
+      ],
+    },
+    cta: "Plan een persoonlijke kennismaking",
+  },
+  begeleiding: {
+    eyebrow: "Begeleiding & Diensten",
+    title: "Begeleiding & Diensten",
+    lead: "Vijf pijlers, één persoonlijke aanpak. Bij REZA staat nooit een schema centraal, maar altijd u: uw doel, uw belastbaarheid en uw leven.",
+    services: [
+      {
+        title: "Personal Training 1-op-1",
+        description:
+          "Volledig individuele begeleiding. Training, belasting, oefeningen, progressie en begeleiding worden afgestemd op u: uw doel, uw belastbaarheid en de context van uw dagelijks leven. Geen standaardschema, geen groepslesgevoel.",
+      },
+      {
+        title: "Personal Training 1-op-2",
+        description:
+          "Traint u liever samen, met een partner, vriend of familielid? Bij 1-op-2 begeleiding traint u samen, met behoud van diezelfde persoonlijke aandacht en professionele begeleiding. REZA biedt geen small-group training en geen groepslessen. Dat onderscheid is bewust: perfectie in begeleiding vraagt om volle aandacht, niet om een grotere groep.",
+      },
+      {
+        title: "Voedingsbegeleiding",
+        description:
+          "Een gezond leven moet passen binnen een echt leven. Met een drukke carrière, een gezin, sociale verplichtingen en dagen die zelden hetzelfde verlopen, heeft u geen behoefte aan een streng dieet dat u na twee weken weer loslaat. REZA werkt met praktische, haalbare voedingskeuzes: voldoende eiwit en voedingskwaliteit, een energie-inname die past bij uw doel, en strategieën die overeind blijven wanneer het druk is. Geen schuldgevoel, geen verboden producten, wel een duurzame middenweg die u kunt volhouden.",
+      },
+      {
+        title: "Mentale coaching",
+        description:
+          "Resultaat begint vaak in het hoofd, niet in de sportschool. Mentale coaching bij REZA richt zich op focus, mindset en gedragsverandering: hoe u gewoontes opbouwt die blijven hangen, hoe u omgaat met drukte en tegenslag, en hoe u consistent blijft wanneer het leven dat lastig maakt. Dit is coaching gericht op gedrag en gewoontes, geen vervanging voor psychologische of medische behandeling.",
+      },
+      {
+        title: "Prestatie & herstel",
+        description:
+          "Sterker worden is meer dan trainen alleen. Prestatie & herstel kijkt naar krachtontwikkeling, trainingsbelasting, herstel en slaap, zodat u niet alleen vooruitgang boekt maar deze ook kunt volhouden. Bij REZA betekent prestatie niet dat u een topsporter moet worden. Het betekent sterk, energiek en functioneel blijven, in het leven dat u leidt.",
+      },
+    ],
+    closing:
+      "Benieuwd wat deze begeleiding voor u kan betekenen? Een persoonlijke kennismaking geeft direct duidelijkheid, zonder verplichtingen.",
+    cta: "Plan een persoonlijke kennismaking",
+  },
+  werkwijze: {
+    eyebrow: "Werkwijze",
+    title: "Werkwijze",
+    lead: "Gestructureerd, persoonlijk en doelgericht. Bij REZA weet u altijd waar u staat en wat de volgende stap is.",
+    ctaPrimary: "Plan een persoonlijke kennismaking",
+    ctaSecondary: "Bekijk onze onderzoeken",
+  },
+  onderzoeken: {
+    eyebrow: "Onderzoeken",
+    title: "Onderzoeken",
+    intro: {
+      title: "Training en voeding, onderbouwd door onderzoek",
+      body: "REZA verkoopt geen trainingsmethode. Wij kunnen uitleggen waarom we doen wat we doen. We volgen de actuele wetenschappelijke literatuur op het gebied van krachttraining, hypertrofie, voeding, herstel, biomechanica en performance, en beoordelen ieder onderzoek kritisch voordat het de praktijk in gaat.",
+    },
+    method: {
+      title: "Hoe REZA onderzoek beoordeelt",
+      body: "Een grote studie is niet automatisch een goede studie, en één onderzoek is zelden het laatste woord. We wegen onder meer het studieontwerp, de steekproefomvang, de aanwezigheid van een controlegroep, het risico op vertekening, de effectgrootte en de toepasbaarheid op onze doelgroep. Systematische reviews en meta-analyses van RCT's wegen daarbij zwaarder dan een losse studie.",
+    },
+    ratingTitle: "REZA Evidence Rating",
+    ratings: [
+      { grade: "A", label: "Hoog vertrouwen", description: "Meerdere consistente onderzoeken of een sterke evidence-overview." },
+      { grade: "B", label: "Redelijk vertrouwen", description: "Een goede systematische review, met kanttekeningen." },
+      { grade: "C", label: "Voorzichtig interpreteren", description: "Beperkte of wisselende evidence." },
+      { grade: "D", label: "Niet geschikt als basis voor een REZA-advies", description: "" },
+    ],
+    studiesTitle: "Enkele voorbeelden uit onze kennisbibliotheek",
+    studies: [
+      {
+        topic: "Krachttraining, de grote lijn",
+        body: "Het ACSM Position Stand (2026) is een synthese van 137 systematische reviews en meer dan 30.000 deelnemers. Krachttraining verbetert kracht, spiermassa, power en fysieke functie bij gezonde volwassenen.",
+        rating: "A",
+      },
+      {
+        topic: "Eiwit en spierbehoud",
+        body: "Een meta-analyse van 49 studies en 1.863 deelnemers (Morton e.a.) laat zien dat voldoende eiwitinname gemiddeld een kleine extra verbetering geeft in kracht en vetvrije massa tijdens langdurige krachttraining.",
+        rating: "A",
+      },
+      {
+        topic: "Trainingsvolume en spiergroei",
+        body: "Een meta-analyse van 15 studies (Schoenfeld e.a.) laat een verband zien tussen meer wekelijkse sets en meer spiergroei, al betekent dat niet dat meer altijd beter is.",
+        rating: "A/B",
+      },
+      {
+        topic: "Trainen tot spierfalen",
+        body: "Onderzoek van Grgic e.a. (15 studies) laat zien dat trainen tot spierfalen niet noodzakelijk is voor kracht- of spiergroei.",
+        rating: "B",
+      },
+    ],
+    closing:
+      "Nieuwe onderzoeken worden toegevoegd zodra ze de kennis daadwerkelijk aanvullen of veranderen. Oude inzichten verdwijnen niet automatisch, ze worden vervangen zodra sterker bewijs daar aanleiding toe geeft.",
+    ctaPrimary: "Plan een persoonlijke kennismaking",
+    ctaSecondary: "Bekijk onze werkwijze",
+  },
+  /*
+   * Bron: zelfde Notion-concepttekst. De statusregel (live, besloten
+   * test, of nog in ontwikkeling) staat daar bewust als open placeholder
+   * — niet verzonnen, niet op de pagina gezet.
+   */
+  strengthLog: {
+    eyebrow: "REZA Strength Log",
+    title: "REZA Strength Log",
+    lead: "REZA Strength Log is de persoonlijke trainingstracker binnen het REZA-ecosysteem. Waar deze website gaat over persoonlijke begeleiding, gaat de Strength Log over wat er gebeurt tijdens en na uw training: wat u traint, hoeveel, en hoe dat zich ontwikkelt.",
+    body: "Wilt u weten hoe REZA Strength Log aansluit op uw persoonlijke begeleiding? Neem dit gerust mee in een kennismakingsgesprek.",
+    cta: "Plan een persoonlijke kennismaking",
   },
   notFound: {
     title: "Deze pagina bestaat niet",
