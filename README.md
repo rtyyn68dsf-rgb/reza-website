@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# REZA Health & Performance — website
 
-## Getting Started
+Marketingwebsite voor REZA Health & Performance. Los project van
+[reza-app](../reza-app) (de REZA Strength Log-app), met bewust gedeelde
+merk-tokens (zwart + metallic/champagne goud).
 
-First, run the development server:
+## Stack
 
-```bash
+- Next.js (App Router) + TypeScript
+- Tailwind CSS v4
+- Hosting: Vercel (Pro-tier)
+- Domein: `rezahealthandperformance.nl`
+
+## Status
+
+Fase 0 (technisch fundament) — zie 🗺️ REZA — Website Plan van Aanpak in Notion.
+De 7 pagina's uit de sitemap (Notulen, 10 augustus 2026) staan als tijdelijke
+placeholders klaar: Home, Over REZA, Begeleiding & Diensten, Werkwijze,
+REZA Strength Log, Onderzoeken, Contact. Inhoud, design system en homepage
+volgen in Fase 3-6 — zie de REZA Website-briefing en Foutenpreventie &
+Quality Control in Notion voor de volledige merk- en kwaliteitsregels
+voordat er functionele content bij komt.
+
+## Development
+
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Bronnen (Notion)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 🌐 REZA — Website (Masterbriefing + Foutenpreventie & Quality Control)
+- 💻 Claude Code — REZA Website Masterbriefing
+- 🗺️ REZA — Website Plan van Aanpak (Bouwvolgorde voor Claude Code)
+- 📝 Notulen — REZA | Besluiten & Voortgang

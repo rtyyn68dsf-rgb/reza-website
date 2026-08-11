@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * REZA Health & Performance design system — website.
+ * Zelfde tokens als de REZA Strength Log-app (reza-app/src/styles.css),
+ * zodat merk en app visueel één geheel blijven. Nooit hardcoded kleuren
+ * in componenten — altijd deze tokens (Foutenpreventie-regel #75).
+ * De website is bewust altijd donker (geen light/dark-toggle) — dit is
+ * geen prefers-color-scheme-afhankelijke stijl.
+ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-border: var(--gold-border);
+  --color-border: var(--border);
+  --color-divider: var(--divider);
+  --font-sans: var(--font-inter-tight), "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #121212;
+  --foreground: #ffffff;
+  --surface: #1f1f1f;
+  --surface-foreground: #ffffff;
+  --muted-foreground: #b7b7b7;
+  --subtle-foreground: #7f7f7f;
+
+  --gold: #d4af37;
+  --gold-light: #e2be4c;
+  --gold-border: #806514;
+
+  --border: #343434;
+  --divider: #2b2b2b;
+
+  --gradient-gold: linear-gradient(135deg, #e2be4c 0%, #d4af37 55%, #9e7f1e 100%);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+@utility hairline {
+  border-top: 1px solid var(--color-divider);
+}
+
+@utility gold-text {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
