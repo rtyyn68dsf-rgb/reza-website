@@ -23,7 +23,9 @@ export function Card({ interactive = false, className, ...props }: CardProps) {
       className={cn(
         "interactive-motion border border-border bg-surface p-6 sm:p-8",
         "rounded-[2px]",
-        interactive && "motion-safe:hover:-translate-y-0.5 hover:border-gold-border",
+        interactive &&
+          "motion-safe:hover:-translate-y-0.5 hover:border-gold-border " +
+            "hover:shadow-[0_16px_40px_-20px_rgba(212,175,55,0.45)]",
         className,
       )}
       {...props}

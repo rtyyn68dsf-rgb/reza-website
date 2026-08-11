@@ -25,9 +25,21 @@ const base =
   "focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 " +
   "motion-safe:active:scale-[0.97]";
 
+/*
+ * Zachte gouden gloed op hover/focus (primary/secondary) — subtiel, één
+ * laag, geen stapeling van effecten. Onderdeel van dezelfde
+ * interactive-motion-transitie (box-shadow zit in die transition-property-
+ * lijst), dus dit volgt automatisch dezelfde duur/easing en
+ * reduced-motion-regels als de rest van de knop-feedback.
+ */
 const variants: Record<Variant, string> = {
-  primary: "border border-transparent bg-gold text-background hover:bg-gold-light",
-  secondary: "border border-gold-border bg-transparent text-gold hover:border-gold hover:bg-gold/10",
+  primary:
+    "border border-transparent bg-gold text-background shadow-[0_0_0_rgba(212,175,55,0)] " +
+    "hover:bg-gold-light hover:shadow-[0_0_28px_-6px_rgba(212,175,55,0.55)] " +
+    "focus-visible:shadow-[0_0_28px_-6px_rgba(212,175,55,0.55)]",
+  secondary:
+    "border border-gold-border bg-transparent text-gold shadow-[0_0_0_rgba(212,175,55,0)] " +
+    "hover:border-gold hover:bg-gold/10 hover:shadow-[0_0_20px_-8px_rgba(212,175,55,0.4)]",
   ghost:
     "border-0 bg-transparent px-0 text-gold underline decoration-gold-border underline-offset-4 hover:decoration-gold",
 };

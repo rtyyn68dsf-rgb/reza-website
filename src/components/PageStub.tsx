@@ -21,7 +21,8 @@ export function PageStub({ titel, label }: { titel: string; label: string }) {
           Deze pagina is nog in ontwikkeling (Fase 0–3 — technisch fundament en design system).
           Inhoud volgt in een latere bouwfase, conform het REZA Website Plan van Aanpak.
         </p>
-        <div className="hairline mt-8 w-full pt-6">
+        <div className="hairline-fade mt-8" />
+        <div className="mt-6">
           <Button href="/" variant="ghost">
             Terug naar home
           </Button>

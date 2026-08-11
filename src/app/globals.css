@@ -27,6 +27,7 @@
   --color-border: var(--border);
   --color-divider: var(--divider);
   --font-sans: var(--font-inter-tight), "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 
   /*
    * Typografische schaal (sectie 10: "rust + vertrouwen + kracht +
@@ -90,6 +91,7 @@
 }
 
 body {
+  position: relative;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -99,16 +101,46 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/*
+ * Fijne filmkorrel over de hele viewport — het verschil tussen "plat
+ * zwart vlak" en een stof die diepte heeft. Klassieke premium-donker-UI-
+ * techniek (bv. hoe hoogwaardige merksites hun zwart nooit helemaal vlak
+ * laten). SVG feTurbulence, geen extra dependency of afbeelding; heel
+ * lage opacity + mix-blend-mode zodat het nooit leesbaarheid kost.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/*
+ * Koppen: h1/h2 krijgen het display-serif (Fraunces) voor het luxueuze,
+ * editoriale gevoel dat Roberto vroeg — normale hoofdletters i.p.v.
+ * all-caps, want een grote getrackte all-caps serif oogt al snel log.
+ * h3/h4 blijven de getrackte sans-labelstijl (consistent met Eyebrow) —
+ * die combinatie (klein/getrackt label + groot warm serif-statement) is
+ * een klassiek boetiek-/premium-patroon.
+ */
 h1,
-h2,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
 h3,
 h4 {
   font-weight: 600;
   line-height: 1.15;
 }
 
-h1,
-h2,
 h3 {
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -131,8 +163,38 @@ h4 {
   letter-spacing: 0.01em;
 }
 
+/* Cursieve accentwoorden binnen een kop (bv. één woord in een hero-titel
+   uitlichten) — gebruik spaarzaam, per sectie 10 "rust", niet elk woord. */
+@utility text-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
 @utility hairline {
   border-top: 1px solid var(--color-divider);
+}
+
+/* Verlopende scheidingslijn — subtieler en luxueuzer dan een platte
+   randkleur, gebruikt de bestaande border-tokens (geen nieuwe kleur). */
+@utility hairline-fade {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-divider) 15%,
+    var(--color-gold-border) 50%,
+    var(--color-divider) 85%,
+    transparent
+  );
+}
+
+/* Zachte gouden gloed voor hero-/sectie-achtergronden. Eén keer per
+   sectie toepassen, niet stapelen — sectie 7 waarschuwt expliciet tegen
+   "overmatig goud"; dit is bewust een achtergrond-detail, geen decoratie
+   die met de inhoud concurreert. */
+@utility gold-glow {
+  background-image: radial-gradient(60% 50% at 50% 0%, rgb(212 175 55 / 16%), transparent 70%);
 }
 
 @utility gold-text {
@@ -146,11 +208,11 @@ h4 {
    (homepage-hero); nu al onderdeel van de schaal zodat de hiërarchie in
    één keer consistent wordt vastgelegd i.p.v. later ad hoc toegevoegd. */
 @utility text-display {
+  font-family: var(--font-display);
   font-size: var(--text-6xl);
-  font-weight: 600;
-  line-height: 1.05;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
 }
 
 /* Intro-/leadparagraaf onder een kop: groter en rustiger dan bodytekst. */
@@ -189,13 +251,39 @@ h4 {
  * opacity-feedback blijft staan (reduced ≠ zero).
  */
 @utility interactive-motion {
-  transition-property: transform, background-color, border-color, color, opacity;
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
   transition-duration: var(--duration-fast);
   transition-timing-function: var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .interactive-motion {
-    transition-property: background-color, border-color, color, opacity;
+    transition-property: background-color, border-color, color, opacity, box-shadow;
+  }
+}
+
+/*
+ * Scroll-reveal voor secties (Reveal-component). "Marketing/explanatory"
+ * motion-categorie uit de emil-design-eng skill: dit is bewust langzamer
+ * en rijker dan de 300ms-regel voor gewone UI, omdat het één keer per
+ * sectie speelt i.p.v. tientallen keren per dag (zie ook: nooit op
+ * keyboard-/high-frequency acties). prefers-reduced-motion: alleen fade,
+ * geen verplaatsing.
+ */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+@utility reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+    transition: opacity 400ms ease;
   }
 }
