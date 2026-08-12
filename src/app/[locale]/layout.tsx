@@ -5,7 +5,7 @@ import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import "../../globals.css";
+import "../globals.css";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",

@@ -4,7 +4,7 @@ import { useActionState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import { submitContactForm } from "@/app/(health)/[locale]/contact/actions";
+import { submitContactForm } from "@/app/[locale]/contact/actions";
 import { initialContactFormState, type ContactFormState } from "@/lib/contact-form-state";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
