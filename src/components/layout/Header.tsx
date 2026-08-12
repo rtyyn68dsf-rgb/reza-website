@@ -67,7 +67,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="interactive-motion flex h-10 w-10 items-center justify-center rounded-[2px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
+          className="interactive-motion flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
           aria-expanded={open}
           aria-label={open ? "Menu sluiten" : "Menu openen"}
         >
@@ -108,7 +108,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
               key={link.href}
               href={link.href}
               tabIndex={open ? 0 : -1}
-              className="rounded-[2px] px-2 py-3 text-base text-foreground transition-colors duration-150 ease-out hover:text-gold"
+              className="rounded-[var(--radius-control)] px-2 py-3 text-base text-foreground transition-colors duration-150 ease-out hover:text-gold"
             >
               {link.label}
             </Link>
