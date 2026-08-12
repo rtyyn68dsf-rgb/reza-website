@@ -6,6 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { buildAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -14,7 +15,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
-  return { title: d.nav.begeleiding, description: d.begeleiding.lead };
+  return {
+    title: d.nav.begeleiding,
+    description: d.begeleiding.lead,
+    alternates: buildAlternates(locale, "/begeleiding"),
+  };
 }
 
 /**
@@ -42,6 +47,12 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="wide">
+          {/*
+           * sr-only: zonder deze h2 sprong de documentstructuur van h1
+           * direct naar h3 (elke dienst), een WCAG 2.4.6-riskante
+           * heading-level-skip. Geen visuele wijziging.
+           */}
+          <h2 className="sr-only">{begeleiding.servicesTitle}</h2>
           <div className="grid gap-10 sm:grid-cols-2">
             {begeleiding.services.map((service, i) => (
               <Reveal key={service.title} delayMs={i * 50}>

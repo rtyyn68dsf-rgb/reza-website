@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/Section";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { buildAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -15,7 +16,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
-  return { title: d.nav.contact, description: d.contact.hero.lead };
+  return {
+    title: d.nav.contact,
+    description: d.contact.hero.lead,
+    alternates: buildAlternates(locale, "/contact"),
+  };
 }
 
 /**
@@ -43,7 +48,13 @@ export default async function Contact({ params }: { params: Promise<{ locale: Lo
           <div className="hairline-fade mt-10" />
 
           <Reveal className="mt-10">
-            <h3 className="!text-base">{contact.reassurance.title}</h3>
+            {/*
+             * h2, niet h3: dit is de enige subkop op de pagina (h1 →
+             * h2), dus h3 zou hier een WCAG 2.4.6-riskante
+             * heading-level-skip zijn. Visuele grootte blijft gelijk
+             * via de className.
+             */}
+            <h2 className="!text-base">{contact.reassurance.title}</h2>
             <ul className="mt-5 grid gap-5">
               {contact.reassurance.points.map((point) => (
                 <li key={point.title}>

@@ -253,6 +253,8 @@ export const nl = {
           "Sterker worden is meer dan trainen alleen. Prestatie & herstel kijkt naar krachtontwikkeling, trainingsbelasting, herstel en slaap, zodat u niet alleen vooruitgang boekt maar deze ook kunt volhouden. Bij REZA betekent prestatie niet dat u een topsporter moet worden. Het betekent sterk, energiek en functioneel blijven, in het leven dat u leidt.",
       },
     ],
+    /** Alleen voor een visueel-verborgen (sr-only) sectiekop; geen nieuwe zichtbare tekst. */
+    servicesTitle: "Onze diensten",
     closing:
       "Benieuwd wat deze begeleiding voor u kan betekenen? Een persoonlijke kennismaking geeft direct duidelijkheid, zonder verplichtingen.",
     cta: "Plan een persoonlijke kennismaking",
@@ -261,6 +263,8 @@ export const nl = {
     eyebrow: "Werkwijze",
     title: "Werkwijze",
     lead: "Gestructureerd, persoonlijk en doelgericht. Bij REZA weet u altijd waar u staat en wat de volgende stap is.",
+    /** Alleen voor een visueel-verborgen (sr-only) sectiekop; geen nieuwe zichtbare tekst. */
+    stepsTitle: "De stappen",
     ctaPrimary: "Plan een persoonlijke kennismaking",
     ctaSecondary: "Bekijk onze onderzoeken",
   },

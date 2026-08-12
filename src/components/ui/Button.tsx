@@ -18,28 +18,48 @@ type Size = "md" | "lg";
  * hij is onderdeel van de paginarender.
  * `motion-safe:` respecteert prefers-reduced-motion (transform valt weg,
  * kleurfeedback op hover/focus blijft staan).
+ *
+ * `--radius-control`: klein, consistent afrondingsritme i.p.v. volledig
+ * scherpe hoeken — directe klantfeedback (11 aug 2026): de gele en
+ * "zwarte" knop op de homepage oogden "heel standaard", mochten
+ * eleganter en warmer (zie globals.css voor de token-rationale).
  */
 const base =
-  "interactive-motion inline-flex items-center justify-center gap-2 font-medium tracking-[0.02em] " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 " +
-  "focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 " +
-  "motion-safe:active:scale-[0.97]";
+  "interactive-motion inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] " +
+  "font-medium tracking-[0.02em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold " +
+  "focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none " +
+  "disabled:opacity-50 motion-safe:active:scale-[0.97]";
 
 /*
- * Zachte gouden gloed op hover/focus (primary/secondary) — subtiel, één
- * laag, geen stapeling van effecten. Onderdeel van dezelfde
- * interactive-motion-transitie (box-shadow zit in die transition-property-
- * lijst), dus dit volgt automatisch dezelfde duur/easing en
- * reduced-motion-regels als de rest van de knop-feedback.
+ * Primary: was een platte `bg-gold`-vlek, nu dezelfde gouden gradient als
+ * het logo/de hero-gloed (--gradient-gold, zie globals.css) plus een
+ * dun binnenlicht bovenaan (inset highlight) — dat geeft de knop een
+ * warm, licht metallic karakter i.p.v. een vlak geverfd blok, en laat
+ * knop en logo optisch uit hetzelfde "materiaal" bestaan (11 aug
+ * 2026-feedback: "mooiere overloop met logo"). `hover:brightness` i.p.v.
+ * een tweede losse kleur, zodat de gradient zelf intact blijft.
+ *
+ * Secondary ("zwarte knop"): was volledig transparant met een dun randje
+ * — tegen het zwarte canvas oogde dat als een kale outline zonder eigen
+ * materiaal. Een vaag warme surface-vulling + backdrop-blur geeft hem
+ * gewicht (Apple-materials-principe: een knop is een laag, geen lijntje)
+ * zonder de gouden primary te beconcurreren.
+ *
+ * Beide lagen zitten in dezelfde interactive-motion-transitie
+ * (box-shadow/kleur), dus reduced-motion-gedrag blijft consistent met de
+ * rest van de knop-feedback.
  */
 const variants: Record<Variant, string> = {
   primary:
-    "border border-transparent bg-gold text-background shadow-[0_0_0_rgba(212,175,55,0)] " +
-    "hover:bg-gold-light hover:shadow-[0_0_28px_-6px_rgba(212,175,55,0.55)] " +
-    "focus-visible:shadow-[0_0_28px_-6px_rgba(212,175,55,0.55)]",
+    "border border-transparent bg-[image:var(--gradient-gold)] bg-[length:170%_170%] bg-[position:20%_20%] text-background " +
+    "shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_0_rgba(212,175,55,0)] " +
+    "hover:bg-[position:80%_80%] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_32px_-6px_rgba(226,190,76,0.65)] " +
+    "focus-visible:bg-[position:80%_80%] focus-visible:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_32px_-6px_rgba(226,190,76,0.65)]",
   secondary:
-    "border border-gold-border bg-transparent text-gold shadow-[0_0_0_rgba(212,175,55,0)] " +
-    "hover:border-gold hover:bg-gold/10 hover:shadow-[0_0_20px_-8px_rgba(212,175,55,0.4)]",
+    "border border-gold-border/70 bg-surface/70 text-gold shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-sm " +
+    "hover:border-gold hover:bg-gold/10 " +
+    "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_22px_-8px_rgba(212,175,55,0.45)] " +
+    "focus-visible:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_22px_-8px_rgba(212,175,55,0.45)]",
   ghost:
     "border-0 bg-transparent px-0 text-gold underline decoration-gold-border underline-offset-4 hover:decoration-gold",
 };

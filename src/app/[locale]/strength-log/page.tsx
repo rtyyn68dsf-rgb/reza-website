@@ -5,6 +5,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { buildAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -13,7 +14,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
-  return { title: d.nav.strengthLog, description: d.strengthLog.lead };
+  return {
+    title: d.nav.strengthLog,
+    description: d.strengthLog.lead,
+    alternates: buildAlternates(locale, "/strength-log"),
+  };
 }
 
 /**

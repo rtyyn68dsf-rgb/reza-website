@@ -27,7 +27,7 @@
   --color-border: var(--border);
   --color-divider: var(--divider);
   --color-error: var(--error);
-  --font-sans: var(--font-inter-tight), "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 
   /*
@@ -77,6 +77,13 @@
    */
   --error: #e2665c;
 
+  /*
+   * Dezelfde gouden gradient als de knoppen (Button.tsx primary) en de
+   * hero-gloed hieronder — één gouden "materiaal" dat overal terugkomt
+   * (logo, CTA's, achtergrondgloed) i.p.v. drie losse platte goudtinten,
+   * zodat knop en logo optisch in elkaar overlopen i.p.v. los naast
+   * elkaar te staan (11 aug 2026-feedback: "mooiere overloop met logo").
+   */
   --gradient-gold: linear-gradient(135deg, #e2be4c 0%, #d4af37 55%, #9e7f1e 100%);
 
   /*
@@ -100,6 +107,19 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --duration-fast: 160ms;
   --duration-base: 200ms;
+
+  /*
+   * Afronding (11 aug 2026 — directe klantfeedback: knoppen en kaarten
+   * ogen "heel standaard"/blokkerig op de homepage). Bewust géén volledig
+   * afgeronde shadcn-achtige `rounded-xl`-vorm — dat is nog steeds niet
+   * de REZA-vorm — maar een klein, consistent afrondingsritme tilt platte
+   * scherpe hoeken naar iets warmers en elegantere op zowel knoppen/velden
+   * (--radius-control) als grotere kaartvlakken (--radius-surface,
+   * groter oppervlak = proportioneel iets ronder). Eén token per schaal,
+   * overal hergebruikt i.p.v. losse rounded-[Npx] per component.
+   */
+  --radius-control: 10px;
+  --radius-surface: 16px;
 }
 
 body {
@@ -263,7 +283,13 @@ h4 {
  * opacity-feedback blijft staan (reduced ≠ zero).
  */
 @utility interactive-motion {
-  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  /*
+   * background-position zit in deze lijst voor de primary-knop: die
+   * schuift zijn gouden gradient op hover licht op (zie Button.tsx) —
+   * een kleine "vloeiende" overgang die dezelfde gradient-taal als het
+   * logo hergebruikt, i.p.v. een aparte losse hover-kleur.
+   */
+  transition-property: transform, background-color, background-position, border-color, color, opacity, box-shadow;
   transition-duration: var(--duration-fast);
   transition-timing-function: var(--ease-out);
 }

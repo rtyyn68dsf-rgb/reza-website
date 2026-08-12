@@ -246,6 +246,8 @@ export const en: Dictionary = {
           "Getting stronger is more than training alone. Performance & recovery looks at strength development, training load, recovery and sleep, so you don't just make progress but can sustain it. At REZA, performance doesn't mean becoming an elite athlete. It means staying strong, energetic and functional in the life you lead.",
       },
     ],
+    /** Only for a visually-hidden (sr-only) section heading; no new visible copy. */
+    servicesTitle: "Our services",
     closing:
       "Curious what this coaching could mean for you? A personal introduction gives you clarity right away, with no obligations.",
     cta: "Book a personal introduction",
@@ -254,6 +256,8 @@ export const en: Dictionary = {
     eyebrow: "Approach",
     title: "Approach",
     lead: "Structured, personal and goal-driven. At REZA you always know where you stand and what the next step is.",
+    /** Only for a visually-hidden (sr-only) section heading; no new visible copy. */
+    stepsTitle: "The steps",
     ctaPrimary: "Book a personal introduction",
     ctaSecondary: "View our research",
   },

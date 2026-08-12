@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { buildAlternates } from "@/lib/seo";
 import { Hero } from "@/components/home/Hero";
 import { ForWho } from "@/components/home/ForWho";
 import { Pillars } from "@/components/home/Pillars";
@@ -18,7 +19,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
-  return { title: d.home.hero.eyebrow, description: d.meta.defaultDescription };
+  return {
+    title: d.home.hero.eyebrow,
+    description: d.meta.defaultDescription,
+    alternates: buildAlternates(locale, ""),
+  };
 }
 
 /**
