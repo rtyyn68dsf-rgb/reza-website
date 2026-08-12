@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/*
+ * REZA Legal design tokens — volledig gescheiden van het REZA Health &
+ * Performance-palet in src/app/globals.css. Alleen deze stylesheet wordt
+ * geladen op /legal-routes (eigen root layout via de (legal) route group),
+ * dus er is geen cascade-overlap tussen de twee merken.
+ *
+ * Bron: Notion "⚖️ REZA Legal — Website Concept 3 | Black × Platinum +
+ * Gold Accent" (12 augustus 2026, notulen-besluit). Kleurcodes zijn
+ * definitief vastgelegd daar — niet zelf verzinnen of aanpassen zonder
+ * nieuw notulen-besluit.
+ *
+ * Fase 0 — technisch fundament + design foundation. Dit is bewust nog
+ * geen volledig uitgewerkte homepage (zie Concept 3 sectie 10: "bouw
+ * eerst de design foundation voordat individuele secties worden
+ * uitgewerkt").
+ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-border: var(--gold-border);
+  --color-white: var(--white);
+  --color-border: var(--border);
+  --color-divider: var(--divider);
+  --color-error: var(--error);
+  --font-sans: var(--font-dm-sans), "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+
+  /* Typografische schaal — zelfde ritme-principe als reza-website
+     (rustige, beperkte niveaus), fluid vanaf 2xl zodat de grote
+     "LAW × AI × INTELLIGENCE"-hero nooit overweldigend is op mobiel. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: clamp(1.5rem, 1.4rem + 0.5vw, 1.75rem);
+  --text-3xl: clamp(1.875rem, 1.65rem + 1.1vw, 2.375rem);
+  --text-4xl: clamp(2.25rem, 1.85rem + 2vw, 3.25rem);
+  --text-5xl: clamp(2.75rem, 2.1rem + 3.2vw, 4.25rem);
+  --text-6xl: clamp(3.25rem, 2.3rem + 4.8vw, 5.5rem);
+}
+
+:root {
+  /* Definitieve kleurcodes (Concept 3, sectie 2) */
+  --background: #08090a;
+  --foreground: #eef0f2; /* Light Platinum — hoofdtypografie/structuur */
+  --surface: #15171a; /* Dark surface */
+  --surface-foreground: #eef0f2;
+  --muted-foreground: #c7cbd1; /* Platinum — body copy */
+  --subtle-foreground: #9ea3aa; /* Secondary text */
+  --white: #fafafa;
+
+  --gold: #c9a227; /* REZA Gold accent — uitsluitend als accent, geen vlakken */
+  --gold-light: #d9b94e;
+  --gold-border: #7a611c;
+
+  --border: #292c31;
+  --divider: #292c31;
+
+  /* Gedempte foutstatus, zelfde restrained-principe als reza-website —
+     nog niet in gebruik (geen formulieren in Fase 0), wel vast token
+     zodat een toekomstig contactformulier niet opnieuw hoeft te kiezen. */
+  --error: #d97a6f;
+
+  --space-section-y: clamp(3.5rem, 3rem + 3vw, 7rem);
+  --space-section-y-tight: clamp(2.5rem, 2.2rem + 1.6vw, 4rem);
+
+  /* Motion: subtieler dan REZA Health (Concept 3 sectie 7 — "geen
+     spectaculaire parallax", "alle animaties zijn subtiel"), zelfde
+     ease-curve-principe (emil-design-eng skill) maar kortere reveal. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 160ms;
+  --duration-base: 200ms;
+}
+
+body {
+  position: relative;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial/technology-combinatie: serif voor grote juridische headlines,
+   sans voor navigatie/body/UI (Concept 3 sectie 6). */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: var(--text-xl);
+}
+
+h1 {
+  font-size: var(--text-5xl);
+}
+
+h2 {
+  font-size: var(--text-3xl);
+}
+
+h4 {
+  font-size: var(--text-lg);
+  letter-spacing: 0.01em;
+}
+
+@utility text-display {
+  font-family: var(--font-display);
+  font-size: var(--text-6xl);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+@utility text-lead {
+  font-size: var(--text-xl);
+  line-height: 1.55;
+  color: var(--color-muted-foreground);
+}
+
+/* Kleine gouden label boven een kop — spaarzaam, conform "goud
+   uitsluitend als accent" (Concept 3 sectie 2). */
+@utility text-eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-gold);
+}
+
+@utility hairline {
+  border-top: 1px solid var(--color-divider);
+}
+
+@utility section-y {
+  padding-block: var(--space-section-y);
+}
+
+@utility section-y-tight {
+  padding-block: var(--space-section-y-tight);
+}
+
+@utility interactive-motion {
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-motion {
+    transition-property: background-color, border-color, color, opacity, box-shadow;
+  }
+}
+
+/* Zachte reveal bij scroll (Concept 3 sectie 7) — korter/rustiger dan
+   REZA Health, geen verplaatsing meer over de volle 600ms. */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+}
+
+@utility reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+    transition: opacity 350ms ease;
+  }
+}
