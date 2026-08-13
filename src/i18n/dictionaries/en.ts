@@ -323,6 +323,296 @@ export const en: Dictionary = {
           url: "https://pubmed.ncbi.nlm.nih.gov/33497853/",
         },
       },
+      {
+        topic: "Training frequency",
+        conclusion:
+          "At equal weekly training volume, it matters little for muscle growth whether you train a muscle group once, twice or more often per week.",
+        body: "Meta-analysis of 25 studies (Schoenfeld, Grgic & Krieger, 2019).",
+        rating: "B",
+        source: {
+          label: "Schoenfeld, Grgic & Krieger, 2019, Journal of Sports Sciences",
+          url: "https://pubmed.ncbi.nlm.nih.gov/30558493/",
+        },
+      },
+      {
+        topic: "Load: heavy or light",
+        conclusion:
+          "For strength, heavy training works best; for muscle growth, load matters less, as long as sets are taken to (near) failure.",
+        body: "Meta-analysis of 21 studies comparing light and heavy loads (Schoenfeld et al., 2017).",
+        rating: "B",
+        source: {
+          label: "Schoenfeld et al., 2017, Journal of Strength and Conditioning Research",
+          url: "https://pubmed.ncbi.nlm.nih.gov/28834797/",
+        },
+      },
+      {
+        topic: "Periodization",
+        conclusion: "Linear and undulating (daily-varying) periodization produce comparable muscle growth.",
+        body: "Meta-analysis of 13 studies on periodization models (Grgic et al., 2017).",
+        rating: "B",
+        source: {
+          label: "Grgic et al., 2017, PeerJ",
+          url: "https://pubmed.ncbi.nlm.nih.gov/28848690/",
+        },
+      },
+      {
+        topic: "Rest between sets",
+        conclusion:
+          "Strength gains are possible even with short rest periods, but longer rest (roughly two to three minutes) usually produces more strength gain, especially in trained lifters.",
+        body: "Systematic review of rest interval duration and strength (Grgic et al., 2017).",
+        rating: "B",
+        source: {
+          label: "Grgic et al., 2017, Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/28933024/",
+        },
+      },
+      {
+        topic: "Full vs. partial range of motion",
+        conclusion:
+          "Training through a full range of motion appears more favourable for leg muscle growth than training with a limited range.",
+        body: "Systematic review of 6 studies (Schoenfeld & Grgic, 2020) — a limited evidence base, so interpret with caution.",
+        rating: "C",
+        source: {
+          label: "Schoenfeld & Grgic, 2020, SAGE Open Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/32030125/",
+        },
+      },
+      {
+        topic: "Repetition tempo",
+        conclusion:
+          "Moving very slowly (more than 10 seconds per repetition) appears less favourable for muscle growth; within a normal tempo, exact speed makes little difference.",
+        body: "Systematic review and meta-analysis (Schoenfeld, Ogborn & Krieger, 2015) — the number of controlled studies is limited.",
+        rating: "C",
+        source: {
+          label: "Schoenfeld, Ogborn & Krieger, 2015, Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/25601394/",
+        },
+      },
+      {
+        topic: "Eccentric training",
+        conclusion:
+          "Heavy eccentric training (the phase where the muscle lengthens under load) produces slightly greater strength and mass gains than purely concentric training.",
+        body: "Meta-analysis of 20 randomised trials (Roig et al., 2009).",
+        rating: "B",
+        source: {
+          label: "Roig et al., 2009, British Journal of Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/18981046/",
+        },
+      },
+      {
+        topic: "Blood flow restriction training",
+        conclusion:
+          "Training with light loads and partial blood-flow restriction produces muscle growth comparable to heavy training, but less strength gain.",
+        body: "Meta-analysis comparing BFR training with heavy training (Lixandrão et al., 2018).",
+        rating: "B",
+        source: {
+          label: "Lixandrão et al., 2018, Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/29043659/",
+        },
+      },
+      {
+        topic: "Protein timing",
+        conclusion:
+          "The exact timing of protein intake around training matters less than long assumed; total daily protein intake carries more weight.",
+        body: "Meta-regression of 20 to 23 studies (Schoenfeld, Aragon & Krieger, 2013).",
+        rating: "B",
+        source: {
+          label: "Schoenfeld, Aragon & Krieger, 2013, Journal of the International Society of Sports Nutrition",
+          url: "https://pubmed.ncbi.nlm.nih.gov/24299050/",
+        },
+      },
+      {
+        topic: "Nutrition during a muscle-building phase",
+        conclusion:
+          "For muscle growth with limited fat gain, a modest calorie surplus (roughly 10-20%) with sufficient protein spread across the day is enough.",
+        body: "Narrative review of the literature on nutrition for bodybuilders in the off-season (Iraki et al., 2019).",
+        rating: "C",
+        source: {
+          label: "Iraki et al., 2019, Sports",
+          url: "https://pubmed.ncbi.nlm.nih.gov/31247944/",
+        },
+      },
+      {
+        topic: "Sports nutrition, the basics",
+        conclusion:
+          "Adequate carbohydrate, protein and fluid around training support performance and recovery; a varied diet is the foundation, supplements are a supplement.",
+        body: "Joint position statement by ACSM, the Academy of Nutrition and Dietetics and Dietitians of Canada (Thomas, Erdman & Burke, 2016).",
+        rating: "A",
+        source: {
+          label: "Thomas, Erdman & Burke, 2016, Medicine & Science in Sports & Exercise",
+          url: "https://pubmed.ncbi.nlm.nih.gov/26891166/",
+        },
+      },
+      {
+        topic: "Sleep and athletic performance",
+        conclusion:
+          "Insufficient sleep can negatively affect sport-specific performance, though the effect on maximal strength is inconsistent.",
+        body: "Systematic review of the literature on sleep loss and athletic performance (Fullagar et al., 2015).",
+        rating: "C",
+        source: {
+          label: "Fullagar et al., 2015, Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/25315456/",
+        },
+      },
+      {
+        topic: "Foam rolling",
+        conclusion:
+          "Foam rolling before exercise gives a small positive effect on sprint performance and flexibility; the effect on strength and jump performance is negligible.",
+        body: "Meta-analysis of studies on foam rolling and performance/recovery (Wiewelhove et al., 2019).",
+        rating: "B",
+        source: {
+          label: "Wiewelhove et al., 2019, Frontiers in Physiology",
+          url: "https://pubmed.ncbi.nlm.nih.gov/31024339/",
+        },
+      },
+      {
+        topic: "Cold water immersion after strength training",
+        conclusion:
+          "Regularly cooling down with cold water after strength training may actually blunt strength and muscle mass gains — active recovery produced better results in this study.",
+        body: "Controlled study of 12 weeks of strength training with cold water immersion versus active recovery (Roberts et al., 2015) — a single study, not yet a broad meta-analysis.",
+        rating: "C",
+        source: {
+          label: "Roberts et al., 2015, The Journal of Physiology",
+          url: "https://pubmed.ncbi.nlm.nih.gov/26174323/",
+        },
+      },
+      {
+        topic: "Warming up and performance",
+        conclusion: "A targeted warm-up generally improves the sporting performance that follows.",
+        body: "Systematic review and meta-analysis of 32 studies (Fradkin et al., 2010).",
+        rating: "B",
+        source: {
+          label: "Fradkin et al., 2010, Journal of Strength and Conditioning Research",
+          url: "https://pubmed.ncbi.nlm.nih.gov/19996770/",
+        },
+      },
+      {
+        topic: "Stretching and injury prevention",
+        conclusion: "There is insufficient evidence that routine stretching before or after exercise prevents injury.",
+        body: "Systematic review of the literature on stretching and injury risk (Thacker et al., 2004).",
+        rating: "C",
+        source: {
+          label: "Thacker et al., 2004, Medicine & Science in Sports & Exercise",
+          url: "https://pubmed.ncbi.nlm.nih.gov/15076777/",
+        },
+      },
+      {
+        topic: "Stretching right before exercise",
+        conclusion:
+          "Prolonged static stretching right before maximal strength or jump exercises can temporarily reduce performance.",
+        body: "Meta-analysis of 104 studies (Simic, Sarabon & Markovic, 2013).",
+        rating: "A",
+        source: {
+          label: "Simic, Sarabon & Markovic, 2013, Scandinavian Journal of Medicine & Science in Sports",
+          url: "https://pubmed.ncbi.nlm.nih.gov/22316148/",
+        },
+      },
+      {
+        topic: "Combining cardio and strength training",
+        conclusion:
+          "Combining cardio training with strength training can slightly blunt strength gains, but how much depends heavily on the mode, frequency and duration of the cardio training.",
+        body: "Meta-analysis of 21 studies (Wilson et al., 2012).",
+        rating: "B",
+        source: {
+          label: "Wilson et al., 2012, Journal of Strength and Conditioning Research",
+          url: "https://pubmed.ncbi.nlm.nih.gov/22002517/",
+        },
+      },
+      {
+        topic: "HIIT and cardiovascular fitness",
+        conclusion:
+          "High-intensity interval training (HIIT) generally improves maximal oxygen uptake more than steady-pace endurance training.",
+        body: "Meta-analysis of 13 controlled studies (Milanović et al., 2015).",
+        rating: "B",
+        source: {
+          label: "Milanović et al., 2015, Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/26243014/",
+        },
+      },
+      {
+        topic: "Caffeine and athletic performance",
+        conclusion: "Caffeine generally gives a small improvement in strength, endurance and jump performance.",
+        body: "Umbrella review of 21 meta-analyses (Grgic et al., 2020).",
+        rating: "A",
+        source: {
+          label: "Grgic et al., 2020, British Journal of Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/30926628/",
+        },
+      },
+      {
+        topic: "Beta-alanine",
+        conclusion:
+          "Beta-alanine can slightly improve performance in efforts lasting 1 to 4 minutes, particularly during repeated high-intensity exercise.",
+        body: "Meta-analysis of 15 studies and 360 participants (Hobson et al., 2012).",
+        rating: "B",
+        source: {
+          label: "Hobson et al., 2012, Amino Acids",
+          url: "https://pubmed.ncbi.nlm.nih.gov/22270875/",
+        },
+      },
+      {
+        topic: "Strength training in older adults",
+        conclusion:
+          "Strength training improves physical function in older adults, such as walking speed and the ability to rise from a chair.",
+        body: "Cochrane review, the highest standard in evidence synthesis (Liu & Latham, 2009).",
+        rating: "A",
+        source: {
+          label: "Liu & Latham, 2009, Cochrane Database of Systematic Reviews",
+          url: "https://pubmed.ncbi.nlm.nih.gov/19588334/",
+        },
+      },
+      {
+        topic: "Strength training and bone density",
+        conclusion: "Strength training can slightly improve hip and lower-spine bone density in postmenopausal women.",
+        body: "Meta-analysis of randomised trials in postmenopausal women (Kelley, Kelley & Kohrt, 2012).",
+        rating: "B",
+        source: {
+          label: "Kelley, Kelley & Kohrt, 2012, BMC Musculoskeletal Disorders",
+          url: "https://pubmed.ncbi.nlm.nih.gov/22992273/",
+        },
+      },
+      {
+        topic: "Strength training and blood pressure",
+        conclusion: "Regular training, including strength training, lowers resting blood pressure on average.",
+        body: "Meta-analysis of 93 controlled trials (Cornelissen & Smart, 2013).",
+        rating: "A",
+        source: {
+          label: "Cornelissen & Smart, 2013, Journal of the American Heart Association",
+          url: "https://pubmed.ncbi.nlm.nih.gov/23525435/",
+        },
+      },
+      {
+        topic: "Strength training and depressive symptoms",
+        conclusion:
+          "Strength training is associated with a meaningful reduction in depressive symptoms, regardless of age, sex or training volume.",
+        body: "Meta-analysis and meta-regression of randomised trials (Gordon et al., 2018).",
+        rating: "A",
+        source: {
+          label: "Gordon et al., 2018, JAMA Psychiatry",
+          url: "https://pubmed.ncbi.nlm.nih.gov/29800984/",
+        },
+      },
+      {
+        topic: "Exercise and cognitive function",
+        conclusion:
+          "Regular exercise, including strength training, is associated with better cognitive function in adults over 50.",
+        body: "Meta-analysis of 39 studies (Northey et al., 2018).",
+        rating: "A",
+        source: {
+          label: "Northey et al., 2018, British Journal of Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/28438770/",
+        },
+      },
+      {
+        topic: "Exercise and type 2 diabetes",
+        conclusion: "Structured exercise training improves blood sugar control in type 2 diabetes more than activity advice alone.",
+        body: "Systematic review and meta-regression of 47 studies (Umpierre et al., 2011).",
+        rating: "A",
+        source: {
+          label: "Umpierre et al., 2011, JAMA",
+          url: "https://pubmed.ncbi.nlm.nih.gov/21540423/",
+        },
+      },
     ],
     closing:
       "New research is added as soon as it genuinely adds to or changes our understanding. Existing insights are not removed automatically; they are replaced once stronger evidence calls for it.",

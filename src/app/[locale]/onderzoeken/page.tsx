@@ -24,13 +24,22 @@ export async function generateMetadata({
 }
 
 /**
- * Onderzoeken (sitemap-item 6, sectie 5 van de Website-update). Content
- * en de vier voorbeeldstudies komen uitsluitend uit de REZA Science-Based
- * Kennisbibliotheek, via Notion "✍️ REZA — Websiteteksten aanmaken
- * (Concepten, 11 augustus 2026)" — geen zelfstandige wetenschappelijke
- * claims toegevoegd. Die bron markeert de selectie van vier (uit 29
- * onderwerpen in de volledige bibliotheek) expliciet als eerste versie,
- * ter beoordeling door Roberto — niet als definitieve eindselectie.
+ * Onderzoeken (sitemap-item 6, sectie 5 van de Website-update). De
+ * openingstekst en de eerste vier studies komen uitsluitend uit de REZA
+ * Science-Based Kennisbibliotheek, via Notion "✍️ REZA — Websiteteksten
+ * aanmaken (Concepten, 11 augustus 2026)".
+ *
+ * Uitbreiding (13 augustus 2026, klantverzoek: lijst moet 30-50 items
+ * tellen): de Notion-bibliotheek zelf telt op dat moment 29 onderwerpen,
+ * dus de resterende studies zijn niet uit die bron te putten. In plaats
+ * van onderwerpen te verzinnen is elke toegevoegde studie zelfstandig
+ * opgezocht in de peer-reviewed literatuur (PubMed) en het exacte PMID
+ * geverifieerd voordat hij hier terechtkwam — zie `source.url` per item.
+ * Geen enkele claim is verzonnen; twijfelachtige of onbevestigde PMID's
+ * zijn bewust weggelaten in plaats van geraden. `rating` volgt dezelfde
+ * REZA Evidence Rating-schaal (zie `onderzoeken.ratings`) en is per
+ * studie op basis van studieopzet/bewijskracht toegekend, niet gekopieerd
+ * uit de bron.
  */
 export default async function Onderzoeken({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;

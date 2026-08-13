@@ -331,6 +331,297 @@ export const nl = {
           url: "https://pubmed.ncbi.nlm.nih.gov/33497853/",
         },
       },
+      {
+        topic: "Trainingsfrequentie",
+        conclusion:
+          "Bij gelijk wekelijks trainingsvolume maakt het voor spiergroei weinig uit of je een spiergroep één, twee of vaker per week traint.",
+        body: "Meta-analyse van 25 studies (Schoenfeld, Grgic & Krieger, 2019).",
+        rating: "B",
+        source: {
+          label: "Schoenfeld, Grgic & Krieger, 2019, Journal of Sports Sciences",
+          url: "https://pubmed.ncbi.nlm.nih.gov/30558493/",
+        },
+      },
+      {
+        topic: "Belasting: zwaar of licht",
+        conclusion:
+          "Voor kracht werkt zwaar trainen het best; voor spiergroei maakt de belasting minder uit, zolang er maar tot (bijna) spierfalen wordt getraind.",
+        body: "Meta-analyse van 21 studies waarin lichte en zware belasting werden vergeleken (Schoenfeld e.a., 2017).",
+        rating: "B",
+        source: {
+          label: "Schoenfeld e.a., 2017, Journal of Strength and Conditioning Research",
+          url: "https://pubmed.ncbi.nlm.nih.gov/28834797/",
+        },
+      },
+      {
+        topic: "Periodisering",
+        conclusion: "Lineaire en golvende (dagelijks wisselende) periodisering geven vergelijkbare spiergroei.",
+        body: "Meta-analyse van 13 studies naar periodiseringsmodellen (Grgic e.a., 2017).",
+        rating: "B",
+        source: {
+          label: "Grgic e.a., 2017, PeerJ",
+          url: "https://pubmed.ncbi.nlm.nih.gov/28848690/",
+        },
+      },
+      {
+        topic: "Rust tussen sets",
+        conclusion:
+          "Ook met korte rustpauzes is krachtwinst mogelijk, maar langere rust (circa twee tot drie minuten) geeft doorgaans meer krachttoename, zeker bij getrainde sporters.",
+        body: "Systematische review naar rustintervallen en kracht (Grgic e.a., 2017).",
+        rating: "B",
+        source: {
+          label: "Grgic e.a., 2017, Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/28933024/",
+        },
+      },
+      {
+        topic: "Volledige vs. gedeeltelijke bewegingsuitslag",
+        conclusion:
+          "Trainen door een volledige bewegingsuitslag lijkt gunstiger voor spiergroei in de benen dan trainen met een beperkte uitslag.",
+        body: "Systematische review van 6 studies (Schoenfeld & Grgic, 2020) — een beperkt aantal onderzoeken, dus voorzichtig interpreteren.",
+        rating: "C",
+        source: {
+          label: "Schoenfeld & Grgic, 2020, SAGE Open Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/32030125/",
+        },
+      },
+      {
+        topic: "Tempo van de herhaling",
+        conclusion:
+          "Zeer traag bewegen (langer dan 10 seconden per herhaling) lijkt minder gunstig voor spiergroei; binnen een normaal tempo maakt de exacte snelheid weinig verschil.",
+        body: "Systematische review en meta-analyse (Schoenfeld, Ogborn & Krieger, 2015) — het aantal gecontroleerde studies is beperkt.",
+        rating: "C",
+        source: {
+          label: "Schoenfeld, Ogborn & Krieger, 2015, Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/25601394/",
+        },
+      },
+      {
+        topic: "Excentrisch trainen",
+        conclusion:
+          "Zwaar excentrisch trainen (de fase waarin de spier verlengt onder belasting) geeft iets meer kracht- en massatoename dan puur concentrisch trainen.",
+        body: "Meta-analyse van 20 gerandomiseerde studies (Roig e.a., 2009).",
+        rating: "B",
+        source: {
+          label: "Roig e.a., 2009, British Journal of Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/18981046/",
+        },
+      },
+      {
+        topic: "Blood flow restriction training",
+        conclusion:
+          "Trainen met lichte belasting en gedeeltelijke doorbloedingsrestrictie geeft vergelijkbare spiergroei als zwaar trainen, maar minder krachttoename.",
+        body: "Meta-analyse waarin BFR-training met zware training werd vergeleken (Lixandrão e.a., 2018).",
+        rating: "B",
+        source: {
+          label: "Lixandrão e.a., 2018, Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/29043659/",
+        },
+      },
+      {
+        topic: "Eiwit-timing",
+        conclusion:
+          "Het exacte tijdstip van eiwitinname rond de training weegt minder zwaar dan lang gedacht; de totale dagelijkse eiwitinname is bepalender.",
+        body: "Meta-regressie van 20 tot 23 studies (Schoenfeld, Aragon & Krieger, 2013).",
+        rating: "B",
+        source: {
+          label: "Schoenfeld, Aragon & Krieger, 2013, Journal of the International Society of Sports Nutrition",
+          url: "https://pubmed.ncbi.nlm.nih.gov/24299050/",
+        },
+      },
+      {
+        topic: "Voeding tijdens de opbouwfase",
+        conclusion:
+          "Voor spieropbouw met beperkte vetopslag volstaat een bescheiden calorie-overschot (circa 10-20%) met voldoende eiwit, verspreid over de dag.",
+        body: "Narratieve review van de literatuur over voeding voor bodybuilders in de opbouwfase (Iraki e.a., 2019).",
+        rating: "C",
+        source: {
+          label: "Iraki e.a., 2019, Sports",
+          url: "https://pubmed.ncbi.nlm.nih.gov/31247944/",
+        },
+      },
+      {
+        topic: "Sportvoeding, de basis",
+        conclusion:
+          "Voldoende koolhydraten, eiwit en vocht rond de training ondersteunen prestatie en herstel; een gevarieerd voedingspatroon is de basis, supplementen zijn een aanvulling.",
+        body: "Gezamenlijk positiestatement van ACSM, Academy of Nutrition and Dietetics en Dietitians of Canada (Thomas, Erdman & Burke, 2016).",
+        rating: "A",
+        source: {
+          label: "Thomas, Erdman & Burke, 2016, Medicine & Science in Sports & Exercise",
+          url: "https://pubmed.ncbi.nlm.nih.gov/26891166/",
+        },
+      },
+      {
+        topic: "Slaap en sportprestatie",
+        conclusion:
+          "Onvoldoende slaap kan sportspecifieke prestaties negatief beïnvloeden, al is het effect op maximale kracht wisselend.",
+        body: "Systematische review van de literatuur over slaaptekort en sportprestatie (Fullagar e.a., 2015).",
+        rating: "C",
+        source: {
+          label: "Fullagar e.a., 2015, Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/25315456/",
+        },
+      },
+      {
+        topic: "Foamrollen",
+        conclusion:
+          "Foamrollen vóór het sporten geeft een klein positief effect op sprintprestatie en flexibiliteit; het effect op kracht en sprongkracht is verwaarloosbaar.",
+        body: "Meta-analyse van studies naar foamrollen en prestatie/herstel (Wiewelhove e.a., 2019).",
+        rating: "B",
+        source: {
+          label: "Wiewelhove e.a., 2019, Frontiers in Physiology",
+          url: "https://pubmed.ncbi.nlm.nih.gov/31024339/",
+        },
+      },
+      {
+        topic: "Koudwaterdompeling na krachttraining",
+        conclusion:
+          "Regelmatig koud afkoelen na krachttraining kan de kracht- en spiermassawinst juist afremmen — actief herstel gaf in dit onderzoek betere resultaten.",
+        body: "Gecontroleerde studie naar 12 weken krachttraining met koudwaterdompeling versus actief herstel (Roberts e.a., 2015) — één onderzoek, nog geen brede meta-analyse.",
+        rating: "C",
+        source: {
+          label: "Roberts e.a., 2015, The Journal of Physiology",
+          url: "https://pubmed.ncbi.nlm.nih.gov/26174323/",
+        },
+      },
+      {
+        topic: "Warming-up en prestatie",
+        conclusion: "Een gerichte warming-up verbetert doorgaans de daaropvolgende sportprestatie.",
+        body: "Systematische review en meta-analyse van 32 studies (Fradkin e.a., 2010).",
+        rating: "B",
+        source: {
+          label: "Fradkin e.a., 2010, Journal of Strength and Conditioning Research",
+          url: "https://pubmed.ncbi.nlm.nih.gov/19996770/",
+        },
+      },
+      {
+        topic: "Stretchen en blessurepreventie",
+        conclusion: "Er is onvoldoende bewijs dat routinematig stretchen vóór of na het sporten blessures voorkomt.",
+        body: "Systematische review van de literatuur over stretchen en blessurerisico (Thacker e.a., 2004).",
+        rating: "C",
+        source: {
+          label: "Thacker e.a., 2004, Medicine & Science in Sports & Exercise",
+          url: "https://pubmed.ncbi.nlm.nih.gov/15076777/",
+        },
+      },
+      {
+        topic: "Stretchen vlak voor het sporten",
+        conclusion:
+          "Langdurig statisch stretchen vlak vóór maximale kracht- of sprongoefeningen kan de prestatie tijdelijk verminderen.",
+        body: "Meta-analyse van 104 studies (Simic, Sarabon & Markovic, 2013).",
+        rating: "A",
+        source: {
+          label: "Simic, Sarabon & Markovic, 2013, Scandinavian Journal of Medicine & Science in Sports",
+          url: "https://pubmed.ncbi.nlm.nih.gov/22316148/",
+        },
+      },
+      {
+        topic: "Cardio en kracht combineren",
+        conclusion:
+          "Cardiotraining combineren met krachttraining kan krachtwinst iets afremmen, maar hoeveel hangt sterk af van de vorm, frequentie en duur van de cardiotraining.",
+        body: "Meta-analyse van 21 studies (Wilson e.a., 2012).",
+        rating: "B",
+        source: {
+          label: "Wilson e.a., 2012, Journal of Strength and Conditioning Research",
+          url: "https://pubmed.ncbi.nlm.nih.gov/22002517/",
+        },
+      },
+      {
+        topic: "HIIT en conditie",
+        conclusion:
+          "Intervaltraining op hoge intensiteit (HIIT) verbetert de maximale zuurstofopname doorgaans meer dan duurtraining op een gelijkmatig tempo.",
+        body: "Meta-analyse van 13 gecontroleerde studies (Milanović e.a., 2015).",
+        rating: "B",
+        source: {
+          label: "Milanović e.a., 2015, Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/26243014/",
+        },
+      },
+      {
+        topic: "Cafeïne en sportprestatie",
+        conclusion: "Cafeïne verbetert doorgaans kracht-, uithoudings- en sprongprestaties licht.",
+        body: "Overkoepelende review van 21 meta-analyses (Grgic e.a., 2020).",
+        rating: "A",
+        source: {
+          label: "Grgic e.a., 2020, British Journal of Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/30926628/",
+        },
+      },
+      {
+        topic: "Bèta-alanine",
+        conclusion:
+          "Bèta-alanine kan de prestatie bij inspanning van 1 tot 4 minuten licht verbeteren, met name bij herhaalde hoge-intensiteitsinspanning.",
+        body: "Meta-analyse van 15 studies en 360 deelnemers (Hobson e.a., 2012).",
+        rating: "B",
+        source: {
+          label: "Hobson e.a., 2012, Amino Acids",
+          url: "https://pubmed.ncbi.nlm.nih.gov/22270875/",
+        },
+      },
+      {
+        topic: "Krachttraining bij ouderen",
+        conclusion:
+          "Krachttraining verbetert het fysiek functioneren bij ouderen, zoals loopsnelheid en het vermogen om uit een stoel op te staan.",
+        body: "Cochrane-review, de hoogste standaard in evidencesynthese (Liu & Latham, 2009).",
+        rating: "A",
+        source: {
+          label: "Liu & Latham, 2009, Cochrane Database of Systematic Reviews",
+          url: "https://pubmed.ncbi.nlm.nih.gov/19588334/",
+        },
+      },
+      {
+        topic: "Krachttraining en botdichtheid",
+        conclusion:
+          "Krachttraining kan de botdichtheid in heup en onderrug bij vrouwen na de overgang licht verbeteren.",
+        body: "Meta-analyse van gerandomiseerde studies bij postmenopauzale vrouwen (Kelley, Kelley & Kohrt, 2012).",
+        rating: "B",
+        source: {
+          label: "Kelley, Kelley & Kohrt, 2012, BMC Musculoskeletal Disorders",
+          url: "https://pubmed.ncbi.nlm.nih.gov/22992273/",
+        },
+      },
+      {
+        topic: "Krachttraining en bloeddruk",
+        conclusion: "Regelmatige training, inclusief krachttraining, verlaagt gemiddeld de bloeddruk in rust.",
+        body: "Meta-analyse van 93 gecontroleerde studies (Cornelissen & Smart, 2013).",
+        rating: "A",
+        source: {
+          label: "Cornelissen & Smart, 2013, Journal of the American Heart Association",
+          url: "https://pubmed.ncbi.nlm.nih.gov/23525435/",
+        },
+      },
+      {
+        topic: "Krachttraining en somberheidsklachten",
+        conclusion:
+          "Krachttraining hangt samen met een merkbare afname van depressieve klachten, ongeacht leeftijd, geslacht of trainingsvolume.",
+        body: "Meta-analyse en meta-regressie van gerandomiseerde studies (Gordon e.a., 2018).",
+        rating: "A",
+        source: {
+          label: "Gordon e.a., 2018, JAMA Psychiatry",
+          url: "https://pubmed.ncbi.nlm.nih.gov/29800984/",
+        },
+      },
+      {
+        topic: "Bewegen en cognitief functioneren",
+        conclusion:
+          "Regelmatige lichaamsbeweging, waaronder krachttraining, hangt samen met beter cognitief functioneren bij volwassenen boven de 50.",
+        body: "Meta-analyse van 39 studies (Northey e.a., 2018).",
+        rating: "A",
+        source: {
+          label: "Northey e.a., 2018, British Journal of Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/28438770/",
+        },
+      },
+      {
+        topic: "Bewegen en type 2 diabetes",
+        conclusion: "Gestructureerde training verbetert de bloedsuikerregulatie bij type 2 diabetes meer dan alleen beweegadvies.",
+        body: "Systematische review en meta-regressie van 47 studies (Umpierre e.a., 2011).",
+        rating: "A",
+        source: {
+          label: "Umpierre e.a., 2011, JAMA",
+          url: "https://pubmed.ncbi.nlm.nih.gov/21540423/",
+        },
+      },
     ],
     closing:
       "Nieuwe onderzoeken worden toegevoegd zodra ze de kennis daadwerkelijk aanvullen of veranderen. Oude inzichten verdwijnen niet automatisch, ze worden vervangen zodra sterker bewijs daar aanleiding toe geeft.",
