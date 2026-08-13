@@ -280,26 +280,48 @@ export const en: Dictionary = {
       { grade: "D", label: "Not suitable as a basis for REZA guidance", description: "" },
     ],
     studiesTitle: "A few examples from our knowledge library",
+    studyLinkLabel: "Read the study",
     studies: [
       {
         topic: "Strength training, the big picture",
-        body: "The ACSM Position Stand (2026) synthesises 137 systematic reviews and more than 30,000 participants. Strength training improves strength, muscle mass, power and physical function in healthy adults.",
+        conclusion: "Strength training improves strength, muscle mass, power and physical function in healthy adults.",
+        body: "The ACSM Position Stand (2026) synthesises 137 systematic reviews and more than 30,000 participants.",
         rating: "A",
+        source: {
+          label: "ACSM Position Stand, 2026, Medicine & Science in Sports & Exercise",
+          url: "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+        },
       },
       {
         topic: "Protein and muscle preservation",
-        body: "A meta-analysis of 49 studies and 1,863 participants (Morton et al.) shows that adequate protein intake gives, on average, a small additional improvement in strength and fat-free mass during prolonged strength training.",
+        conclusion:
+          "Adequate protein intake gives, on average, a small additional improvement in strength and fat-free mass during prolonged strength training.",
+        body: "Meta-analysis of 49 studies and 1,863 participants (Morton et al., 2018).",
         rating: "A",
+        source: {
+          label: "Morton et al., 2018, British Journal of Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+        },
       },
       {
         topic: "Training volume and muscle growth",
-        body: "A meta-analysis of 15 studies (Schoenfeld et al.) shows a relationship between more weekly sets and more muscle growth, though that doesn't mean more is always better.",
+        conclusion: "More weekly sets is linked to more muscle growth, though more isn't always better.",
+        body: "Meta-analysis of 15 studies (Schoenfeld et al., 2017).",
         rating: "A/B",
+        source: {
+          label: "Schoenfeld et al., 2017, Journal of Sports Sciences",
+          url: "https://pubmed.ncbi.nlm.nih.gov/27433992/",
+        },
       },
       {
         topic: "Training to failure",
-        body: "Research by Grgic et al. (15 studies) shows that training to muscular failure is not necessary for gains in strength or muscle size.",
+        conclusion: "Training to muscular failure is not necessary for gains in strength or muscle size.",
+        body: "Meta-analysis of 15 studies (Grgic et al., 2022).",
         rating: "B",
+        source: {
+          label: "Grgic et al., 2022, Journal of Sport and Health Science",
+          url: "https://pubmed.ncbi.nlm.nih.gov/33497853/",
+        },
       },
     ],
     closing:

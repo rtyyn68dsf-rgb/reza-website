@@ -76,15 +76,40 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {onderzoeken.studies.map((study, i) => (
               <Reveal key={study.topic} delayMs={i * 50}>
-                <Card className="h-full">
-                  <div className="flex items-start justify-between gap-4">
-                    <h4>{study.topic}</h4>
-                    <span className="text-eyebrow border-gold-border shrink-0 rounded-[2px] border px-2 py-1 !text-[0.6875rem]">
-                      {study.rating}
-                    </span>
-                  </div>
-                  <p className="mt-3 text-muted-foreground">{study.body}</p>
-                </Card>
+                <a
+                  href={study.source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-visible:ring-gold focus-visible:ring-offset-background block h-full rounded-[var(--radius-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                  aria-label={`${study.topic}. ${onderzoeken.studyLinkLabel}: ${study.source.label} (opent in nieuw tabblad)`}
+                >
+                  <Card interactive className="h-full">
+                    <div className="flex items-start justify-between gap-4">
+                      <h4>{study.topic}</h4>
+                      <span className="text-eyebrow border-gold-border shrink-0 rounded-[2px] border px-2 py-1 !text-[0.6875rem]">
+                        {study.rating}
+                      </span>
+                    </div>
+                    <p className="mt-3 font-medium text-foreground">{study.conclusion}</p>
+                    <p className="mt-2 text-muted-foreground">{study.body}</p>
+                    <p className="text-gold mt-5 flex items-center gap-1.5 text-sm font-medium">
+                      {onderzoeken.studyLinkLabel}
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        className="h-3 w-3 shrink-0"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M6.5 3.5H12.5V9.5" />
+                        <path d="M12.5 3.5L3.5 12.5" />
+                      </svg>
+                    </p>
+                  </Card>
+                </a>
               </Reveal>
             ))}
           </div>

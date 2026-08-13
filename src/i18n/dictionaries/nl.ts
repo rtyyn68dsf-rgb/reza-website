@@ -287,26 +287,49 @@ export const nl = {
       { grade: "D", label: "Niet geschikt als basis voor een REZA-advies", description: "" },
     ],
     studiesTitle: "Enkele voorbeelden uit onze kennisbibliotheek",
+    studyLinkLabel: "Bekijk het onderzoek",
     studies: [
       {
         topic: "Krachttraining, de grote lijn",
-        body: "Het ACSM Position Stand (2026) is een synthese van 137 systematische reviews en meer dan 30.000 deelnemers. Krachttraining verbetert kracht, spiermassa, power en fysieke functie bij gezonde volwassenen.",
+        conclusion:
+          "Krachttraining verbetert kracht, spiermassa, power en fysieke functie bij gezonde volwassenen.",
+        body: "Het ACSM Position Stand (2026) is een synthese van 137 systematische reviews en meer dan 30.000 deelnemers.",
         rating: "A",
+        source: {
+          label: "ACSM Position Stand, 2026, Medicine & Science in Sports & Exercise",
+          url: "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+        },
       },
       {
         topic: "Eiwit en spierbehoud",
-        body: "Een meta-analyse van 49 studies en 1.863 deelnemers (Morton e.a.) laat zien dat voldoende eiwitinname gemiddeld een kleine extra verbetering geeft in kracht en vetvrije massa tijdens langdurige krachttraining.",
+        conclusion:
+          "Voldoende eiwitinname geeft gemiddeld een kleine extra verbetering in kracht en vetvrije massa tijdens langdurige krachttraining.",
+        body: "Meta-analyse van 49 studies en 1.863 deelnemers (Morton e.a., 2018).",
         rating: "A",
+        source: {
+          label: "Morton e.a., 2018, British Journal of Sports Medicine",
+          url: "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+        },
       },
       {
         topic: "Trainingsvolume en spiergroei",
-        body: "Een meta-analyse van 15 studies (Schoenfeld e.a.) laat een verband zien tussen meer wekelijkse sets en meer spiergroei, al betekent dat niet dat meer altijd beter is.",
+        conclusion: "Meer wekelijkse sets hangt samen met meer spiergroei, al is meer niet altijd beter.",
+        body: "Meta-analyse van 15 studies (Schoenfeld e.a., 2017).",
         rating: "A/B",
+        source: {
+          label: "Schoenfeld e.a., 2017, Journal of Sports Sciences",
+          url: "https://pubmed.ncbi.nlm.nih.gov/27433992/",
+        },
       },
       {
         topic: "Trainen tot spierfalen",
-        body: "Onderzoek van Grgic e.a. (15 studies) laat zien dat trainen tot spierfalen niet noodzakelijk is voor kracht- of spiergroei.",
+        conclusion: "Trainen tot spierfalen is niet noodzakelijk voor kracht- of spiergroei.",
+        body: "Meta-analyse van 15 studies (Grgic e.a., 2022).",
         rating: "B",
+        source: {
+          label: "Grgic e.a., 2022, Journal of Sport and Health Science",
+          url: "https://pubmed.ncbi.nlm.nih.gov/33497853/",
+        },
       },
     ],
     closing:
