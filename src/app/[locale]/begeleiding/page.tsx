@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -23,12 +24,14 @@ export async function generateMetadata({
 }
 
 /**
- * Begeleiding & Diensten (sitemap-item 3, één pagina met vijf secties —
- * Notulen 10 augustus 2026 bevestigd). Content: Notion "✍️ REZA —
- * Websiteteksten aanmaken (Concepten, 11 augustus 2026)". De bron noemt
- * bewust geen tarieven (nog niet vastgesteld door Roberto) — vervangen
- * door de eigen, al goedgekeurde afsluitzin i.p.v. een placeholder op de
- * live site te tonen.
+ * Begeleiding & Diensten (sitemap-item 3). Content: content-pack/04
+ * (audit 12-08-2026). De vijf blokken zijn nu de vijf inhoudelijke
+ * pijlers (Training & beweging, Voeding, Mentale coaching, Prestatie,
+ * Herstel) met uitgewerkte, meeralinea-tekst; 1-op-1/1-op-2 staan apart
+ * in de sectie "vorm" — voorheen telde de lead-tekst ze nog mee als
+ * pijler, wat botste met de "vier pijlers" op de homepage (nulmeting §10).
+ * Eén kolom in plaats van een tweekoloms kaartgrid: de tekst is nu te
+ * lang per blok voor een grid zonder oneven kolomhoogtes.
  */
 export default async function Begeleiding({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -46,20 +49,41 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
       </Section>
 
       <Section rhythm="tight" className="!pt-0">
-        <Container width="wide">
+        <Container width="article">
           {/*
            * sr-only: zonder deze h2 sprong de documentstructuur van h1
            * direct naar h3 (elke dienst), een WCAG 2.4.6-riskante
            * heading-level-skip. Geen visuele wijziging.
            */}
           <h2 className="sr-only">{begeleiding.servicesTitle}</h2>
-          <div className="grid gap-10 sm:grid-cols-2">
+          <div className="grid gap-14">
             {begeleiding.services.map((service, i) => (
-              <Reveal key={service.title} delayMs={i * 50}>
-                <div className="hairline pt-6">
-                  <h3 className="!text-lg !normal-case !tracking-normal">{service.title}</h3>
-                  <p className="mt-3 text-muted-foreground">{service.description}</p>
+              <Reveal key={service.title} delayMs={i * 40}>
+                <div className="hairline pt-8">
+                  <h3 className="!text-xl !normal-case !tracking-normal">{service.title}</h3>
+                  {service.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="mt-4 text-muted-foreground">
+                      {paragraph}
+                    </p>
+                  ))}
                 </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <h2 className="!text-2xl">{begeleiding.vorm.title}</h2>
+          <p className="mt-4 text-muted-foreground">{begeleiding.vorm.lead}</p>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {begeleiding.vorm.items.map((item, i) => (
+              <Reveal key={item.title} delayMs={i * 50}>
+                <Card className="h-full">
+                  <h3 className="!text-lg !normal-case !tracking-normal">{item.title}</h3>
+                  <p className="mt-2 text-muted-foreground">{item.description}</p>
+                </Card>
               </Reveal>
             ))}
           </div>
@@ -69,9 +93,15 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
       <Section rhythm="tight" className="!pt-0">
         <Container width="article" className="text-center">
           <p className="text-lead">{begeleiding.closing}</p>
-          <Button href={`/${locale}/contact`} variant="primary" size="lg" className="mt-8">
-            {begeleiding.cta}
-          </Button>
+          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+            <Button href={`/${locale}/contact`} variant="primary" size="lg">
+              {begeleiding.cta}
+            </Button>
+            <Button href={`/${locale}/werkwijze`} variant="secondary" size="lg">
+              {begeleiding.ctaSecondary}
+            </Button>
+          </div>
+          <p className="mt-4 text-[0.9375rem] text-subtle-foreground">{begeleiding.microcopy}</p>
         </Container>
       </Section>
     </>

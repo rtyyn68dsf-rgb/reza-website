@@ -23,11 +23,12 @@ export async function generateMetadata({
 
 /**
  * REZA Strength Log (sitemap-item 5) — verwijzing naar de app, geen
- * ingebouwde appfunctionaliteit op de website (bevestigd, Notulen 10
- * augustus 2026). Content: Notion "✍️ REZA — Websiteteksten aanmaken
- * (Concepten, 11 augustus 2026)". Die bron laat de status van de app
- * (live, besloten test, of nog in ontwikkeling) bewust open — niet
- * verzonnen, dus hier ook niet als claim op de pagina gezet.
+ * ingebouwde appfunctionaliteit op de website. Content: content-pack/05
+ * (audit 12-08-2026), die de vorige circa 75 woorden tellende pagina
+ * vervangt door uitleg over waarom registratie de begeleiding scherper
+ * maakt. Status en functieoverzicht van de app ontbreken nog bewust: die
+ * claim kan pas op de pagina zodra Roberto aangeeft wat de app werkelijk
+ * doet (content-pack/07, sectie E1).
  */
 export default async function StrengthLog({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -35,16 +36,35 @@ export default async function StrengthLog({ params }: { params: Promise<{ locale
   const { strengthLog } = dictionary;
 
   return (
-    <Container width="article" className="flex min-h-[70vh] flex-1 flex-col justify-center">
-      <Section rhythm="tight" className="!pb-0">
+    <Container width="article" className="flex flex-1 flex-col">
+      <Section rhythm="tight">
         <Eyebrow>{strengthLog.eyebrow}</Eyebrow>
         <h1 className="mt-3">{strengthLog.title}</h1>
         <p className="text-lead mt-4">{strengthLog.lead}</p>
-        <p className="mt-4 text-muted-foreground">{strengthLog.body}</p>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
+        {strengthLog.sections.map((section) => (
+          <div key={section.title} className="hairline pt-6">
+            <h2 className="!text-lg !normal-case !tracking-normal">{section.title}</h2>
+            {section.body.map((paragraph) => (
+              <p key={paragraph} className="mt-3 text-muted-foreground">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        ))}
+      </Section>
+
+      <Section rhythm="tight" className="!pb-0 !pt-0">
+        <p className="text-lead">{strengthLog.closing}</p>
         <div className="hairline-fade mt-8" />
-        <div className="mt-8">
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row">
           <Button href={`/${locale}/contact`} variant="primary" size="lg">
-            {strengthLog.cta}
+            {strengthLog.ctaPrimary}
+          </Button>
+          <Button href={`/${locale}/werkwijze`} variant="secondary" size="lg">
+            {strengthLog.ctaSecondary}
           </Button>
         </div>
       </Section>

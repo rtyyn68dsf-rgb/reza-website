@@ -4,6 +4,14 @@ import type { Dictionary } from "./nl";
  * English content, launched simultaneously with Dutch (Roberto also
  * works with Amsterdam's expat community). Same structure as `nl`,
  * enforced by the `Dictionary` type so the two never drift apart silently.
+ *
+ * Translated from the content-pack of the "REZA Health & Performance
+ * content audit" (12 August 2026), which itself only shipped Dutch copy —
+ * the content-pack explicitly flagged the English mirror as separate,
+ * deliberately-not-included work (content-pack/07: "geen automatische
+ * vertaling waard, gezien het toonniveau"). This translation aims to
+ * match that tone (precise, calm, no superlatives) rather than translate
+ * literally sentence by sentence.
  */
 export const en: Dictionary = {
   meta: {
@@ -26,140 +34,162 @@ export const en: Dictionary = {
     rights: "All rights reserved.",
     langSwitchLabel: "Language",
   },
+  a11y: {
+    skipToContent: "Skip to main content",
+  },
   home: {
+    meta: {
+      title: "Personal training, one-on-one and one-on-two | REZA Health & Performance",
+      description:
+        "Individual coaching in strength, health and recovery. Five pillars, a personal plan and an approach you can question. One-on-one and one-on-two only.",
+    },
     hero: {
       eyebrow: "REZA Health & Performance",
       title: "Perfection in coaching.",
-      titleAccent: "For you. For your family.",
-      lead: "Personal one-on-one and one-on-two coaching in strength, health and performance. Science-based, and built around a life with work, family and responsibilities.",
-      ctaPrimary: "Book a personal introduction",
-      ctaSecondary: "Discover our approach",
+      titleAccent: "For you. For those who count on you.",
+      lead: "Individual coaching in strength, health and recovery. One-on-one or one-on-two only, always built on your starting point, never on a schedule that happened to be lying around.",
+      ctaPrimary: "Book an introduction",
+      ctaSecondary: "See the approach",
     },
     forWho: {
       eyebrow: "Who we work with",
-      title: "For people with a full life and a clear goal",
-      lead: "REZA is for adults who want to invest in strength, health, vitality and lasting results. Not alongside life, but within it.",
+      title: "For people who have already tried something",
+      lead: "Most people who come to REZA aren't beginners. They've had a gym membership, sometimes a trainer, often a diet. What was missing wasn't motivation but direction: why this exercise, why this weight, why more now and less later. Those are the questions you get answered here before you start.",
       points: [
         {
-          title: "A demanding career",
-          description: "Coaching that moves with your schedule, not the other way around.",
+          title: "Work that comes first",
+          description:
+            "Your schedule decides when you train. The programme is built around it, not the other way round. Two good sessions a week that you keep up are worth more than four you drop after a month.",
         },
         {
-          title: "A family",
-          description: "Getting stronger and healthier without giving up time with the people you love.",
+          title: "A body with a history",
+          description:
+            "An old knee injury, a back that sometimes acts up, a shoulder that doesn't do everything it used to. That's the starting point, not an obstacle. The programming accounts for it instead of working around it.",
         },
         {
-          title: "A clear goal",
-          description: "No extremes, just a realistic, science-based path forward.",
+          title: "A reason that goes beyond you",
+          description:
+            "Staying strong and energetic is rarely just a personal project. It decides what you can still do for the people around you in ten years' time.",
         },
       ],
     },
     pillars: {
-      eyebrow: "Four pillars",
-      title: "One person, four connected pillars",
-      lead: "At REZA, training, nutrition, mindset and recovery are never treated in isolation.",
+      eyebrow: "Five pillars",
+      title: "Five areas that constantly influence each other",
+      lead: "Training without eating enough gets you little. Eating well without recovering doesn't either. And a programme that looks right on paper but doesn't fit your week isn't right at all. That's why these five areas are considered together at REZA, even if you come in for just one of them.",
       items: [
         {
-          title: "Personal Training",
-          description: "Tailored and results-driven. One-on-one or one-on-two, never a group class.",
+          title: "Training & movement",
+          description: "Technique, load and progression. What you train and how hard follows from what your body can handle right now.",
         },
         {
-          title: "Nutrition coaching",
-          description: "Practical, realistic and sustainable, built for a real life.",
+          title: "Nutrition",
+          description: "Energy intake, protein and quality, translated into what you actually eat on an ordinary Tuesday.",
         },
         {
           title: "Mental coaching",
-          description: "Focus, mindset and behaviour change that actually sticks.",
+          description: "Habits that hold up in the weeks things go wrong. Aimed at behaviour, not motivational talk.",
         },
         {
-          title: "Performance & recovery",
-          description: "Optimising strength and vitality, with genuine attention to recovery.",
+          title: "Performance",
+          description: "Strength and function you notice outside the gym: the stairs, lifting a suitcase, getting through a long day.",
+        },
+        {
+          title: "Recovery",
+          description: "Sleep and recovery capacity determine how much training is worth doing. Recovery is part of the programme.",
         },
       ],
+      linkLabel: "See the five pillars",
     },
-    approach: {
-      eyebrow: "Personal approach",
-      title: "Perfection in coaching comes first",
-      lead: "No mass-produced training schedules and no group-class feel. Every approach is carefully tailored to the person, the goal and their capacity.",
+    vorm: {
+      eyebrow: "How we work",
+      title: "One-on-one and one-on-two only",
+      lead: "REZA does not offer group classes or small-group training. That's a deliberate limit. With more than two people, a trainer can no longer watch every repetition, and correcting turns into guesswork.",
       items: [
         {
           title: "One-on-one",
-          description: "Fully individual coaching, fully built around you.",
+          description: "Full attention. The programme, the pace and the corrections are yours alone.",
         },
         {
           title: "One-on-two",
-          description: "Train together while keeping personal attention and professional guidance.",
+          description: "Train together with a partner, friend or family member. Two programmes, one session, the same level of supervision.",
         },
       ],
-      note: "REZA does not offer small-group training or group classes. That distinction is deliberate.",
     },
     science: {
-      eyebrow: "Science, made visible",
-      title: "Science, translated to your practice",
-      lead: "REZA works evidence-first: training and nutrition choices are based on current, critically appraised scientific insight, and only then translated into a personal plan.",
+      eyebrow: "The evidence",
+      title: "From research to your Tuesday evening",
+      lead: "Scientific literature rarely answers the question you're asking. A meta-analysis says something about the average of hundreds of participants, not about you. Translating that average into one person with one schedule and one training history is the actual work. Here's how that translation happens.",
       steps: [
-        { label: "Science", description: "Current, critically appraised literature." },
-        { label: "Personal application", description: "Translated to your situation and goal." },
-        { label: "Practical execution", description: "Realistic within a demanding life." },
-        { label: "Measurable progress", description: "Tracked, evaluated and adjusted." },
+        { label: "What the research shows", description: "Systematic reviews and meta-analyses carry more weight than a single study. The sources are on this site." },
+        { label: "What applies to you", description: "Your age, training years, capacity and goal determine which part of that evidence is relevant." },
+        { label: "What's actually doable", description: "A plan that doesn't fit your week isn't a plan. Feasibility matters as much as theory." },
+        { label: "What actually happens", description: "What we measure shows whether the assumption held up. If not, the plan changes." },
       ],
     },
     research: {
-      eyebrow: "Research",
-      title: "We don't sell a training method. We can explain it",
-      lead: "Our Research page shows where our knowledge and methodology come from: systematic reviews and RCTs weigh more heavily than a single study, and evidence is critically appraised before it reaches your programme.",
-      ctaLabel: "View our research",
+      eyebrow: "Evidence library",
+      title: "Our sources are online, with links",
+      lead: "REZA keeps a public library of the research behind the coaching. Each study lists what was studied, how strong the evidence is, and what it means in practice, including studies that show something other than expected, because those often say more than the ones that confirm the story.",
+      ctaLabel: "See the evidence library",
     },
     method: {
       eyebrow: "Approach",
-      title: "Structured, personal and goal-driven",
+      title: "Six steps, then again",
+      lead: "You go through the first four steps once. The last two keep repeating for as long as you train at REZA.",
       steps: [
-        { title: "Intake", description: "We get to know you, your goal and your context." },
-        { title: "Analysis", description: "Mapping your capacity, starting point and possibilities." },
-        { title: "Plan", description: "A personal plan for training, nutrition and recovery." },
-        { title: "Coaching", description: "Personal, professional guidance at every step." },
-        { title: "Measuring", description: "Progress is tracked, not assumed." },
-        { title: "Adjusting", description: "The plan evolves as your situation does." },
+        { title: "Intake", description: "Who you are, what you do, what you've already tried and why it didn't work then." },
+        { title: "Analysis", description: "Movement quality, capacity and baseline figures are recorded." },
+        { title: "Plan", description: "A programme built around your goal, your level and the number of days you actually have." },
+        { title: "Coaching", description: "Every session together. Technique is corrected in the moment, not afterwards." },
+        { title: "Measuring", description: "Set moments where we check what's actually changed. Progress is established, not assumed." },
+        { title: "Adjusting", description: "If something isn't working, it changes. A programme left untouched for twelve weeks is a programme no one has looked at." },
       ],
+      ctaLabel: "See the full approach",
     },
-    family: {
-      eyebrow: "The people behind REZA",
-      title: "REZA stands for Roberto, Esra and Zeynep Ayah",
-      lead: "REZA is a family name. Strength, health and family are inseparable at REZA. The same values we hold at home shape the coaching you receive from us.",
+    achterReza: {
+      eyebrow: "Behind REZA",
+      title: "Why this coaching is so precise",
+      body: [
+        "Roberto is a lawyer. He spent years working in a field where a conclusion without evidence is worthless, and that didn't go away when he moved his career into sport and health. It's the reason you can always ask why something is in your programme at REZA, and why the answer goes further than experience alone.",
+        "He's also been an entrepreneur in sport for years. That teaches you something no textbook does: a feel for what people actually stick with. Most programmes don't fail because they're wrong, but because they don't fit the life of the person who has to carry them out.",
+      ],
       values: [
         { title: "Strength", description: "Growing physically and mentally stronger, at your pace." },
+        { title: "Results-driven", description: "Results you notice in your daily life." },
         { title: "Family", description: "Health that benefits the people around you too." },
         { title: "Health", description: "Lasting vitality, not a quick fix." },
         { title: "Science", description: "Evidence-based, not assumed." },
       ],
+      linkLabel: "Read more about REZA",
     },
     cta: {
-      title: "Ready for the next step?",
-      lead: "A personal introduction starts with a conversation. No obligations, no sales pitch.",
-      ctaPrimary: "Book a personal introduction",
-      ctaSecondary: "See our approach",
+      title: "Start with a conversation",
+      lead: "An introduction costs nothing and commits you to nothing. We discuss where you stand now, what you want to achieve, and whether REZA is the right choice for that. If it isn't, we'll say so.",
+      ctaPrimary: "Book an introduction",
+      ctaSecondary: "See the research",
     },
   },
   contact: {
     hero: {
       eyebrow: "Contact",
-      title: "A personal introduction starts with a conversation",
-      lead: "Tell us briefly who you are and what you're working towards. We'll get in touch personally to find a suitable time to meet.",
+      title: "An introduction starts with a conversation",
+      lead: "Tell us briefly who you are and what you're working towards. We'll get in touch personally to find a time that works for you.",
     },
     reassurance: {
       title: "What to expect",
       points: [
         {
-          title: "No obligations",
-          description: "An introduction is free of commitment, and never a sales pitch.",
-        },
-        {
-          title: "Personal contact",
-          description: "You'll speak directly with REZA, not a call centre.",
-        },
-        {
           title: "A personal reply",
-          description: "We'll reach out ourselves to find a time that works for you.",
+          description: "You'll hear from Roberto himself, not an automated system. We'll agree together on a time that suits you.",
+        },
+        {
+          title: "A short, no-obligation conversation",
+          description: "We'll discuss your situation, your goal, and what it takes to get there.",
+        },
+        {
+          title: "No sales pitch",
+          description: "If REZA isn't the right choice for you, we'll say so in this conversation.",
         },
       ],
     },
@@ -168,8 +198,8 @@ export const en: Dictionary = {
       email: "Email address",
       phone: "Phone number",
       optionalLabel: "optional",
-      interest: "What are you interested in?",
-      interestPlaceholder: "Choose a topic",
+      interest: "What would you like to talk about?",
+      interestPlaceholder: "Choose whichever comes closest",
       interestOptions: {
         pt1op1: "Personal Training one-on-one",
         pt1op2: "Personal Training one-on-two",
@@ -177,14 +207,16 @@ export const en: Dictionary = {
         mentaal: "Mental coaching",
         herstel: "Performance & recovery",
         anders: "Something else",
+        weetNogNiet: "I don't know yet",
       },
-      message: "Your message",
+      message: "Where do you stand right now?",
+      messagePlaceholder: "A few sentences is enough. What you're doing now, what you want to achieve, and what hasn't worked so far.",
       consent:
         "I agree that REZA Health & Performance may use this information to contact me about this message.",
       submit: "Send message",
       submitting: "Sending…",
-      successTitle: "Thank you for your message.",
-      successBody: "We've received your enquiry and will get in touch with you personally.",
+      successTitle: "Your message has been sent.",
+      successBody: "We'll get in touch with you personally to agree on a time.",
       errors: {
         required: "This field is required.",
         invalidEmail: "Please enter a valid email address.",
@@ -198,10 +230,27 @@ export const en: Dictionary = {
   },
   overReza: {
     eyebrow: "About REZA",
-    title: "About REZA",
-    nameSection: {
-      title: "The name that says it all",
-      body: "REZA Health & Performance is named after the people this work exists for: Roberto, Esra and Zeynep Ayah. Strength, health and family have never been separate things at REZA. What matters at home carries through into the coaching you receive here.",
+    title: "Why REZA exists",
+    heroIntro:
+      "The fitness industry has no shortage of supply. What's scarce is coaching where someone can explain why your programme looks the way it does. REZA was set up to make that difference, which means we deliberately coach fewer people than we could.",
+    achtergrond: {
+      title: "From the law to the gym",
+      body: [
+        "Roberto began his career as a lawyer. That profession unlearns you of one thing: the idea that a strong conviction is enough. A position without evidence doesn't hold up, and anyone who lets a weak argument slide because it sounds good always comes back to it.",
+        "That way of thinking carried over into the work that pulled him more. He's been an entrepreneur in sport for years, with people on the floor every day. He's seen up close what works, and what happens to programmes that look fine on paper but don't fit someone's life.",
+        "REZA emerged at the point where those two things meet. Sports science says what's likely to work. Practical experience says what someone will actually do. A good programme accounts for both.",
+      ],
+    },
+    watDatBetekent: {
+      title: "What you notice from this",
+      body: [
+        "Questions get answered. If you want to know why you're doing four sets and not six, or why your protein intake sits at a particular number, you'll get the answer and where it comes from. Where the evidence is thin, you'll hear that too. Projecting certainty that isn't there is the fastest way to lose trust.",
+        "Beyond that, little is assumed. Progress is recorded, not estimated. If it turns out after six weeks that the assumption was wrong, the plan changes. That isn't a change of course, it's the whole point of measuring.",
+      ],
+    },
+    naam: {
+      title: "The name",
+      body: "REZA is a family name. It refers to the people this work exists for in the first place. That's more than a sentimental detail: it's the reason health here goes further than a number on a scale. Staying strong means being able to keep doing what matters to you, for the people who count on you.",
     },
     values: {
       title: "Five values, every day",
@@ -213,106 +262,233 @@ export const en: Dictionary = {
         { title: "Science", description: "Evidence-based, not assumed." },
       ],
     },
-    cta: "Book a personal introduction",
+    slot: {
+      body: "The best way to judge whether this fits you is to look at the approach. It sets out, step by step, what happens from the first conversation onwards.",
+      ctaPrimary: "See the approach",
+      ctaSecondary: "Book an introduction",
+    },
   },
   begeleiding: {
-    eyebrow: "Coaching & Services",
-    title: "Coaching & Services",
-    lead: "Five pillars, one personal approach. At REZA it is never about a fixed schedule, but always about you: your goal, your capacity and your life.",
+    eyebrow: "Coaching & services",
+    title: "Five pillars, one plan",
+    lead: "You come in with one question. Getting stronger, losing weight, resolving a recurring complaint, being able to do again what you once could. That becomes the starting point, but it rarely stays there: anyone who wants to train better runs into recovery within a few weeks, and anyone who wants to eat better finds it's mostly a matter of planning. That's why these five areas are considered together.",
     services: [
       {
-        title: "Personal Training one-on-one",
-        description:
-          "Fully individual coaching. Training, load, exercises, progression and guidance are tailored to you: your goal, your capacity and the context of your daily life. No standard schedule, no group-class feel.",
+        title: "Training & movement",
+        paragraphs: [
+          "Training hard is the easy part. The question is what you train, how hard, how often and why exactly that way. That's where the difference lies between progress and lifting the same weight for three years.",
+          "It starts with the movement itself. How an exercise is performed determines which muscles do the work and which joints take the load. Two people doing the same squat load their hip and knee completely differently, depending on leg length, ankle mobility and how they control the movement. At REZA, we therefore look first at how you move, before adding any weight. Technique isn't an introduction to the training. It is the training.",
+          "Then comes progression. Muscles and tendons get stronger by receiving a stimulus that's slightly heavier than what they're used to, then getting time to adapt. Keep the stimulus the same, and adaptation stops. Increase it too fast, and you run into overload. Progressive overload is the skill of keeping that difference exactly right, which can mean more weight, but just as easily more reps, an extra set, better execution or less rest.",
+          "How much training you need is a question with an answer that differs per person. Research on training volume paints a clear picture: more weekly sets deliver more muscle growth on average, but that relationship flattens out, and there's a point where extra work mostly costs extra recovery. Where that point sits for you depends on your training years, age, sleep, stress and how much else you do in a day. For most people with a demanding job, the optimum sits lower than they think, and the gain lies in better sessions rather than more of them.",
+          "Intensity works the same way. Training to the point where a rep is no longer possible isn't necessary for strength or muscle growth, and the literature is fairly consistent on that. What is necessary is getting close to that point: a set left with four reps in reserve does demonstrably less than one left with one or two. Pushing everything to the limit every week costs more recovery than it delivers.",
+          "All of that gets translated into a programme with direction. What you do in week twelve follows from what happened in week one, not from a template that happened to be available.",
+        ],
       },
       {
-        title: "Personal Training one-on-two",
-        description:
-          "Prefer to train together, with a partner, friend or family member? With one-on-two coaching you train together, while keeping that same personal attention and professional guidance. REZA does not offer small-group training or group classes. That distinction is deliberate: perfection in coaching calls for full attention, not a bigger group.",
-      },
-      {
-        title: "Nutrition coaching",
-        description:
-          "A healthy life has to fit within a real life. With a demanding career, a family, social commitments and days that rarely look the same, a strict diet you abandon after two weeks is the last thing you need. REZA works with practical, realistic nutrition choices: enough protein and food quality, an energy intake that matches your goal, and strategies that hold up when things get busy. No guilt, no forbidden foods, just a sustainable middle ground you can actually stick to.",
+        title: "Nutrition",
+        paragraphs: [
+          "Most nutrition advice online isn't wrong. It just isn't yours. \"Eat healthy\" and \"drink more water\" say nothing about how much you need, when, and what to do in a week with three business dinners.",
+          "Nutrition coaching at REZA starts with two numbers: how much energy you take in relative to what you burn, and how much protein you eat. Together, those determine most of what happens to your body composition. If you want to lose weight while keeping muscle mass, you need a deficit large enough to do something and small enough not to undermine your training. Research shows that a large energy deficit measurably slows the build-up of muscle mass, while strength gains often hold up better. That's a reason to choose a deficit deliberately rather than as large as possible.",
+          "Protein is the second lever. The literature is unusually consistent here: for people doing strength training, extra protein delivers a small but real gain in strength and fat-free mass, with a point beyond which more adds almost nothing. That point sits higher than the average person reaches and lower than the fitness industry suggests. For people over fifty there's extra reason to pay closer attention, since muscle building becomes less responsive to the same amount with age.",
+          "After that comes the quality of what you eat, which is more than a health question. Foods high in fibre, water and volume keep you fuller on the same amount of energy. Get that right and you need less willpower, and willpower is the first thing to run out.",
+          "What doesn't happen: no forbidden foods, no meal plans down to the gram, no advice that only works in a week without birthdays. What does happen is that we work out what you actually eat, where the room is, and which two or three adjustments deliver the most for the least effort.",
+          "Boundary: REZA provides nutrition coaching within sport and health. In the case of a medical condition, a nutrition-related diagnosis, or medication that requires adjustments, REZA refers you to a dietitian or doctor. That's not a formality but a boundary we hold.",
+        ],
       },
       {
         title: "Mental coaching",
-        description:
-          "Results often start in the mind, not the gym. Mental coaching at REZA focuses on focus, mindset and behaviour change: building habits that actually stick, handling busy periods and setbacks, and staying consistent when life makes that difficult. This is coaching aimed at behaviour and habits, not a substitute for psychological or medical treatment.",
+        paragraphs: [
+          "Almost no one drops out because the programme was wrong. People drop out in week seven, after a busy stretch, when two missed sessions turn into a missed month. That's what this part focuses on.",
+          "Motivation is the least useful lever here. Motivation shifts with sleep, work pressure and the weather, and anyone who makes their training depend on it ends up training exactly on the days that were easy anyway. What does hold up are commitments so small and so fixed that they stop requiring a decision. Research on habit formation shows behaviour sticks better when it's tied to a fixed moment or an existing routine than when it depends on an intention.",
+          "Beyond that, it's about consistency rather than perfection. Someone who hits 80 percent of their sessions over two years gets further than someone who does everything perfectly for three months and then stops. In practice that means a plan with a minimum version for busy weeks, worked out in advance instead of improvised the moment things go wrong.",
+          "It's also about how you handle load. A stretch where things feel heavier is normal and part of the process, but telling healthy fatigue apart from a signal to scale back is something most people don't do well on their own. That's exactly where an outsider tracking your data makes the difference.",
+          "Boundary: this is coaching aimed at behaviour, habits and consistency. It is not psychological treatment and doesn't replace it. Where a concern calls for that, REZA refers you on.",
+        ],
       },
       {
-        title: "Performance & recovery",
-        description:
-          "Getting stronger is more than training alone. Performance & recovery looks at strength development, training load, recovery and sleep, so you don't just make progress but can sustain it. At REZA, performance doesn't mean becoming an elite athlete. It means staying strong, energetic and functional in the life you lead.",
+        title: "Performance",
+        paragraphs: [
+          "Performance here doesn't mean showing up at a starting line. It's about what your body can do on an ordinary day: taking the stairs without thinking about it, lifting a suitcase into an overhead locker, getting through a long workday without the evening being a write-off.",
+          "Strength is the most useful yardstick here, and not just because it's measurable. Population research shows a consistent link between muscle-strengthening activity and a lower risk of serious conditions, and between grip strength and general health outcomes in older adults. That's observational data, so caution around cause and effect is warranted. But the direction is stable enough to take strength seriously as something that reaches further than the gym.",
+          "What gets measured depends on your goal. Usually that's a combination of capacity in the key exercises, body composition and a few functional tests. Those numbers aren't the point in themselves. They're the means to establish whether the approach is working, because that's the only question that matters in week eight.",
+        ],
+      },
+      {
+        title: "Recovery",
+        paragraphs: [
+          "Training is the stimulus. Adaptation happens afterwards. Get that reversed and you reach the point where more training delivers less, and that point sits closer than most people assume.",
+          "Sleep is the heaviest-weighing part of this, and also the most underestimated. Research on acute sleep deprivation shows a measurable drop in physical performance, and among people who train intensively, worse sleep tracks with periods of excessive load. For someone sleeping short four nights a week and wondering why progress has stalled, that's often a more relevant lever than the training programme itself.",
+          "The balance between load and recovery is also actively managed. A good programme includes lighter weeks, and they aren't built in because something went wrong. They're built in because adaptation takes time and constantly pushing harder eventually stalls.",
+          "What you notice from this in practice: the number of sessions is matched to what you can handle, not to what's theoretically possible. And during a stretch of heavy workload, poor sleep or illness, the programme scales down instead of you dropping it altogether.",
+        ],
       },
     ],
-    /** Only for a visually-hidden (sr-only) section heading; no new visible copy. */
     servicesTitle: "Our services",
-    closing:
-      "Curious what this coaching could mean for you? A personal introduction gives you clarity right away, with no obligations.",
-    cta: "Book a personal introduction",
+    vorm: {
+      title: "One-on-one or one-on-two",
+      lead: "REZA works exclusively with one or two people at a time. No group classes, no small-group training. The reason is practical: with more people you can no longer watch every single rep, and correcting turns into noticing something after the fact.",
+      items: [
+        {
+          title: "One-on-one",
+          description: "Full attention for the whole session. The programme, the pace and the corrections are entirely yours.",
+        },
+        {
+          title: "One-on-two",
+          description:
+            "Train with a partner, friend or family member. Each with their own programme, the same level of supervision. For many people this works better than training alone, because it becomes a commitment shared with someone else.",
+        },
+      ],
+    },
+    closing: "What matters most to you here depends on where you stand right now. That's exactly what we work out during an introduction.",
+    cta: "Book an introduction",
+    ctaSecondary: "See the approach",
+    microcopy: "We discuss rates in the conversation itself, once it's clear which coaching fits you.",
   },
   werkwijze: {
     eyebrow: "Approach",
-    title: "Approach",
-    lead: "Structured, personal and goal-driven. At REZA you always know where you stand and what the next step is.",
-    /** Only for a visually-hidden (sr-only) section heading; no new visible copy. */
+    title: "How a programme at REZA unfolds",
+    lead: "Six steps. You go through the first four once, at the start. The last two keep repeating for as long as you train, and that's exactly the difference between a programme and coaching.",
     stepsTitle: "The steps",
-    ctaPrimary: "Book a personal introduction",
-    ctaSecondary: "View our research",
+    steps: [
+      {
+        title: "Intake",
+        paragraphs: [
+          "The first conversation is only briefly about your goal. That's usually told in two sentences. The rest of the time is about what surrounds it: what your week looks like, how much you actually sleep, what you've tried before and at what point that stalled. What history your body carries, which complaints keep coming back, and what you used to be able to do that you can't anymore.",
+          "That last part usually delivers the most information. Someone who has started three times before and stopped three times in the same month doesn't need a new schedule, but a different setup.",
+        ],
+      },
+      {
+        title: "Analysis",
+        paragraphs: [
+          "Before a plan is made, we establish where you stand. That happens across four areas: how you move, what you can handle, what your baseline figures are, and what your context allows.",
+          "Movement analysis shows which exercises make sense right now and which variation suits your build best. Capacity determines how much volume we start with, because starting at the level you want to reach in six months is the fastest way to quit again. Baseline figures are the numbers we measure against later. And context, your schedule, determines how much of all this is realistic.",
+        ],
+      },
+      {
+        title: "Plan",
+        paragraphs: [
+          "On that basis comes a programme with a build-up over several months. It sets out not just what you do this week, but where it's heading and when the load increases. Lighter weeks are planned in advance.",
+          "Where relevant, nutrition and recovery are part of the same plan. Someone training four times a week on 1,400 kilocalories doesn't have a training problem.",
+        ],
+      },
+      {
+        title: "Coaching",
+        paragraphs: [
+          "Every session happens together with your trainer. Technique is corrected the moment something goes wrong, not afterwards, weights are judged set by set, and when an exercise doesn't feel right that day, something else is chosen on the spot.",
+          "This is the part that can't be replaced by an app or a schedule. What happens in the session determines whether the plan on paper actually gets carried out.",
+        ],
+      },
+      {
+        title: "Measuring",
+        paragraphs: [
+          "At set moments, we establish what's changed. Training data shows whether the load is actually increasing. Depending on your goal, that's supplemented with body composition measurements or functional tests.",
+          "This is deliberately its own step. Without measurement, progress is a feeling, and feeling is exactly where people go wrong: in a week of poor sleep a session feels heavy even while the weights went up.",
+        ],
+      },
+      {
+        title: "Adjusting",
+        paragraphs: [
+          "The measurements determine what happens next. If things go as expected, the plan continues. If too little happens, we work out why: too little stimulus, too little recovery, too little food, or too little actually carried out. Each of those four calls for a different fix, and telling them apart is half the work.",
+          "A programme left unchanged for three months is a programme no one has looked at.",
+        ],
+      },
+    ],
+    expect: {
+      title: "What to expect",
+      body: [
+        "The first conversation is free of commitment and costs you nothing. You don't need to prepare anything, though it helps if you know what your week looks like on average.",
+        "If it turns out REZA isn't the right choice for you, you'll hear that in that conversation. Someone who thrives mainly in a group is in the wrong place here, and it's better to establish that upfront.",
+      ],
+    },
+    ctaPrimary: "Book an introduction",
+    ctaSecondary: "See the research",
   },
   onderzoeken: {
-    eyebrow: "Research",
-    title: "Research",
-    intro: {
-      title: "Training and nutrition, backed by research",
-      body: "REZA doesn't sell a training method. We can explain why we do what we do. We follow current scientific literature on strength training, hypertrophy, nutrition, recovery, biomechanics and performance, and critically appraise every study before it reaches your programme.",
-    },
+    eyebrow: "Evidence library",
+    title: "What our choices are based on",
+    heroIntro: [
+      "Every provider in this industry calls itself evidence-based. What rarely happens is that someone shows which sources that actually means and what's in them. This library does. For each study you'll find the conclusion, how strong the evidence is, what REZA does with it, and a link to the original publication.",
+      "It also includes studies that show something other than expected. A library where everything confirms its own story isn't a library, it's a sales pitch.",
+    ],
     method: {
-      title: "How REZA appraises research",
-      body: "A large study is not automatically a good study, and a single study is rarely the final word. We weigh factors including study design, sample size, the presence of a control group, risk of bias, effect size and applicability to our target group. Systematic reviews and meta-analyses of RCTs carry more weight than a single study.",
+      title: "How we appraise research",
+      body: [
+        "A study isn't good because it's large, and it isn't wrong because it's small. What counts is whether the design can answer the question.",
+        "We look at study design, because a randomised trial says something different from an observation. At the control group, because progress without comparison proves nothing. At the size and spread of the effect, because a statistically significant difference can be negligible in practice. And at the participants, because a finding in trained twenty-somethings doesn't automatically apply to a fifty-year-old just starting out.",
+        "Systematic reviews and meta-analyses of randomised trials therefore carry more weight than single studies. Position stands from scientific associations carry substantial weight because they've been appraised by multiple researchers. We don't include animal research where the translation to humans is unclear. Research funded by a party with an interest in the outcome is only included with that noted.",
+        "What we don't do is select only the sources that suit us. Where the literature is divided on a point, that's stated.",
+      ],
     },
-    ratingTitle: "REZA Evidence Rating",
+    ratingTitle: "REZA evidence rating",
     ratings: [
-      { grade: "A", label: "High confidence", description: "Multiple consistent studies or a strong evidence overview." },
-      { grade: "B", label: "Reasonable confidence", description: "A solid systematic review, with caveats." },
-      { grade: "C", label: "Interpret with caution", description: "Limited or mixed evidence." },
-      { grade: "D", label: "Not suitable as a basis for REZA guidance", description: "" },
+      { grade: "A", label: "High confidence", description: "Multiple consistent meta-analyses or a position stand. Sufficient basis for a fixed choice in the coaching." },
+      { grade: "B", label: "Reasonable confidence", description: "A solid systematic review with caveats, or consistent indications with a limited scope." },
+      { grade: "C", label: "Interpret with caution", description: "Limited, mixed or hard-to-translate evidence. Useful as direction, not as a rule." },
+      { grade: "D", label: "Not usable as a basis", description: "Insufficient quality or insufficient applicability to our target group. Included for illustration or refutation." },
     ],
-    studiesTitle: "A few examples from our knowledge library",
-    studies: [
-      {
-        topic: "Strength training, the big picture",
-        body: "The ACSM Position Stand (2026) synthesises 137 systematic reviews and more than 30,000 participants. Strength training improves strength, muscle mass, power and physical function in healthy adults.",
-        rating: "A",
-      },
-      {
-        topic: "Protein and muscle preservation",
-        body: "A meta-analysis of 49 studies and 1,863 participants (Morton et al.) shows that adequate protein intake gives, on average, a small additional improvement in strength and fat-free mass during prolonged strength training.",
-        rating: "A",
-      },
-      {
-        topic: "Training volume and muscle growth",
-        body: "A meta-analysis of 15 studies (Schoenfeld et al.) shows a relationship between more weekly sets and more muscle growth, though that doesn't mean more is always better.",
-        rating: "A/B",
-      },
-      {
-        topic: "Training to failure",
-        body: "Research by Grgic et al. (15 studies) shows that training to muscular failure is not necessary for gains in strength or muscle size.",
-        rating: "B",
-      },
-    ],
+    library: {
+      title: "The library",
+      lead: "The library is organised by the five pillars and holds sixty selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
+    },
+    /** Keys must match `Pillar` in src/data/studies.ts. */
+    pillarLabels: {
+      training: "Training & movement",
+      voeding: "Nutrition",
+      mentaal: "Mental coaching",
+      prestatie: "Performance",
+      herstel: "Recovery",
+    },
+    filterAllLabel: "All",
+    countSuffixSingular: "study",
+    countSuffixPlural: "studies",
+    studyLabels: {
+      practice: "What this means in practice:",
+      limitation: "Limitation:",
+      conflict: "Conflict of interest:",
+      readMore: "Read the full study →",
+      viewDetail: "View the study",
+    },
+    /** Labels for the individual study detail page (`/onderzoeken/[slug]`). */
+    detail: {
+      back: "Back to the evidence library",
+      methodology: "Methodology",
+      findings: "Findings",
+      limitations: "Limitations",
+      conflict: "Conflict of interest",
+      practice: "Practical conclusion for REZA",
+      source: "Original source",
+      doiLabel: "DOI",
+      pmidLabel: "PMID",
+      externalLink: "View on PubMed",
+    },
     closing:
-      "New research is added as soon as it genuinely adds to or changes our understanding. Existing insights are not removed automatically; they are replaced once stronger evidence calls for it.",
-    ctaPrimary: "Book a personal introduction",
-    ctaSecondary: "See our approach",
+      "This library isn't an appendix. Its contents determine how programmes are built and where the limits sit on what we're willing to promise. Where the evidence is strong, the approach is definite. Where it's thin, we leave room for the idea that it could be different.",
+    ctaPrimary: "See the five pillars",
+    ctaSecondary: "Book an introduction",
   },
   strengthLog: {
     eyebrow: "REZA Strength Log",
-    title: "REZA Strength Log",
-    lead: "REZA Strength Log is the personal training tracker within the REZA ecosystem. Where this website is about personal coaching, Strength Log is about what happens during and after your training: what you train, how much, and how that develops over time.",
-    body: "Want to know how REZA Strength Log fits with your personal coaching? Feel free to bring this up during an introduction.",
-    cta: "Book a personal introduction",
+    title: "What you record, you can judge",
+    lead: "Almost everyone overestimates their own consistency and underestimates how slowly progress actually happens. That's not a character flaw but a memory problem: after eight weeks, no one remembers exactly what weight they started with in week two. Strength Log solves that by simply recording it.",
+    sections: [
+      {
+        title: "Why this is more than keeping a log",
+        body: [
+          "A training log isn't a diary. It's the only way to establish whether the approach is working, and that's a different question from whether the training felt heavy.",
+          "With a few months of data, you see things that are invisible in the moment. That your upper body progresses faster than your legs. That your performance reliably drops in the week after a trip. That the weeks you felt worst were the weeks with the biggest jump in load. And that a three-week plateau almost always coincides with something outside the gym.",
+          "Those are exactly the patterns adjustments get based on. Without data, that adjustment is a guess. With data, it's a decision.",
+        ],
+      },
+      {
+        title: "Part of the coaching",
+        body: [
+          "The log isn't separate from the rest. What goes into it is the starting point for steps five and six of the approach: measuring and adjusting. What happens in the session gets recorded, and what's recorded determines what changes in the next period.",
+        ],
+      },
+    ],
+    closing: "Want to know how Strength Log fits into your programme? Bring it up during an introduction.",
+    ctaPrimary: "Discuss this in an introduction",
+    ctaSecondary: "See the approach",
   },
   notFound: {
     title: "This page doesn't exist",

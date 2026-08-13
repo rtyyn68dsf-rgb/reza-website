@@ -79,8 +79,18 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${plusJakarta.variable} ${fraunces.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        {/* Toetsenbordgebruikers kunnen zo de header/nav overslaan; alleen
+            zichtbaar bij focus (WCAG 2.4.1 "Bypass Blocks"). */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--radius-control)] focus:bg-gold focus:px-4 focus:py-2 focus:text-background focus:outline-none"
+        >
+          {dictionary.a11y.skipToContent}
+        </a>
         <Header locale={typedLocale} dictionary={dictionary} />
-        <main className="flex flex-1 flex-col">{children}</main>
+        <main id="main-content" className="flex flex-1 flex-col">
+          {children}
+        </main>
         <Footer locale={typedLocale} dictionary={dictionary} />
       </body>
     </html>

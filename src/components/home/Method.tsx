@@ -1,9 +1,11 @@
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 
-export function Method({ dictionary }: { dictionary: Dictionary }) {
+export function Method({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { method } = dictionary.home;
 
   return (
@@ -11,6 +13,7 @@ export function Method({ dictionary }: { dictionary: Dictionary }) {
       <Container width="wide">
         <Eyebrow>{method.eyebrow}</Eyebrow>
         <h2 className="mt-3 max-w-xl">{method.title}</h2>
+        <p className="text-lead mt-4 max-w-xl">{method.lead}</p>
 
         <ol className="mt-10 grid list-none gap-x-8 gap-y-10 pl-0 sm:grid-cols-2 lg:grid-cols-3">
           {method.steps.map((step, i) => (
@@ -23,6 +26,10 @@ export function Method({ dictionary }: { dictionary: Dictionary }) {
             </Reveal>
           ))}
         </ol>
+
+        <Button href={`/${locale}/werkwijze`} variant="secondary" size="lg" className="mt-10">
+          {method.ctaLabel}
+        </Button>
       </Container>
     </section>
   );

@@ -4,20 +4,21 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 
-export function Approach({ dictionary }: { dictionary: Dictionary }) {
-  const { approach } = dictionary.home;
+/** Begeleidingsvorm (1-op-1 / 1-op-2), losstaand van de vijf inhoudelijke pijlers — voorheen "Approach". */
+export function Vorm({ dictionary }: { dictionary: Dictionary }) {
+  const { vorm } = dictionary.home;
 
   return (
     <section className="section-y">
       <Container width="wide">
         <div className="max-w-2xl">
-          <Eyebrow>{approach.eyebrow}</Eyebrow>
-          <h2 className="mt-3">{approach.title}</h2>
-          <p className="text-lead mt-4">{approach.lead}</p>
+          <Eyebrow>{vorm.eyebrow}</Eyebrow>
+          <h2 className="mt-3">{vorm.title}</h2>
+          <p className="text-lead mt-4">{vorm.lead}</p>
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {approach.items.map((item, i) => (
+          {vorm.items.map((item, i) => (
             <Reveal key={item.title} delayMs={i * 60}>
               <Card className="h-full">
                 <h3 className="!text-lg !normal-case !tracking-normal">{item.title}</h3>
@@ -26,8 +27,6 @@ export function Approach({ dictionary }: { dictionary: Dictionary }) {
             </Reveal>
           ))}
         </div>
-
-        <p className="mt-8 max-w-2xl text-[0.9375rem] text-subtle-foreground">{approach.note}</p>
       </Container>
     </section>
   );
