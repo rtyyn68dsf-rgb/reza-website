@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -15,11 +15,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
-  return {
+  return buildPageMetadata(locale, "/begeleiding", {
     title: d.nav.begeleiding,
     description: d.begeleiding.lead,
-    alternates: buildAlternates(locale, "/begeleiding"),
-  };
+    siteName: d.meta.siteName,
+  });
 }
 
 /**

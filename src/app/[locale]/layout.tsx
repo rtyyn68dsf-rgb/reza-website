@@ -61,6 +61,14 @@ export async function generateMetadata({
       locale: locale === "nl" ? "nl_NL" : "en_US",
       siteName: dictionary.meta.siteName,
     },
+    // Geen `images` hier nodig: `[locale]/opengraph-image.tsx` (Next.js
+    // file convention) voegt og:image/twitter:image automatisch toe.
+    // Zonder expliciete twitter-config valt Twitter terug op "summary"
+    // (kleine thumbnail) i.p.v. de grote kaart die bij een 1200×630-OG-
+    // image hoort.
+    twitter: {
+      card: "summary_large_image",
+    },
   };
 }
 

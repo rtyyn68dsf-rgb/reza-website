@@ -10,6 +10,9 @@ export const en: Dictionary = {
     siteName: "REZA Health & Performance",
     defaultDescription:
       "Personal one-on-one and one-on-two coaching in strength, health and performance, for you and for those who count on you.",
+    homeTitle: "Personal Training, Nutrition & Mental Coaching — One-on-One",
+    homeDescription:
+      "Personal one-on-one and one-on-two personal training, nutrition coaching, mental coaching and lifestyle guidance in strength, health and performance. Science-based, built around your schedule.",
   },
   nav: {
     home: "Home",
@@ -77,6 +80,34 @@ export const en: Dictionary = {
         },
       ],
     },
+    onboarding: {
+      eyebrow: "How to get started",
+      title: "Three steps to your goal",
+      lead: "No long process before you know where you stand. Three clear steps, from first conversation to weekly coaching.",
+      steps: [
+        {
+          title: "Free introduction",
+          description:
+            "A no-obligation, free conversation. We discuss where you stand today, what you want to achieve, and whether REZA is the right fit. If it isn't, we'll say so.",
+        },
+        {
+          title: "A plan built for you",
+          description:
+            "A personal plan for training, nutrition and recovery — tailored to your goal, your capacity and the days you actually have. No standard schedule.",
+        },
+        {
+          title: "Weekly coaching",
+          description:
+            "Ongoing, personal coaching in the rhythm that fits your schedule. Technique and progress are adjusted in the moment, not after the fact.",
+        },
+      ],
+      ctaLabel: "Book your free introduction",
+      modal: {
+        title: "Book your free introduction",
+        closeLabel: "Close",
+        embedLabel: "Pick a time directly in the calendar",
+      },
+    },
     approach: {
       eyebrow: "Personal approach",
       title: "Perfection in coaching comes first",
@@ -109,6 +140,20 @@ export const en: Dictionary = {
       title: "We don't sell a training method. We can explain it",
       lead: "Our Research page shows where our knowledge and methodology come from: systematic reviews and RCTs weigh more heavily than a single study, and evidence is critically appraised before it reaches your programme.",
       ctaLabel: "View our research",
+    },
+    results: {
+      eyebrow: "Results",
+      title: "Progress you can ask us about",
+      lead: "At REZA, progress is measured, not assumed. As clients choose to share their results, the numbers will appear here — with their consent, and the timeframe in which they were achieved.",
+      beforeLabel: "Before",
+      afterLabel: "After",
+      items: [] as Array<{
+        name: string;
+        goal: string;
+        durationWeeks: number;
+        metrics: Array<{ label: string; before: string; after: string }>;
+        quote?: string;
+      }>,
     },
     method: {
       eyebrow: "Approach",

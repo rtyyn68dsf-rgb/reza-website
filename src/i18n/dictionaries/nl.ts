@@ -9,6 +9,21 @@ export const nl = {
     siteName: "REZA Health & Performance",
     defaultDescription:
       "Persoonlijke 1-op-1 en 1-op-2 begeleiding op het gebied van kracht, gezondheid en prestatie, voor uzelf en voor wie op u rekent.",
+    /*
+     * SEO-scherpere titel/omschrijving specifiek voor de homepage
+     * (generateMetadata in page.tsx) — losstaand van `defaultDescription`
+     * (de site-brede fallback in layout.tsx) zodat de twee niet impliciet
+     * hetzelfde stukje tekst hoeven te zijn. Bouwt uitsluitend voort op al
+     * bestaande, goedgekeurde dienstnamen (Personal Training,
+     * Voedingsbegeleiding, Mentale coaching, Prestatie & herstel — zie
+     * `home.pillars`/`begeleiding.services`), geen nieuwe claims.
+     * `homeTitle` vervangt de eerdere `d.home.hero.eyebrow` als paginatitel
+     * (die was letterlijk gelijk aan `siteName`, en verdubbelde zich dus
+     * met het `%s | REZA Health & Performance`-template uit layout.tsx).
+     */
+    homeTitle: "Personal Training, Voeding & Mentale Coaching — 1-op-1 Begeleiding",
+    homeDescription:
+      "Persoonlijke 1-op-1 en 1-op-2 personal training, voedingsbegeleiding, mentale coaching en leefstijladvies in kracht, gezondheid en prestatie. Wetenschappelijk onderbouwd, afgestemd op uw agenda.",
   },
   nav: {
     home: "Home",
@@ -76,6 +91,45 @@ export const nl = {
         },
       ],
     },
+    /*
+     * Bewust een condensatie van de bestaande zes-stappen-werkwijze
+     * (`home.method.steps` hieronder, ook gebruikt op /werkwijze) naar drie
+     * stappen voor een compacte, vroege conversie-teaser op de homepage —
+     * geen nieuwe stappen, geen nieuwe belofte. Stap 1 ("kosteloos") komt
+     * uit de al goedgekeurde Notion-brontekst voor de slotsectie ("Een
+     * kennismaking... kost niets"), alleen nog niet eerder naar `nl.ts`
+     * overgezet. Stap 3's wekelijkse ritme is dezelfde illustratie als
+     * `home.forWho.points[0]` ("Twee goede sessies per week..."), hier
+     * hergebruikt, niet als nieuwe harde toezegging.
+     */
+    onboarding: {
+      eyebrow: "Zo start u bij REZA",
+      title: "In drie stappen naar uw doel",
+      lead: "Geen lang traject voordat u weet waar u aan toe bent. Drie heldere stappen, van eerste gesprek tot wekelijkse begeleiding.",
+      steps: [
+        {
+          title: "Gratis kennismaking",
+          description:
+            "Een vrijblijvend en kosteloos gesprek. We bespreken waar u nu staat, wat u wilt bereiken en of REZA daarvoor de juiste keuze is. Is dat niet zo, dan zeggen we dat ook.",
+        },
+        {
+          title: "Plan op maat",
+          description:
+            "Een persoonlijk plan voor training, voeding en herstel — afgestemd op uw doel, uw belastbaarheid en het aantal dagen dat u werkelijk heeft. Geen standaardschema.",
+        },
+        {
+          title: "Wekelijkse begeleiding",
+          description:
+            "Doorlopende, persoonlijke coaching in het ritme dat bij uw agenda past. Techniek en voortgang worden bijgestuurd op het moment zelf, niet achteraf.",
+        },
+      ],
+      ctaLabel: "Plan uw gratis kennismaking",
+      modal: {
+        title: "Plan uw gratis kennismaking",
+        closeLabel: "Sluiten",
+        embedLabel: "Kies direct een moment in de agenda",
+      },
+    },
     approach: {
       eyebrow: "Persoonlijke aanpak",
       title: "Perfectie in begeleiding staat voorop",
@@ -108,6 +162,34 @@ export const nl = {
       title: "Wij verkopen geen trainingsmethode. Wij kunnen uitleggen waarom",
       lead: "Op de Onderzoeken-pagina laten we zien waar onze kennis en methodiek op is gebaseerd: systematische reviews en RCT's wegen zwaarder dan een losse studie, en evidence wordt kritisch beoordeeld voordat die de praktijk in gaat.",
       ctaLabel: "Bekijk onze onderzoeken",
+    },
+    /*
+     * Transformaties & Resultaten. Bewust met een lege `items`-lijst
+     * gelanceerd — zie het "Geen verzonnen... testimonials"-uitgangspunt
+     * bovenaan dit bestand. Er bestaan nu geen gedocumenteerde,
+     * toestemming-gegeven cliëntresultaten (foto's, exacte vetpercentages,
+     * krachttoename) om te tonen; die verzinnen zou precies de fout zijn
+     * die dit bestand expliciet verbiedt. De sectie is wél volledig
+     * gebouwd (zie Transformations.tsx) en toont zichzelf niet zodra
+     * `items` leeg is — zelfde patroon als `ZOHO_SMTP_*` in .env.example:
+     * de functionaliteit staat klaar, wordt pas actief zodra Roberto echte,
+     * met toestemming gedeelde resultaten aanlevert (foto's + cijfers +
+     * schriftelijke toestemming van de cliënt).
+     */
+    results: {
+      eyebrow: "Resultaten",
+      title: "Voortgang die u kunt navragen",
+      lead: "Bij REZA wordt voortgang gemeten, niet aangenomen. Zodra cliënten hun resultaten willen delen, staan de cijfers hier — met hun toestemming, en met het tijdsbestek waarin ze zijn behaald.",
+      beforeLabel: "Voor",
+      afterLabel: "Na",
+      items: [] as Array<{
+        /** Voornaam of initialen — nooit een volledige naam zonder expliciete toestemming. */
+        name: string;
+        goal: string;
+        durationWeeks: number;
+        metrics: Array<{ label: string; before: string; after: string }>;
+        quote?: string;
+      }>,
     },
     method: {
       eyebrow: "Werkwijze",

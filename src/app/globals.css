@@ -325,3 +325,24 @@ h4 {
     transition: opacity 400ms ease;
   }
 }
+
+/*
+ * Boekingsmodal (BookingModal.tsx) — zachte fade voor de backdrop en een
+ * korte fade/scale-in voor het paneel zelf, zodat de modal niet abrupt
+ * "aan"-springt. Alleen via `motion-safe:` toegepast op het element
+ * (Tailwind past dan automatisch @media (prefers-reduced-motion:
+ * no-preference) toe), dus bij reduced-motion verschijnt de modal direct
+ * zonder keyframe-animatie.
+ */
+@keyframes reza-modal-backdrop {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes reza-modal-panel {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
