@@ -65,6 +65,31 @@ export async function generateMetadata({
       locale: locale === "nl" ? "nl_NL" : "en_US",
       siteName: dictionary.meta.siteName,
     },
+    // Voorheen ontbrak dit object volledig, waardoor Next.js terugviel op
+    // een kale "summary"-kaart zonder beeld (klantreview 14-08-2026, punt
+    // P2). `opengraph-image.tsx`/`twitter-image.tsx` in deze map leveren
+    // het bijbehorende beeld automatisch aan.
+    twitter: {
+      card: "summary_large_image",
+    },
+  };
+}
+
+/**
+ * Organization-structured data (klantreview 14-08-2026, punt P2 "Geen
+ * structured data"). Bewust beperkt tot velden die al vaststaan
+ * (naam, url, logo, omschrijving) — geen adres/telefoon/LocalBusiness,
+ * want die gegevens ontbreken nog (zie punt P0-1/P0-2). Zodra die
+ * bekend zijn kan dit object uitgebreid worden naar `LocalBusiness`.
+ */
+function buildOrganizationJsonLd(locale: Locale, dictionary: ReturnType<typeof getDictionary>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: dictionary.meta.siteName,
+    url: `https://rezahealthandperformance.nl/${locale}`,
+    logo: "https://rezahealthandperformance.nl/brand/reza-logo-nav.png",
+    description: dictionary.meta.defaultDescription,
   };
 }
 
@@ -79,10 +104,17 @@ export default async function LocaleLayout({
   if (!locales.includes(locale as Locale)) notFound();
   const typedLocale = locale as Locale;
   const dictionary = getDictionary(typedLocale);
+  const organizationJsonLd = buildOrganizationJsonLd(typedLocale, dictionary);
 
   return (
     <html lang={locale} className={`${plusJakarta.variable} ${playfairDisplay.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        {/* JSON-LD is geen uitvoerbare code, dus een kaal <script>-tag i.p.v.
+            next/script (zie Next.js-richtlijn "How to implement JSON-LD"). */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+        />
         {/* Toetsenbordgebruikers kunnen zo de header/nav overslaan; alleen
             zichtbaar bij focus (WCAG 2.4.1 "Bypass Blocks"). */}
         <a

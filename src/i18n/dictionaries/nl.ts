@@ -56,7 +56,15 @@ export const nl = {
     },
     hero: {
       eyebrow: "REZA Health & Performance",
-      title: "Perfectie in begeleiding.",
+      /**
+       * Was "Perfectie in begeleiding." — een onbewijsbare superlatief,
+       * precies het type claim dat de rest van de site (evidence library,
+       * expliciete grenzen bij medische/psychische klachten) juist afwijst.
+       * Vervangen door een concrete, verdedigbare belofte die aansluit bij
+       * `home.science.title` en de meta-description hieronder (klantreview,
+       * 14-08-2026, punt P1-10).
+       */
+      title: "Begeleiding waarvan u elke keuze kunt navragen.",
       titleAccent: "Voor u. Voor wie op u rekent.",
       lead: "Individuele begeleiding in kracht, gezondheid en herstel. Uitsluitend 1-op-1 of 1-op-2, altijd op basis van uw uitgangspunt en niet op basis van een schema dat toevallig voorhanden was.",
       ctaPrimary: "Plan een kennismaking",

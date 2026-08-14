@@ -215,7 +215,10 @@ body-tekst, labels, UI-tekst.
   regelafstand (verhoogd van 1.6 naar 1.75) voor moeiteloze
   leesbaarheid op lange paragrafen.
 - **Label-caps (0.24em tracking):** kleine gouden eyebrow-labels boven
-  een kop (bv. "[ SYSTEM // REZA HEALTH & PERFORMANCE ]" in de hero).
+  een kop (bv. "REZA HEALTH & PERFORMANCE" in de hero). Vóór 14-08-2026
+  stond hier een getrackt "[ SYSTEM // … ]"-label; verwijderd na
+  klantreview (punt P1-10) — de tech-/terminal-esthetiek botste met de
+  bedachtzame, klinische merktoon.
 
 ## Layout
 

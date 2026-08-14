@@ -8,16 +8,18 @@ import { HeroLogo } from "@/components/ui/AnimatedLogo";
 /*
  * Hero — Concept 1: The Private Atelier (14-08-2026-pivot, richtlijn
  * sectie 3). Volle-hoogte editorial frame (min-h-[90vh]) i.p.v. de
- * eerdere ~py-32-hero, asymmetrische kolomverdeling en een getrackt
- * "[ SYSTEM // … ]"-label boven de titel. `hero.eyebrow` bevat al de
- * merknaam (dictionary), dus alleen het label-formaat is hier een
- * bewuste stylistische toevoeging — geen nieuwe marketingtekst verzonnen.
+ * eerdere ~py-32-hero, asymmetrische kolomverdeling. `hero.eyebrow` bevat
+ * al de merknaam (dictionary); het getrackte "[ SYSTEM // … ]"-label
+ * erboven is verwijderd (klantreview 14-08-2026, punt P1-10) — die
+ * tech-/terminal-esthetiek botste met de bedachtzame, klinische toon van
+ * de rest van het merk. Zie ook DESIGN.md, sectie Typography.
  *
  * De richtlijn vraagt "analoge, korrelige fotografie" in het
  * beeldkader; dit project heeft geen fotografie-asset, alleen het
  * geanimeerde merkmerk (HeroLogo). I.p.v. nep-fotografie te verzinnen
  * krijgt dat merkmerk hier het voorgeschreven beeldkader (4px-rand,
- * hairline-omlijsting) — een echte fotoshoot is vervolgwerk.
+ * hairline-omlijsting) — een echte fotoshoot is vervolgwerk (klantreview
+ * 14-08-2026, punt P0-3).
  */
 export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { hero } = dictionary.home;
@@ -29,7 +31,7 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
         className="grid w-full gap-16 py-24 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-12 lg:py-32"
       >
         <div>
-          <Eyebrow>[ SYSTEM // {dictionary.meta.siteName.toUpperCase()} ]</Eyebrow>
+          <Eyebrow>{dictionary.meta.siteName}</Eyebrow>
           <h1 className="mt-6">
             {hero.title}
             <br />

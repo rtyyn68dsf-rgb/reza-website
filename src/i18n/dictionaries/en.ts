@@ -45,7 +45,9 @@ export const en: Dictionary = {
     },
     hero: {
       eyebrow: "REZA Health & Performance",
-      title: "Perfection in coaching.",
+      // See nl.ts for why this replaced "Perfection in coaching." (client
+      // review, 14-08-2026, point P1-10).
+      title: "Coaching where every choice can be questioned.",
       titleAccent: "For you. For those who count on you.",
       lead: "Individual coaching in strength, health and recovery. One-on-one or one-on-two only, always built on your starting point, never on a schedule that happened to be lying around.",
       ctaPrimary: "Book an introduction",
