@@ -429,6 +429,10 @@ export const en: Dictionary = {
     library: {
       title: "The library",
       lead: "The library is organised by the five pillars and holds one hundred and sixty selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
+      /** Index column headers (Concept 1 pivot, 14-08-2026). */
+      columnId: "ID / Year",
+      columnTitle: "Title & topic",
+      columnJournal: "Journal / verification",
     },
     /** Keys must match `Pillar` in src/data/studies.ts. */
     pillarLabels: {

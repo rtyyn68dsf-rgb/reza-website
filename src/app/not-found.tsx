@@ -1,4 +1,4 @@
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -25,18 +25,18 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
   display: "swap",
-  style: ["normal", "italic"],
+  style: ["normal"],
 });
 
 export default function RootNotFound() {
   const dictionary = getDictionary(defaultLocale);
 
   return (
-    <html lang={defaultLocale} className={`${plusJakarta.variable} ${fraunces.variable} h-full antialiased`}>
+    <html lang={defaultLocale} className={`${plusJakarta.variable} ${playfairDisplay.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <main className="flex flex-1 flex-col">
           <Container width="article" className="flex min-h-[70vh] flex-1 flex-col items-center justify-center text-center">

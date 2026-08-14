@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -10,14 +10,18 @@ import "../globals.css";
 
 /*
  * Was Inter Tight — directe klantfeedback (11 aug 2026): "het lettertype
- * is nu zo blokkerig". Inter Tight is een strak geometrisch grotesk met
- * krappe letterspatiëring, precies het "blokkerige" gevoel. Plus Jakarta
- * Sans heeft rondere, humanistische lettervormen (zachtere terminals)
- * die beter aansluiten bij "rust + vertrouwen + kracht + menselijke
- * warmte" — zonder in te leveren op leesbaarheid/professionaliteit voor
- * UI-tekst. Fraunces (het warme, editoriale serif voor koppen) blijft
- * ongewijzigd. Let op: de REZA-app moet dezelfde font-swap krijgen om
- * merk-eenheid te behouden (zie AGENTS.md-notitie in dit project).
+ * is nu zo blokkerig". Plus Jakarta Sans heeft rondere, humanistische
+ * lettervormen (zachtere terminals) die beter aansluiten bij "rust +
+ * vertrouwen + kracht + menselijke warmte" — zonder in te leveren op
+ * leesbaarheid/professionaliteit voor UI-tekst. Blijft ongewijzigd onder
+ * de 14-08-2026-pivot naar Concept 1: The Private Atelier (zie
+ * DESIGN.md), die alleen het kop-lettertype vervangt.
+ *
+ * Playfair Display vervangt Fraunces als display-serif voor koppen
+ * (14-08-2026-pivot, richtlijn 2B1) — alleen "normal", geen "italic"
+ * subset meer nodig, want cursieve koppen zijn expliciet verboden.
+ * Let op: de REZA-app deelt dit token nog niet met de website, zie
+ * DESIGN.md-notitie over de pivot.
  */
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -25,11 +29,11 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
   display: "swap",
-  style: ["normal", "italic"],
+  style: ["normal"],
 });
 
 export function generateStaticParams() {
@@ -77,7 +81,7 @@ export default async function LocaleLayout({
   const dictionary = getDictionary(typedLocale);
 
   return (
-    <html lang={locale} className={`${plusJakarta.variable} ${fraunces.variable} h-full antialiased`}>
+    <html lang={locale} className={`${plusJakarta.variable} ${playfairDisplay.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         {/* Toetsenbordgebruikers kunnen zo de header/nav overslaan; alleen
             zichtbaar bij focus (WCAG 2.4.1 "Bypass Blocks"). */}
@@ -88,7 +92,9 @@ export default async function LocaleLayout({
           {dictionary.a11y.skipToContent}
         </a>
         <Header locale={typedLocale} dictionary={dictionary} />
-        <main id="main-content" className="flex flex-1 flex-col">
+        {/* pt-[70px] compenseert de fixed header (richtlijn: navbar is fixed
+            i.p.v. sticky, dus neemt geen ruimte meer in de document flow in). */}
+        <main id="main-content" className="flex flex-1 flex-col pt-[70px]">
           {children}
         </main>
         <Footer locale={typedLocale} dictionary={dictionary} />
