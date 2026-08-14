@@ -20,7 +20,12 @@
  * EN-vertalingen zijn door de coding agent gemaakt (net als `en.ts`);
  * de content-pack leverde uitsluitend NL-tekst. Bibliografische velden
  * (auteurs/jaar/tijdschrift/doi/pmid/url/rating) zijn taalonafhankelijk.
+ *
+ * 13-08-2026: uitgebreid met 100 publicaties uit een aparte "Science-Based
+ * Evidence Library" (zie studies100.ts voor herkomst en aanpak). Totaal nu
+ * 160 studies; zie de samengestelde `studies`-export onderaan dit bestand.
  */
+import { studies100 } from "@/data/studies100";
 
 export type Pillar = "training" | "voeding" | "mentaal" | "prestatie" | "herstel";
 export type Rating = "A" | "B" | "C" | "D";
@@ -35,20 +40,26 @@ export interface Study {
   year: number;
   journal: string;
   doi: string;
-  pmid: string;
+  /** Niet elke studie heeft een PMID (bv. sommige van de 100 uit de 13-08-2026-uitbreiding). */
+  pmid?: string;
   url: string;
   studyType: LocalizedText;
   topic: LocalizedText;
   summary: LocalizedText;
-  /** Ontbreekt bewust bij nrs. 46 en 47 — brontekst geeft geen praktijkvertaling. */
+  /** Ontbreekt bewust bij nrs. 46 en 47 (eerste 60) en bij alle 100 uit de uitbreiding — brontekst geeft geen praktijkvertaling. */
   practice?: LocalizedText;
   limitation?: LocalizedText;
   conflictOfInterest?: LocalizedText;
+  /** PICO-achtige velden, alleen aanwezig bij de 100 studies uit de 13-08-2026-uitbreiding (studies100.ts). */
+  population?: LocalizedText;
+  intervention?: LocalizedText;
+  outcomes?: LocalizedText;
 }
 
 export const pillarOrder: Pillar[] = ["training", "voeding", "mentaal", "prestatie", "herstel"];
 
-export const studies: Study[] = [
+/** Eerste 60 publicaties (content-pack audit 12-08-2026). Zie studies100.ts voor de uitbreiding. */
+const studies60: Study[] = [
   // ---- Pijler 1 — Training & beweging (27) ----
   {
     slug: "acsm-position-stand-krachttraining",
@@ -1345,6 +1356,14 @@ export const studies: Study[] = [
     },
   },
 ];
+
+/**
+ * Volledige bibliotheek: eerste 60 (content-pack audit 12-08-2026) +
+ * uitbreiding met 100 publicaties (Science-Based Evidence Library,
+ * 13-08-2026) = 160 studies. Zie studies100.ts voor de herkomst van de
+ * uitbreiding.
+ */
+export const studies: Study[] = [...studies60, ...studies100];
 
 export function getStudyBySlug(slug: string): Study | undefined {
   return studies.find((s) => s.slug === slug);

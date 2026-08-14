@@ -455,7 +455,7 @@ export const nl = {
     ],
     library: {
       title: "De bibliotheek",
-      lead: "De bibliotheek is ingedeeld naar de vijf pijlers en bevat zestig geselecteerde publicaties. Deze verzameling groeit: nieuw onderzoek wordt toegevoegd wanneer het de bestaande kennis daadwerkelijk aanvult of tegenspreekt.",
+      lead: "De bibliotheek is ingedeeld naar de vijf pijlers en bevat honderdzestig geselecteerde publicaties. Deze verzameling groeit: nieuw onderzoek wordt toegevoegd wanneer het de bestaande kennis daadwerkelijk aanvult of tegenspreekt.",
     },
     /** Sleutels moeten overeenkomen met `Pillar` in src/data/studies.ts. */
     pillarLabels: {
@@ -487,6 +487,12 @@ export const nl = {
       doiLabel: "DOI",
       pmidLabel: "PMID",
       externalLink: "Bekijk op PubMed",
+      /** Gebruikt i.p.v. `externalLink` wanneer de studie geen PMID/PubMed-link heeft (alleen DOI). */
+      externalLinkSource: "Bekijk de publicatie",
+      /** Alleen aanwezig bij de 100 studies uit de 13-08-2026-uitbreiding. */
+      population: "Populatie",
+      intervention: "Interventie",
+      outcomes: "Uitkomstmaten",
     },
     closing:
       "Deze bibliotheek is geen bijlage. De inhoud bepaalt hoe programma's worden opgebouwd en waar de grenzen liggen van wat we durven beloven. Waar het bewijs sterk is, is de aanpak stellig. Waar het dun is, houden we ruimte voor het idee dat het anders kan liggen.",

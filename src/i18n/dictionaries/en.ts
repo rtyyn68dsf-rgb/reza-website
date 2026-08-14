@@ -428,7 +428,7 @@ export const en: Dictionary = {
     ],
     library: {
       title: "The library",
-      lead: "The library is organised by the five pillars and holds sixty selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
+      lead: "The library is organised by the five pillars and holds one hundred and sixty selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
     },
     /** Keys must match `Pillar` in src/data/studies.ts. */
     pillarLabels: {
@@ -460,6 +460,12 @@ export const en: Dictionary = {
       doiLabel: "DOI",
       pmidLabel: "PMID",
       externalLink: "View on PubMed",
+      /** Used instead of `externalLink` when the study has no PMID/PubMed link (DOI only). */
+      externalLinkSource: "View the publication",
+      /** Only present for the 100 studies from the 13-08-2026 expansion. */
+      population: "Population",
+      intervention: "Intervention",
+      outcomes: "Outcome measures",
     },
     closing:
       "This library isn't an appendix. Its contents determine how programmes are built and where the limits sit on what we're willing to promise. Where the evidence is strong, the approach is definite. Where it's thin, we leave room for the idea that it could be different.",

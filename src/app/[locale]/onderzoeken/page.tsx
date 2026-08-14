@@ -25,13 +25,15 @@ export async function generateMetadata({
 
 /**
  * Onderzoeken / evidence library (sitemap-item 6). Content: content-pack/05
- * + content-pack/06 (audit 12-08-2026). Data-driven: alle 60 studies staan
- * in src/data/studies.ts, hier alleen gerenderd via <ResearchLibrary>
- * (clientside pijlerfilter) en <ResearchCard>, die elk doorlinkt naar een
- * eigen detailpagina op /onderzoeken/[slug]. Voorheen toonde deze pagina
- * tien hardcoded studies zonder filter of detailpagina (zie git-historie);
- * dat was bewust aangemerkt als vervolgwerk (content-pack/07, sectie F1,
- * punt 4 en 8) en is met deze wijziging voltooid.
+ * + content-pack/06 (audit 12-08-2026), uitgebreid op 13-08-2026 met 100
+ * publicaties uit een aparte evidence-library-export (zie studies100.ts).
+ * Data-driven: alle 160 studies staan in src/data/studies.ts, hier alleen
+ * gerenderd via <ResearchLibrary> (clientside pijlerfilter) en
+ * <ResearchCard>, die elk doorlinkt naar een eigen detailpagina op
+ * /onderzoeken/[slug]. Voorheen toonde deze pagina tien hardcoded studies
+ * zonder filter of detailpagina (zie git-historie); dat was bewust
+ * aangemerkt als vervolgwerk (content-pack/07, sectie F1, punt 4 en 8) en
+ * is met de 12-08-wijziging voltooid.
  */
 export default async function Onderzoeken({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;

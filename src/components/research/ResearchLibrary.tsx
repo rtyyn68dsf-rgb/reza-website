@@ -20,7 +20,7 @@ type FilterValue = Pillar | "alles";
  * Clientside pijlerfilter voor de evidence library (content-pack/07,
  * sectie F3: "filters op de onderzoekspagina vragen om clientside
  * state" — de enige plek in deze contentrevisie die tot een functionele
- * wijziging leidt). Filtert de al server-side gerenderde 60 studies,
+ * wijziging leidt). Filtert de al server-side gerenderde 160 studies,
  * geen extra databron nodig.
  */
 export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibraryProps) {

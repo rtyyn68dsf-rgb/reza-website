@@ -93,10 +93,31 @@ export default async function StudyDetail({
           <h2 className="!text-base">{onderzoeken.detail.methodology}</h2>
           <p className="mt-3 text-muted-foreground">{study.studyType[locale]}</p>
 
+          {study.population ? (
+            <>
+              <h2 className="mt-8 !text-base">{onderzoeken.detail.population}</h2>
+              <p className="mt-3 text-muted-foreground">{study.population[locale]}</p>
+            </>
+          ) : null}
+
+          {study.intervention ? (
+            <>
+              <h2 className="mt-8 !text-base">{onderzoeken.detail.intervention}</h2>
+              <p className="mt-3 text-muted-foreground">{study.intervention[locale]}</p>
+            </>
+          ) : null}
+
           <div className="hairline-fade mt-8" />
 
           <h2 className="mt-8 !text-base">{onderzoeken.detail.findings}</h2>
           <p className="mt-3 text-muted-foreground">{study.summary[locale]}</p>
+
+          {study.outcomes ? (
+            <>
+              <h2 className="mt-8 !text-base">{onderzoeken.detail.outcomes}</h2>
+              <p className="mt-3 text-muted-foreground">{study.outcomes[locale]}</p>
+            </>
+          ) : null}
 
           {study.limitation ? (
             <>
@@ -124,7 +145,13 @@ export default async function StudyDetail({
 
           <h2 className="mt-8 !text-base">{onderzoeken.detail.source}</h2>
           <p className="mt-3 text-[0.9375rem] text-subtle-foreground">
-            {onderzoeken.detail.doiLabel}: {study.doi} · {onderzoeken.detail.pmidLabel}: {study.pmid}
+            {onderzoeken.detail.doiLabel}: {study.doi}
+            {study.pmid ? (
+              <>
+                {" "}
+                · {onderzoeken.detail.pmidLabel}: {study.pmid}
+              </>
+            ) : null}
           </p>
           <a
             href={study.url}
@@ -132,7 +159,7 @@ export default async function StudyDetail({
             rel="noopener noreferrer"
             className="interactive-motion mt-3 inline-block text-[0.9375rem] font-medium text-gold hover:underline"
           >
-            {onderzoeken.detail.externalLink} →
+            {study.pmid ? onderzoeken.detail.externalLink : onderzoeken.detail.externalLinkSource} →
           </a>
         </Container>
       </Section>
