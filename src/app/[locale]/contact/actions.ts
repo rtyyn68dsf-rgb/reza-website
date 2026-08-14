@@ -39,6 +39,7 @@ export async function submitContactForm(
     name: String(formData.get("name") ?? "").trim(),
     email: String(formData.get("email") ?? "").trim(),
     phone: String(formData.get("phone") ?? "").trim(),
+    age: String(formData.get("age") ?? "").trim(),
     interest: rawInterest,
     message: String(formData.get("message") ?? "").trim(),
     consent: formData.get("consent") === "on",
@@ -65,6 +66,7 @@ export async function submitContactForm(
       name: values.name,
       email: values.email,
       phone: values.phone || undefined,
+      age: values.age,
       interest: interestLabel,
       message: values.message,
     });
@@ -78,6 +80,7 @@ export async function submitContactForm(
         name: values.name,
         email: values.email,
         phone: values.phone || undefined,
+        age: values.age,
         interest: interestLabel,
         message: values.message,
         ip,

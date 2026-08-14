@@ -107,6 +107,11 @@ export function ContactForm({ locale, dictionary }: { locale: Locale; dictionary
         <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={20} className={fieldClass} />
       </Field>
 
+      {/* Masterdocument V2 §7/§21 (14-08-2026): "kort formulier" met leeftijd. */}
+      <Field label={form.age} htmlFor="age" error={state.errors.age && form.errors[state.errors.age]}>
+        <input id="age" name="age" type="number" inputMode="numeric" required min={12} max={110} className={fieldClass} />
+      </Field>
+
       <Field label={form.interest} htmlFor="interest" optionalLabel={form.optionalLabel}>
         <select id="interest" name="interest" defaultValue="" className={cn(fieldClass, "appearance-none")}>
           <option value="">{form.interestPlaceholder}</option>

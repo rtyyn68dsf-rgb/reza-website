@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Header } from "@/components/layout/Header";
@@ -76,20 +78,40 @@ export async function generateMetadata({
 }
 
 /**
- * Organization-structured data (klantreview 14-08-2026, punt P2 "Geen
- * structured data"). Bewust beperkt tot velden die al vaststaan
- * (naam, url, logo, omschrijving) — geen adres/telefoon/LocalBusiness,
- * want die gegevens ontbreken nog (zie punt P0-1/P0-2). Zodra die
- * bekend zijn kan dit object uitgebreid worden naar `LocalBusiness`.
+ * LocalBusiness-structured data (klantreview 14-08-2026, punt P2 "Geen
+ * structured data"; contactgegevens uit Masterdocument V2 §3). Was tot
+ * 14-08-2026 een minimale `Organization` zonder adres/telefoon, omdat
+ * die gegevens nog ontbraken.
+ *
+ * Bewust géén `streetAddress`/`postalCode`: het huidige trainingsadres
+ * in Baarn hoort bij een strikt gescheiden andere onderneming
+ * (Masterdocument V2 §3/§11 — geen kruisverwijzingen), en de postcode is
+ * in de bron zelf nog onzeker ("3741?"). `addressLocality`/`areaServed`
+ * dekken de lokale SEO-behoefte zonder een adres te claimen dat niet
+ * (langdurig) van REZA is.
  */
-function buildOrganizationJsonLd(locale: Locale, dictionary: ReturnType<typeof getDictionary>) {
+function buildLocalBusinessJsonLd(locale: Locale, dictionary: ReturnType<typeof getDictionary>) {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "LocalBusiness",
     name: dictionary.meta.siteName,
     url: `https://rezahealthandperformance.nl/${locale}`,
     logo: "https://rezahealthandperformance.nl/brand/reza-logo-nav.png",
     description: dictionary.meta.defaultDescription,
+    telephone: "+31650909079",
+    email: "info@rezahealthandperformance.nl",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Amersfoort",
+      addressRegion: "Utrecht",
+      addressCountry: "NL",
+    },
+    areaServed: [
+      { "@type": "City", name: "Baarn" },
+      { "@type": "City", name: "Amersfoort" },
+      { "@type": "City", name: "Utrecht" },
+      { "@type": "State", name: "Provincie Utrecht" },
+    ],
   };
 }
 
@@ -104,7 +126,7 @@ export default async function LocaleLayout({
   if (!locales.includes(locale as Locale)) notFound();
   const typedLocale = locale as Locale;
   const dictionary = getDictionary(typedLocale);
-  const organizationJsonLd = buildOrganizationJsonLd(typedLocale, dictionary);
+  const localBusinessJsonLd = buildLocalBusinessJsonLd(typedLocale, dictionary);
 
   return (
     <html lang={locale} className={`${plusJakarta.variable} ${playfairDisplay.variable} h-full antialiased`}>
@@ -113,7 +135,7 @@ export default async function LocaleLayout({
             next/script (zie Next.js-richtlijn "How to implement JSON-LD"). */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd).replace(/</g, "\\u003c") }}
         />
         {/* Toetsenbordgebruikers kunnen zo de header/nav overslaan; alleen
             zichtbaar bij focus (WCAG 2.4.1 "Bypass Blocks"). */}
@@ -130,6 +152,18 @@ export default async function LocaleLayout({
           {children}
         </main>
         <Footer locale={typedLocale} dictionary={dictionary} />
+        {/*
+         * Analytics/Search Console aansluiten (Masterdocument V2 §21,
+         * P1; klantreview 14-08-2026, punt P2 "Onduidelijk of er iets
+         * draait"). Vercel Analytics/Speed Insights gekozen als
+         * pragmatische default: geen los account/site-ID nodig, werkt
+         * automatisch zodra dit op Vercel draait, en verzamelt geen
+         * persoonsgegevens/cookies (geen cookiebanner-vraagstuk). Search
+         * Console-koppeling (domeinverificatie) is geen codewijziging en
+         * blijft aan Roberto.
+         */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

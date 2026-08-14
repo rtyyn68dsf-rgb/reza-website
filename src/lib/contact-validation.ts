@@ -17,18 +17,24 @@ export type ContactFormValues = {
   name: string;
   email: string;
   phone: string;
+  /** Masterdocument V2 §7/§21 (14-08-2026): "kort formulier" met leeftijd. */
+  age: string;
   interest: string;
   message: string;
   consent: boolean;
 };
 
-export type ContactFieldError = "required" | "invalidEmail" | "tooShort" | "tooLong" | "invalidPhone";
+export type ContactFieldError = "required" | "invalidEmail" | "tooShort" | "tooLong" | "invalidPhone" | "invalidAge";
 
-export type ContactFieldErrors = Partial<Record<"name" | "email" | "phone" | "message" | "consent", ContactFieldError>>;
+export type ContactFieldErrors = Partial<Record<"name" | "email" | "phone" | "age" | "message" | "consent", ContactFieldError>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Ruim genoeg voor NL/internationale nummers met spaties, haakjes, +.
 const PHONE_PATTERN = /^[0-9+()\s-]{6,20}$/;
+// Ruime, plausibele bandbreedte — geen harde doelgroepgrens (REZA werkt met
+// wie langskomt), alleen bescherming tegen een overduidelijk foutieve invoer.
+const MIN_AGE = 12;
+const MAX_AGE = 110;
 
 export function validateContactForm(values: ContactFormValues): ContactFieldErrors {
   const errors: ContactFieldErrors = {};
@@ -47,6 +53,15 @@ export function validateContactForm(values: ContactFormValues): ContactFieldErro
 
   if (values.phone.length > 0 && !PHONE_PATTERN.test(values.phone)) {
     errors.phone = "invalidPhone";
+  }
+
+  if (values.age.length === 0) {
+    errors.age = "required";
+  } else {
+    const parsedAge = Number(values.age);
+    if (!Number.isInteger(parsedAge) || parsedAge < MIN_AGE || parsedAge > MAX_AGE) {
+      errors.age = "invalidAge";
+    }
   }
 
   if (values.message.length < 10) {

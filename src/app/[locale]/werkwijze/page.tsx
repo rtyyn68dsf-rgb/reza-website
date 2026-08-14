@@ -82,6 +82,18 @@ export default async function Werkwijze({ params }: { params: Promise<{ locale: 
         </Container>
       </Section>
 
+      {/* Masterdocument V2 §9 "Wanneer is iemand klaar bij REZA?" (klantreview 14-08-2026). */}
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <h2 className="!text-2xl">{werkwijze.whenReady.title}</h2>
+          {werkwijze.whenReady.body.map((paragraph) => (
+            <p key={paragraph} className="mt-4 text-muted-foreground">
+              {paragraph}
+            </p>
+          ))}
+        </Container>
+      </Section>
+
       <Section rhythm="tight" className="!pt-0">
         <Container width="article" className="flex flex-col justify-center gap-4 text-center sm:flex-row">
           <Button href={`/${locale}/contact`} variant="primary" size="lg">

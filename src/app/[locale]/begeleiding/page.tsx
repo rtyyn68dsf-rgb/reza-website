@@ -45,6 +45,8 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
           <Eyebrow>{begeleiding.eyebrow}</Eyebrow>
           <h1 className="mt-3">{begeleiding.title}</h1>
           <p className="text-lead mt-4">{begeleiding.lead}</p>
+          {/* Medische positionering (klantreview 14-08-2026, punt P0). */}
+          <p className="mt-4 text-[0.9375rem] text-subtle-foreground">{begeleiding.medischeGrens}</p>
         </Container>
       </Section>
 
@@ -70,6 +72,25 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
               </Reveal>
             ))}
           </div>
+        </Container>
+      </Section>
+
+      {/* Masterdocument V2 §8 "Wat krijgt de klant?" (klantreview 14-08-2026, punt P1). */}
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <h2 className="!text-2xl">{begeleiding.watKrijgtU.title}</h2>
+          <p className="mt-4 text-muted-foreground">{begeleiding.watKrijgtU.lead}</p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {begeleiding.watKrijgtU.items.map((item) => (
+              <li key={item} className="flex gap-3 text-muted-foreground">
+                <span className="text-gold mt-[0.15em]" aria-hidden="true">
+                  —
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-muted-foreground">{begeleiding.watKrijgtU.closing}</p>
         </Container>
       </Section>
 

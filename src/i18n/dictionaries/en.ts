@@ -33,15 +33,22 @@ export const en: Dictionary = {
     tagline: "Personal, science-based coaching for strength, health and performance.",
     rights: "All rights reserved.",
     langSwitchLabel: "Language",
+    contactTitle: "Contact & location",
+    locationLine: "Amersfoort · Utrecht province — coaching in Baarn, Amersfoort and Utrecht, at your home, at work or online.",
+    phoneLabel: "06 50 90 90 79",
+    phoneHref: "tel:+31650909079",
+    email: "info@rezahealthandperformance.nl",
+    whatsappLabel: "WhatsApp",
+    whatsappHref: "https://wa.me/31650909079",
   },
   a11y: {
     skipToContent: "Skip to main content",
   },
   home: {
     meta: {
-      title: "Personal training, one-on-one and one-on-two | REZA Health & Performance",
+      title: "Personal training Baarn & Amersfoort | REZA Health & Performance",
       description:
-        "Individual coaching in strength, health and recovery. Five pillars, a personal plan and an approach you can question. One-on-one and one-on-two only.",
+        "Individual coaching in strength, health and recovery, in Baarn, Amersfoort and the Utrecht province — or online. Five pillars, a personal plan and an approach you can question. One-on-one and one-on-two only.",
     },
     hero: {
       eyebrow: "REZA Health & Performance",
@@ -117,6 +124,8 @@ export const en: Dictionary = {
           description: "Train together with a partner, friend or family member. Two programmes, one session, the same level of supervision.",
         },
       ],
+      flexibilityNote:
+        "And that can happen wherever and whenever suits you: outdoors in Baarn, Amersfoort or Utrecht, at your home, at work, at a gym of your choice, or online. Your schedule changes over the years — the way you train changes with it.",
     },
     science: {
       eyebrow: "The evidence",
@@ -153,8 +162,8 @@ export const en: Dictionary = {
       eyebrow: "Behind REZA",
       title: "Why this coaching is so precise",
       body: [
-        "Roberto is a lawyer. He spent years working in a field where a conclusion without evidence is worthless, and that didn't go away when he moved his career into sport and health. It's the reason you can always ask why something is in your programme at REZA, and why the answer goes further than experience alone.",
-        "He's also been an entrepreneur in sport for years. That teaches you something no textbook does: a feel for what people actually stick with. Most programmes don't fail because they're wrong, but because they don't fit the life of the person who has to carry them out.",
+        "Roberto is thirty-two. He studied law, with a foundation in law and IT, and worked in an office for a few years. During that time he lost around fifty-five kilos himself — a journey that showed him where his real interest lay: not in an office, but in sport, research and the question of why people do or don't stick with something. He's now worked in sport for about five years, with practical experience at both local and larger gyms.",
+        "His legal background left him with a way of thinking that stuck: research first, then argue and act, then look at what the output actually shows. A position without evidence doesn't hold up, and that's as true for a training programme as it is for a court case. It's the reason you can always ask why something is in your programme at REZA, and why the answer goes further than experience alone.",
       ],
       values: [
         { title: "Strength", description: "Growing physically and mentally stronger, at your pace." },
@@ -173,11 +182,19 @@ export const en: Dictionary = {
     },
   },
   contact: {
+    meta: {
+      title: "Contact & location in Baarn and Amersfoort",
+      description:
+        "Book a no-obligation introduction. Coaching in Baarn, Amersfoort and the Utrecht province, at your home, at work or online.",
+    },
     hero: {
       eyebrow: "Contact",
       title: "An introduction starts with a conversation",
       lead: "Tell us briefly who you are and what you're working towards. We'll get in touch personally to find a time that works for you.",
     },
+    locationTitle: "Where",
+    locationBody:
+      "REZA operates province-wide from Utrecht, with regular outdoor locations in Baarn, Amersfoort and Utrecht. Coaching is also available at a gym of your choice, at your home, at work, or online.",
     reassurance: {
       title: "What to expect",
       points: [
@@ -195,10 +212,22 @@ export const en: Dictionary = {
         },
       ],
     },
+    journey: {
+      title: "How the first contact works",
+      steps: [
+        { title: "Short request", description: "Name, phone number, email, age and your goal — two minutes of work." },
+        { title: "Call", description: "You pick a time that suits you." },
+        { title: "Introduction", description: "Roberto discusses your goal and briefly explains how REZA can help." },
+        { title: "In-person appointment", description: "An intake with training, to really get to know you and the possibilities." },
+        { title: "Analysis", description: "Roberto steps back and works out what a suitable plan could look like." },
+        { title: "Concrete proposal", description: "You get a proposal that fits, and decide for yourself whether it's a match." },
+      ],
+    },
     form: {
       name: "Name",
       email: "Email address",
       phone: "Phone number",
+      age: "Age",
       optionalLabel: "optional",
       interest: "What would you like to talk about?",
       interestPlaceholder: "Choose whichever comes closest",
@@ -225,6 +254,7 @@ export const en: Dictionary = {
         tooShort: "This field is too short.",
         tooLong: "This field is too long.",
         invalidPhone: "Please enter a valid phone number.",
+        invalidAge: "Please enter a valid age.",
         rateLimited: "You've already sent a message recently. Please try again in a few minutes.",
         sendFailed: "Something went wrong while sending. Please try again later.",
       },
@@ -236,11 +266,17 @@ export const en: Dictionary = {
     heroIntro:
       "The fitness industry has no shortage of supply. What's scarce is coaching where someone can explain why your programme looks the way it does. REZA was set up to make that difference, which means we deliberately coach fewer people than we could.",
     achtergrond: {
-      title: "From the law to the gym",
+      title: "From law school to the gym floor",
       body: [
-        "Roberto began his career as a lawyer. That profession unlearns you of one thing: the idea that a strong conviction is enough. A position without evidence doesn't hold up, and anyone who lets a weak argument slide because it sounds good always comes back to it.",
-        "That way of thinking carried over into the work that pulled him more. He's been an entrepreneur in sport for years, with people on the floor every day. He's seen up close what works, and what happens to programmes that look fine on paper but don't fit someone's life.",
+        "Roberto is thirty-two. He studied law, with a foundation in law and IT, and worked in an office for a few years. During that time he lost around fifty-five kilos himself. That journey showed him where his real interest lay: not in an office, but in sport, research and the question of why people do or don't stick with something. He's now worked in sport for about five years.",
+        "That profession unlearns you of one thing: the idea that a strong conviction is enough. A position without evidence doesn't hold up, and anyone who lets a weak argument slide because it sounds good always comes back to it. That way of thinking — research first, then argue and act, then look at what the output actually shows — carried over into the work that pulled him more.",
         "REZA emerged at the point where those two things meet. Sports science says what's likely to work. Practical experience says what someone will actually do. A good programme accounts for both.",
+      ],
+    },
+    kwalificaties: {
+      title: "What that rests on",
+      body: [
+        "The practical foundation: Fitness A and B certification, sports and movement science at HBO (applied university) level, and years of practical experience at both local and larger gyms. On top of that the university law degree that produces the evidence-first way of working. There are additional certificates too, but they aren't what sets REZA apart — that's the combination of evidence and daily work with people on the floor.",
       ],
     },
     watDatBetekent: {
@@ -248,6 +284,13 @@ export const en: Dictionary = {
       body: [
         "Questions get answered. If you want to know why you're doing four sets and not six, or why your protein intake sits at a particular number, you'll get the answer and where it comes from. Where the evidence is thin, you'll hear that too. Projecting certainty that isn't there is the fastest way to lose trust.",
         "Beyond that, little is assumed. Progress is recorded, not estimated. If it turns out after six weeks that the assumption was wrong, the plan changes. That isn't a change of course, it's the whole point of measuring.",
+      ],
+    },
+    betrokkenheid: {
+      title: "Not just an hourly training slot",
+      body: [
+        "Roberto has personally coached more than a hundred people by now. That number isn't the point — the involvement is: he actively thinks along on training, nutrition, planning and everything else needed to make a goal achievable. Not a trainer who draws a line at five o'clock, but someone who wants the programme to actually succeed.",
+        "REZA deliberately doesn't offer a formal results guarantee. What it does offer: results that are demonstrable — in measured data, in what you notice in your own daily functioning, and in what the people around you see.",
       ],
     },
     naam: {
@@ -274,6 +317,8 @@ export const en: Dictionary = {
     eyebrow: "Coaching & services",
     title: "Five pillars, one plan",
     lead: "You come in with one question. Getting stronger, losing weight, resolving a recurring complaint, being able to do again what you once could. That becomes the starting point, but it rarely stays there: anyone who wants to train better runs into recovery within a few weeks, and anyone who wants to eat better finds it's mostly a matter of planning. That's why these five areas are considered together.",
+    medischeGrens:
+      "REZA does not treat medical conditions. Within the limits of its own expertise, REZA can help with movement — for example alongside or under medical supervision.",
     services: [
       {
         title: "Training & movement",
@@ -326,6 +371,23 @@ export const en: Dictionary = {
       },
     ],
     servicesTitle: "Our services",
+    watKrijgtU: {
+      title: "What you get",
+      lead: "No standard package, but a set of tools built around your own life.",
+      items: [
+        "A training plan that fits your lifestyle",
+        "Nutrition guidelines you can combine with everyday life",
+        "Access to knowledge and explanations you can revisit later",
+        "Use of the REZA app where relevant",
+        "Measurement data and guidance on how to monitor yourself",
+        "Exercises for home",
+        "Exercises that fit the specific gym where you train",
+        "A lifestyle strategy that's sustainable long-term",
+        "Planning and practical tools to stay consistent",
+      ],
+      closing:
+        "The goal is that, over time, you don't just get results — you understand why certain choices work and how you can carry on independently.",
+    },
     vorm: {
       title: "One-on-one or one-on-two",
       lead: "REZA works exclusively with one or two people at a time. No group classes, no small-group training. The reason is practical: with more people you can no longer watch every single rep, and correcting turns into noticing something after the fact.",
@@ -400,6 +462,14 @@ export const en: Dictionary = {
       body: [
         "The first conversation is free of commitment and costs you nothing. You don't need to prepare anything, though it helps if you know what your week looks like on average.",
         "If it turns out REZA isn't the right choice for you, you'll hear that in that conversation. Someone who thrives mainly in a group is in the wrong place here, and it's better to establish that upfront.",
+      ],
+    },
+    whenReady: {
+      title: "When are you done needing REZA?",
+      body: [
+        "The goal isn't for you to need REZA forever. Once you understand how progress works — how muscle growth works, how load builds up gradually, and how to apply that yourself — the intensive one-on-one coaching can be scaled back.",
+        "That isn't decided blindly after a fixed number of months. Regular evaluation moments cover how it's going, how you feel, what you're running into and what could be better. Sometimes that includes a measurement, sometimes not.",
+        "If consistency stays hard, or you can't get yourself to sufficient training intensity on your own, REZA will say so honestly too — for example advising you to keep training one-on-one for longer, or to switch to a different format. That's not a shortcoming, it's the point: no unnecessary dependency.",
       ],
     },
     ctaPrimary: "Book an introduction",

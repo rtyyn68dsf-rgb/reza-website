@@ -36,6 +36,21 @@ export const nl = {
     tagline: "Persoonlijke, wetenschappelijk onderbouwde begeleiding voor kracht, gezondheid en prestatie.",
     rights: "Alle rechten voorbehouden.",
     langSwitchLabel: "Taal",
+    /**
+     * Locatie- en contactgegevens (Masterdocument V2, 14-08-2026,
+     * §3 "Locatie & hybride model"). Vestigingsplaats is Amersfoort;
+     * REZA opereert provinciebreed vanuit Utrecht met buitentraining in
+     * Baarn, Amersfoort en Utrecht, plus sportscholen/aan huis/op het
+     * werk/online. Bewust géén vermelding van "Open Air" (Masterdocument
+     * §3/§11: strikt gescheiden onderneming, geen kruisverwijzingen).
+     */
+    contactTitle: "Contact & locatie",
+    locationLine: "Amersfoort · provincie Utrecht — training in Baarn, Amersfoort en Utrecht, aan huis, op het werk of online.",
+    phoneLabel: "06 50 90 90 79",
+    phoneHref: "tel:+31650909079",
+    email: "info@rezahealthandperformance.nl",
+    whatsappLabel: "WhatsApp",
+    whatsappHref: "https://wa.me/31650909079",
   },
   a11y: {
     skipToContent: "Ga direct naar de inhoud",
@@ -49,10 +64,16 @@ export const nl = {
      * al wel beschrijvend, de plaatsnaam kan er later voor worden
          * toegevoegd zonder de rest te herschrijven.
      */
+    /**
+     * Plaatsnaam toegevoegd aan title/description (klantreview 14-08-2026,
+     * punt P2 "Titles missen plaatsnaam" + Masterdocument V2 §18 "Lokale
+     * SEO": REZA wil gevonden worden op "personal trainer Baarn" en
+     * vergelijkbare termen, met een provinciebrede ambitie erbovenop.
+     */
     meta: {
-      title: "Personal training, 1-op-1 en 1-op-2 | REZA Health & Performance",
+      title: "Personal training Baarn & Amersfoort | REZA Health & Performance",
       description:
-        "Individuele begeleiding in kracht, gezondheid en herstel. Vijf pijlers, een persoonlijk plan en een werkwijze die u kunt navragen. Uitsluitend 1-op-1 en 1-op-2.",
+        "Individuele begeleiding in kracht, gezondheid en herstel, in Baarn, Amersfoort en de provincie Utrecht — of online. Vijf pijlers, een persoonlijk plan en een werkwijze die u kunt navragen. Uitsluitend 1-op-1 en 1-op-2.",
     },
     hero: {
       eyebrow: "REZA Health & Performance",
@@ -135,6 +156,13 @@ export const nl = {
           description: "Samen trainen met een partner, vriend of familielid. Twee programma's, één sessie, dezelfde mate van toezicht.",
         },
       ],
+      /**
+       * Locatieflexibiliteit als USP (Masterdocument V2, §4). Bewust een
+       * losse regel onder de 1-op-1/1-op-2-kaarten in plaats van een
+       * derde kaart: dit gaat over waar/wanneer, niet over groepsgrootte.
+       */
+      flexibilityNote:
+        "En dat kan waar en wanneer het u uitkomt: buiten in Baarn, Amersfoort of Utrecht, bij u thuis, op het werk, bij een sportschool naar keuze of online. Uw agenda verandert door de jaren heen — de manier waarop u traint, verandert mee.",
     },
     science: {
       eyebrow: "Onderbouwing",
@@ -174,12 +202,18 @@ export const nl = {
      * de tweede keer uit te leggen; de naamverklaring staat voortaan
      * uitsluitend op Over REZA.
      */
+    /**
+     * Echte achtergrond van Roberto (Masterdocument V2, 14-08-2026, §5
+     * "Roberto als gezicht") — voorheen bewust generiek gehouden omdat dit
+     * feit ontbrak (zie eerdere versie van deze code-comment/audit
+     * 12-08-2026, "Over REZA mist het persoonlijke achtergrondverhaal").
+     */
     achterReza: {
       eyebrow: "Achter REZA",
       title: "Waarom deze begeleiding zo precies is",
       body: [
-        "Roberto is jurist. Hij heeft jarenlang gewerkt in een vak waarin een conclusie zonder onderbouwing waardeloos is, en dat is niet weggegaan toen hij zijn loopbaan verlegde naar sport en gezondheid. Het is de reden dat u bij REZA altijd mag vragen waarom iets in uw programma staat, en dat u een antwoord krijgt dat verder gaat dan ervaring alleen.",
-        "Daarnaast is hij al jaren ondernemer in de sport. Dat levert iets op wat je uit geen enkel leerboek haalt: zicht op wat mensen werkelijk volhouden. De meeste programma's mislukken niet omdat ze verkeerd zijn, maar omdat ze niet passen bij het leven van degene die ze moet uitvoeren.",
+        "Roberto is tweeëndertig. Hij studeerde rechtsgeleerdheid, met een basis in recht en ICT, en werkte enkele jaren op kantoor. In die periode verloor hij zelf ongeveer vijfenvijftig kilo — een traject dat liet zien waar zijn belangstelling werkelijk lag: niet op kantoor, maar in sport, onderzoek en de vraag waarom mensen wel of niet volhouden. Inmiddels werkt hij ongeveer vijf jaar in de sport, met praktijkervaring bij zowel lokale als grotere sportscholen.",
+        "Zijn juridische achtergrond leverde een manier van denken op die is blijven hangen: eerst onderzoeken, dan pas argumenteren en uitvoeren, en daarna kijken naar wat de output werkelijk laat zien. Een standpunt zonder onderbouwing houdt geen stand, en dat geldt voor een trainingsprogramma net zo goed als voor een rechtszaak. Het is de reden dat u bij REZA altijd mag vragen waarom iets in uw programma staat, en dat u een antwoord krijgt dat verder gaat dan ervaring alleen.",
       ],
       values: [
         { title: "Krachtig", description: "Fysiek en mentaal sterker, op uw tempo." },
@@ -198,11 +232,25 @@ export const nl = {
     },
   },
   contact: {
+    /** Plaatsnaam in title/description, zelfde reden als `home.meta` hierboven. */
+    meta: {
+      title: "Contact & locatie in Baarn en Amersfoort",
+      description:
+        "Plan een vrijblijvende kennismaking. Training in Baarn, Amersfoort en de provincie Utrecht, aan huis, op het werk of online.",
+    },
     hero: {
       eyebrow: "Contact",
       title: "Een kennismaking begint met een gesprek",
       lead: "Vertel kort wie u bent en waar u naartoe wilt. We nemen persoonlijk contact op om een moment af te stemmen dat u uitkomt.",
     },
+    /**
+     * Locatie- en contactgegevens direct op de contactpagina, niet
+     * alleen in de footer (klantreview 14-08-2026, punt P0-1; gegevens
+     * uit Masterdocument V2 §3).
+     */
+    locationTitle: "Waar",
+    locationBody:
+      "REZA opereert provinciebreed vanuit Utrecht, met vaste buitenlocaties in Baarn, Amersfoort en Utrecht. Daarnaast is training mogelijk bij een sportschool naar keuze, bij u thuis, op het werk of online.",
     reassurance: {
       title: "Wat u kunt verwachten",
       points: [
@@ -220,10 +268,28 @@ export const nl = {
         },
       ],
     },
+    /**
+     * Concrete klantreis (Masterdocument V2 §7 "Intake & klantreis"),
+     * ingekort voor op de pagina. Vervangt niet `reassurance` maar staat
+     * ernaast — dat blijft de geruststelling, dit is de concrete route.
+     */
+    journey: {
+      title: "Zo verloopt het eerste contact",
+      steps: [
+        { title: "Korte aanvraag", description: "Naam, telefoonnummer, e-mailadres, leeftijd en uw doel — twee minuten werk." },
+        { title: "Belmoment", description: "U kiest zelf een moment dat u uitkomt." },
+        { title: "Kennismaking", description: "Roberto bespreekt uw doel en legt kort uit hoe REZA daarbij kan helpen." },
+        { title: "Fysieke afspraak", description: "Een intake mét training, om u en de mogelijkheden echt te leren kennen." },
+        { title: "Analyse", description: "Roberto trekt zich terug en bepaalt wat een passend plan kan zijn." },
+        { title: "Concreet voorstel", description: "U krijgt een passend voorstel en beslist zelf of het een match is." },
+      ],
+    },
     form: {
       name: "Naam",
       email: "E-mailadres",
       phone: "Telefoonnummer",
+      /** Masterdocument V2 §7/§21: "kort formulier" met leeftijd erbij. */
+      age: "Leeftijd",
       optionalLabel: "optioneel",
       interest: "Waar wilt u het over hebben?",
       interestPlaceholder: "Kies wat het dichtst in de buurt komt",
@@ -250,6 +316,7 @@ export const nl = {
         tooShort: "Dit veld is nog te kort.",
         tooLong: "Dit veld is te lang.",
         invalidPhone: "Vul een geldig telefoonnummer in.",
+        invalidAge: "Vul een geldige leeftijd in.",
         rateLimited: "U heeft recent al een bericht verstuurd. Probeert u het over enkele minuten opnieuw.",
         sendFailed: "Er ging iets mis bij het versturen. Probeert u het later nogmaals.",
       },
@@ -260,12 +327,25 @@ export const nl = {
     title: "Waarom REZA bestaat",
     heroIntro:
       "De fitnessbranche heeft geen tekort aan aanbod. Wat schaars is, is begeleiding waarbij iemand kan uitleggen waarom uw programma eruitziet zoals het eruitziet. REZA is opgezet om dat verschil te maken, en dat betekent dat we bewust minder mensen begeleiden dan mogelijk zou zijn.",
+    /**
+     * Echte achtergrond van Roberto (Masterdocument V2, 14-08-2026, §5
+     * "Roberto als gezicht") — vervangt de eerdere, bewust generieke
+     * versie (het feit ontbrak, zie audit 12-08-2026: "Over REZA mist het
+     * persoonlijke achtergrondverhaal").
+     */
     achtergrond: {
-      title: "Van juridisch werk naar de gym",
+      title: "Van rechtenstudie naar de sportschoolvloer",
       body: [
-        "Roberto begon zijn loopbaan als jurist. In dat vak leert u iets af: het idee dat een sterke overtuiging voldoende is. Een standpunt zonder onderbouwing houdt geen stand, en wie een zwak argument laat passeren omdat het goed klinkt, komt daar altijd op terug.",
-        "Die manier van denken is meegegaan naar het werk dat hem meer trok. Al jaren is hij ondernemer in de sport, met dagelijks mensen op de vloer. Hij heeft van dichtbij gezien wat werkt en wat er gebeurt met programma's die op papier prima zijn maar niet aansluiten bij iemands leven.",
+        "Roberto is tweeëndertig. Hij studeerde rechtsgeleerdheid, met een basis in recht en ICT, en werkte enkele jaren op kantoor. In die periode verloor hij zelf ongeveer vijfenvijftig kilo. Dat traject liet hem zien waar zijn belangstelling werkelijk lag: niet op kantoor, maar in sport, onderzoek en de vraag waarom mensen wel of niet volhouden. Inmiddels werkt hij ongeveer vijf jaar in de sport.",
+        "In dat vak leert u iets af: het idee dat een sterke overtuiging voldoende is. Een standpunt zonder onderbouwing houdt geen stand, en wie een zwak argument laat passeren omdat het goed klinkt, komt daar altijd op terug. Die manier van denken — eerst onderzoeken, dan pas argumenteren en uitvoeren, en daarna kijken naar wat de output werkelijk laat zien — is meegegaan naar het werk dat hem meer trok.",
         "REZA is ontstaan op het punt waar die twee dingen samenkomen. Sportwetenschappelijke kennis zegt wat waarschijnlijk werkt. Praktijkervaring zegt wat iemand werkelijk gaat doen. Een goed programma houdt rekening met allebei.",
+      ],
+    },
+    /** Kwalificaties expliciet benoemd (klantreview 14-08-2026, punt P0-5). */
+    kwalificaties: {
+      title: "Wat daaronder ligt",
+      body: [
+        "De praktijkbasis: Fitness A en B, bewegingswetenschap op hbo-niveau, en jarenlange praktijkervaring bij zowel lokale als grotere sportscholen. Daar bovenop de universitaire rechtenstudie die de onderbouwende manier van werken oplevert. Er zijn aanvullende certificaten, maar die zijn niet de kern van wat REZA onderscheidt — dat is de combinatie van onderbouwing en dagelijks werk met mensen op de vloer.",
       ],
     },
     watDatBetekent: {
@@ -273,6 +353,18 @@ export const nl = {
       body: [
         "Vragen worden beantwoord. Als u wilt weten waarom u vier sets doet en niet zes, of waarom uw eiwitinname op een bepaald getal ligt, dan krijgt u het antwoord en waar het vandaan komt. Waar het bewijs dun is, hoort u dat ook. Zekerheid voorspiegelen die er niet is, is de snelste manier om vertrouwen te verliezen.",
         "Verder wordt er weinig aangenomen. Voortgang wordt vastgelegd, niet ingeschat. Blijkt na zes weken dat de aanname niet klopte, dan verandert het plan. Dat is geen koerswijziging maar de bedoeling van meten.",
+      ],
+    },
+    /**
+     * "Waarom REZA?" (Masterdocument V2 §6) — Roberto's betrokkenheid als
+     * onderscheidend punt, zonder resultaatgarantie te beloven (bewuste
+     * keuze uit het masterdocument).
+     */
+    betrokkenheid: {
+      title: "Geen los trainingsuurtje",
+      body: [
+        "Roberto heeft inmiddels meer dan honderd mensen persoonlijk begeleid. Dat aantal is niet het punt — de betrokkenheid wel: hij denkt actief mee over training, voeding, planning en al het andere dat nodig is om een doel haalbaar te maken. Geen trainer die er om vijf uur een streep onder zet, maar iemand die wil dat het traject daadwerkelijk slaagt.",
+        "Een formele resultaatgarantie geeft REZA bewust niet. Wat er wel is: resultaten die aantoonbaar zijn — in gemeten gegevens, in wat u zelf in uw dagelijks functioneren merkt, en in wat de mensen om u heen zien.",
       ],
     },
     naam: {
@@ -299,6 +391,13 @@ export const nl = {
     eyebrow: "Begeleiding & diensten",
     title: "Vijf pijlers, één plan",
     lead: "U komt binnen met één vraag. Sterker worden, afvallen, van een terugkerende klacht af, weer kunnen wat u vroeger kon. Dat wordt het uitgangspunt, maar het blijft er zelden bij: wie beter wil trainen loopt binnen een paar weken tegen herstel aan, en wie beter wil eten merkt dat dit vooral een kwestie van planning is. Daarom worden deze vijf gebieden samen bekeken.",
+    /**
+     * Medische positionering (Masterdocument V2 §7, expliciet als P0
+     * genoemd). Zelfde patroon als de bestaande "Grens:"-alinea's per
+     * dienst hieronder, maar dan als algemene, sitebrede afbakening.
+     */
+    medischeGrens:
+      "REZA behandelt geen medische aandoeningen. Binnen de grenzen van de eigen deskundigheid helpt REZA wel met bewegen — bijvoorbeeld naast of onder medische begeleiding.",
     services: [
       {
         title: "Training & beweging",
@@ -352,6 +451,24 @@ export const nl = {
     ],
     /** Alleen voor een visueel-verborgen (sr-only) sectiekop; geen nieuwe zichtbare tekst. */
     servicesTitle: "Onze diensten",
+    /** Masterdocument V2 §8 "Wat krijgt de klant?", herschreven naar directe "u"-aanspreekvorm. */
+    watKrijgtU: {
+      title: "Wat u krijgt",
+      lead: "Geen standaardpakket, maar een set handvatten die aansluit op uw eigen leven.",
+      items: [
+        "Een trainingsplan dat past binnen uw levensstijl",
+        "Voedingsrichtlijnen die te combineren zijn met uw dagelijks leven",
+        "Toegang tot kennis en uitleg die u later opnieuw kunt raadplegen",
+        "Gebruik van de REZA-app waar relevant",
+        "Meetgegevens en uitleg over hoe u zichzelf kunt monitoren",
+        "Oefeningen voor thuis",
+        "Oefeningen die passen bij de specifieke sportschool waar u traint",
+        "Een levensstijlstrategie die ook op lange termijn vol te houden is",
+        "Planning en praktische handvatten om consistent te blijven",
+      ],
+      closing:
+        "Het doel is dat u na verloop van tijd niet alleen resultaat heeft, maar begrijpt waarom bepaalde keuzes werken en hoe u zelfstandig verder kunt.",
+    },
     vorm: {
       title: "1-op-1 of 1-op-2",
       lead: "REZA werkt uitsluitend met één of twee mensen tegelijk. Geen groepslessen, geen small-group. De reden is praktisch: bij meer mensen kunt u niet meer iedere herhaling zien, en dan verandert corrigeren in achteraf iets opmerken.",
@@ -433,6 +550,19 @@ export const nl = {
       body: [
         "Het eerste gesprek is vrijblijvend en kost u niets. U hoeft niets voor te bereiden, al helpt het als u weet hoe uw week er gemiddeld uitziet.",
         "Als blijkt dat REZA niet de juiste keuze voor u is, hoort u dat in dat gesprek. Iemand die vooral in een groep gedijt is hier op de verkeerde plek, en dat is beter om vooraf vast te stellen.",
+      ],
+    },
+    /**
+     * Anti-afhankelijkheidsfilosofie (Masterdocument V2 §9 "Wanneer is
+     * iemand klaar bij REZA?"): het expliciete tegenovergestelde van
+     * "klanten zo lang mogelijk vasthouden" (§1).
+     */
+    whenReady: {
+      title: "Wanneer bent u klaar bij REZA?",
+      body: [
+        "Het doel is niet dat u REZA voor altijd nodig heeft. Zodra u begrijpt hoe vooruitgang werkt — hoe spieropbouw werkt, hoe de belasting geleidelijk omhooggaat, en hoe u dat zelfstandig kunt toepassen — kan de intensieve 1-op-1-begeleiding worden afgebouwd.",
+        "Dat wordt niet blind na een vast aantal maanden bepaald. Op vaste evaluatiemomenten wordt besproken hoe het gaat, hoe u zich voelt, waar u tegenaan loopt en wat er beter kan. Soms hoort daar een meting bij, soms niet.",
+        "Blijft consistentie lastig, of lukt het niet om zelfstandig op voldoende intensiteit te trainen, dan zegt REZA dat ook eerlijk — bijvoorbeeld met het advies om langer 1-op-1 te blijven trainen, of over te stappen naar een andere vorm. Dat is geen tekortkoming maar de bedoeling: geen onnodige afhankelijkheid.",
       ],
     },
     ctaPrimary: "Plan een kennismaking",

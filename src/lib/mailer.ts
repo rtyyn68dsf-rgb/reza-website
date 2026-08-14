@@ -29,6 +29,7 @@ export type ContactSubmission = {
   name: string;
   email: string;
   phone?: string;
+  age?: string;
   interest?: string;
   message: string;
 };
@@ -87,6 +88,7 @@ export async function sendContactEmail(submission: ContactSubmission): Promise<v
   const safeName = sanitizeHeaderValue(submission.name);
   const safeInterest = submission.interest ? sanitizeHeaderValue(submission.interest) : undefined;
   const safePhone = submission.phone ? sanitizeHeaderValue(submission.phone) : undefined;
+  const safeAge = submission.age ? sanitizeHeaderValue(submission.age) : undefined;
 
   await transporter.sendMail({
     from: `"REZA-website" <${config.from}>`,
@@ -97,6 +99,7 @@ export async function sendContactEmail(submission: ContactSubmission): Promise<v
       `Naam: ${safeName}`,
       `E-mail: ${submission.email}`,
       safePhone ? `Telefoon: ${safePhone}` : null,
+      safeAge ? `Leeftijd: ${safeAge}` : null,
       safeInterest ? `Interesse: ${safeInterest}` : null,
       "",
       submission.message,

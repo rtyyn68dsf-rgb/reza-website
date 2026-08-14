@@ -27,6 +27,11 @@ export function Vorm({ dictionary }: { dictionary: Dictionary }) {
             </Reveal>
           ))}
         </div>
+
+        {/* Locatieflexibiliteit als USP (Masterdocument V2 §4, klantreview 14-08-2026). */}
+        <Reveal delayMs={120}>
+          <p className="mt-8 max-w-2xl text-muted-foreground">{vorm.flexibilityNote}</p>
+        </Reveal>
       </Container>
     </section>
   );

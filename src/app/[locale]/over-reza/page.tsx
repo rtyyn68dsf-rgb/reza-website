@@ -55,10 +55,34 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
         </Container>
       </Section>
 
+      {/* Kwalificaties expliciet benoemd (klantreview 14-08-2026, punt P0-5). */}
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <h2 className="!text-2xl">{overReza.kwalificaties.title}</h2>
+          {overReza.kwalificaties.body.map((paragraph) => (
+            <p key={paragraph} className="mt-4 text-muted-foreground">
+              {paragraph}
+            </p>
+          ))}
+        </Container>
+      </Section>
+
       <Section rhythm="tight" className="!pt-0">
         <Container width="article">
           <h2 className="!text-2xl">{overReza.watDatBetekent.title}</h2>
           {overReza.watDatBetekent.body.map((paragraph) => (
+            <p key={paragraph} className="mt-4 text-muted-foreground">
+              {paragraph}
+            </p>
+          ))}
+        </Container>
+      </Section>
+
+      {/* Masterdocument V2 §6 "Waarom REZA?" */}
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <h2 className="!text-2xl">{overReza.betrokkenheid.title}</h2>
+          {overReza.betrokkenheid.body.map((paragraph) => (
             <p key={paragraph} className="mt-4 text-muted-foreground">
               {paragraph}
             </p>
