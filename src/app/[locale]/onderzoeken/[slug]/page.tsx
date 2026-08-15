@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
-import { getStudyBySlug, studies } from "@/data/studies";
+import { getStudyBySlug, isStudyNew, studies } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates } from "@/lib/seo";
@@ -74,6 +74,9 @@ export default async function StudyDetail({
             >
               {study.rating}
             </span>
+            {isStudyNew(study) && (
+              <span className="text-eyebrow shrink-0 text-gold !text-[0.6875rem]">{onderzoeken.studyLabels.newLabel}</span>
+            )}
           </div>
 
           <h1 className="mt-3">{study.topic[locale]}</h1>

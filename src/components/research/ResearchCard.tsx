@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import type { Study } from "@/data/studies";
+import { isStudyNew, type Study } from "@/data/studies";
 
 type ResearchCardProps = {
   study: Study;
@@ -44,7 +44,10 @@ export function ResearchCard({ study, locale, pillarLabel, labels, index }: Rese
 
       {/* [Titel & Onderwerp] */}
       <div className="min-w-0">
-        <span className="text-eyebrow !text-[0.6875rem] text-subtle-foreground">{pillarLabel}</span>
+        <span className="text-eyebrow !text-[0.6875rem] text-subtle-foreground">
+          {pillarLabel}
+          {isStudyNew(study) && <span className="ml-2 text-gold">· {labels.newLabel}</span>}
+        </span>
         <h3 className="mt-1.5 !text-lg !normal-case !tracking-normal text-foreground group-hover:text-gold">
           {study.topic[locale]}
         </h3>

@@ -428,7 +428,7 @@ export const en: Dictionary = {
     ],
     library: {
       title: "The library",
-      lead: "The library is organised by the five pillars and holds one hundred and sixty selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
+      lead: "The library is organised by the five pillars and holds one hundred and fifty-three selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
       /** Index column headers (Concept 1 pivot, 14-08-2026). */
       columnId: "ID / Year",
       columnTitle: "Title & topic",
@@ -451,6 +451,8 @@ export const en: Dictionary = {
       conflict: "Conflict of interest:",
       readMore: "Read the full study →",
       viewDetail: "View the study",
+      /** Automatic label for publications < 6 months old, see isStudyNew() in src/data/studies.ts. */
+      newLabel: "New",
     },
     /** Labels for the individual study detail page (`/onderzoeken/[slug]`). */
     detail: {

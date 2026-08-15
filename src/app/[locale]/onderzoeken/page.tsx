@@ -26,8 +26,10 @@ export async function generateMetadata({
 /**
  * Onderzoeken / evidence library (sitemap-item 6). Content: content-pack/05
  * + content-pack/06 (audit 12-08-2026), uitgebreid op 13-08-2026 met 100
- * publicaties uit een aparte evidence-library-export (zie studies100.ts).
- * Data-driven: alle 160 studies staan in src/data/studies.ts, hier alleen
+ * publicaties uit een aparte evidence-library-export (zie studies100.ts),
+ * op 15-08-2026 teruggebracht tot 153 na verwijdering van 7 dubbele
+ * publicaties (zie studies.ts en UPDATE-LOG.md voor de bevinding).
+ * Data-driven: alle studies staan in src/data/studies.ts, hier alleen
  * gerenderd via <ResearchLibrary> (clientside pijlerfilter) en
  * <ResearchCard>, die elk doorlinkt naar een eigen detailpagina op
  * /onderzoeken/[slug]. Voorheen toonde deze pagina tien hardcoded studies

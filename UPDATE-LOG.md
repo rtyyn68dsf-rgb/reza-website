@@ -16,7 +16,34 @@ blokkade, actie van Roberto nodig · 🔵 voorgesteld, wacht op besluit.
 
 ## Index
 
+- [2026-08-15 (vervolg) — Duplicaten evidence library, NIEUW-label, Zoho-gids](#2026-08-15-vervolg)
 - [2026-08-15 — Dagelijkse audit + technische fixes](#2026-08-15)
+
+---
+
+## 2026-08-15 (vervolg) — Duplicaten evidence library, NIEUW-label, Zoho-gids
+
+**Type:** Reactie op Roberto's besluiten (Zoho-stappenplan, NIEUW-label-scope, akkoord Science Update) + zelfstandig gevonden data-integriteitsbug.
+**Verantwoordelijke:** Claude Code.
+
+| # | Bevinding | Bron | Beoordeling | Beslissing | Actie | Test | Status | Vervolgactie |
+|---|---|---|---|---|---|---|---|---|
+| 7 | **7 publicaties stonden dubbel in de evidence library** — één keer in de oorspronkelijke 60 (`studies.ts`) en nogmaals in de 100-uitbreiding (`studies100.ts`), zelfde DOI/PMID onder een andere slug. Onder meer de ACSM position stand. De site-tekst claimde "honderdzestig" publicaties, wat daardoor niet klopte. | Zelf gevonden tijdens het bouwen van het NIEUW-label: een dedup-controle op DOI/PMID over alle 160 entries. | Rechtstreeks in strijd met de eigen Evidence Standard van de bibliotheek (geen dubbeltellingen, geen onjuiste tellingen) — een duidelijke datafout, geen contentkeuze. Binnen autonomie (sectie 12: "duidelijke fouten corrigeren"). | Zelf opgelost. | De 7 dubbele entries verwijderd uit `studies100.ts` (de `studies.ts`-versie is telkens behouden, incl. het `practice`-veld dat de uitbreiding niet had). Aantal gecorrigeerd naar 153 unieke studies in `nl.ts`/`en.ts`/code-comments/`onderzoeken/page.tsx`. | `npm run lint` (0), `npx tsc --noEmit` (0), `npx next build`: 153 × 2 = 306 detailpagina's (was 320), 0 duplicate DOI's bij herscan. | 🟢 | Geen. |
+| 8 | Bij die dedup-controle bleek één studie (`dosis-respons-wekelijks-volume-hypertrofie-2016`) een PMID/URL te dragen die feitelijk naar een ánder artikel wijst (PMID 27433992 hoort bij Schoenfeld/Ogborn/Krieger 2017, niet bij dit Schoenfeld/Grgic/Van Every/Plotkin 2016-artikel) — geverifieerd via een gerichte zoekopdracht, geen aanname. Het juiste PMID kon niet met zekerheid worden vastgesteld. | Zelf gevonden tijdens dezelfde controle; extern geverifieerd via websearch (PubMed-titels/DOI's over meerdere bronnen consistent). | Een fout extern citaat is een geloofwaardigheidsrisico voor precies het onderdeel van de site dat op verifieerbaarheid draait. Gokken naar het juiste PMID zou tegen de eigen Evidence Standard ingaan. | Zelf gecorrigeerd waar zeker, expliciet opengelaten waar onzeker. | `pmid`-veld verwijderd, `url` gewijzigd naar de DOI-resolver (`doi.org/10.1519/JSC.0000000000001514`, wel geverifieerd correct), met een code-comment die de bevinding vastlegt zodat een toekomstige sessie het juiste PMID nog kan aanvullen zodra dat gevonden is. | Zie test bij # 7 (zelfde build/lint/tsc-run). | 🟡 | Juiste PMID voor deze studie alsnog opzoeken zodra er wel netwerktoegang tot PubMed is (zie # 10) — nu geen blokkade, de DOI-link werkt correct. |
+| 9 | NIEUW-label (sectie 9): Roberto koos optie (a) — alle 153 studies krijgen met terugwerkende kracht een echte publicatiedatum, niet alleen nieuwe. Mechanisme is gebouwd; datavulling kon vandaag maar voor 1 van de 153 studies écht geverifieerd worden. | Roberto's antwoord op actie 1 (vorige entry) + technische beperking hieronder. | Het mechanisme (schema, automatische 6-maanden-berekening, badge) is code en kon vandaag al volledig gebouwd en getest worden. De 153 echte publicatiedata vragen stuk voor stuk een geverifieerde bronvermelding — dat is geen taak die in één sessie verantwoord af te ronden is zonder risico op gokken. | Mechanisme volledig gebouwd; dataverificatie gestart, niet afgerond. | `Study.publishedDate` (optioneel veld) + `isStudyNew()` toegevoegd aan `studies.ts`; NIEUW-badge toegevoegd aan `ResearchCard.tsx` (bibliotheek-lijst) en de detailpagina. Eén studie (ACSM position stand, PMID 41843416) kreeg een geverifieerde `publishedDate` ("2026-03", online-publicatiedatum, bevestigd via twee onafhankelijke bronnen inclusief een exacte match op volume/pagina's). Toont nu daadwerkelijk het NIEUW-label. De overige 152 zijn bewust niet gevuld — zie # 10. | `npm run lint`/`tsc`/`build` schoon; build-output handmatig gecontroleerd: exact 1 pagina toont "Nieuw" (de ACSM-pagina + de bijbehorende regel in de bibliotheeklijst). | 🟡 | Zie # 10 hieronder — dataverificatie voor de resterende 152 studies is een doorlopende, getrackte taak. |
+| 10 | Automatische PubMed/DOI-lookups (nodig om de resterende 152 publicatiedata te verifiëren) zijn technisch geblokkeerd in deze sessie-omgeving: zowel directe HTTP-verzoeken (curl) als de WebFetch-tool krijgen `EGRESS_BLOCKED`/403 op elk extern domein, ook niet-PubMed-domeinen — dit is een organisatiebrede netwerkbeperking van deze sessie, geen PubMed-specifieke blokkade. WebSearch (een apart, wél toegestaan kanaal) werkt wel en leverde voor de ACSM-studie een betrouwbare, dubbel bevestigde datum op, maar is te onnauwkeurig gebleken voor consistente maandprecisie bij de overige geteste studies (jaartallen kwamen wel naar boven, exacte maanden niet betrouwbaar genoeg om zonder twijfel vast te leggen). | Zelf ondervonden tijdens het uitvoeren van actie 1. | Een technische omgevingsbeperking, geen inhoudelijke keuze — gerapporteerd conform sectie 12 ("bij twijfel: niet gokken, rapporteer het probleem"). | Gerapporteerd, geen work-around geprobeerd (conform proxy-richtlijn: organisatiebeleid niet omzeilen). | Geen. | — | 🔴 | Zie "Actieve acties voor Roberto", actie 1 (herzien). |
+| 11 | Akkoord ontvangen om de tweewekelijkse Science Update (sectie 8) te starten. | Roberto's antwoord op actie 3 (vorige entry). | Proces mag van start; nog geen datum/aanpak vastgelegd. | Akkoord genoteerd. | Nog geen actie — eerste editie moet nog concreet worden ingepland. | — | 🔵 | Zie "Actieve acties voor Roberto", actie 3 (herzien): startdatum voorstellen. |
+| 12 | Stap-voor-stapgids voor Zoho Mail Lite + Vercel-omgevingsvariabelen geleverd als los, visueel document (Roberto vroeg expliciet om duidelijkheid, "waar moet ik het pakken/uitkopiëren"). | Roberto's vraag bij actie 2 (vorige entry). | Buiten de codebase, geen websitewijziging — een hulpmiddel voor Roberto zelf. | Geleverd. | Artifact gepubliceerd met exacte veldnamen, waar elke waarde vandaan komt, en een troubleshooting-sectie. | Handmatig doorgelopen tegen `src/lib/mailer.ts` en `.env.example` — veldnamen en volgorde kloppen 1-op-1 met wat de code verwacht. | 🟢 | Roberto voert de stappen uit; terugkoppeling = testbericht ontvangen (ongewijzigd, zie actie 2). |
+
+### Wat is er in dit vervolg veranderd
+
+Belangrijkste bevinding van vandaag is niet het NIEUW-label zelf, maar wat de bouw ervan blootlegde: de evidence library bevatte 7 dubbele publicaties en één fout extern citaat. Dat woog zwaarder dan verder bouwen aan het label, dus is dat eerst gecorrigeerd. Het "160 studies"-cijfer dat op de site en in de broncode stond, was daardoor onjuist en is overal teruggebracht naar het kloppende 153.
+
+### Wat staat nog open
+
+- 152 van de 153 studies hebben nog geen geverifieerde `publishedDate` — zie actie 1 hieronder voor het voorstel.
+- Het juiste PMID voor `dosis-respons-wekelijks-volume-hypertrofie-2016` (bevinding # 8) is nog niet gevonden.
+- Eerste editie van de tweewekelijkse Science Update heeft nog geen datum.
 
 ---
 
@@ -73,53 +100,52 @@ dat die pivot heeft achtergelaten.
 
 ## Actieve acties voor Roberto
 
-### Actie 1 — Besluit datamodel "NIEUW"-label evidence library
+### Actie 1 (herzien) — Netwerktoegang voor bronverificatie, of handmatige aanlevering
 
-- **Wat:** Beslissen hoe de Evidence Library publicatiedatum vastlegt
-  (alleen jaar volstaat niet voor een "< 6 maanden"-check).
-- **Waarom:** Masterprompt sectie 9 vraagt een automatisch NIEUW-label dat
-  na 6 maanden vanzelf verdwijnt; dat kan pas gebouwd worden met een
-  echte datum per studie.
-- **Prioriteit:** Middel — geen bezoekersimpact vandaag, wel nodig zodra de
-  eerstvolgende Science Update (sectie 8) publicaties toevoegt.
-- **Exacte stappen:**
-  1. Kies: (a) publicatiemaand per studie handmatig aanleveren/opzoeken
-     voor de 160 bestaande studies, of (b) alleen nieuw toegevoegde
-     studies vanaf nu van een volledige datum voorzien en de 160
-     bestaande zonder NIEUW-label laten (ze zijn toch allemaal >6 mnd oud
-     op dit moment).
-  2. Terugkoppelen welke optie, of een alternatief.
-- **Waar:** Dit gesprek, of een reactie in Notion (Plan van Aanpak).
-- **Terugkoppeling:** Eén regel volstaat, bijvoorbeeld "optie b, alleen
-  nieuwe studies".
+- **Wat:** Roberto koos ervoor alle 153 studies met terugwerkende kracht
+  een echte publicatiedatum te geven (bevinding # 9). Dat kan alleen
+  verantwoord (niet gegokt) via een van twee routes:
+  1. Deze sessie-omgeving krijgt netwerktoegang tot pubmed.ncbi.nlm.nih.gov
+     (en idealiter doi.org/api.crossref.org) zodat PMID's/DOI's
+     geautomatiseerd en per stuk geverifieerd kunnen worden, of
+  2. Roberto (of iemand anders) levert een lijst met publicatiemaand per
+     studie aan (bijvoorbeeld een export vanuit het brondocument dat
+     content-pack/06 en de 13-08-uitbreiding leverde, als dat de exacte
+     data al bevat).
+- **Waarom:** WebFetch/curl zijn in deze omgeving geblokkeerd voor élk
+  extern domein (organisatiebeleid, niet PubMed-specifiek — zie bevinding
+  # 10); het enige werkende kanaal (WebSearch) is niet betrouwbaar genoeg
+  voor maandprecisie op 152 studies.
+- **Prioriteit:** Middel — het bestaande NIEUW-label werkt al correct voor
+  de ene studie die wel geverifieerd is; er is geen bezoekersimpact,
+  alleen onvolledige dekking.
+- **Exacte stappen:** Eén regel: welke van de twee routes hierboven, of
+  "laat maar zitten, alleen nieuwe studies vanaf nu" (dan vervalt deze
+  actie en blijft het label pas zichtbaar bij toekomstige toevoegingen).
+- **Terugkoppeling:** Route-keuze hier of in Notion.
 
-### Actie 2 — Zoho Mail Lite-omgevingsvariabelen (ongewijzigd sinds 12-08)
+### Actie 2 — Zoho Mail Lite inrichten (stappenplan geleverd, wacht op uitvoering)
 
-- **Wat:** Vier omgevingsvariabelen invullen in Vercel.
+- **Wat:** Zoho Mail Lite inrichten en vijf omgevingsvariabelen invullen
+  in Vercel.
 - **Waarom:** Enige resterende blokkade tussen "contactformulier werkt
   volledig" en "aanvragen landen alleen in logbestanden".
 - **Prioriteit:** Hoog.
-- **Exacte stappen:**
-  1. Zoho Mail Lite-account inrichten (indien nog niet gedaan).
-  2. Vercel → project `reza-website` → Settings → Environment Variables.
-  3. Toevoegen: `ZOHO_SMTP_HOST` (`smtp.zoho.eu`), `ZOHO_SMTP_PORT`
-     (`465`), `ZOHO_SMTP_USER`, `ZOHO_SMTP_PASS`, `CONTACT_TO_EMAIL`.
-     Optioneel `CONTACT_FROM_EMAIL`.
-  4. Redeploy (Vercel doet dit automatisch bij een nieuwe env-var-save, of
-     handmatig via "Redeploy").
+- **Stappenplan:** volledig, met exacte veldnamen en een
+  troubleshooting-sectie, geleverd als los document (deze sessie, zie
+  bevinding # 12) — geen Notion/GitHub-handeling nodig, wel Zoho- en
+  Vercel-toegang.
 - **Terugkoppeling:** Een testbericht via het live contactformulier sturen
   en bevestigen dat het aankomt.
 
-### Actie 3 — Akkoord op aanpak tweewekelijkse Science Update
+### Actie 3 (herzien) — Startdatum eerste Science Update
 
-- **Wat:** Bevestigen of de tweewekelijkse science-update (masterprompt
-  sectie 8) als terugkerende sessie mag starten, en met welke frequentie
-  dit praktisch wordt ingepland.
-- **Waarom:** Staat als verplicht proces in de masterprompt maar is nog
-  nooit uitgevoerd; wachten op een expliciet startsein voorkomt dat er
-  zonder overleg content wordt gepubliceerd.
-- **Prioriteit:** Laag/middel — geen technische blokkade, wel een
-  procesbeslissing.
-- **Exacte stappen:** Eén regel: "start de tweewekelijkse update" of een
-  gewenste alternatieve frequentie/aanpak.
+- **Wat:** Akkoord op het proces is binnen (bevinding # 11) — nu een
+  concrete eerste datum/sessie inplannen voor de eerste tweewekelijkse
+  Science Update (masterprompt sectie 8).
+- **Waarom:** Zonder een geplande eerste editie blijft het proces "in
+  principe akkoord" zonder ooit te starten.
+- **Prioriteit:** Laag/middel.
+- **Exacte stappen:** Eén regel: een gewenste datum, of "plan zelf de
+  eerstvolgende logische sessie".
 - **Terugkoppeling:** Bevestiging hier of in Notion.

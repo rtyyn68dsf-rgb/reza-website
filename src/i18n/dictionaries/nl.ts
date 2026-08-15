@@ -455,7 +455,7 @@ export const nl = {
     ],
     library: {
       title: "De bibliotheek",
-      lead: "De bibliotheek is ingedeeld naar de vijf pijlers en bevat honderdzestig geselecteerde publicaties. Deze verzameling groeit: nieuw onderzoek wordt toegevoegd wanneer het de bestaande kennis daadwerkelijk aanvult of tegenspreekt.",
+      lead: "De bibliotheek is ingedeeld naar de vijf pijlers en bevat honderddrieënvijftig geselecteerde publicaties. Deze verzameling groeit: nieuw onderzoek wordt toegevoegd wanneer het de bestaande kennis daadwerkelijk aanvult of tegenspreekt.",
       /** Kolomkoppen van de bibliografische index (Concept 1-pivot, 14-08-2026). */
       columnId: "ID / Jaar",
       columnTitle: "Titel & onderwerp",
@@ -478,6 +478,8 @@ export const nl = {
       conflict: "Belangenverstrengeling:",
       readMore: "Lees het volledige onderzoek →",
       viewDetail: "Bekijk het onderzoek",
+      /** Automatisch label bij publicaties < 6 maanden oud, zie isStudyNew() in src/data/studies.ts. */
+      newLabel: "Nieuw",
     },
     /** Labels voor de individuele studie-detailpagina (`/onderzoeken/[slug]`). */
     detail: {

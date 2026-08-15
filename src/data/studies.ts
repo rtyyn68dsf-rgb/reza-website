@@ -22,8 +22,18 @@
  * (auteurs/jaar/tijdschrift/doi/pmid/url/rating) zijn taalonafhankelijk.
  *
  * 13-08-2026: uitgebreid met 100 publicaties uit een aparte "Science-Based
- * Evidence Library" (zie studies100.ts voor herkomst en aanpak). Totaal nu
- * 160 studies; zie de samengestelde `studies`-export onderaan dit bestand.
+ * Evidence Library" (zie studies100.ts voor herkomst en aanpak).
+ *
+ * 15-08-2026 (dagelijkse audit): bij controle bleken 7 publicaties dubbel
+ * te zijn opgenomen — één keer in deze 60 en nogmaals in de 100-uitbreiding
+ * (zelfde DOI, andere slug), o.a. de ACSM position stand. De dubbele
+ * entries zijn verwijderd uit studies100.ts; deze studies.ts-versie is
+ * telkens de behouden versie. Daarnaast bleek één studie in studies100.ts
+ * (dosis-respons-wekelijks-volume-hypertrofie-2016) een PMID/URL te dragen
+ * die feitelijk naar een ander artikel verwijst — gecorrigeerd naar de
+ * DOI-resolver in plaats van een gegokt PMID. Zie UPDATE-LOG.md voor de
+ * volledige bevinding. Totaal na correctie: 153 unieke studies; zie de
+ * samengestelde `studies`-export onderaan dit bestand.
  */
 import { studies100 } from "@/data/studies100";
 
@@ -54,9 +64,43 @@ export interface Study {
   population?: LocalizedText;
   intervention?: LocalizedText;
   outcomes?: LocalizedText;
+  /**
+   * Exacte publicatiedatum ("YYYY-MM" of "YYYY-MM-DD"), gebruikt voor het
+   * automatische NIEUW-label (masterprompt-sectie 9: zichtbaar bij < 6
+   * maanden oud, verdwijnt vanzelf erna). `year` alleen volstaat daar niet
+   * voor. Bewust optioneel en bij de meeste studies nog leeg: dit veld
+   * wordt alleen gezet na een echte, geverifieerde bronvermelding (PubMed/
+   * uitgever), nooit geschat van het jaartal. Zie `isStudyNew()` hieronder
+   * en UPDATE-LOG.md (15-08-2026) voor de status van de verificatie —
+   * vandaag is pas 1 van de 153 studies op deze manier bevestigd.
+   */
+  publishedDate?: string;
 }
 
 export const pillarOrder: Pillar[] = ["training", "voeding", "mentaal", "prestatie", "herstel"];
+
+/**
+ * Automatische NIEUW-badge (masterprompt sectie 9): waar/onwaar op basis
+ * van `publishedDate`, niet op een handmatig gezet vlag — zodat het label
+ * vanzelf verdwijnt zodra een studie ouder dan 6 maanden wordt, in plaats
+ * van dat iemand het moet uitzetten. Geeft bewust `false` terug zonder
+ * `publishedDate` (geen schijnzekerheid op basis van alleen `year`).
+ *
+ * Kanttekening: de onderzoekspagina's zijn statisch gegenereerd
+ * (`generateStaticParams`), dus deze functie draait op build-/deploytijd,
+ * niet live in de browser. Het label klopt na elke nieuwe deploy, maar
+ * verdwijnt pas ná de eerstvolgende deploy ná de 6-maandengrens, niet op
+ * de dag zelf — acceptabel bij de huidige deployfrequentie, maar goed om
+ * te weten.
+ */
+export function isStudyNew(study: Study, referenceDate: Date = new Date()): boolean {
+  if (!study.publishedDate) return false;
+  const published = new Date(`${study.publishedDate}-01`.slice(0, 10));
+  if (Number.isNaN(published.getTime())) return false;
+  const sixMonthsAgo = new Date(referenceDate);
+  sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+  return published.getTime() >= sixMonthsAgo.getTime();
+}
 
 /** Eerste 60 publicaties (content-pack audit 12-08-2026). Zie studies100.ts voor de uitbreiding. */
 const studies60: Study[] = [
@@ -72,6 +116,11 @@ const studies60: Study[] = [
     doi: "10.1249/MSS.0000000000003897",
     pmid: "41843416",
     url: "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+    // Geverifieerd 15-08-2026: online vooraf gepubliceerd 5 maart 2026,
+    // printuitgave 1 april 2026 (volume/pagina's hierboven komen daarmee
+    // overeen). Eerste en tot dusver enige studie met een geverifieerde
+    // publishedDate — zie UPDATE-LOG.md voor de status van de overige 152.
+    publishedDate: "2026-03",
     studyType: { nl: "Position stand, overzicht van reviews", en: "Position stand, overview of reviews" },
     topic: { nl: "ACSM position stand: krachttraining voor spierfunctie, hypertrofie en fysiek presteren", en: "Strength training, the big picture" },
     summary: {
@@ -1360,7 +1409,9 @@ const studies60: Study[] = [
 /**
  * Volledige bibliotheek: eerste 60 (content-pack audit 12-08-2026) +
  * uitbreiding met 100 publicaties (Science-Based Evidence Library,
- * 13-08-2026) = 160 studies. Zie studies100.ts voor de herkomst van de
+ * 13-08-2026), samen 160 — minus 7 dubbele publicaties die op 15-08-2026
+ * uit de uitbreiding zijn verwijderd (zie comment bovenaan dit bestand),
+ * dus 153 unieke studies. Zie studies100.ts voor de herkomst van de
  * uitbreiding.
  */
 export const studies: Study[] = [...studies60, ...studies100];
