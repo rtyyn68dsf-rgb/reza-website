@@ -32,6 +32,11 @@ npm install
 npm run dev
 ```
 
+## Update log
+
+Zie [`UPDATE-LOG.md`](./UPDATE-LOG.md) voor de centrale, chronologische log
+van audits, bevindingen en wijzigingen (masterprompt `AGENTS.md`, sectie 15).
+
 ## Bronnen (Notion)
 
 - 🌐 REZA — Website (Masterbriefing + Foutenpreventie & Quality Control)

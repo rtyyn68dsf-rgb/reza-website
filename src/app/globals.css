@@ -306,12 +306,14 @@ h4 {
  */
 @utility interactive-motion {
   /*
-   * background-position zit in deze lijst voor de primary-knop: die
-   * schuift zijn gouden gradient op hover licht op (zie Button.tsx) —
-   * een kleine "vloeiende" overgang die dezelfde gradient-taal als het
-   * logo hergebruikt, i.p.v. een aparte losse hover-kleur.
+   * Was ooit inclusief background-position (voor een gouden gradient die
+   * op hover opschoof); die gradient is met de 14-08-2026-pivot naar
+   * Concept 1 verwijderd (zie DESIGN.md) — Button.tsx gebruikt sindsdien
+   * een vlakke background-color-was (`hover:bg-gold/[0.08]`). Deze
+   * comment liep sinds die pivot achter op de code; background-position
+   * hier weggehaald zodat de lijst weer klopt met wat er echt overgaat.
    */
-  transition-property: transform, background-color, background-position, border-color, color, opacity, box-shadow;
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
   transition-duration: var(--duration-fast);
   transition-timing-function: var(--ease-out);
 }
