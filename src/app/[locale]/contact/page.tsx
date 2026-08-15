@@ -55,14 +55,23 @@ export default async function Contact({ params }: { params: Promise<{ locale: Lo
              * via de className.
              */}
             <h2 className="!text-base">{contact.reassurance.title}</h2>
-            <ul className="mt-5 grid gap-5">
-              {contact.reassurance.points.map((point) => (
-                <li key={point.title}>
-                  <p className="font-medium text-foreground">{point.title}</p>
-                  <p className="mt-1 text-muted-foreground">{point.description}</p>
+            {/*
+             * Genummerd patroon (01/02/03), zelfde als Method/Werkwijze/
+             * Science i.p.v. de eerdere losse bullet-lijst — merk-
+             * consistentie tussen pagina's (visuele-upgrade-ronde 2,
+             * 15-08-2026). Geen visuele wijziging aan de tekst zelf.
+             */}
+            <ol className="mt-5 grid list-none gap-5 pl-0">
+              {contact.reassurance.points.map((point, i) => (
+                <li key={point.title} className="flex gap-4">
+                  <span className="text-gold text-eyebrow shrink-0 !text-[0.7rem]">{String(i + 1).padStart(2, "0")}</span>
+                  <span>
+                    <p className="font-medium text-foreground">{point.title}</p>
+                    <p className="mt-1 text-muted-foreground">{point.description}</p>
+                  </span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </Reveal>
         </div>
 

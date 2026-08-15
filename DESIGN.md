@@ -216,6 +216,56 @@ paginabezoek (emil-design-eng-skill-onderscheid, al vastgelegd in
 Tip #002) — die sneller maken zou ze goedkoop laten aanvoelen in
 plaats van premium, wat de richtlijn evenzeer verbiedt.
 
+## Uitbreiding 15-08-2026, ronde 2 — richting 9/10
+
+Vervolg op de fotografie/evidence-badge-ronde van dezelfde dag. Twee
+nieuwe, spaarzaam ingezette editorial devices plus één consistentie-fix.
+
+### Pull Quote
+
+**HUIDIG:** geen enkele pagina had een visueel uitgelicht statement —
+elke alinea woog even zwaar, ook de zinnen die het sterkst de
+merkpositionering dragen (bv. "Techniek is geen inleiding op de
+training. Het is de training.").
+
+**VOORGESTELD:** nieuwe `PullQuote`-component
+(`src/components/ui/PullQuote.tsx`): grote Playfair Display-tekst (nooit
+cursief, zelfde regel als h1/h2), enige accent een gouden hairline-regel
+links, geen quote-glyph/achtergrondvulling/shadow. Gebruikt op Over
+REZA en Begeleiding, telkens met een zin die **verbatim** al in de
+dictionary stond — geen nieuwe marketingtaal, alleen een bestaande,
+goedgekeurde zin visueel uitgelicht.
+
+**WAAROM:** richtlijn vraagt "haarscherpe typografische hiërarchie" —
+een pagina zonder enige gewichtsvariatie tussen zinnen bereikt dat
+plafond niet, hoe goed de copy ook is. Verbatim hergebruik i.p.v. nieuw
+schrijven voorkomt het risico op verzonnen/overdreven claims.
+
+### Proof Strip (homepage evidence-teaser)
+
+**HUIDIG:** `ResearchTeaser` op de homepage was tekst + knop, zonder
+enig cijfer — de bewijskracht van de bibliotheek (160 publicaties, vijf
+pijlers, A–D-schaal) was pas zichtbaar ná de klik naar `/onderzoeken`.
+
+**VOORGESTELD:** een kleine, data-driven statregel (drie kerncijfers)
+vóór de CTA, berekend uit `studies.length`/`pillarOrder.length` in
+`src/data/studies.ts` — nooit hardcoded, kan dus niet uit sync raken met
+de echte bibliotheek. Cijfer in goud, label in gedempte
+`subtle-foreground` (bewust **niet** de `text-eyebrow`-utility, die
+forceert altijd goud — dat zou "twee accenten per stat" geven).
+
+**WAAROM:** een cijfer-bewijs vóór de klik verhoogt het vertrouwen op
+het punt waar een bezoeker beslist of hij doorklikt, en is per
+definitie niet verzonnen omdat het rechtstreeks uit de brondata komt.
+
+### Consistentiefix: Contact-reassurancelijst
+
+Contact's "Wat u kunt verwachten" gebruikte een losse bullet-lijst
+terwijl Method/Werkwijze/Science dezelfde soort opsomming al als
+genummerde 01/02/03-lijst tonen. Uitgelijnd op hetzelfde patroon — geen
+nieuwe stijl, alleen consistentie tussen pagina's die dezelfde
+inhoudelijke vorm (korte titel + toelichting) delen.
+
 ## Herziening 14-08-2026 — Concept 1: "The Private Atelier"
 
 Dit systeem is op 14-08-2026 bewust teruggedraaid van het warme,
@@ -376,6 +426,11 @@ niet als incidentele stijlkeuze van een los component.
 - **evidence-badge** (15-08-2026, zie "Evidence Level Badge"): rating-
   afhankelijke toon (A = volle goud, B = gold-hairline, C = neutrale
   border, D = `error`) i.p.v. één vaste stijl voor alle vier de graden.
+- **pull-quote** (15-08-2026 ronde 2): Playfair Display, nooit cursief,
+  gouden hairline-regel links als enige accent, geen quote-glyph.
+- **proof-strip** (15-08-2026 ronde 2, `ResearchTeaser`): cijfer in
+  goud, label in `subtle-foreground` (nooit `text-eyebrow`, die is
+  altijd goud) — voorkomt twee accenten binnen één stat.
 
 ## Do's and Don'ts
 

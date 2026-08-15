@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PortraitFrame } from "@/components/ui/PortraitFrame";
+import { PullQuote } from "@/components/ui/PullQuote";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
@@ -82,6 +83,12 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
               {paragraph}
             </p>
           ))}
+        </Container>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <PullQuote>{overReza.pullQuote}</PullQuote>
         </Container>
       </Section>
 

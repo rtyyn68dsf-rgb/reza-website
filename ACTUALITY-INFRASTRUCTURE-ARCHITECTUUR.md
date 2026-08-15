@@ -1,6 +1,8 @@
 # REZA Health Actuality Infrastructure — architectuurdocument
 
-**Status:** ontwerp-only, geen implementatie. **Datum:** 15 augustus 2026.
+**Status:** ontwerp compleet; fase 2 (kernlogica) gestart op 15-08-2026
+— zie §13a. Nog geen koppeling aan de publieke site (persistence/auth
+ontbreken nog, zie §10/§15). **Datum:** 15 augustus 2026.
 **Aanleiding:** `REZA_Health_Website_Actuality_Infrastructure.pdf`
 (actualiteitsinfrastructuur, publicatiepoort, Claude Code-uitvoeringsprompt).
 **Beslissing 15-08-2026:** persistence-keuze (database/hosting) is
@@ -463,6 +465,37 @@ Elke fase levert, conform de opdracht: gewijzigde bestanden,
 datamigraties, API-contracten, testdekking, open risico's en
 handmatige vervolgstappen — niet in dit ontwerpdocument, maar bij de
 daadwerkelijke uitvoering van elke fase.
+
+### 13a. Fase 2, deelstap 1 — kernlogica (15-08-2026, gedaan)
+
+Op expliciet verzoek ("meteen doorstarten") is het framework-agnostische
+deel van fase 2 al gebouwd, vóórdat de persistence-/authbeslissing valt
+— dat kon, omdat statusmachine, auditlog en review-berekeningen pure
+logica zijn die niet van een specifieke database of inlogsysteem
+afhangen:
+
+- `src/lib/actuality/types.ts` — `HealthUpdateRecord`, `RecordStatus`,
+  `EvidenceSubcriteria`, `AuditEvent` (§3-4, §6).
+- `src/lib/actuality/state-machine.ts` — volledige transitietabel uit
+  §5.1, inclusief rol-check, verplichte-reden-check en
+  verplichte-velden-validatie vóór `APPROVED`. Getest: geen enkele
+  transitie naar `PUBLISHED` is mogelijk met `actorRole: "system"`.
+- `src/lib/actuality/audit-log.ts` — `InMemoryAuditLog`: append-only
+  (geen update/delete-methoden, events zijn `Object.freeze`'d).
+- `src/lib/actuality/review-schedule.ts` — `calculateNewUntil` (6
+  kalendermaanden vanaf `sourcePublicationDate`), `calculateNextReviewAt`
+  (bouwfase 14 dagen / vanaf 1-11-2026 dagelijks), `isRecheckRequired`.
+- `src/lib/actuality/repository.ts` — `Repository<T>`-interface +
+  `InMemoryRecordRepository` (referentie-implementatie, geen
+  productie-opslag) + `isPubliclyVisible()` (§7-queryregel).
+- 30 vitest-tests (`src/lib/actuality/__tests__/`), allemaal groen;
+  `npm test` toegevoegd aan `package.json`.
+- **Bewust niet gedaan:** koppeling aan een route/pagina/API. Zie
+  `src/lib/actuality/README.md` voor de twee blokkerende
+  randvoorwaarden (persistence-keuze §10, rolmodel/auth §15) — die
+  koppelen zonder die twee zou het "geen PUBLISHED zonder menselijke
+  approval"-contract in naam laten bestaan zonder het echt te
+  handhaven.
 
 ---
 

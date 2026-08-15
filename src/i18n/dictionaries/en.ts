@@ -132,6 +132,12 @@ export const en: Dictionary = {
       title: "Our sources are online, with links",
       lead: "REZA keeps a public library of the research behind the coaching. Each study lists what was studied, how strong the evidence is, and what it means in practice, including studies that show something other than expected, because those often say more than the ones that confirm the story.",
       ctaLabel: "See the evidence library",
+      /** Labels for the data-driven proof strip (counts come from src/data/studies.ts, never hardcoded). */
+      stats: {
+        studies: "publications",
+        pillars: "pillars",
+        scale: "evidence scale",
+      },
     },
     method: {
       eyebrow: "Approach",
@@ -248,6 +254,8 @@ export const en: Dictionary = {
         "Beyond that, little is assumed. Progress is recorded, not estimated. If it turns out after six weeks that the assumption was wrong, the plan changes. That isn't a change of course, it's the whole point of measuring.",
       ],
     },
+    /** Verbatim copied from watDatBetekent.body[0] — visual-upgrade round 2 (PullQuote component), no new copy. */
+    pullQuote: "Projecting certainty that isn't there is the fastest way to lose trust.",
     naam: {
       title: "The name",
       body: "REZA is a family name. It refers to the people this work exists for in the first place. That's more than a sentimental detail: it's the reason health here goes further than a number on a scale. Staying strong means being able to keep doing what matters to you, for the people who count on you.",
@@ -272,6 +280,8 @@ export const en: Dictionary = {
     eyebrow: "Coaching & services",
     title: "Five pillars, one plan",
     lead: "You come in with one question. Getting stronger, losing weight, resolving a recurring complaint, being able to do again what you once could. That becomes the starting point, but it rarely stays there: anyone who wants to train better runs into recovery within a few weeks, and anyone who wants to eat better finds it's mostly a matter of planning. That's why these five areas are considered together.",
+    /** Verbatim copied from services[0].paragraphs[1] (Training & movement) — visual-upgrade round 2 (PullQuote component), no new copy. */
+    pullQuote: "Technique isn't an introduction to the training. It is the training.",
     services: [
       {
         title: "Training & movement",

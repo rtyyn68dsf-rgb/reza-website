@@ -144,6 +144,12 @@ export const nl = {
       title: "Onze bronnen staan online, met link",
       lead: "REZA houdt een openbare bibliotheek bij van onderzoek dat de begeleiding onderbouwt. Per studie staat er wat er onderzocht is, hoe zwaar het bewijs weegt en wat het betekent voor de praktijk. Inclusief de studies die iets anders laten zien dan verwacht, want die zeggen vaak meer dan de bevestigende.",
       ctaLabel: "Bekijk de evidence library",
+      /** Labels bij de data-driven proof-strip (aantallen komen uit src/data/studies.ts, nooit hardcoded). */
+      stats: {
+        studies: "publicaties",
+        pillars: "pijlers",
+        scale: "evidence-schaal",
+      },
     },
     method: {
       eyebrow: "Werkwijze",
@@ -267,6 +273,8 @@ export const nl = {
         "Verder wordt er weinig aangenomen. Voortgang wordt vastgelegd, niet ingeschat. Blijkt na zes weken dat de aanname niet klopte, dan verandert het plan. Dat is geen koerswijziging maar de bedoeling van meten.",
       ],
     },
+    /** Verbatim overgenomen uit watDatBetekent.body[0] — visuele-upgrade-ronde 2 (PullQuote-component), geen nieuwe copy. */
+    pullQuote: "Zekerheid voorspiegelen die er niet is, is de snelste manier om vertrouwen te verliezen.",
     naam: {
       title: "De naam",
       body: "REZA is een familienaam. Hij verwijst naar de mensen voor wie dit werk in de eerste plaats bestaat. Dat is meer dan een sentimenteel detail: het is de reden dat gezondheid hier verder gaat dan een cijfer op een weegschaal. Sterk blijven betekent kunnen blijven doen wat u belangrijk vindt, voor de mensen die op u rekenen.",
@@ -291,6 +299,8 @@ export const nl = {
     eyebrow: "Begeleiding & diensten",
     title: "Vijf pijlers, één plan",
     lead: "U komt binnen met één vraag. Sterker worden, afvallen, van een terugkerende klacht af, weer kunnen wat u vroeger kon. Dat wordt het uitgangspunt, maar het blijft er zelden bij: wie beter wil trainen loopt binnen een paar weken tegen herstel aan, en wie beter wil eten merkt dat dit vooral een kwestie van planning is. Daarom worden deze vijf gebieden samen bekeken.",
+    /** Verbatim overgenomen uit services[0].paragraphs[1] (Training & beweging) — visuele-upgrade-ronde 2 (PullQuote-component), geen nieuwe copy. */
+    pullQuote: "Techniek is geen inleiding op de training. Het is de training.",
     services: [
       {
         title: "Training & beweging",
