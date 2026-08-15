@@ -470,6 +470,8 @@ export const nl = {
       herstel: "Herstel",
     },
     filterAllLabel: "Alles",
+    /** Label boven de tweede filterrij (evidence-niveau A/B/C/D), naast de bestaande pijlerfilter. */
+    filterLevelLabel: "Niveau",
     countSuffixSingular: "onderzoek",
     countSuffixPlural: "onderzoeken",
     studyLabels: {
@@ -526,6 +528,33 @@ export const nl = {
     closing: "Wilt u weten hoe Strength Log in uw traject past? Neem het mee in een kennismaking.",
     ctaPrimary: "Bespreek dit in een kennismaking",
     ctaSecondary: "Bekijk de werkwijze",
+  },
+  /**
+   * Fotografie-placeholders (visuele-upgrade-opdracht 15-08-2026): er
+   * bestaat nog geen fotoshoot-materiaal van Roberto. In plaats van
+   * fotorealistische AI-portretten van een echte, naam-gekoppelde persoon
+   * te verzinnen, krijgen de drie voorgeschreven fotomomenten hier
+   * art-directed placeholders (`PortraitFrame`) met exacte
+   * shot-instructies, zodat een fotograaf/Roberto later 1-op-1 kan
+   * inpluggen. Zie DESIGN.md, "Photography Placeholder System".
+   */
+  photography: {
+    eyebrowPrefix: "FOTOGRAFIE",
+    foto1: {
+      shortLabel: "Kracht & performance",
+      caption:
+        "Roberto tijdens een eigen krachttraining — geconcentreerd, in beweging, geen geposeerde glimlach. Toont de fysieke autoriteit achter de begeleiding.",
+    },
+    foto2: {
+      shortLabel: "Kennismaking",
+      caption:
+        "Roberto rechtop, armen over elkaar, rustige directe blik in de camera — toegankelijk maar krachtig. De introductiefoto bij \"Hallo, ik ben Roberto\".",
+    },
+    foto3: {
+      shortLabel: "Begeleiding in actie",
+      caption:
+        "Roberto naast een cliënt tijdens een oefening — corrigerend, betrokken, in gesprek. Toont de 1-op-1-aandacht die de kern van de dienst is.",
+    },
   },
   notFound: {
     title: "Deze pagina bestaat niet",

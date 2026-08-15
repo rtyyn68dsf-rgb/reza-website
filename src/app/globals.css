@@ -117,7 +117,18 @@
    */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --duration-fast: 160ms;
+  /*
+   * 150ms (was 160ms, 15-08-2026-visuele-upgrade): "Animatiesnelheid:
+   * ultra-fast & direct (0.15s transitions / instant tactile feedback)"
+   * is nu een expliciete REZA Visual Standard-regel, niet meer alleen
+   * een richtwaarde. Geldt voor gewone UI-feedback (Button/Card-hover via
+   * .interactive-motion) — bewust NIET toegepast op de Button-ghost-
+   * underline (300ms) of Reveal-sectie-intredes (600ms): dat zijn
+   * "marketing/explanatory"-animaties die één keer per bezoek spelen,
+   * geen tientallen-keren-per-dag-tactiele feedback, en horen dus niet
+   * onder deze regel (zie DESIGN.md).
+   */
+  --duration-fast: 150ms;
   --duration-base: 200ms;
 
   /*

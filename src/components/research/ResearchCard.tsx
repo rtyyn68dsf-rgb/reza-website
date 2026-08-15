@@ -2,12 +2,15 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import type { Study } from "@/data/studies";
+import { EvidenceBadge } from "@/components/research/EvidenceBadge";
 
 type ResearchCardProps = {
   study: Study;
   locale: Locale;
   pillarLabel: string;
   labels: Dictionary["onderzoeken"]["studyLabels"];
+  /** Volledige graad-omschrijving (bv. "Hoog vertrouwen") voor de EvidenceBadge — opgezocht in `onderzoeken.ratings` door ResearchLibrary. */
+  ratingLabel: string;
   /** Stabiele catalogusindex (1-gebaseerd) in de ongefilterde lijst — blijft
    * gelijk ongeacht welk pijlerfilter actief is, zoals bij een echte
    * bibliografie-index. */
@@ -24,7 +27,7 @@ type ResearchCardProps = {
  * detailpagina, niet rechtstreeks naar de externe bron (die staat op de
  * detailpagina zelf).
  */
-export function ResearchCard({ study, locale, pillarLabel, labels, index }: ResearchCardProps) {
+export function ResearchCard({ study, locale, pillarLabel, labels, ratingLabel, index }: ResearchCardProps) {
   const authorLine =
     study.authors.split(",")[0] + (study.authors.includes(",") ? (locale === "nl" ? " e.a." : " et al.") : "");
   const journalLine = study.journal.split(/\s\d/)[0];
@@ -62,12 +65,7 @@ export function ResearchCard({ study, locale, pillarLabel, labels, index }: Rese
           <p className="text-[0.8125rem] text-muted-foreground">{authorLine}</p>
           <p className="mt-0.5 text-[0.8125rem] text-subtle-foreground">{journalLine}</p>
         </div>
-        <span
-          className="text-eyebrow shrink-0 rounded-[var(--radius-control)] border border-gold-border px-2 py-1 !text-[0.6875rem]"
-          aria-label={`${labels.viewDetail}: ${study.rating}`}
-        >
-          {study.rating}
-        </span>
+        <EvidenceBadge rating={study.rating} label={ratingLabel} aria-label={`${labels.viewDetail}: ${study.rating} — ${ratingLabel}`} />
       </div>
     </Link>
   );

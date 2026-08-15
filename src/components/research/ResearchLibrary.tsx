@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import { pillarOrder, type Pillar, type Study } from "@/data/studies";
+import { pillarOrder, type Pillar, type Rating, type Study } from "@/data/studies";
 import { ResearchCard } from "@/components/research/ResearchCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
@@ -15,6 +15,9 @@ type ResearchLibraryProps = {
 };
 
 type FilterValue = Pillar | "alles";
+type LevelFilterValue = Rating | "alles";
+
+const ratingOrder: Rating[] = ["A", "B", "C", "D"];
 
 /**
  * Clientside pijlerfilter voor de evidence library (content-pack/07,
@@ -33,6 +36,7 @@ type FilterValue = Pillar | "alles";
  */
 export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibraryProps) {
   const [filter, setFilter] = useState<FilterValue>("alles");
+  const [levelFilter, setLevelFilter] = useState<LevelFilterValue>("alles");
 
   const catalogIndex = useMemo(() => {
     const map = new Map<string, number>();
@@ -40,9 +44,19 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
     return map;
   }, [studies]);
 
+  /** Graad -> volledige omschrijving (bv. "A" -> "Hoog vertrouwen"), voor de EvidenceBadge op elke rij. */
+  const ratingLabels = useMemo(() => {
+    const map = new Map<Rating, string>();
+    onderzoeken.ratings.forEach((r) => map.set(r.grade as Rating, r.label));
+    return map;
+  }, [onderzoeken.ratings]);
+
   const filtered = useMemo(
-    () => (filter === "alles" ? studies : studies.filter((s) => s.pillar === filter)),
-    [studies, filter],
+    () =>
+      studies
+        .filter((s) => filter === "alles" || s.pillar === filter)
+        .filter((s) => levelFilter === "alles" || s.rating === levelFilter),
+    [studies, filter, levelFilter],
   );
 
   const countLabel = `${filtered.length} ${filtered.length === 1 ? onderzoeken.countSuffixSingular : onderzoeken.countSuffixPlural}`;
@@ -56,6 +70,26 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
         {pillarOrder.map((pillar) => (
           <FilterTab key={pillar} active={filter === pillar} onClick={() => setFilter(pillar)}>
             {onderzoeken.pillarLabels[pillar]}
+          </FilterTab>
+        ))}
+      </div>
+
+      {/*
+       * Tweede, evidence-niveau-filter (Science Space-verfijning,
+       * 15-08-2026) — bewust een aparte, kleinere rij onder de
+       * pijlerfilter (eigen eyebrow-label "Niveau") i.p.v. samen te
+       * voegen tot één groep: het zijn twee onafhankelijke, AND-
+       * gecombineerde assen (onderwerp × bewijskracht), en dat moet ook
+       * visueel gescheiden blijven voor scanbaarheid.
+       */}
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3" role="group" aria-label={onderzoeken.filterLevelLabel}>
+        <span className="text-eyebrow !text-[0.6875rem] text-subtle-foreground">{onderzoeken.filterLevelLabel}</span>
+        <FilterTab active={levelFilter === "alles"} onClick={() => setLevelFilter("alles")}>
+          {onderzoeken.filterAllLabel}
+        </FilterTab>
+        {ratingOrder.map((rating) => (
+          <FilterTab key={rating} active={levelFilter === rating} onClick={() => setLevelFilter(rating)}>
+            {rating}
           </FilterTab>
         ))}
       </div>
@@ -79,6 +113,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
               locale={locale}
               pillarLabel={onderzoeken.pillarLabels[study.pillar]}
               labels={onderzoeken.studyLabels}
+              ratingLabel={ratingLabels.get(study.rating) ?? study.rating}
               index={catalogIndex.get(study.slug) ?? i + 1}
             />
           </Reveal>

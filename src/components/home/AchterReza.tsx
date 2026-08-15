@@ -1,9 +1,9 @@
-import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PortraitFrame } from "@/components/ui/PortraitFrame";
 import { Reveal } from "@/components/ui/Reveal";
 
 /**
@@ -11,20 +11,26 @@ import { Reveal } from "@/components/ui/Reveal";
  * ook al op Over REZA stond (vastgestelde inconsistentie, nulmeting §10).
  * Deze sectie vertelt nu het verhaal achter de begeleiding zelf; de
  * naamverklaring staat voortaan uitsluitend op Over REZA.
+ *
+ * 15-08-2026: het merkmerk-beeld is hier vervangen door Foto 2
+ * ("Hallo, ik ben Roberto") — deze sectie introduceert immers letterlijk
+ * de persoon achter de begeleiding, dus dat is de scène die hier hoort.
+ * Zelfde foto komt terug op de Over REZA-pagina (die deze sectie ook
+ * doorlinkt), zie DESIGN.md "Photography Placeholder System".
  */
 export function AchterReza({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { achterReza } = dictionary.home;
+  const { photography } = dictionary;
 
   return (
     <section className="gold-glow section-y">
       <Container width="wide" className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
         <Reveal className="mx-auto w-full max-w-[16rem] lg:max-w-none">
-          <Image
-            src="/brand/reza-logo-hero.png"
-            alt=""
-            width={600}
-            height={600}
-            className="h-auto w-full opacity-90"
+          <PortraitFrame
+            index={2}
+            prefix={photography.eyebrowPrefix}
+            shortLabel={photography.foto2.shortLabel}
+            caption={photography.foto2.caption}
           />
         </Reveal>
 

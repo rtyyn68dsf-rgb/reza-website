@@ -3,7 +3,7 @@ import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { HeroLogo } from "@/components/ui/AnimatedLogo";
+import { PortraitFrame } from "@/components/ui/PortraitFrame";
 
 /*
  * Hero — Concept 1: The Private Atelier (14-08-2026-pivot, richtlijn
@@ -13,14 +13,17 @@ import { HeroLogo } from "@/components/ui/AnimatedLogo";
  * merknaam (dictionary), dus alleen het label-formaat is hier een
  * bewuste stylistische toevoeging — geen nieuwe marketingtekst verzonnen.
  *
- * De richtlijn vraagt "analoge, korrelige fotografie" in het
- * beeldkader; dit project heeft geen fotografie-asset, alleen het
- * geanimeerde merkmerk (HeroLogo). I.p.v. nep-fotografie te verzinnen
- * krijgt dat merkmerk hier het voorgeschreven beeldkader (4px-rand,
- * hairline-omlijsting) — een echte fotoshoot is vervolgwerk.
+ * 15-08-2026: het beeldkader toonde tot nu toe het geanimeerde merkmerk
+ * (HeroLogo) omdat er geen fotografie-asset bestond. Het merkmerk blijft
+ * op elke pagina zichtbaar via NavLogo in de header, dus deze plek kan nu
+ * het eerste van de drie voorgeschreven fotomomenten dragen (Foto 1:
+ * Roberto zelf trainend) als art-directed placeholder i.p.v. het merkmerk
+ * — een echte fotoshoot is vervolgwerk, zie DESIGN.md "Photography
+ * Placeholder System".
  */
 export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { hero } = dictionary.home;
+  const { photography } = dictionary;
 
   return (
     <section className="gold-glow relative flex min-h-[90vh] items-center overflow-hidden">
@@ -46,8 +49,13 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-[20rem] overflow-hidden rounded-[var(--radius-surface)] border border-border lg:max-w-none">
-          <HeroLogo />
+        <div className="mx-auto w-full max-w-[20rem] lg:max-w-none">
+          <PortraitFrame
+            index={1}
+            prefix={photography.eyebrowPrefix}
+            shortLabel={photography.foto1.shortLabel}
+            caption={photography.foto1.caption}
+          />
         </div>
       </Container>
     </section>

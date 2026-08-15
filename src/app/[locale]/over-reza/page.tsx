@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PortraitFrame } from "@/components/ui/PortraitFrame";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
@@ -28,11 +29,16 @@ export async function generateMetadata({
  * 12-08-2026). Vervangt de vorige, circa 120 woorden tellende pagina —
  * de dunste van de site — door de achtergrond van Roberto, wat dat
  * betekent voor de begeleiding, de naam en de vijf waarden.
+ *
+ * 15-08-2026: deze pagina had nog geen enkel beeld — opvallend voor de
+ * meest persoonlijke pagina van de site. Foto 2 ("Hallo, ik ben Roberto")
+ * staat er nu direct onder de intro als art-directed placeholder, zie
+ * DESIGN.md "Photography Placeholder System".
  */
 export default async function OverReza({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const dictionary = getDictionary(locale);
-  const { overReza } = dictionary;
+  const { overReza, photography } = dictionary;
 
   return (
     <>
@@ -41,6 +47,19 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
           <Eyebrow>{overReza.eyebrow}</Eyebrow>
           <h1 className="mt-3">{overReza.title}</h1>
           <p className="text-lead mt-4">{overReza.heroIntro}</p>
+        </Container>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <PortraitFrame
+            index={2}
+            prefix={photography.eyebrowPrefix}
+            shortLabel={photography.foto2.shortLabel}
+            caption={photography.foto2.caption}
+            aspect="wide"
+            className="mx-auto max-w-lg"
+          />
         </Container>
       </Section>
 

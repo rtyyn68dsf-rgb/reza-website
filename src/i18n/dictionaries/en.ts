@@ -443,6 +443,8 @@ export const en: Dictionary = {
       herstel: "Recovery",
     },
     filterAllLabel: "All",
+    /** Label above the second filter row (evidence level A/B/C/D), next to the existing pillar filter. */
+    filterLevelLabel: "Level",
     countSuffixSingular: "study",
     countSuffixPlural: "studies",
     studyLabels: {
@@ -499,6 +501,24 @@ export const en: Dictionary = {
     closing: "Want to know how Strength Log fits into your programme? Bring it up during an introduction.",
     ctaPrimary: "Discuss this in an introduction",
     ctaSecondary: "See the approach",
+  },
+  photography: {
+    eyebrowPrefix: "PHOTOGRAPHY",
+    foto1: {
+      shortLabel: "Strength & performance",
+      caption:
+        "Roberto during his own strength training — focused, in motion, no posed smile. Shows the physical authority behind the coaching.",
+    },
+    foto2: {
+      shortLabel: "Introduction",
+      caption:
+        "Roberto standing upright, arms crossed, calm direct gaze at the camera — approachable but strong. The introduction photo for \"Hi, I'm Roberto\".",
+    },
+    foto3: {
+      shortLabel: "Coaching in action",
+      caption:
+        "Roberto beside a client during an exercise — correcting, engaged, in conversation. Shows the one-on-one attention that is the core of the service.",
+    },
   },
   notFound: {
     title: "This page doesn't exist",

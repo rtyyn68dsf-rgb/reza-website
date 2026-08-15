@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PortraitFrame } from "@/components/ui/PortraitFrame";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
@@ -32,11 +33,16 @@ export async function generateMetadata({
  * pijler, wat botste met de "vier pijlers" op de homepage (nulmeting §10).
  * Eén kolom in plaats van een tweekoloms kaartgrid: de tekst is nu te
  * lang per blok voor een grid zonder oneven kolomhoogtes.
+ *
+ * 15-08-2026: Foto 3 (Roberto die een cliënt actief begeleidt) staat
+ * hier als art-directed placeholder direct onder de intro — deze pagina
+ * beschrijft precies die dienst, dus dat is de scène die hier hoort. Zie
+ * DESIGN.md "Photography Placeholder System".
  */
 export default async function Begeleiding({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const dictionary = getDictionary(locale);
-  const { begeleiding } = dictionary;
+  const { begeleiding, photography } = dictionary;
 
   return (
     <>
@@ -45,6 +51,19 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
           <Eyebrow>{begeleiding.eyebrow}</Eyebrow>
           <h1 className="mt-3">{begeleiding.title}</h1>
           <p className="text-lead mt-4">{begeleiding.lead}</p>
+        </Container>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <PortraitFrame
+            index={3}
+            prefix={photography.eyebrowPrefix}
+            shortLabel={photography.foto3.shortLabel}
+            caption={photography.foto3.caption}
+            aspect="wide"
+            className="mx-auto max-w-lg"
+          />
         </Container>
       </Section>
 

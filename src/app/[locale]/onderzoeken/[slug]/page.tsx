@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
+import { EvidenceBadge } from "@/components/research/EvidenceBadge";
 import { getStudyBySlug, studies } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -68,12 +69,7 @@ export default async function StudyDetail({
 
           <div className="mt-6 flex items-center gap-3">
             <Eyebrow className="!mb-0">{pillarLabel}</Eyebrow>
-            <span
-              className="text-eyebrow border-gold-border shrink-0 rounded-[2px] border px-2 py-1 !text-[0.6875rem]"
-              title={rating?.label}
-            >
-              {study.rating}
-            </span>
+            <EvidenceBadge rating={study.rating} title={rating?.label} />
           </div>
 
           <h1 className="mt-3">{study.topic[locale]}</h1>

@@ -74,19 +74,19 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
           <span className="relative block h-4 w-5">
             <span
               className={cn(
-                "absolute left-0 top-0 h-px w-5 bg-current transition-transform duration-200 ease-out",
+                "absolute left-0 top-0 h-px w-5 bg-current transition-transform duration-150 ease-out",
                 open && "translate-y-2 rotate-45",
               )}
             />
             <span
               className={cn(
-                "absolute left-0 top-2 h-px w-5 bg-current transition-opacity duration-200 ease-out",
+                "absolute left-0 top-2 h-px w-5 bg-current transition-opacity duration-150 ease-out",
                 open && "opacity-0",
               )}
             />
             <span
               className={cn(
-                "absolute left-0 top-4 h-px w-5 bg-current transition-transform duration-200 ease-out",
+                "absolute left-0 top-4 h-px w-5 bg-current transition-transform duration-150 ease-out",
                 open && "-translate-y-2 -rotate-45",
               )}
             />

@@ -116,6 +116,106 @@ components:
     textColor: "{colors.subtle}"
 ---
 
+## Uitbreiding 15-08-2026 — Fotografie & Evidence Level Badges
+
+Visuele-upgrade-opdracht (Senior Visual Director-rol, 7/10 → 9+/10).
+Dit is een **uitbreiding** op Concept 1, geen pivot: bestaande tokens,
+componenten en het "geen shadow/glow/gradient"-verbod blijven exact
+zoals hieronder gedocumenteerd. Twee nieuwe systemen, plus één
+tokenwijziging, vormen vanaf nu de nieuwe ondergrens (REZA Visual
+Standard: eenmaal bereikt niveau is nooit meer een stap terug).
+
+### Photography Placeholder System
+
+**HUIDIG (vóór 15-08):** de drie plekken waar fotografie van Roberto
+hoort — homepage-hero, "Achter REZA"/Over REZA, Begeleiding — toonden
+óf het geanimeerde merkmerk (`HeroLogo`), óf helemaal geen beeld. Over
+REZA, de meest persoonlijke pagina van de site, had geen enkele
+afbeelding.
+
+**VOORGESTELD:** een nieuwe `PortraitFrame`-component
+(`src/components/ui/PortraitFrame.tsx`) op alle drie de voorgeschreven
+fotomomenten:
+- Foto 1 (Roberto zelf trainend) — homepage-hero, i.p.v. `HeroLogo`.
+- Foto 2 ("Hallo, ik ben Roberto") — homepage "Achter REZA" + Over
+  REZA-pagina (dezelfde scène, twee plekken).
+- Foto 3 (Roberto die een cliënt begeleidt) — Begeleiding-pagina.
+
+Elk kader is een leeg, art-directed beeldvlak: neutrale hairline-rand
+(`--border`, `--radius-surface`), vier kleine hoekmarkeringen in
+`--gold-hairline` (viewfinder-motief, geen vulling/schaduw) en een
+onderstrip met een getrackt bracket-label (`[ FOTOGRAFIE 1/3 — Kracht &
+performance ]`, zelfde patroon als de hero-eyebrow) plus de exacte
+shot-instructie. Content komt uit `dictionary.photography` (NL/EN).
+
+**WAAROM:** de opdracht vraagt om deze drie scènes nú al in de UI te
+verankeren, niet pas na de fotoshoot. Er bestaat geen tool om
+fotorealistische AI-portretten van een echte, naam-gekoppelde persoon
+te genereren — en dat zou ook niet wenselijk zijn: een gefabriceerd
+"Roberto"-gezicht zou later alsnog vervangen moeten worden en oogt tot
+die tijd als een onwaarheid, niet als vooruitgang. Een premium leeg
+kader met exacte art-direction is eerlijker (het beweert niets dat niet
+klopt), professioneler ogend dan een kale "IMAGE HERE"-placeholder, én
+direct bruikbaar als briefing voor een fotograaf. Zodra echte foto's er
+zijn, vervangt een `<Image>` het kader 1-op-1 — geen component-
+herstructurering nodig.
+
+**Regels:** geen tweede accentkleur, geen shadow/glow (idem knoppen/
+kaarten), radius-surface (4px), altijd `dictionary.photography`-tekst
+gebruiken — nooit een nieuwe beschrijving losstaand in een pagina
+hardcoden.
+
+### Evidence Level Badge (Science Space)
+
+**HUIDIG:** elke rating (A/B/C/D) in de evidence library kreeg exact
+dezelfde vlakke gouden rand — scanbaar per rij, niet scanbaar over de
+hele bibliotheek: het oog kon "sterkste bewijslast" niet in één blik
+onderscheiden van "zwakste bewijslast" over 160 studies.
+
+**VOORGESTELD:** een gedeelde `EvidenceBadge`-component
+(`src/components/research/EvidenceBadge.tsx`, gebruikt in
+`ResearchCard` en de studie-detailpagina) met een toon per graad:
+- **A** — volle `--gold`-rand + gouden tekst + zeer lichte gouden was (6%).
+- **B** — `--gold-hairline`-rand, gewone voorgrondtekst.
+- **C** — gewone `--border`-rand, gedempte tekst.
+- **D** — `--error`-rand/tekst (bestaande systeemkleur voor "niet
+  bruikbaar", geen nieuwe hue).
+Vanaf `sm` toont de badge ook de volledige graad-omschrijving (bv. "A
+Hoog vertrouwen") naast de letter, opgehaald uit `onderzoeken.ratings`
+— geen aparte, dubbel onderhouden tekst.
+
+Daarnaast is er een tweede, onafhankelijke filterrij (Niveau A/B/C/D)
+toegevoegd naast de bestaande pijlerfilter in `ResearchLibrary`,
+client-side AND-gecombineerd.
+
+**WAAROM:** richtlijn vraagt expliciet "duidelijke Evidence Level
+Badges … en strakke scannabiliteit". Vier identieke badges naast elkaar
+beantwoordt de eerste eis niet. De toon-mapping gebruikt uitsluitend
+al bestaande tokens (verschillende dekking van hetzelfde goud, plus de
+al aanwezige `--error`-kleur) — geen tweede accentkleur naast goud
+(richtlijn blijft: "één accent per view"). Een gouden vulling is
+bewust beperkt tot rating A (de sterkste claim in de bibliotheek), niet
+op alle vier de graden — anders zou de hele bibliotheek "overmatig
+goud" ogen, precies de valkuil die de richtlijn benoemt.
+
+### Animatiesnelheid: 0.15s als harde ondergrens
+
+**HUIDIG:** `--duration-fast` (Button-/Card-hover) stond op 160ms.
+
+**VOORGESTELD:** `--duration-fast` naar 150ms. De Header-hamburger-
+transities zijn meeverlaagd van 200ms naar 150ms voor consistentie.
+Button-ghost-underline (300ms) en `Reveal`-sectie-intredes (600ms)
+zijn **bewust ongewijzigd** gelaten.
+
+**WAAROM:** "Ultra-fast & direct (0.15s transitions / instant tactile
+feedback)" staat nu als harde regel in de opdracht, niet meer als
+richtwaarde — 160ms rondde daar niet meer exact op af. De twee
+uitzonderingen zijn geen tactiele UI-feedback (die tientallen keren per
+dag wordt gezien) maar eenmalige "marketing/explanatory"-animaties per
+paginabezoek (emil-design-eng-skill-onderscheid, al vastgelegd in
+Tip #002) — die sneller maken zou ze goedkoop laten aanvoelen in
+plaats van premium, wat de richtlijn evenzeer verbiedt.
+
 ## Herziening 14-08-2026 — Concept 1: "The Private Atelier"
 
 Dit systeem is op 14-08-2026 bewust teruggedraaid van het warme,
@@ -268,6 +368,14 @@ niet als incidentele stijlkeuze van een los component.
 - **card:** `surface`-achtergrond, `rounded.surface` (4px), hairline-
   rand (`border`). `interactive`-kaarten verschuiven de rand naar
   `gold-hairline` bij hover — geen lift, geen schaduw.
+- **portrait-frame** (15-08-2026, zie "Photography Placeholder System"):
+  leeg beeldkader met hairline-rand, vier `gold-hairline`-hoekmarkeringen
+  en een onderstrip met bracket-eyebrow + art-direction-tekst. Alleen de
+  hoekmarkeringen en het label zijn goud — de kaderrand zelf blijft
+  neutrale `border`, net als `card`.
+- **evidence-badge** (15-08-2026, zie "Evidence Level Badge"): rating-
+  afhankelijke toon (A = volle goud, B = gold-hairline, C = neutrale
+  border, D = `error`) i.p.v. één vaste stijl voor alle vier de graden.
 
 ## Do's and Don'ts
 
