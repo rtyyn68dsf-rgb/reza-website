@@ -7,6 +7,7 @@
  * (`src/lib/actuality/README.md`) voor waarom dit bewust nog niet aan
  * de publieke site hangt.
  */
+import type { Role } from "../auth/roles";
 
 export type HealthRecordId = string;
 
@@ -115,13 +116,36 @@ export interface AuditEvent {
   id: string;
   recordId: HealthRecordId;
   eventType: AuditEventType;
-  /** reviewerId, of "system:<job-name>" voor automatische jobs (nooit een echte reviewer-actie simuleren). */
+  /** "user:<id>" of "system:<job-name>" (zie `actorLabel()` hieronder) — nooit een echte reviewer-actie simuleren voor een systeemjob. */
   actor: string;
+  /**
+   * Rol(len) van de actor op het moment van handelen (besluit
+   * 15-08-2026, punt 3: "welke rol die persoon had"). Bewust een
+   * snapshot, geen verwijzing naar de huidige rollen van de gebruiker —
+   * die kunnen later wijzigen zonder dat de auditlog met terugwerkende
+   * kracht mag "meeveranderen". Leeg array bij een system-actor.
+   */
+  actorRoles: Role[];
   occurredAt: string;
+  /** Welke recordversie beoordeeld/gepubliceerd werd (besluit 15-08-2026, punt 3: "welke versie werd beoordeeld" / "welke versie uiteindelijk gepubliceerd werd"). */
+  recordVersion: number;
   oldValue: unknown;
   newValue: unknown;
   reason: string | null;
 }
 
-/** Rollen uit architectuurdocument §5.1 — er bestaat nog geen auth-systeem in de repo; dit type bereidt de aansluiting voor, het handhaaft niets vanzelf. */
-export type ActorRole = "system" | "reviewer" | "publisher";
+/**
+ * Wie een transitie/mutatie uitvoert — architectuurbesluit 15-08-2026
+ * (individuele accounts + RBAC, geen gedeelde rol-accounts). Een
+ * automatische job is bewust nooit "ingelogd als" een menselijke rol
+ * (`kind: "system"`, met een vaste, kleine permissieset —
+ * `SYSTEM_PERMISSIONS` in `src/lib/auth/roles.ts`); een echte gebruiker
+ * heeft een eigen `userId` en één of meer toegekende `Role`s
+ * (multi-role, bv. tegelijk reviewer én publisher).
+ */
+export type Actor = { kind: "system"; jobName: string } | { kind: "user"; userId: string; roles: Role[] };
+
+/** Herleidbare, voor mensen leesbare actor-string voor `AuditEvent.actor` (§6: "actor" is een tekstveld, geen foreign key naar user-tabellen — de auditlog moet leesbaar blijven ook als een user-record ooit verdwijnt). */
+export function actorLabel(actor: Actor): string {
+  return actor.kind === "system" ? `system:${actor.jobName}` : `user:${actor.userId}`;
+}

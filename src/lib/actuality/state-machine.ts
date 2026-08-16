@@ -1,16 +1,20 @@
 /**
- * Statusmachine — architectuurdocument §5. Handhaaft het "hard contract"
- * uit de opdracht: geen enkele transitie naar PUBLISHED is bereikbaar
- * zonder een UNDER_REVIEW -> APPROVED-stap door een reviewer-rol, en
- * automatische jobs (`actorRole: "system"`) kunnen nooit verder dan
- * VERIFICATION_REQUIRED/RECHECK_REQUIRED.
+ * Statusmachine — architectuurdocument §5, RBAC-versie (besluit
+ * 15-08-2026). Handhaaft het "hard contract" uit de opdracht: geen
+ * enkele transitie naar PUBLISHED is bereikbaar zonder een
+ * UNDER_REVIEW -> APPROVED-stap door een reviewer, en automatische
+ * jobs (`actor.kind === "system"`) kunnen nooit verder dan
+ * VERIFICATION_REQUIRED/RECHECK_REQUIRED — nu uitgedrukt als
+ * permission-checks (zie src/lib/auth/roles.ts) i.p.v. een losse
+ * rol-lijst per transitie, zodat een nieuwe rol (Legal Reviewer,
+ * Content Manager, …) hier nooit een wijziging vergt.
  */
-import type { ActorRole, HealthUpdateRecord, RecordStatus } from "./types";
+import { permissionsFor, SYSTEM_PERMISSIONS, type Permission } from "../auth/roles";
+import { actorLabel, type Actor, type HealthUpdateRecord, type RecordStatus } from "./types";
 
 export interface TransitionContext {
-  actorId: string;
-  actorRole: ActorRole;
-  /** Verplicht bij REJECTED/CORRECTED/SUPERSEDED (architectuurdocument §5.1/§6: reden altijd vastgelegd). */
+  actor: Actor;
+  /** Verplicht bij REJECTED/CORRECTED/SUPERSEDED/de terugstap naar VERIFICATION_REQUIRED (architectuurdocument §5.1/§6: reden altijd vastgelegd). */
   reason?: string;
   /** Alleen bij RECHECK_REQUIRED -> CORRECTED. */
   correction?: { diffSummary: string };
@@ -19,21 +23,21 @@ export interface TransitionContext {
 
 interface TransitionRule {
   to: RecordStatus;
-  allowedRoles: ActorRole[];
+  requiredPermission: Permission;
   requiresReason?: boolean;
-  /** Extra veld-validatie bovenop de rol-check; geeft foutmeldingen terug, leeg array = geldig. */
+  /** Extra veld-validatie bovenop de permission-check; geeft foutmeldingen terug, leeg array = geldig. */
   validate?: (record: HealthUpdateRecord) => string[];
 }
 
 const REQUIRE_REASON_ERROR = "Een reden is verplicht voor deze transitie (auditlog-eis, architectuurdocument §5.1/§6).";
 
-/** Transitietabel — architectuurdocument §5.1, letterlijk overgenomen. */
+/** Transitietabel — architectuurdocument §5.1, nu in permissienamen (zie src/lib/auth/roles.ts voor wie welke permissie heeft). */
 const TRANSITIONS: Record<RecordStatus, TransitionRule[]> = {
-  FOUND: [{ to: "VERIFICATION_REQUIRED", allowedRoles: ["system", "reviewer"] }],
+  FOUND: [{ to: "VERIFICATION_REQUIRED", requiredPermission: "record:create" }],
   VERIFICATION_REQUIRED: [
     {
       to: "UNDER_REVIEW",
-      allowedRoles: ["reviewer"],
+      requiredPermission: "review:start",
       validate: (r) =>
         r.sourceVerificationStatus === "verified" ? [] : ["sourceVerificationStatus moet 'verified' zijn vóór UNDER_REVIEW."],
     },
@@ -41,7 +45,7 @@ const TRANSITIONS: Record<RecordStatus, TransitionRule[]> = {
   UNDER_REVIEW: [
     {
       to: "APPROVED",
-      allowedRoles: ["reviewer"],
+      requiredPermission: "review:approve",
       validate: (r) => {
         const errors: string[] = [];
         if (!r.evidenceClass) errors.push("evidenceClass ontbreekt.");
@@ -51,21 +55,21 @@ const TRANSITIONS: Record<RecordStatus, TransitionRule[]> = {
         return errors;
       },
     },
-    { to: "REJECTED", allowedRoles: ["reviewer"], requiresReason: true },
+    { to: "REJECTED", requiredPermission: "review:reject", requiresReason: true },
     // Terugstap bij onvoldoende bron (architectuurdocument §5-diagram, dotted note).
-    { to: "VERIFICATION_REQUIRED", allowedRoles: ["reviewer"], requiresReason: true },
+    { to: "VERIFICATION_REQUIRED", requiredPermission: "review:request-recheck", requiresReason: true },
   ],
-  APPROVED: [{ to: "PUBLISH_QUEUED", allowedRoles: ["reviewer", "publisher"] }],
+  APPROVED: [{ to: "PUBLISH_QUEUED", requiredPermission: "publish:queue" }],
   PUBLISH_QUEUED: [
-    // "Expliciete menselijke approval-actie" — uitsluitend publisher-rol, nooit system.
-    { to: "PUBLISHED", allowedRoles: ["publisher"] },
+    // "Expliciete menselijke approval-actie" — publish:execute is uitsluitend aan de publisher-rol toegekend, nooit aan SYSTEM_PERMISSIONS.
+    { to: "PUBLISHED", requiredPermission: "publish:execute" },
   ],
-  PUBLISHED: [{ to: "MONITORING", allowedRoles: ["system", "publisher"] }],
-  MONITORING: [{ to: "RECHECK_REQUIRED", allowedRoles: ["system"] }],
+  PUBLISHED: [{ to: "MONITORING", requiredPermission: "record:activate-monitoring" }],
+  MONITORING: [{ to: "RECHECK_REQUIRED", requiredPermission: "record:flag-recheck" }],
   RECHECK_REQUIRED: [
-    { to: "UNDER_REVIEW", allowedRoles: ["reviewer"] },
-    { to: "CORRECTED", allowedRoles: ["reviewer"], requiresReason: true },
-    { to: "SUPERSEDED", allowedRoles: ["reviewer"], requiresReason: true },
+    { to: "UNDER_REVIEW", requiredPermission: "review:start" },
+    { to: "CORRECTED", requiredPermission: "content:correct", requiresReason: true },
+    { to: "SUPERSEDED", requiredPermission: "content:supersede", requiresReason: true },
   ],
   /**
    * Niet expliciet in de PDF-statusmachine getekend: wat er ná CORRECTED
@@ -74,10 +78,15 @@ const TRANSITIONS: Record<RecordStatus, TransitionRule[]> = {
    * i.p.v. permanent "gecorrigeerd" te blijven — anders heeft CORRECTED
    * geen weg terug naar actieve hercontrole.
    */
-  CORRECTED: [{ to: "MONITORING", allowedRoles: ["reviewer", "system"] }],
+  CORRECTED: [{ to: "MONITORING", requiredPermission: "content:correct" }],
   REJECTED: [],
   SUPERSEDED: [],
 };
+
+/** SYSTEM_PERMISSIONS is geen `Role`, dus niet via `permissionsFor()` op te vragen — vandaar deze losse resolver. */
+function actorPermissions(actor: Actor): Set<Permission> {
+  return actor.kind === "system" ? new Set(SYSTEM_PERMISSIONS) : permissionsFor(actor.roles);
+}
 
 export interface TransitionResult {
   ok: boolean;
@@ -91,8 +100,8 @@ export function canTransition(record: HealthUpdateRecord, to: RecordStatus, cont
     return { ok: false, errors: [`Transitie ${record.status} -> ${to} bestaat niet in de statusmachine.`] };
   }
   const errors: string[] = [];
-  if (!rule.allowedRoles.includes(context.actorRole)) {
-    errors.push(`Rol '${context.actorRole}' mag deze transitie niet uitvoeren (toegestaan: ${rule.allowedRoles.join(", ")}).`);
+  if (!actorPermissions(context.actor).has(rule.requiredPermission)) {
+    errors.push(`Actor '${actorLabel(context.actor)}' mist de permissie '${rule.requiredPermission}' voor deze transitie.`);
   }
   if (rule.requiresReason && !context.reason?.trim()) {
     errors.push(REQUIRE_REASON_ERROR);
@@ -106,7 +115,10 @@ export function canTransition(record: HealthUpdateRecord, to: RecordStatus, cont
 /**
  * Voert de transitie uit en geeft een NIEUW record terug (immutable —
  * de aanroeper is verantwoordelijk voor het opslaan via een Repository
- * én het appenden van het corresponderende AuditEvent, zie audit-log.ts).
+ * én het appenden van het corresponderende AuditEvent, zie audit-log.ts,
+ * met `actor`, `role` (bij een user-actor), `occurredAt`,
+ * `oldValue`/`newValue` = de statusovergang — dat is de audit trail uit
+ * besluit 15-08-2026, punt 3: wie/welke rol/wanneer/welke versie).
  * Gooit nooit stilzwijgend een ongeldige transitie door: bij een fout
  * blijft het originele record ongewijzigd en komt de reden in `errors`.
  */
@@ -119,11 +131,12 @@ export function transition(
   if (!check.ok) return { record: null, errors: check.errors };
 
   const now = context.now ?? new Date().toISOString();
+  const actorId = actorLabel(context.actor);
   const next: HealthUpdateRecord = { ...record, status: to, updatedAt: now };
 
   if (to === "PUBLISHED") {
     next.publishedAt = now;
-    next.reviewerId = context.actorId;
+    next.reviewerId = actorId;
     next.reviewedAt = now;
   }
   if (to === "CORRECTED" && context.correction) {
@@ -133,7 +146,7 @@ export function transition(
       {
         atVersion: next.version,
         correctedAt: now,
-        correctedBy: context.actorId,
+        correctedBy: actorId,
         reason: context.reason ?? "",
         diffSummary: context.correction.diffSummary,
       },

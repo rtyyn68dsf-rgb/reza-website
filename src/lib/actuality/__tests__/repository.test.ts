@@ -3,29 +3,29 @@ import { InMemoryRecordRepository, isPubliclyVisible } from "../repository";
 import { makeRecord } from "./test-helpers";
 
 describe("InMemoryRecordRepository", () => {
-  it("bewaart en haalt records op via get()", () => {
+  it("bewaart en haalt records op via get()", async () => {
     const repo = new InMemoryRecordRepository();
     const record = makeRecord({ id: "rec_1" });
-    repo.save(record);
-    expect(repo.get("rec_1")).toEqual(record);
-    expect(repo.get("onbekend")).toBeNull();
+    await repo.save(record);
+    expect(await repo.get("rec_1")).toEqual(record);
+    expect(await repo.get("onbekend")).toBeNull();
   });
 
-  it("filtert list() op status", () => {
+  it("filtert list() op status", async () => {
     const repo = new InMemoryRecordRepository();
-    repo.save(makeRecord({ id: "rec_1", status: "FOUND" }));
-    repo.save(makeRecord({ id: "rec_2", status: "PUBLISHED" }));
-    expect(repo.list({ status: "PUBLISHED" })).toHaveLength(1);
-    expect(repo.list()).toHaveLength(2);
+    await repo.save(makeRecord({ id: "rec_1", status: "FOUND" }));
+    await repo.save(makeRecord({ id: "rec_2", status: "PUBLISHED" }));
+    expect(await repo.list({ status: "PUBLISHED" })).toHaveLength(1);
+    expect(await repo.list()).toHaveLength(2);
   });
 
-  it("filtert list() op achterstallige hercontrole", () => {
+  it("filtert list() op achterstallige hercontrole", async () => {
     const repo = new InMemoryRecordRepository();
-    repo.save(makeRecord({ id: "rec_1", nextReviewAt: "2026-08-01" }));
-    repo.save(makeRecord({ id: "rec_2", nextReviewAt: "2026-09-01" }));
-    repo.save(makeRecord({ id: "rec_3", nextReviewAt: null }));
+    await repo.save(makeRecord({ id: "rec_1", nextReviewAt: "2026-08-01" }));
+    await repo.save(makeRecord({ id: "rec_2", nextReviewAt: "2026-09-01" }));
+    await repo.save(makeRecord({ id: "rec_3", nextReviewAt: null }));
 
-    const due = repo.list({ recheckDue: { referenceDate: "2026-08-15" } });
+    const due = await repo.list({ recheckDue: { referenceDate: "2026-08-15" } });
     expect(due.map((r) => r.id)).toEqual(["rec_1"]);
   });
 });

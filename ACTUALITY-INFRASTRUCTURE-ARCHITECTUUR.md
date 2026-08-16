@@ -1,8 +1,12 @@
 # REZA Health Actuality Infrastructure — architectuurdocument
 
-**Status:** ontwerp compleet; fase 2 (kernlogica) gestart op 15-08-2026
-— zie §13a. Nog geen koppeling aan de publieke site (persistence/auth
-ontbreken nog, zie §10/§15). **Datum:** 15 augustus 2026.
+**Status:** ontwerp compleet; fase 2 gestart op 15-08-2026 in twee
+deelstappen — kernlogica (§13a) en RBAC + Neon/Postgres-schema/adapters
+(§13b). Persistence (Neon/Postgres) en het RBAC-model zijn nu
+architectuurbesluiten, geen open vragen meer (§10/§10a). Nog geen
+koppeling aan de publieke site: geen live database, geen Auth.js — zie
+§15 voor de resterende, overwegend uitvoeringsgerichte stappen.
+**Datum:** 15 augustus 2026.
 **Aanleiding:** `REZA_Health_Website_Actuality_Infrastructure.pdf`
 (actualiteitsinfrastructuur, publicatiepoort, Claude Code-uitvoeringsprompt).
 **Beslissing 15-08-2026:** persistence-keuze (database/hosting) is
@@ -229,34 +233,53 @@ FOUND ──────────► VERIFICATION_REQUIRED ──────
                                                                            niet als actueel)
 ```
 
-### 5.1 Transitietabel (rol + verplichte velden)
+### 5.1 Transitietabel (permissie + verplichte velden)
 
-| Van → Naar | Trigger | Vereiste rol | Verplichte velden vóór transitie |
-|---|---|---|---|
-| — → FOUND | Automatische job (signalering) of handmatige invoer | systeem/reviewer | sourceName, sourceUrl, sourcePublicationDate, discoveredAt |
-| FOUND → VERIFICATION_REQUIRED | Automatisch bij aanmaak, of handmatig | systeem | — |
-| VERIFICATION_REQUIRED → UNDER_REVIEW | Bron geverifieerd (sourceVerificationStatus = verified) | reviewer | sourceVerificationStatus = "verified" |
-| UNDER_REVIEW → APPROVED | Evidence-beoordeling compleet | reviewer (Roberto of gedelegeerd) | evidenceClass, evidenceSubcriteria (volledig), summary, limitations |
-| UNDER_REVIEW → REJECTED | Onvoldoende kwaliteit/relevantie | reviewer | reden verplicht (opgeslagen in auditlog, niet op het record zelf) |
-| APPROVED → PUBLISH_QUEUED | Klaar voor publicatie, wacht op geplande release | reviewer | — |
-| PUBLISH_QUEUED → PUBLISHED | **Expliciete menselijke approval-actie** | reviewer met publicatierecht | reviewerId, reviewedAt worden vastgezet; publishedAt + newUntil berekend |
-| PUBLISHED → MONITORING | Automatisch, direct na publicatie | systeem | nextReviewAt berekend (zie §6) |
-| MONITORING → RECHECK_REQUIRED | nextReviewAt ≤ now | systeem (scheduled job) | — |
-| RECHECK_REQUIRED → UNDER_REVIEW | Reviewer pakt hercontrole op | reviewer | — |
-| RECHECK_REQUIRED → CORRECTED | Kleine correctie, zelfde kernbevinding | reviewer | correctionHistory-entry, version + 1 |
-| RECHECK_REQUIRED → SUPERSEDED | Vervangen door nieuw record | reviewer | supersedesId op het **nieuwe** record wijst terug; oude record krijgt status SUPERSEDED, blijft in auditlog, verdwijnt uit publieke weergave |
+**RBAC-update 15-08-2026:** de kolom hieronder toont nu een
+`Permission` (zie `src/lib/auth/roles.ts`) i.p.v. een losse rolnaam —
+review en publicatie zijn expliciet gescheiden bevoegdheden (besluit
+15-08-2026, punt 3), en een nieuwe rol (Legal Reviewer, Content
+Manager, …) betekent een nieuwe regel in `ROLE_PERMISSIONS`, nooit een
+wijziging aan deze tabel of aan `state-machine.ts`. Geïmplementeerd in
+`src/lib/actuality/state-machine.ts`, getest in
+`src/lib/actuality/__tests__/state-machine.test.ts`.
 
-**Hard contract:** geen enkele transitie naar `PUBLISHED` is bereikbaar
-zonder een `UNDER_REVIEW → APPROVED`-stap die door een reviewer-rol is
-uitgevoerd. Automatische jobs kunnen record-aanmaak (FOUND) en
-statusdetectie (RECHECK_REQUIRED) doen, nooit een APPROVED- of
-PUBLISHED-transitie.
+| Van → Naar | Trigger | Vereiste permissie | Wie heeft die (huidige RBAC) | Verplichte velden vóór transitie |
+|---|---|---|---|---|
+| — → FOUND | Automatische job (signalering) of handmatige invoer | `record:create` | system, reviewer, admin | sourceName, sourceUrl, sourcePublicationDate, discoveredAt |
+| FOUND → VERIFICATION_REQUIRED | Automatisch bij aanmaak, of handmatig | `record:create` | system, reviewer, admin | — |
+| VERIFICATION_REQUIRED → UNDER_REVIEW | Bron geverifieerd (sourceVerificationStatus = verified) | `review:start` | reviewer, admin (nooit system — een mens bevestigt bronverificatie) | sourceVerificationStatus = "verified" |
+| UNDER_REVIEW → APPROVED | Evidence-beoordeling compleet | `review:approve` | reviewer, admin | evidenceClass, evidenceSubcriteria (volledig), summary, limitations |
+| UNDER_REVIEW → REJECTED | Onvoldoende kwaliteit/relevantie | `review:reject` | reviewer, admin | reden verplicht (opgeslagen in auditlog, niet op het record zelf) |
+| UNDER_REVIEW → VERIFICATION_REQUIRED | Onvoldoende bron, terug naar verificatie | `review:request-recheck` | reviewer, admin | reden verplicht |
+| APPROVED → PUBLISH_QUEUED | Klaar voor publicatie, wacht op geplande release | `publish:queue` | reviewer, publisher, admin | — |
+| PUBLISH_QUEUED → PUBLISHED | **Expliciete menselijke approval-actie** | `publish:execute` | **uitsluitend** publisher, admin — nooit reviewer, nooit system | reviewerId, reviewedAt worden vastgezet; publishedAt + newUntil berekend |
+| PUBLISHED → MONITORING | Automatisch, direct na publicatie | `record:activate-monitoring` | system, publisher, admin | nextReviewAt berekend (zie §6) |
+| MONITORING → RECHECK_REQUIRED | nextReviewAt ≤ now | `record:flag-recheck` | **uitsluitend** system, admin — geen enkele reguliere menselijke rol | — |
+| RECHECK_REQUIRED → UNDER_REVIEW | Reviewer pakt hercontrole op | `review:start` | reviewer, admin | — |
+| RECHECK_REQUIRED → CORRECTED | Kleine correctie, zelfde kernbevinding | `content:correct` | reviewer, admin | correctionHistory-entry, version + 1 |
+| RECHECK_REQUIRED → SUPERSEDED | Vervangen door nieuw record | `content:supersede` | reviewer, admin | supersedesId op het **nieuwe** record wijst terug; oude record krijgt status SUPERSEDED, blijft in auditlog, verdwijnt uit publieke weergave |
+| CORRECTED → MONITORING | Hervat monitoringcyclus (aanname, niet expliciet in de PDF-diagram — zie code-comment in state-machine.ts) | `content:correct` | reviewer, admin | — |
+
+**Hard contract, nu RBAC-afdwingbaar in code:** geen enkele transitie
+naar `PUBLISHED` is bereikbaar zonder de `publish:execute`-permissie,
+die uitsluitend aan de publisher- en admin-rol is toegekend — een
+reviewer die zelf net iets heeft goedgekeurd, kan het niet ook zelf
+publiceren (besluit 15-08-2026, punt 3: "een reviewer hoeft niet
+automatisch te kunnen publiceren"). Automatische jobs (`Actor.kind ===
+"system"`) hebben een vaste, kleine permissieset
+(`SYSTEM_PERMISSIONS`) die nooit review- of publish-permissies bevat —
+zie `src/lib/actuality/__tests__/state-machine.test.ts`,
+"hard contract"-testgroep.
 
 ---
 
 ## 6. Append-only auditlog
 
-Één centrale, nooit-gemuteerde tabel/log, niet per record:
+Één centrale, nooit-gemuteerde tabel/log, niet per record — nu
+geïmplementeerd (`src/lib/actuality/types.ts`, uitgebreid 15-08-2026
+met `actorRoles`/`recordVersion` na een gat dat bij het bouwen van de
+Postgres-adapter aan het licht kwam, zie §13a):
 
 ```ts
 interface AuditEvent {
@@ -266,22 +289,28 @@ interface AuditEvent {
     | "created" | "source_changed" | "score_changed" | "status_changed"
     | "review_decision" | "published" | "unpublished" | "corrected"
     | "superseded" | "review_date_changed";
-  actor: string; // reviewerId of "system:<job-name>"
+  actor: string; // "user:<id>" of "system:<job-name>"
+  actorRoles: Role[]; // snapshot op het moment van handelen (besluit 15-08-2026 punt 3: "welke rol die persoon had")
   occurredAt: string;
+  recordVersion: number; // welke recordversie beoordeeld/gepubliceerd werd (besluit 15-08-2026 punt 3)
   oldValue: unknown | null;
   newValue: unknown | null;
   reason: string | null;
 }
 ```
 
-Regels: nooit UPDATE/DELETE op deze log, alleen INSERT. Elke
-statusovergang uit §5 genereert exact één `status_changed`-event met
-`oldValue`/`newValue` = de twee statussen en (bij REJECTED/CORRECTED/
-SUPERSEDED) een verplichte `reason`. Publieke pagina's lezen hier nooit
-rechtstreeks uit — dit is de bron voor interne KPI's/dashboards en
-voor een eventuele publieke "laatst gecontroleerd op"-datum, niet voor
-interne notities (die blijven privé, conform kernprincipe "toon nooit
-interne notities, ruwe signalen of niet-gepubliceerde records").
+Regels: nooit UPDATE/DELETE op deze log, alleen INSERT — nu op twee
+niveaus afgedwongen: (1) `AuditLog`-interface biedt geen update/delete-
+methode aan (`src/lib/actuality/audit-log.ts`), (2) op databaseniveau
+via `REVOKE UPDATE, DELETE` op de `audit_event`-tabel (zie
+`drizzle/README.md`). Elke statusovergang uit §5 genereert exact één
+`status_changed`-event met `oldValue`/`newValue` = de twee statussen
+en (bij REJECTED/CORRECTED/SUPERSEDED) een verplichte `reason`.
+Publieke pagina's lezen hier nooit rechtstreeks uit — dit is de bron
+voor interne KPI's/dashboards en voor een eventuele publieke "laatst
+gecontroleerd op"-datum, niet voor interne notities (die blijven
+privé, conform kernprincipe "toon nooit interne notities, ruwe
+signalen of niet-gepubliceerde records").
 
 ---
 
@@ -357,36 +386,89 @@ open, zie §10):
 - Bestaande precedent in de repo: er is nu geen scheduler/queue
   aanwezig (geen cron-config, geen queue-library in `package.json`).
   De job-laag is dus net als de rest van dit document nieuw te bouwen
-  of aan een externe scheduler (bv. Vercel Cron) te koppelen — een
-  keuze die samen met §10 (persistence) wordt gemaakt, niet los
-  daarvan: de job-laag heeft een database nodig om idempotent te zijn.
+  of aan een externe scheduler (bv. Vercel Cron) te koppelen — nu de
+  persistence-keuze gevallen is (§10: Neon/Postgres), is Vercel Cron +
+  Neon de voor de hand liggende combinatie; zie §15 voor de resterende
+  uitvoeringsstap.
 
 ---
 
-## 10. Persistence — bewust nog open
+## 10. Persistence — besluit 15-08-2026: Neon/Postgres
 
-**Expliciete beslissing (gebruikersantwoord 15-08-2026): geen
-infrastructuurkeuze vanavond, alleen dit ontwerp.** De repository heeft
-op dit moment geen database. Drie realistische routes voor een
-vervolgtraject, zonder voorkeur uit te spreken:
+**Beslissing (Roberto, 15-08-2026): Neon/Postgres wordt de primaire
+persistence-laag, default voor REZA.** Relationeel, schaalbaar,
+onderhoudbaar — expliciet gekozen om probleemloos te kunnen groeien
+van tientallen naar honderden/duizenden gebruikers zonder herontwerp.
+De eerdere drie-opties-lijst (serverless Postgres/losstaande backend/
+tijdelijk Notion) is hiermee afgesloten: optie 1 is gekozen.
 
-1. **Serverless Postgres** (bv. Vercel Postgres/Neon) — past het beste
-   bij de bestaande Vercel-deployment, sterke fit voor de relationele
-   structuur van record + auditlog + subcriteria.
-2. **Losstaande backend-service** — als de review-/beheerworkflow
-   (rollen, dashboards) fors groeit, kan een apart beheer-backend
-   (buiten de huidige, puur publieke Next.js-site) schoner zijn dan
-   alles in dezelfde repository/deployment te persen.
-3. **Notion als voorlopige bron van waarheid** — sneller te starten
-   (Roberto werkt al met Notion-achtige processen elders), maar botst
-   met kernprincipe "de applicatiedatabase is bron van waarheid tenzij
-   de architectuur aantoonbaar anders vereist" uit de opdracht zelf,
-   dus alleen verdedigbaar als bewuste, tijdelijke tussenstap richting
-   optie 1 of 2 — niet als eindbeeld.
+**Geïmplementeerd (15-08-2026, zie §13a):**
+- Schema: `src/lib/db/schema/` (`auth.ts` — identity/RBAC, Auth.js-
+  adapter-compatibel; `actuality.ts` — `health_record`,
+  `content_correction`, `audit_event`).
+- Migratie gegenereerd: `drizzle/0000_cute_klaw.sql` (nog niet
+  toegepast — geen `DATABASE_URL`/Neon-project in deze sessie, zie
+  `drizzle/README.md`).
+- Adapters: `PostgresRecordRepository`/`PostgresAuditLog`
+  (`src/lib/actuality/adapters/`), implementeren dezelfde
+  `Repository`/`AuditLog`-interfaces als de in-memory referentie-
+  implementaties — niets in `state-machine.ts` hoeft te weten welke
+  actief is.
 
-Elke optie is verenigbaar met het datamodel/state machine/auditlog-
-ontwerp hierboven zonder herontwerp; de keuze verandert de
-implementatielaag, niet dit document.
+**Expliciet niet-verweven met de AI-laag (besluit 15-08-2026, punt 1):**
+geen enkele tabel/kolom in `src/lib/db/schema/` verwijst naar een
+AI-provider, model of prompt. `src/lib/ai/evidence-assist.ts` (zie
+§13a) importeert nooit uit `src/lib/db/*` — een AI-suggestie bereikt de
+database uitsluitend via dezelfde `UNDER_REVIEW → APPROVED`-transitie
+als een volledig handmatige beoordeling, uitgevoerd door een
+menselijke reviewer met de `review:approve`-permissie. Van AI-provider
+wisselen raakt dus nooit het schema, de statusmachine of de
+repository-laag.
+
+**Openstaand:** een echt Neon-project aanmaken + `DATABASE_URL` zetten,
+en `npm run db:migrate` draaien — zie §15.
+
+### 10a. Identity/RBAC — besluit 15-08-2026: individuele accounts + Auth.js
+
+**Beslissing:** geen gedeelde admin-/reviewer-/publisher-accounts.
+Iedere reviewer/publisher krijgt een eigen account; een centraal
+identity-systeem plus RBAC regelt wie wat mag.
+
+**RBAC-model, geïmplementeerd (`src/lib/auth/roles.ts`):**
+permission-based, niet role-based, op elk aanroeppunt (zie §5.1) — een
+nieuwe rol is een nieuwe regel in `ROLE_PERMISSIONS`, nooit een
+wijziging aan `state-machine.ts`. Eerste architectuur: **Admin,
+Reviewer, Publisher** (besluit 15-08-2026, punt 2), met `admin:*` als
+volledige permissieset, `reviewer` en `publisher` met bewust
+overlappende maar niet-identieke sets (bv. beide hebben
+`publish:queue`, alleen `publisher`/`admin` hebben `publish:execute`).
+Multi-role per gebruiker wordt ondersteund (`user_role` is een
+many-to-many-tabel, geen kolom op `user`) — iemand kan tegelijk
+reviewer én publisher zijn. Toekomstige rollen (Legal Reviewer,
+Content Manager, …) volgen hetzelfde patroon.
+
+**Identity-provider — gekozen: Auth.js (NextAuth v5), nog niet
+geïnstalleerd.** Reden om dit ontwerp-only te houden i.p.v. nu al te
+installeren en te bedraden: Auth.js vereist een echte `AUTH_SECRET` en
+een werkende databaseverbinding om end-to-end te testen (inloggen,
+sessie, rol ophalen) — geen van beide is in deze sessie beschikbaar.
+Een halve, ongeteste auth-integratie live in de repo zetten is
+riskanter dan hem als concreet, uitvoerbaar plan klaar te leggen (zelfde
+patroon als de Zoho-SMTP-tussenstand: functioneel compleet ontwerp,
+wacht op een configuratiestap die niet aan mij is). Concreet
+uitvoeringsplan voor de volgende sessie met een echt Neon-project:
+
+1. `npm install next-auth@beta @auth/drizzle-adapter`
+2. `npx auth secret` → vult `AUTH_SECRET` in `.env.local`.
+3. `src/lib/auth/config.ts`: `NextAuth({ adapter: DrizzleAdapter(getDb(), schema), providers: [...], session: { strategy: "database" }, callbacks: { session: async ({ session, user }) => { session.user.roles = await getRolesForUser(user.id); return session; } } })` — `getRolesForUser` is een simpele query op `user_role` (tabel bestaat al, zie `src/lib/db/schema/auth.ts`).
+4. `src/app/api/auth/[...nextauth]/route.ts`: `export { GET, POST } from "@/lib/auth/config"`.
+5. Providers: te bepalen met Roberto (e-mail/magic-link is de laagste-frictie keuze voor een klein team van reviewers/publishers; OAuth kan later naast e-mail bestaan zonder herontwerp — `account`-tabel ondersteunt beide al).
+6. Een `session.user.roles: Role[]` (uit stap 3) wordt de bron voor `Actor { kind: "user", userId, roles }` in elke server action die `state-machine.transition()` aanroept — geen enkele wijziging aan `state-machine.ts` zelf nodig, dat neemt al een `Actor` aan (zie §13a).
+
+Middleware-niveau routebescherming (`src/proxy.ts` bestaat al, ziet
+er nu alleen taaldetectie in) is een latere, kleine toevoeging zodra
+er daadwerkelijk een `/beheer`-routegroep is om te beschermen — geen
+onderdeel van dit stappenplan omdat die routes nog niet bestaan.
 
 ---
 
@@ -497,6 +579,55 @@ afhangen:
   approval"-contract in naam laten bestaan zonder het echt te
   handhaven.
 
+### 13b. Fase 2, deelstap 2 — RBAC + Neon/Postgres (15-08-2026, gedaan)
+
+Op besluit van Roberto (Neon/Postgres, individuele accounts + RBAC,
+gescheiden review/publish-rechten — zie §10/§10a) direct doorgebouwd:
+
+- **RBAC-kernmodule** (`src/lib/auth/roles.ts`): `Role`
+  (admin/reviewer/publisher, uitbreidbaar), `Permission`-enum,
+  `ROLE_PERMISSIONS`-mapping, `SYSTEM_PERMISSIONS` (los van `Role` —
+  een job is nooit "ingelogd als" een mens), `hasPermission()`/
+  `hasAnyPermission()` met multi-role-ondersteuning. 7 tests.
+- **state-machine.ts herbouwd** op permissies i.p.v. een rol-lijst per
+  transitie (zie §5.1) — `TransitionContext.actor: Actor` (nieuw type
+  in `types.ts`, `{kind:"system",jobName} | {kind:"user",userId,roles}`).
+  13 tests, inclusief expliciete dekking van "reviewer kan niet
+  publiceren" en "alleen system/admin mag MONITORING → RECHECK_REQUIRED".
+- **`AuditEvent` uitgebreid** met `actorRoles`/`recordVersion` — een gat
+  dat pas zichtbaar werd tijdens het bouwen van de Postgres-adapter
+  (besluit 15-08-2026 punt 3 vroeg expliciet om "welke rol"/"welke
+  versie" in de audittrail; de eerste versie van dit type had dat nog
+  niet). `Repository`/`AuditLog`-interfaces zijn tegelijk van sync naar
+  async gemaakt — een eerlijkheidscorrectie, geen synchrone
+  databaseadapter bestaat.
+- **Drizzle/Postgres-schema** (`src/lib/db/schema/`): `auth.ts`
+  (`user`/`account`/`session`/`verificationToken` — exact de Auth.js-
+  Drizzle-adapter-tabellen; `user_role` many-to-many voor multi-role),
+  `actuality.ts` (`health_record`, `content_correction` als eigen
+  tabel i.p.v. JSONB-array, `audit_event`). Lazy `getDb()`
+  (`src/lib/db/client.ts`): gooit pas een fout bij daadwerkelijk
+  gebruik zonder `DATABASE_URL`, nooit bij `next build`.
+- **Migratie gegenereerd:** `drizzle/0000_cute_klaw.sql` (8 tabellen,
+  5 enums). `npm run db:generate`/`db:migrate`/`db:studio` toegevoegd.
+- **Postgres-adapters** (`src/lib/actuality/adapters/`):
+  `PostgresRecordRepository`, `PostgresAuditLog` — implementeren
+  dezelfde interfaces als de in-memory referentie-implementaties.
+  Integratietests (`describe.skipIf(!process.env.DATABASE_URL)`) staan
+  klaar, lopen automatisch mee zodra er een `DATABASE_URL` is.
+- **AI-laag-scheidingscontract** (`src/lib/ai/evidence-assist.ts`):
+  `EvidenceAssistProvider`-interface, `NullEvidenceAssistProvider`
+  (referentie-implementatie), `describeAiAssistUsage()`. Een
+  architectuurtest bevestigt dat het bestand nooit uit `db/` of
+  `adapters/` importeert.
+- **Bewust niet gedaan:** een echt Neon-project + `DATABASE_URL`,
+  Auth.js daadwerkelijk installeren/bedraden (zie §10a voor het
+  concrete plan), de beheer-UI/API-routes zelf (fase 3), migratie van
+  de 160 bestaande studies. Zie bijgewerkt §15.
+- Totaal na deze stap: **51 vitest-tests** (48 direct groen, 3 gated
+  integratietests wachten op `DATABASE_URL`), lint/tsc/`next build`
+  onveranderd groen (339 statische routes).
+
 ---
 
 ## 14. Acceptatiecriteria (contract, letterlijk uit de opdracht)
@@ -516,16 +647,41 @@ Dit document introduceert nergens Legal-velden, -taxonomieën of
 
 ## 15. Open risico's
 
-- **Rolmodel ontbreekt volledig** in de huidige codebase (geen auth).
-  Voordat er ook maar één UNDER_REVIEW → APPROVED-transitie kan
-  bestaan, moet er een manier zijn om "reviewer" te authenticeren — dit
-  is een randvoorwaarde voor fase 2/3, niet alleen een detail.
+Bijgewerkt 15-08-2026 na §13b — twee risico's uit de vorige versie
+(persistence-keuze, RBAC-ontwerp) zijn opgelost; wat overblijft is nu
+overwegend *uitvoering*, geen ontwerpvraag meer:
+
+- **Nog geen echt Neon-project.** `DATABASE_URL` ontbreekt; de
+  Postgres-adapters en migratie zijn klaar maar ongetest tegen een
+  levende database in deze sessie (wel gedekt door gated
+  integratietests, zie §13b). Aanmaken: console.neon.tech, pooled
+  connection string in Vercel-omgevingsvariabelen — zelfde patroon als
+  de eerdere Zoho-tussenstand.
+- **Auth.js is een plan, geen code.** §10a geeft het exacte
+  stappenplan; er is bewust niets geïnstalleerd/bedraad zonder een
+  echte `AUTH_SECRET` en databaseverbinding om end-to-end te testen.
+  Zolang dit openstaat, kan niemand echt inloggen — dus ook geen
+  levende UNDER_REVIEW → APPROVED-transitie, ook al staat de
+  statusmachine daar al klaar voor.
+- **Eerste gebruikers/rollen toekennen** is een bewuste, handmatige
+  stap die bij Roberto ligt zodra Auth.js actief is: wie krijgt welke
+  rol (`user_role`-rijen), en is er überhaupt al iemand anders dan
+  Roberto zelf als reviewer/publisher gepland? Geen technisch risico,
+  wel een besluit dat niet stilzwijgend ingevuld mag worden.
 - **Migratie van 160 bestaande studies** is een eenmalige, handmatige
   beslissing (welke `reviewerId`/`reviewedAt` met terugwerkende kracht
   toekennen) — geen technisch risico, wel een beleidsbeslissing die bij
-  Roberto ligt.
+  Roberto ligt. Kan pas nadat er een echte database + minstens één
+  gebruikersaccount is (de vorige twee punten).
 - **Job-scheduling-infrastructuur** bestaat nog niet in dit project
-  (geen cron/queue-dependency in `package.json`) — vereist een keuze
-  die samenhangt met §10, niet los daarvan te maken.
+  (geen cron/queue-dependency in `package.json`). Kan nu wél concreet
+  gepland worden (Vercel Cron is de voor de hand liggende keuze bij een
+  Vercel-deployment + Neon) — was voorheen geblokkeerd op de
+  persistence-keuze, die is nu gevallen.
 - **Notion-toegang** (API-key, workspace-structuur) is nog niet
   bekend/geconfigureerd in deze repo — nodig vóór §12 uitvoerbaar is.
+- **`REVOKE UPDATE, DELETE` op `audit_event`** (drizzle/README.md) is
+  een handmatige, eenmalige deploystap die niet vergeten mag worden —
+  zonder die stap is de append-only-garantie alleen zo sterk als "de
+  applicatiecode roept toevallig geen update aan", niet echt
+  afgedwongen.
