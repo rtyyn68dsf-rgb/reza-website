@@ -3,6 +3,7 @@ import "server-only";
 import type { Locale } from "@/i18n/config";
 import type { Rating } from "@/data/studies";
 import { LIBRARY_LAST_UPDATED, studyCount } from "./data-access";
+import { getCurrentCoach } from "./auth";
 import {
   matchAndRank,
   buildCitationsContext,
@@ -56,14 +57,20 @@ Vraag: "{{query}}"
 
 JARVIS-antwoord:`;
 
-function renderPrompt(query: string, locale: Locale, citations: string): string {
+function renderPrompt(query: string, locale: Locale, citations: string, coachId?: string | null): string {
   const localeMap: Record<Locale, string> = {
     nl: "Nederlands",
     en: "English",
   };
-  return `${JARVIS_PROMPT_HEAD.replace("{{locale}}", localeMap[locale] ?? "Nederlands")}
 
-${JARVIS_PROMPT_FOOT.replace("{{citations}}", citations).replace("{{query}}", query)}`;
+  // Optionele coach-context injectie (Fase 2):
+  // Als een coach is ingelogd, prefix dan de prompt met een context-regel.
+  // In de MVP (coachId = null) blijft de prompt ongewijzigd.
+  const coachContextLine = coachId
+    ? `\nContext: Deze vraag komt van ingelogde coach ${coachId}. Wees extra zorgvuldig met coördinatie.`
+    : "";
+
+  return `${JARVIS_PROMPT_HEAD.replace("{{locale}}", localeMap[locale] ?? "Nederlands")}${coachContextLine}\n\n${JARVIS_PROMPT_FOOT.replace("{{citations}}", citations).replace("{{query}}", query)}`;
 }
 
 // ───────────────────────────────────────────────────────────────
@@ -204,11 +211,15 @@ export async function generateJarvisResponse(
   locale: Locale,
   opts?: IntelligenceOptions,
 ): Promise<JarvisResponse> {
+  // Fase 2: resolve coach context (null in MVP, populated bij login)
+  const coach = await getCurrentCoach();
+
   const intelligenceOpts: IntelligenceOptions = {
     locale,
     pillar: opts?.pillar,
     minRating: opts?.minRating,
     maxResults: opts?.maxResults ?? 5,
+    coachId: coach?.coachId ?? null,
   };
 
   const warnings: string[] = [];
@@ -257,7 +268,7 @@ export async function generateJarvisResponse(
   }
 
   // 5. AI-provider call (native fetch, geen extra dependency)
-  const prompt = renderPrompt(query, locale, citations);
+  const prompt = renderPrompt(query, locale, citations, coach?.coachId);
 
   try {
     const response = await fetch(`${config.baseUrl}/chat/completions`, {

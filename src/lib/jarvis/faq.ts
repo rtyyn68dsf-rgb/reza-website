@@ -23,6 +23,12 @@ export interface FaqEntry {
   pillar?: "training" | "voeding" | "mentaal" | "prestatie" | "herstel";
   /** Optionele min-rating filter. */
   minRating?: "A" | "B" | "C" | "D";
+  /**
+   * Of deze FAQ health-data vereist (Fase 3+).
+   * Als true: de ChatWidget laat de knop disabled zien totdat een
+   * coach is ingelogd + health API geconfigureerd is.
+   */
+  requiresAuth?: boolean;
 }
 
 /**
@@ -80,6 +86,18 @@ export const jarvisFaqs: FaqEntry[] = [
     query: "hydratie krachttraining",
     pillar: "training",
     minRating: "B",
+  },
+  // Fase 3 — health-data aware queries (disabled totdat coach ingelogd is)
+  {
+    id: "personalized-recovery",
+    label: {
+      nl: "Mijn hersteltraining aanpassen...",
+      en: "Personalize my recovery training...",
+    },
+    query: "persoonlijke hersteladvies op basis van mijn data",
+    pillar: "herstel",
+    minRating: "A",
+    requiresAuth: true,
   },
 ];
 

@@ -48,7 +48,8 @@ export interface CoachIdentity {
  * @returns CoachIdentity of null (niet ingelogd / publiek)
  */
 export async function getCurrentCoach(): Promise<CoachIdentity | null> {
-  const coachId = headers().get("x-coach-id");
+  const headersList = await headers();
+  const coachId = headersList.get("x-coach-id");
 
   if (!coachId) {
     return null;
@@ -56,9 +57,9 @@ export async function getCurrentCoach(): Promise<CoachIdentity | null> {
 
   // In de MVP is deze branch unreachable (geen auth-provider).
   // De structuur is hier zodat toekomstige integraties drop-in zijn.
-  const email = headers().get("x-coach-email");
-  const name = headers().get("x-coach-name") ?? undefined;
-  const preferredLocale = headers().get("x-coach-locale") as "nl" | "en" | null;
+  const email = headersList.get("x-coach-email");
+  const name = headersList.get("x-coach-name") ?? undefined;
+  const preferredLocale = headersList.get("x-coach-locale") as "nl" | "en" | null;
 
   if (!email) {
     return null;
