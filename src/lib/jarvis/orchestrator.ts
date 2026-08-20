@@ -112,6 +112,8 @@ interface ProviderConfig {
   baseUrl: string;
   apiKey: string;
   model: string;
+  maxTokens?: number;
+  temperature?: number;
 }
 
 function readProviderConfig(): ProviderConfig | null {
@@ -280,8 +282,8 @@ export async function generateJarvisResponse(
       body: JSON.stringify({
         model: config.model,
         messages: [{ role: "user", content: prompt }],
-        max_tokens: 1000,
-        temperature: 0.3,
+        max_tokens: Number(process.env.JARVIS_AI_MAX_TOKENS) || 1000,
+        temperature: Number(process.env.JARVIS_AI_TEMPERATURE) || 0.3,
       }),
     });
 

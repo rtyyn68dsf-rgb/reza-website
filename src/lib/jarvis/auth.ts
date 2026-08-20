@@ -48,15 +48,22 @@ export interface CoachIdentity {
  * @returns CoachIdentity of null (niet ingelogd / publiek)
  */
 export async function getCurrentCoach(): Promise<CoachIdentity | null> {
-  const headersList = await headers();
+  // Graceful degradation: outside Next.js request context (headlesse tests,
+  // background jobs, edge cases) return null instead of crashing.
+  // In productie (Vercel) is headers() altijd binnen request scope.
+  let headersList: { get(name: string): string | null };
+  try {
+    headersList = await headers();
+  } catch {
+    return null; // geen request context — publiek
+  }
+
   const coachId = headersList.get("x-coach-id");
 
   if (!coachId) {
     return null;
   }
 
-  // In de MVP is deze branch unreachable (geen auth-provider).
-  // De structuur is hier zodat toekomstige integraties drop-in zijn.
   const email = headersList.get("x-coach-email");
   const name = headersList.get("x-coach-name") ?? undefined;
   const preferredLocale = headersList.get("x-coach-locale") as "nl" | "en" | null;
