@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { ResearchLibrary } from "@/components/research/ResearchLibrary";
-import { studies } from "@/data/studies";
+import { studies, toStudySummaries, type StudySummary, LIBRARY_LAST_UPDATED } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates } from "@/lib/seo";
@@ -39,6 +39,11 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
   const { locale } = await params;
   const dictionary = getDictionary(locale);
   const { onderzoeken } = dictionary;
+
+  // TASK-HEALTH-004: transformeer volledige Study[] → locale-specifieke
+  // StudySummary[] server-side, zodat alleen de velden die ResearchCard
+  // gebruikt (8 velden, single-locale) naar de client gaan. Het volledige
+  // Study-object blijft beschikbaar voor de detailpagina via getStudyBySlug.
 
   return (
     <>
@@ -82,11 +87,12 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="wide">
-          <h2 className="!text-base">{onderzoeken.library.title}</h2>
+          <h2 className="mt-10 !text-base">{onderzoeken.library.title}</h2>
           <p className="mt-4 max-w-2xl text-muted-foreground">{onderzoeken.library.lead}</p>
+          <p className="mt-2 text-sm text-subtle-foreground">Laatst bijgewerkt: {LIBRARY_LAST_UPDATED}</p>
 
           <div className="mt-8">
-            <ResearchLibrary studies={studies} locale={locale} onderzoeken={onderzoeken} />
+            <ResearchLibrary studies={toStudySummaries(studies, locale)} locale={locale} onderzoeken={onderzoeken} />
           </div>
 
           <p className="mt-8 max-w-2xl text-muted-foreground">{onderzoeken.closing}</p>

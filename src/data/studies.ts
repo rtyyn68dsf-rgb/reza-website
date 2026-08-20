@@ -26,6 +26,7 @@
  * 160 studies; zie de samengestelde `studies`-export onderaan dit bestand.
  */
 import { studies100 } from "@/data/studies100";
+import { type Locale } from "@/i18n/config";
 
 export type Pillar = "training" | "voeding" | "mentaal" | "prestatie" | "herstel";
 export type Rating = "A" | "B" | "C" | "D";
@@ -54,7 +55,62 @@ export interface Study {
   population?: LocalizedText;
   intervention?: LocalizedText;
   outcomes?: LocalizedText;
+  /** Cross-reference to related studies by slug (ACTION: implement in ResearchLibrary cross-linking). */
+  relatedStudies?: string[];
+  /** Table of contents for long-form abstracts (ACTION: implement sticky TOC in detail page). */
+  toc?: Array<{ id: string; title: LocalizedText; offset: number }>;
+  /** Datum waarop deze studie voor het laatst is bijgewerkt (ISO 8601). */
+  lastUpdated?: string;
 }
+
+/**
+ * Minimale representatie van een Study voor de bibliotheek-LIJST-pagina
+ * (ResearchLibrary → ResearchCard). Alleen de velden die daadwerkelijk
+ * worden gerendert, met locale-scoping: `topic` en `summary` zijn klaar-
+ * gekookte strings in één taal in plaats van een volledig LocalizedText.
+ *
+ * TASK-HEALTH-004: deze type scheidt de lijst-data (licht, single-locale)
+ * van de volledige Study (voor de detailpagina).
+ */
+export interface StudySummary {
+  slug: string;
+  pillar: Pillar;
+  rating: Rating;
+  /** Eerste auteur, klaar voor weergave (client-side split weglaten). */
+  firstAuthor: string;
+  /** Of er meerdere auteurs zijn → weergeeft als "et al." / "e.a." */
+  hasMultipleAuthors: boolean;
+  year: number;
+  journal: string;
+  topic: string;   // actieve locale
+  summary: string; // actieve locale
+}
+
+/**
+ * Server-side transform: volledige Study → locale-specifieke StudySummary.
+ * Alleen aangeroepen in page.tsx (server component), nooit client-side.
+ */
+export function toStudySummary(study: Study, locale: Locale): StudySummary {
+  const firstAuthor = study.authors.split(",")[0].trim();
+  return {
+    slug: study.slug,
+    pillar: study.pillar,
+    rating: study.rating,
+    firstAuthor,
+    hasMultipleAuthors: study.authors.includes(","),
+    year: study.year,
+    journal: study.journal,
+    topic: study.topic[locale],
+    summary: study.summary[locale],
+  };
+}
+
+export function toStudySummaries(studies: Study[], locale: Locale): StudySummary[] {
+  return studies.map((s) => toStudySummary(s, locale));
+}
+
+/** Datum waarop de evidence library voor het laatst is bijgewerkt. */
+export const LIBRARY_LAST_UPDATED = "2026-08-12";
 
 export const pillarOrder: Pillar[] = ["training", "voeding", "mentaal", "prestatie", "herstel"];
 
@@ -1380,3 +1436,58 @@ export const studyCountByPillar: Record<Pillar, number> = pillarOrder.reduce(
   },
   {} as Record<Pillar, number>,
 );
+
+/**
+ * Returns studies related to a given study by slug.
+ * Uses the `relatedStudies` field if present, falls back to
+ * same-pillar + same-category heuristic.
+ */
+export function getRelatedStudies(study: Study): Study[] {
+  if (study.relatedStudies && study.relatedStudies.length > 0) {
+    return study.relatedStudies
+      .map((slug) => studies.find((s) => s.slug === slug))
+      .filter(Boolean) as Study[];
+  }
+  // Fallback: same pillar, different study
+  return studies
+    .filter((s) => s.pillar === study.pillar && s.slug !== study.slug)
+    .sort((a, b) => {
+      // Prefer same study type/rating
+      if (a.rating === study.rating && b.rating !== study.rating) return -1;
+      if (b.rating === study.rating && a.rating !== study.rating) return 1;
+      return b.year - a.year;
+    })
+    .slice(0, 4);
+}
+
+/**
+ * Generates a table of contents from a study's abstract text.
+ * Split by ## headers if present, otherwise returns empty array.
+ */
+export function generateTOC(study: Study): Array<{ id: string; title: LocalizedText; offset: number }> {
+  if (study.toc) return study.toc;
+
+  const abstract = study.practice?.nl || study.summary.nl;
+  if (!abstract) return [];
+
+  const sections = abstract.split(/(?:^|\n)##\s+(.+)/);
+  if (sections.length <= 1) return [];
+
+  const toc: Array<{ id: string; title: LocalizedText; offset: number }> = [];
+  let offset = 0;
+
+  for (let i = 1; i < sections.length; i += 2) {
+    const title = sections[i].trim();
+    const idx = abstract.indexOf(title, offset);
+    if (idx >= 0) {
+      toc.push({
+        id: title.toLowerCase().replace(/\s+/g, "-"),
+        title: { nl: title, en: title },
+        offset: idx,
+      });
+      offset = idx + title.length;
+    }
+  }
+
+  return toc;
+}
