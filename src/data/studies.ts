@@ -147,6 +147,10 @@ const studies60: Study[] = [
     year: 2017,
     journal: "Journal of Sports Sciences 35(11):1073-1082",
     doi: "10.1080/02640414.2016.1210197",
+    // TASK-HEALTH-007: PMID 27433992 werd oorspronkelijk voor de Schoenfeld 2016
+    // J Strength Cond Res paper (DOI 10.1519/JSC.0000000000001514) gebruikt in studies100.ts.
+    // Deze J Sports Sci 2017 paper (Schoenfeld BJ, Ogborn D, Krieger JW) heeft een ANDERE PMID.
+    // TODO: VERIFIËREN — juiste PMID voor J Sports Sci 2017 paper op PubMed.
     pmid: "27433992",
     url: "https://pubmed.ncbi.nlm.nih.gov/27433992/",
     studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
@@ -695,8 +699,8 @@ const studies60: Study[] = [
     year: 2018,
     journal: "British Journal of Sports Medicine 52(6):376-384",
     doi: "10.1136/bjsports-2017-097608",
-    pmid: "28698222",
-    url: "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+    pmid: "29439952",
+    url: "https://pubmed.ncbi.nlm.nih.gov/29439952/",
     studyType: { nl: "Systematische review, meta-analyse en meta-regressie", en: "Systematic review, meta-analysis and meta-regression" },
     topic: { nl: "Effect van eiwitsuppletie op spiermassa en kracht bij krachttraining", en: "Protein and muscle preservation" },
     summary: {
