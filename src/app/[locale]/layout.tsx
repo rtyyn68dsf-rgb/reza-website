@@ -5,7 +5,8 @@ import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { buildAlternates } from "@/lib/seo";
+import { JarvisChatWidget } from "@/components/jarvis/ChatWidget";
+import { buildAlternates, buildOrganization } from "@/lib/seo";
 import "../globals.css";
 
 /*
@@ -65,6 +66,12 @@ export async function generateMetadata({
       locale: locale === "nl" ? "nl_NL" : "en_US",
       siteName: dictionary.meta.siteName,
     },
+    // Site-brede Structured Data: Organization (schema.org).
+    // Placeholder-afhankelijkheid: adres/telefoon/e-mail wachten op
+    // content-pack/07 E1. Zie buildOrganization() in src/lib/seo.ts.
+    other: {
+      "application/ld+json": JSON.stringify(buildOrganization()),
+    },
   };
 }
 
@@ -98,6 +105,8 @@ export default async function LocaleLayout({
           {children}
         </main>
         <Footer locale={typedLocale} dictionary={dictionary} />
+        {/* JARVIS chat widget — floating, zichtbaar op alle /[locale] routes */}
+        <JarvisChatWidget locale={typedLocale} />
       </body>
     </html>
   );
