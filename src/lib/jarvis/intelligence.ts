@@ -23,10 +23,12 @@ export interface RankedStudy {
   matchReasons: string[];
 }
 
-/** Coaching-context voor JARVIS (toekomstige user-aware queries). */
+/** Coaching-context voor JARVIS (optioneel: coach-aware scoring). */
 export interface CoachContext {
   locale: Locale;
   pillars?: Pillar[];
+  /** Inlogde coach-ID — null in publieke MVP-fase, populated bij login. */
+  coachId?: string | null;
 }
 
 /** Opties voor search + ranking. */
@@ -35,6 +37,8 @@ export interface IntelligenceOptions {
   pillar?: Pillar;
   minRating?: Rating;
   maxResults?: number;
+  /** Coach-context voor toekomstige personalisatie (bv. coach-prestaties). */
+  coachId?: string | null;
 }
 
 const DEFAULT_MAX = 5;

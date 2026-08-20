@@ -3,13 +3,13 @@
 import { useMemo, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import { pillarOrder, type Pillar, type Study } from "@/data/studies";
+import { pillarOrder, type Pillar, type StudySummary } from "@/data/studies";
 import { ResearchCard } from "@/components/research/ResearchCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 
 type ResearchLibraryProps = {
-  studies: Study[];
+  studies: StudySummary[];
   locale: Locale;
   onderzoeken: Dictionary["onderzoeken"];
 };

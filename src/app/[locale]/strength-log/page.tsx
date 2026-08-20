@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -18,6 +18,15 @@ export async function generateMetadata({
     title: d.nav.strengthLog,
     description: d.strengthLog.lead,
     alternates: buildAlternates(locale, "/strength-log"),
+    other: {
+      // BreadcrumbList: Home → REZA Strength Log
+      "application/ld+json": JSON.stringify(
+        buildBreadcrumb([
+          { name: d.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
+          { name: d.nav.strengthLog },
+        ]),
+      ),
+    },
   };
 }
 

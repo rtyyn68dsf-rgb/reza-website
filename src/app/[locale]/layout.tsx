@@ -6,6 +6,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JarvisChatWidget } from "@/components/jarvis/ChatWidget";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { buildAlternates, buildOrganization } from "@/lib/seo";
 import "../globals.css";
 
@@ -66,12 +67,11 @@ export async function generateMetadata({
       locale: locale === "nl" ? "nl_NL" : "en_US",
       siteName: dictionary.meta.siteName,
     },
-    // Site-brede Structured Data: Organization (schema.org).
-    // Placeholder-afhankelijkheid: adres/telefoon/e-mail wachten op
-    // content-pack/07 E1. Zie buildOrganization() in src/lib/seo.ts.
-    other: {
-      "application/ld+json": JSON.stringify(buildOrganization()),
-    },
+    // Organization schema wordt geïnjecteerd via <JsonLd> component in de
+    // component tree hieronder — Next.js App Router serialiseert
+    // generateMetadata.other als <meta> tags (niet <script>), wat Google
+    // niet als structured data herkent.
+    // Zie: src/components/seo/JsonLd.tsx
   };
 }
 
@@ -90,6 +90,12 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${plusJakarta.variable} ${playfairDisplay.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        {/* Site-brede Structured Data: Organization (schema.org).
+            Geinjecteerd via <JsonLd> component — Next.js verplaatst
+            <script type="application/ld+json"> automatisch naar <head>.
+            Zie src/lib/seo.ts buildOrganization(). Placeholder-afhankelijkheid:
+            adres/telefoon/e-mail wachten op content-pack/07 E1. */}
+        <JsonLd data={buildOrganization()} />
         {/* Toetsenbordgebruikers kunnen zo de header/nav overslaan; alleen
             zichtbaar bij focus (WCAG 2.4.1 "Bypass Blocks"). */}
         <a

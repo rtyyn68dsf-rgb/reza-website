@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/Section";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -20,6 +20,15 @@ export async function generateMetadata({
     title: d.nav.contact,
     description: d.contact.hero.lead,
     alternates: buildAlternates(locale, "/contact"),
+    other: {
+      // BreadcrumbList: Home → Contact
+      "application/ld+json": JSON.stringify(
+        buildBreadcrumb([
+          { name: d.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
+          { name: d.nav.contact },
+        ]),
+      ),
+    },
   };
 }
 

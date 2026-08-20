@@ -9,6 +9,7 @@ import { getStudyBySlug, studies } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates, buildScholarlyArticle, buildBreadcrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export function generateStaticParams() {
   return studies.map((study) => ({ slug: study.slug }));
@@ -29,18 +30,10 @@ export async function generateMetadata({
     title: `${study.topic[locale]} | ${d.onderzoeken.eyebrow}`,
     description: study.summary[locale],
     alternates: buildAlternates(locale, `/onderzoeken/${slug}`),
-    other: {
-      // ScholarlyArticle schema — per studie-detailpagina
-      "application/ld+json": JSON.stringify([
-        buildScholarlyArticle(study, locale, undefined),
-        // BreadcrumbList: Home → Onderzoeken → Studie
-        buildBreadcrumb([
-          { name: d.nav.home, url: `https://rezahealthandperformance.nl/${locale}` },
-          { name: d.nav.onderzoeken, url: `https://rezahealthandperformance.nl/${locale}/onderzoeken` },
-          { name: study.topic[locale] },
-        ]),
-      ]),
-    },
+    // ScholarlyArticle + BreadcrumbList schemas worden geïnjecteerd via
+    // <JsonLd> componenten in de component tree — Next.js App Router
+    // serialiseert generateMetadata.other als <meta> tags (niet <script>),
+    // wat Google niet als structured data herkent.
   };
 }
 
@@ -70,6 +63,21 @@ export default async function StudyDetail({
 
   return (
     <>
+      {/* Structured Data: ScholarlyArticle + BreadcrumbList (schema.org)
+          Geinjecteerd via <JsonLd> component — Next.js serialiseert
+          generateMetadata.other als <meta> tags (niet <script>), wat
+          Google niet als structured data herkent. Zie src/lib/seo.ts. */}
+      <JsonLd
+        data={[
+          buildScholarlyArticle(study, locale, undefined),
+          // BreadcrumbList: Home → Onderzoeken → Studie
+          buildBreadcrumb([
+            { name: dictionary.nav.home, url: `https://rezahealthandperformance.nl/${locale}` },
+            { name: dictionary.nav.onderzoeken, url: `https://rezahealthandperformance.nl/${locale}/onderzoeken` },
+            { name: study.topic[locale] },
+          ]),
+        ]}
+      />
       <Section rhythm="tight">
         <Container width="article">
           <Link
