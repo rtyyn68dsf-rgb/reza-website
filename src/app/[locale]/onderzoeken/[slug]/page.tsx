@@ -8,7 +8,7 @@ import { Section } from "@/components/ui/Section";
 import { getStudyBySlug, studies } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildScholarlyArticle, buildBreadcrumb } from "@/lib/seo";
 
 export function generateStaticParams() {
   return studies.map((study) => ({ slug: study.slug }));
@@ -24,10 +24,23 @@ export async function generateMetadata({
   if (!study) return {};
 
   const d = getDictionary(locale);
+
   return {
     title: `${study.topic[locale]} | ${d.onderzoeken.eyebrow}`,
     description: study.summary[locale],
     alternates: buildAlternates(locale, `/onderzoeken/${slug}`),
+    other: {
+      // ScholarlyArticle schema — per studie-detailpagina
+      "application/ld+json": JSON.stringify([
+        buildScholarlyArticle(study, locale, undefined),
+        // BreadcrumbList: Home → Onderzoeken → Studie
+        buildBreadcrumb([
+          { name: d.nav.home, url: `https://rezahealthandperformance.nl/${locale}` },
+          { name: d.nav.onderzoeken, url: `https://rezahealthandperformance.nl/${locale}/onderzoeken` },
+          { name: study.topic[locale] },
+        ]),
+      ]),
+    },
   };
 }
 

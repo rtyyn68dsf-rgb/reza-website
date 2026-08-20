@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { ResearchLibrary } from "@/components/research/ResearchLibrary";
-import { studies, toStudySummaries, type StudySummary, LIBRARY_LAST_UPDATED } from "@/data/studies";
+import { studies, toStudySummaries, LIBRARY_LAST_UPDATED } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates } from "@/lib/seo";

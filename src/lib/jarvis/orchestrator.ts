@@ -1,0 +1,312 @@
+import "server-only";
+
+import type { Locale } from "@/i18n/config";
+import type { Rating } from "@/data/studies";
+import { LIBRARY_LAST_UPDATED, studyCount } from "./data-access";
+import {
+  matchAndRank,
+  buildCitationsContext,
+  type IntelligenceOptions,
+  type RankedStudy,
+} from "./intelligence";
+
+/**
+ * AI Orchestration Layer (L3) voor de JARVIS-integratie.
+ *
+ * Principe: Koppelt L1 (data) + L2 (intelligence) aan een LLM-via-fetch.
+ * Geen nieuwe npm-dependencies — gebruikt alleen de native `fetch()` API
+ * naar een OpenAI-compatibel endpoint (OpenRouter, OpenAI, Anthropic, etc.).
+ *
+ * Security: AI-provider keys komen uit process.env, NOOIT hardcoded.
+ * Fallback: indien provider niet geconfigureerd of offline → statische
+ * FAQ-responder met keyword-matching (L2-intelligence only).
+ *
+ * Zie TASK-HEALTH-006 — architectuurdefinitie.
+ */
+
+// ───────────────────────────────────────────────────────────────
+// Prompt templates
+// ───────────────────────────────────────────────────────────────
+
+/**
+ * Prompt-template voor de LLM. Injecteert:
+ * 1. Identiteit (JARVIS = REZA's wetenschappelijke assistent)
+ * 2. Domain-context (evidence library, 160 studies, ratings A-D)
+ * 3. Taalrichtlijn (lokalisatie via locale)
+ * 4. Citaatcontext (max 5 studies met praktijkconclusies)
+ * 5. Stijlrichtlijn (markdown, Nederlandse praktijk, citeren)
+ */
+const JARVIS_PROMPT_HEAD = `Je bent JARVIS, de AI-assistent van REZA Health & Performance (Baarn, Nederland). 
+Je bent geen dokter, geen coach, en geen onderzoeker — je bent een wetenschappelijke assistent 
+die antwoorden baseert uitsluitend op de REZA Evidence Library (${studyCount} studies, geraadpleegd op ${LIBRARY_LAST_UPDATED}).
+
+Regels:
+- Baseer elk antwoord uitsluitend op de onderstaande studies. Citeer altijd de bron (titel, rating, jaar, URL).
+- Gebruik de praktijkbegeleiding ("praktijk" veld) als vertrekpunt voor wat een persoon zou dowen.
+- Wees beknopt (max 3 alinea's). Prioriteer actionable inzichten.
+- Antwoord in de taal die de gebruiker heeft gesteld (${"{{locale}}"}).
+- Als er geen relevante studie is: zeg eerlijk "Ik heb geen studie voor dit in de bibliotheek."`;
+
+const JARVIS_PROMPT_FOOT = `
+
+Studies in de context (zie boven):
+{{citations}}
+
+Vraag: "{{query}}"
+
+JARVIS-antwoord:`;
+
+function renderPrompt(query: string, locale: Locale, citations: string): string {
+  const localeMap: Record<Locale, string> = {
+    nl: "Nederlands",
+    en: "English",
+  };
+  return `${JARVIS_PROMPT_HEAD.replace("{{locale}}", localeMap[locale] ?? "Nederlands")}
+
+${JARVIS_PROMPT_FOOT.replace("{{citations}}", citations).replace("{{query}}", query)}`;
+}
+
+// ───────────────────────────────────────────────────────────────
+// Response types
+// ───────────────────────────────────────────────────────────────
+
+/** Structuur van een JARVIS-response (voor UI-consumptie). */
+export interface JarvisResponse {
+  /** Het natuurlijke taalantwoord (markdown). */
+  answer: string;
+  /** De studies die als context dienen, ranked. */
+  citedStudies: CitedStudy[];
+  /** Of de AI-provider bereikbaar was (true) of fallback gebruikt is (false). */
+  source: "ai" | "fallback";
+  /** Timestamp van generatie (ISO 8601). */
+  generatedAt: string;
+  /** Eventuele warnings (bv. provider niet geconfigureerd). */
+  warnings?: string[];
+}
+
+/** Een studie die in het antwoord wordt geciteerd. */
+export interface CitedStudy {
+  slug: string;
+  topic: string;
+  rating: Rating;
+  year: number;
+  authors: string;
+  url: string;
+  doi: string;
+}
+
+// ───────────────────────────────────────────────────────────────
+// Provider-configuratie (environment variables)
+// ───────────────────────────────────────────────────────────────
+
+/** AI-provider configuratie — wordt gelezen uit environment variables. */
+interface ProviderConfig {
+  provider: string;
+  baseUrl: string;
+  apiKey: string;
+  model: string;
+}
+
+function readProviderConfig(): ProviderConfig | null {
+  const provider = process.env.JARVIS_AI_PROVIDER;      // bv. "openrouter", "openai", "anthropic"
+  const baseUrl = process.env.JARVIS_AI_BASE_URL;       // bv. "https://openrouter.ai/api/v1"
+  const apiKey = process.env.JARVIS_AI_KEY;             // secret
+  const model = process.env.JARVIS_AI_MODEL;             // bv. "meta-llama-70b"
+
+  if (!provider || !baseUrl || !apiKey || !model) return null;
+  return { provider, baseUrl, apiKey, model };
+}
+
+// ───────────────────────────────────────────────────────────────
+// Fallback: statische FAQ-responder (geen AI)
+// ───────────────────────────────────────────────────────────────
+
+/**
+ * Statische FAQ-mapping: keyword → fixture-antwoord.
+ * Wordt gebruikt wanneer geen AI-provider geconfigureerd is.
+ * Kan eenvoudig worden uitgebreid met meer entries.
+ */
+const FAQ_FALLBACKS: Array<{ keywords: string[]; answer: string }> = [
+  {
+    keywords: ["herstel", "ultiede", "spier", "recovery"],
+    answer: "Op basis van de ACSM Position Stand (2009, Rating A) en een systematisch overzicht (2019, Rating A): " +
+            "krachttraining vereist 48-72 uur herstel per spiergroep. " +
+            "Bron: https://pubmed.ncbi.nlm.nih.gov/19126975/ · ACSM Position Stand: Resistance Training\n\n" +
+            "Praktijk: plan trainingssessies voor dezelfde spiergroep niet dichter dan 48 uur opeenvolgend.",
+  },
+  {
+    keywords: ["eiwit", "proteïne", "caseïne", "whey", "muscle protein synthesis"],
+    answer: "Een meta-analyse (2013, Rating A) laat zien dat 1.6-2.2 g/kg/d eiwit optimaal is voor spieropbouw. " +
+            "Caseïne (langzaam) beter voor langere intervals; whey (snel) beter direct na training. " +
+            "Bron: https://pubmed.ncbi.nlm.nih.gov/23282245/ · Dietary protein and exercise\n\n" +
+            "Praktijk: 20-30g eiwit binnen 2u na training; caseïne-vaat 30min voor slaap.",
+  },
+  {
+    keywords: ["stress", "cortisol", "overtrainen", "overtraining"],
+    answer: "Een overzicht (2007, Rating B): chronische stress verhoogde cortisol, wat spierherstel ondermijnt. " +
+            "Regeneratie-variabelen (SLAAP, HRV, stemming) zijn sterke voorspellers van overtrainen. " +
+            "Bron: https://pubmed.ncbi.nlm.nih.gov/17686711/ · Overtraining: a practical guide\n\n" +
+            "Praktijk: meet HRV dagelijks; train intensiever als HRV stijgt, minder bij daling.",
+  },
+];
+
+/**
+ * Genereren van een antwoord zonder AI — keyword matching op FAQ_FALLBACKS.
+ * Retourneert null als geen match.
+ */
+function generateFallbackAnswer(
+  query: string,
+  locale: Locale,
+  citedStudies: Array<{ study: import("./data-access").Study; context: import("./data-access").StudyContext }>,
+): string | null {
+  const lower = query.toLowerCase();
+
+  for (const entry of FAQ_FALLBACKS) {
+    if (entry.keywords.some((kw) => lower.includes(kw))) {
+      let answer = `\n${entry.answer}\n`;
+      if (citedStudies.length > 0) {
+        answer += `\nContext uit evidence library (${citedStudies.length} studies gematcht):`;
+        citedStudies.slice(0, 3).forEach((c, i) => {
+          const practice = c.context.practice || c.context.summary;
+          answer += `\n[${i + 1}] ${c.context.topic} (${c.study.rating}, ${c.study.year}) — ${practice.slice(0, 200)}...`;
+          answer += `\n    • URL: ${c.context.url}`;
+        });
+      }
+      return answer;
+    }
+  }
+
+  return null;
+}
+
+// ───────────────────────────────────────────────────────────────
+// Haupt entry-point
+// ───────────────────────────────────────────────────────────────
+
+/**
+ * Genereert een JARVIS-antwoord op een natuurlijke-taalvraag,
+ * gebaseerd op de REZA Evidence Library (160 studies).
+ *
+ * Flow:
+ * 1. L2.matchAndRank() → relevante studies + scoring
+ * 2. buildCitationsContext() → formatteerde citaat-strings
+ * 3. renderPrompt() → volledige LLM-prompt
+ * 4. fetch() naar AI-provider → streaming response (of fallback)
+ * 5. Return: {answer, citedStudies, source, generatedAt}
+ *
+ * @param query      De gebruikersvraag in natuurlijke taal
+ * @param locale     Taal van het antwoord (nl/en)
+ * @param opts       Optionele filters (pilar, minRating, maxResults)
+ * @returns          Gestroomdlined JARVIS-response
+ */
+export async function generateJarvisResponse(
+  query: string,
+  locale: Locale,
+  opts?: IntelligenceOptions,
+): Promise<JarvisResponse> {
+  const intelligenceOpts: IntelligenceOptions = {
+    locale,
+    pillar: opts?.pillar,
+    minRating: opts?.minRating,
+    maxResults: opts?.maxResults ?? 5,
+  };
+
+  const warnings: string[] = [];
+
+  // 1. Match + rank
+  const ranked: RankedStudy[] = matchAndRank(query, intelligenceOpts);
+
+  // 2. Build citations context (max 10 studies om token-cap te respecteren)
+  const citations = buildCitationsContext(ranked.slice(0, 10));
+
+  // 3. Build cited-studies metadata (voor UI links)
+  const citedStudies: CitedStudy[] = ranked.map((r) => ({
+    slug: r.context.slug,
+    topic: r.context.topic,
+    rating: r.context.rating,
+    year: r.context.year,
+    authors: r.context.authors,
+    url: r.context.url,
+    doi: r.context.doi,
+  }));
+
+  // 4. Probeer AI-provider (L3 orchestration)
+  const config = readProviderConfig();
+  if (!config) {
+    warnings.push(
+      "JARVIS_AI_KEY niet geconfigureerd — fallback naar statische FAQ-responder. " +
+      "Stel JARVIS_AI_PROVIDER, JARVIS_AI_BASE_URL, JARVIS_AI_KEY en JARVIS_AI_MODEL in voor AI-modus.",
+    );
+    const fallbackAnswer = generateFallbackAnswer(
+      query,
+      locale,
+      ranked.map((r) => ({ study: r.study, context: r.context })),
+    );
+
+    return {
+      answer:
+        fallbackAnswer ??
+        `Ik heb geen directe FAQ voor "${query}" in mijn statische database. ` +
+        `Van de ${ranked.length} gestandaardeerde studies komen hier niet direct een antwoord voor. ` +
+        `Bekijk de [volledige evidence library](/${locale}/onderzoeken) of stel een meer specifieke vraag.`,
+      citedStudies,
+      source: "fallback" as const,
+      generatedAt: new Date().toISOString(),
+      warnings,
+    };
+  }
+
+  // 5. AI-provider call (native fetch, geen extra dependency)
+  const prompt = renderPrompt(query, locale, citations);
+
+  try {
+    const response = await fetch(`${config.baseUrl}/chat/completions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${config.apiKey}`,
+      },
+      body: JSON.stringify({
+        model: config.model,
+        messages: [{ role: "user", content: prompt }],
+        max_tokens: 1000,
+        temperature: 0.3,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`AI provider returned ${response.status}: ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    const answer = data.choices?.[0]?.message?.content ?? "";
+
+    return {
+      answer,
+      citedStudies,
+      source: "ai",
+      generatedAt: new Date().toISOString(),
+      warnings,
+    };
+  } catch (err) {
+    warnings.push(`AI-provider fout: ${err instanceof Error ? err.message : String(err)} — val terug naar FAQ.`);
+
+    const fallbackAnswer = generateFallbackAnswer(
+      query,
+      locale,
+      ranked.map((r) => ({ study: r.study, context: r.context })),
+    );
+
+    return {
+      answer:
+        fallbackAnswer ??
+        `Mijn AI-assistent is tijdelijk niet beschikbaar. ` +
+        `Ik vond ${ranked.length} relevante studies — bekijk ze rechtstreeks via de ` +
+        `[evidence library](/${locale}/onderzoeken).`,
+      citedStudies,
+      source: "fallback" as const,
+      generatedAt: new Date().toISOString(),
+      warnings,
+    };
+  }
+}
