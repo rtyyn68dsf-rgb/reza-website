@@ -497,6 +497,11 @@ export const nl = {
       population: "Populatie",
       intervention: "Interventie",
       outcomes: "Uitkomstmaten",
+      /** Broodkruimels + vorige/volgende-navigatie (Fase 3.3/3.4, technische inventarisatie 20-08-2026 — vervangt de daar geschrapte Table of Contents). */
+      breadcrumbHome: "Home",
+      previousStudy: "Vorige onderzoek",
+      nextStudy: "Volgende onderzoek",
+      ratingExplainerToggle: "Wat betekent deze rating?",
     },
     closing:
       "Deze bibliotheek is geen bijlage. De inhoud bepaalt hoe programma's worden opgebouwd en waar de grenzen liggen van wat we durven beloven. Waar het bewijs sterk is, is de aanpak stellig. Waar het dun is, houden we ruimte voor het idee dat het anders kan liggen.",
@@ -530,6 +535,13 @@ export const nl = {
   notFound: {
     title: "Deze pagina bestaat niet",
     lead: "De pagina die u zoekt is niet gevonden of is verplaatst.",
+    backHome: "Terug naar home",
+  },
+  /** error.tsx / global-error.tsx (Fase 5, technische inventarisatie 20-08-2026: ontbrak — bezoeker zag Next.js' kale foutscherm bij een runtime-fout). */
+  errorPage: {
+    title: "Er ging iets mis",
+    lead: "Deze pagina kon niet worden geladen. Probeer het opnieuw, of ga terug naar de homepage.",
+    retry: "Probeer opnieuw",
     backHome: "Terug naar home",
   },
 };

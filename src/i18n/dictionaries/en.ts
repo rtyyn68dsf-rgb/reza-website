@@ -470,6 +470,11 @@ export const en: Dictionary = {
       population: "Population",
       intervention: "Intervention",
       outcomes: "Outcome measures",
+      /** Breadcrumbs + prev/next navigation (Fase 3.3/3.4, technical inventory 20-08-2026 — replaces the Table of Contents dropped there). */
+      breadcrumbHome: "Home",
+      previousStudy: "Previous study",
+      nextStudy: "Next study",
+      ratingExplainerToggle: "What does this rating mean?",
     },
     closing:
       "This library isn't an appendix. Its contents determine how programmes are built and where the limits sit on what we're willing to promise. Where the evidence is strong, the approach is definite. Where it's thin, we leave room for the idea that it could be different.",
@@ -503,6 +508,13 @@ export const en: Dictionary = {
   notFound: {
     title: "This page doesn't exist",
     lead: "The page you're looking for wasn't found, or has moved.",
+    backHome: "Back to home",
+  },
+  /** error.tsx / global-error.tsx (Fase 5, technical inventory 20-08-2026: missing — visitors saw Next.js' bare error screen on a runtime error). */
+  errorPage: {
+    title: "Something went wrong",
+    lead: "This page couldn't be loaded. Try again, or go back to the homepage.",
+    retry: "Try again",
     backHome: "Back to home",
   },
 };

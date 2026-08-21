@@ -5,7 +5,7 @@ import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildOrganizationJsonLd } from "@/lib/seo";
 import "../globals.css";
 
 /*
@@ -83,6 +83,15 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${plusJakarta.variable} ${playfairDisplay.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        {/* Site-brede Organization JSON-LD (Fase 5, technische
+            inventarisatie 20-08-2026: "JSON-LD structured data" ontbrak
+            sitebreed). Eén keer per pagina, in de layout i.p.v. per
+            route herhaald. */}
+        <script
+          type="application/ld+json"
+           
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildOrganizationJsonLd()) }}
+        />
         {/* Toetsenbordgebruikers kunnen zo de header/nav overslaan; alleen
             zichtbaar bij focus (WCAG 2.4.1 "Bypass Blocks"). */}
         <a

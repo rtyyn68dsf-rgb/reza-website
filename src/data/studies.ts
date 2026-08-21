@@ -1380,3 +1380,29 @@ export const studyCountByPillar: Record<Pillar, number> = pillarOrder.reduce(
   },
   {} as Record<Pillar, number>,
 );
+
+/**
+ * Vorige/volgende studie binnen dezelfde pijler, voor de detailpagina
+ * (Fase 3.3, technische inventarisatie 20-08-2026: vervangt de daar
+ * geschrapte Table of Contents door navigatie die wél aansluit bij hoe
+ * kort de pagina's zijn). Volgorde volgt `getStudiesByPillar`, dezelfde
+ * array-volgorde als de (ongefilterde) evidence library-lijst — geen
+ * apart sorteercriterium dat uit de pas kan lopen met wat de bezoeker al
+ * zag.
+ */
+export function getAdjacentStudiesInPillar(slug: string): {
+  previous: Study | null;
+  next: Study | null;
+} {
+  const study = getStudyBySlug(slug);
+  if (!study) return { previous: null, next: null };
+
+  const pillarStudies = getStudiesByPillar(study.pillar);
+  const index = pillarStudies.findIndex((s) => s.slug === slug);
+  if (index === -1) return { previous: null, next: null };
+
+  return {
+    previous: index > 0 ? pillarStudies[index - 1]! : null,
+    next: index < pillarStudies.length - 1 ? pillarStudies[index + 1]! : null,
+  };
+}
