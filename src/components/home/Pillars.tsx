@@ -18,7 +18,7 @@ export function Pillars({ locale, dictionary }: { locale: Locale; dictionary: Di
           <p className="text-lead mt-4">{pillars.lead}</p>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-5">
           {pillars.items.map((item, i) => (
             <Reveal key={item.title} delayMs={i * 60}>
               <Card className="h-full">

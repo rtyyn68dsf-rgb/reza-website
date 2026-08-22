@@ -103,9 +103,20 @@
    * weinig lucht geeft. Bovengrens opgetrokken naar 120–160px (richtlijn
    * 2C) voor het "maximaal ademende" editorial ritme van Concept 1 — was
    * clamp(…,…,7rem)/112px, nu clamp(…,…,10rem)/160px.
+   *
+   * Ondergrens gecorrigeerd (Gemini visuele audit 21-08-2026, punt 1):
+   * de ondergrens was 3.5rem/56px, terwijl "Layout" hierboven al langer
+   * documenteert dat het ritme tussen `spacing.xl` (80px, mobiel) en
+   * `spacing.2xl` (160px, desktop) hoort te schalen — de code week af
+   * van zijn eigen documentatie. Op mobiel lag de sectie-afstand (56px)
+   * daardoor te dicht bij de vaste interne kop→grid-afstand (`mt-12`,
+   * 48px), waardoor secties als "één compacte lijst" aanvoelden i.p.v.
+   * los ademende blokken. Ondergrens nu 5rem/80px (= spacing.xl),
+   * dezelfde bovengrens (10rem/160px); alleen de curve ertussen is
+   * aangepast zodat hij vloeiend van 80px naar 160px loopt.
    */
-  --space-section-y: clamp(3.5rem, 2rem + 6vw, 10rem);
-  --space-section-y-tight: clamp(2.5rem, 1.8rem + 3vw, 6rem);
+  --space-section-y: clamp(5rem, 3.5rem + 5vw, 10rem);
+  --space-section-y-tight: clamp(3.5rem, 2.5rem + 3.5vw, 6rem);
 
   /*
    * Motion-tokens (Tip #002 / emil-design-eng skill).
@@ -163,6 +174,20 @@ body::before {
 }
 
 /*
+ * Gemini visuele audit 21-08-2026, punt 4: op hoge-resolutie (retina)
+ * schermen wordt dezelfde korrel-dekking eerder als "digitale ruis"
+ * gelezen dan als analoge filmdiepte, omdat elke korrel op zo'n scherm
+ * scherper gerenderd wordt. Dekking op die schermen verlaagd van 3,5%
+ * naar 2,5% — zelfde SVG/techniek, alleen minder zichtbaar; op
+ * standaardschermen (1x) blijft de dekking ongewijzigd.
+ */
+@media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
+  body::before {
+    opacity: 0.025;
+  }
+}
+
+/*
  * Koppen: h1/h2 krijgen het display-serif (Playfair Display) voor het
  * luxueuze, editoriale gevoel — altijd normaal (nooit cursief, richtlijn
  * 2B1) en normale hoofdletters i.p.v. all-caps, want een grote getrackte
@@ -184,12 +209,24 @@ h2 {
 h3,
 h4 {
   font-weight: 600;
-  line-height: 1.15;
 }
 
+/*
+ * Gemini visuele audit 21-08-2026, punt 2: h3 deelde tot nu toe de
+ * line-height van h4 (1.15), wat in combinatie met de brede tracking
+ * (0.14em) net iets te luchtig oogde t.o.v. de Playfair-koppen ernaast.
+ * h3 krijgt nu een eigen, iets compactere 1.1 voor een strakker,
+ * "editorial-serieuzer" ritme; h4 (geen uppercase/tracking) blijft op
+ * 1.15.
+ */
 h3 {
+  line-height: 1.1;
   text-transform: uppercase;
   letter-spacing: 0.14em;
+}
+
+h4 {
+  line-height: 1.15;
 }
 
 h1 {

@@ -17,7 +17,7 @@ export function Vorm({ dictionary }: { dictionary: Dictionary }) {
           <p className="text-lead mt-4">{vorm.lead}</p>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 sm:gap-8">
           {vorm.items.map((item, i) => (
             <Reveal key={item.title} delayMs={i * 60}>
               <Card className="h-full">
