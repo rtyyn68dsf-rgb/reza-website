@@ -37,7 +37,16 @@ const MOCK_COACH_ID = "dev-coach-001";
 const MOCK_COACH_EMAIL = "roberto@rezahealthandperformance.nl";
 
 function injectMockCoach(response: NextResponse): void {
-  if (process.env.NODE_ENV === "development") {
+  // Use VERCEL_ENV for production-safe check + explicit opt-in flag
+  // production and preview environments never receive mock coach headers
+  // unless ENABLE_DEV_COACH_INJECTION is explicitly set to true
+  const isDevMode =
+    process.env.NODE_ENV === "development" &&
+    process.env.VERCEL_ENV !== "production" &&
+    process.env.VERCEL_ENV !== "preview" &&
+    process.env.ENABLE_DEV_COACH_INJECTION === "true";
+
+  if (isDevMode) {
     response.headers.set("x-coach-id", MOCK_COACH_ID);
     response.headers.set("x-coach-email", MOCK_COACH_EMAIL);
     response.headers.set("x-coach-name", "Roberto (dev)");

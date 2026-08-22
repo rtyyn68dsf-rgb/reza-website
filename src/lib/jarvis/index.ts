@@ -16,5 +16,6 @@ export * from "./data-access";
 export * from "./intelligence";
 export * from "./auth";
 export * from "./health-bridge";
+export * from "./personalization";
 export * from "./orchestrator";
 export * from "./faq";

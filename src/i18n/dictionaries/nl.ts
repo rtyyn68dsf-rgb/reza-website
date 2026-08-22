@@ -455,11 +455,44 @@ export const nl = {
     ],
     library: {
       title: "De bibliotheek",
-      lead: "De bibliotheek is ingedeeld naar de vijf pijlers en bevat honderdzestig geselecteerde publicaties. Deze verzameling groeit: nieuw onderzoek wordt toegevoegd wanneer het de bestaande kennis daadwerkelijk aanvult of tegenspreekt.",
+      /**
+       * `{count}` wordt bij het renderen vervangen door het werkelijke
+       * aantal publicaties uit src/data/studies.ts. Voorheen stond hier
+       * "honderdzestig" voluit; na het verwijderen van de dubbele DOI's
+       * (TASK-HEALTH-007) klopte dat getal niet meer met de data. Een
+       * token voorkomt dat de tekst opnieuw uit de pas gaat lopen.
+       */
+      lead: "De bibliotheek is ingedeeld naar de vijf pijlers en bevat {count} geselecteerde publicaties. Deze verzameling groeit: nieuw onderzoek wordt toegevoegd wanneer het de bestaande kennis daadwerkelijk aanvult of tegenspreekt.",
       /** Kolomkoppen van de bibliografische index (Concept 1-pivot, 14-08-2026). */
       columnId: "ID / Jaar",
       columnTitle: "Titel & onderwerp",
       columnJournal: "Tijdschrift / verificatie",
+      /** Stond eerder hardcoded in het Nederlands op de pagina, ook in de EN-versie. */
+      lastUpdatedLabel: "Laatst bijgewerkt",
+    },
+    /**
+     * Zoeken, filteren, sorteren en paginering in de bibliotheek.
+     * Met 152 publicaties is één pijlerfilter niet genoeg om iets terug
+     * te vinden; deze besturing maakt de index bruikbaar als naslagwerk.
+     */
+    controls: {
+      searchLabel: "Zoek in de bibliotheek",
+      searchPlaceholder: "Zoek op onderwerp, auteur, tijdschrift of jaartal",
+      searchClear: "Zoekopdracht wissen",
+      pillarLabel: "Pijler",
+      ratingLabel: "Bewijskracht",
+      ratingAll: "Alle niveaus",
+      sortLabel: "Sorteren",
+      sortNewest: "Nieuwste eerst",
+      sortOldest: "Oudste eerst",
+      sortEvidence: "Sterkste bewijs eerst",
+      sortAlpha: "Op onderwerp (A–Z)",
+      showingCount: "{shown} van {total} getoond",
+      showMore: "Toon meer onderzoeken",
+      reset: "Filters wissen",
+      emptyTitle: "Geen onderzoeken gevonden",
+      emptyBody:
+        "Geen publicatie voldoet aan deze combinatie van zoekterm en filters. Probeer een bredere zoekterm of wis de filters.",
     },
     /** Sleutels moeten overeenkomen met `Pillar` in src/data/studies.ts. */
     pillarLabels: {
@@ -497,6 +530,16 @@ export const nl = {
       population: "Populatie",
       intervention: "Interventie",
       outcomes: "Uitkomstmaten",
+      /**
+       * Navigatie binnen de bibliotheek. Zonder deze links is een
+       * detailpagina een doodlopende straat: de enige uitweg was terug
+       * naar de volledige index.
+       */
+      relatedTitle: "Verwant onderzoek",
+      relatedLead: "Andere publicaties binnen dezelfde pijler.",
+      previous: "Vorige publicatie",
+      next: "Volgende publicatie",
+      breadcrumbLabel: "Kruimelpad",
     },
     closing:
       "Deze bibliotheek is geen bijlage. De inhoud bepaalt hoe programma's worden opgebouwd en waar de grenzen liggen van wat we durven beloven. Waar het bewijs sterk is, is de aanpak stellig. Waar het dun is, houden we ruimte voor het idee dat het anders kan liggen.",

@@ -114,6 +114,13 @@ export const LIBRARY_LAST_UPDATED = "2026-08-12";
 
 export const pillarOrder: Pillar[] = ["training", "voeding", "mentaal", "prestatie", "herstel"];
 
+/**
+ * Bewijskracht van sterk naar zwak. Gebruikt door het ratingfilter en de
+ * sortering "sterkste bewijs eerst" in de bibliotheek; die volgorde is
+ * betekenisvol, dus hij hoort bij de data en niet in de UI.
+ */
+export const ratingOrder: Rating[] = ["A", "B", "C", "D"];
+
 /** Eerste 60 publicaties (content-pack audit 12-08-2026). Zie studies100.ts voor de uitbreiding. */
 const studies60: Study[] = [
   // ---- Pijler 1 — Training & beweging (27) ----
@@ -1431,6 +1438,27 @@ export function getStudyBySlug(slug: string): Study | undefined {
 
 export function getStudiesByPillar(pillar: Pillar): Study[] {
   return studies.filter((s) => s.pillar === pillar);
+}
+
+/**
+ * Vorige/volgende publicatie in de vaste catalogusvolgorde. Zonder deze
+ * navigatie is een detailpagina een doodlopende straat: de enige uitweg
+ * was terug naar de volledige index. De volgorde is bewust de
+ * ongefilterde `studies`-array, zodat het nummer op de detailpagina
+ * overeenkomt met het catalogusnummer in de index.
+ */
+export function getStudyNeighbours(slug: string): {
+  index: number;
+  previous?: Study;
+  next?: Study;
+} {
+  const index = studies.findIndex((s) => s.slug === slug);
+  if (index === -1) return { index: -1 };
+  return {
+    index,
+    previous: index > 0 ? studies[index - 1] : undefined,
+    next: index < studies.length - 1 ? studies[index + 1] : undefined,
+  };
 }
 
 export const studyCountByPillar: Record<Pillar, number> = pillarOrder.reduce(

@@ -19,7 +19,7 @@ import { getCurrentCoach } from "./auth";
  * - CORS: deze route is alleen bereikbaar vanaf server (server-only)
  * - Response wordt gecached met `Cache-Control: private, no-store`
  *
- * Zie TASK-HEALTH-006 Fase 3 — architectuurdefinitie.
+ * Zie TASK-HEALTH-006 Fase 3 + Fase 4 — architectuurdefinitie.
  */
 
 /** Structuur van health-data die JARVIS kan consumeren. */
@@ -30,13 +30,33 @@ export interface HealthDataSummary {
   avgTrainingFrequency: number;
   /** Gemiddelde HRV-score (1-100) van actieve clients. */
   avgHrv: number;
-  /** Jaarlijkse sterfreisector (context voor risico-analyse). */
+  /** Timestamp van laatste data-update. */
   createdAt: string;
 }
 
-/** Resoltie-resultaat: data of null + foutmelding. */
+/**
+ * Training-history context (Fase 4 personalization).
+ * Wordt gebruikt door L2 personalization engine om JARVIS
+ * antwoorden te contextualiseren voor een specifieke coach.
+ */
+export interface TrainingContext {
+  /** Gemiddelde training volume (sets/week) across coach's clients. */
+  avgVolumePerWeek: number;
+  /** Dominante training pillars (top 3). */
+  dominantPillars: ("training" | "voeding" | "herstel")[];
+  /** Gemiddelde ervaring (jaren) van clients. */
+  avgExperienceYears: number;
+  /** Standaard herstelperiode (dagen) die clients volgen. */
+  avgRecoveryDays: number;
+}
+
+/**
+ * Enhanced resultaat: health summary + training context.
+ */
 export interface HealthDataResult {
   data: HealthDataSummary | null;
+  /** Training context (populated in Fase 4, null in MVP). */
+  context: TrainingContext | null;
   error: string | null;
   /** Of de data fresh is (binnen cache-window) of gestale. */
   stale: boolean;
@@ -65,9 +85,10 @@ function readHealthApiConfig(): HealthApiConfig | null {
  * 1. Resolve coach via auth-bridge (getCurrentCoach)
  * 2. Als geen coach → null + "not authenticated"
  * 3. Fetch coach-scoped endpoint: GET /api/v1/coaches/{coachId}/summary
- * 4. Transform naar HealthDataSummary
+ * 4. Fetch training context: GET /api/v1/coaches/{coachId}/training-context
+ * 5. Transform naar HealthDataSummary + TrainingContext
  *
- * @returns HealthDataResult met data of fout
+ * @returns HealthDataResult met data, context, of fout
  */
 export async function getHealthData(): Promise<HealthDataResult> {
   const coach = await getCurrentCoach();
@@ -75,6 +96,7 @@ export async function getHealthData(): Promise<HealthDataResult> {
   if (!coach) {
     return {
       data: null,
+      context: null,
       error: "Geen coach ingelogd — health data beschikbaar na authenticatie.",
       stale: false,
     };
@@ -84,6 +106,7 @@ export async function getHealthData(): Promise<HealthDataResult> {
   if (!config) {
     return {
       data: null,
+      context: null,
       error:
         "REZA_HEALTH_API_URL en REZA_HEALTH_API_KEY niet geconfigureerd. " +
         "Stel deze in om JARVIS coach-aware health data te kunnen raadplegen.",
@@ -91,10 +114,11 @@ export async function getHealthData(): Promise<HealthDataResult> {
     };
   }
 
-  const url = `${config.baseUrl}/api/v1/coaches/${coach.coachId}/summary`;
+  const base = `${config.baseUrl}/api/v1/coaches/${coach.coachId}`;
 
   try {
-    const response = await fetch(url, {
+    // 3. Fetch summary (parallel met training-context)
+    const summaryRes = await fetch(`${base}/summary`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -104,24 +128,47 @@ export async function getHealthData(): Promise<HealthDataResult> {
       next: { revalidate: 60 }, // 1 minuut revalidatie
     });
 
-    if (!response.ok) {
+    if (!summaryRes.ok) {
       return {
         data: null,
-        error: `Health API fout: ${response.status} ${response.statusText}`,
+        context: null,
+        error: `Health API fout: ${summaryRes.status} ${summaryRes.statusText}`,
         stale: true,
       };
     }
 
-    const body = (await response.json()) as HealthDataSummary;
+    const summary = (await summaryRes.json()) as HealthDataSummary;
+
+    // 4. Fetch training context (Fase 4 personalization)
+    let context: TrainingContext | null = null;
+    try {
+      const contextRes = await fetch(`${base}/training-context`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${config.apiKey}`,
+        },
+        next: { revalidate: 60 },
+      });
+
+      if (contextRes.ok) {
+        context = (await contextRes.json()) as TrainingContext;
+      }
+    } catch {
+      // Training-context is optioneel — summary werkt zonder
+      context = null;
+    }
 
     return {
-      data: body,
+      data: summary,
+      context,
       error: null,
       stale: false,
     };
   } catch (err) {
     return {
       data: null,
+      context: null,
       error: `Netwerkfout: ${err instanceof Error ? err.message : String(err)}`,
       stale: true,
     };

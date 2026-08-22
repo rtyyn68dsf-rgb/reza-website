@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
-import { getStudyBySlug, studies } from "@/data/studies";
+import { getRelatedStudies, getStudyBySlug, getStudyNeighbours, studies } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates, buildScholarlyArticle, buildBreadcrumb } from "@/lib/seo";
@@ -60,6 +60,8 @@ export default async function StudyDetail({
   const { onderzoeken } = dictionary;
   const pillarLabel = onderzoeken.pillarLabels[study.pillar];
   const rating = onderzoeken.ratings.find((r) => r.grade === study.rating);
+  const { index, previous, next } = getStudyNeighbours(study.slug);
+  const related = getRelatedStudies(study).slice(0, 3);
 
   return (
     <>
@@ -80,14 +82,33 @@ export default async function StudyDetail({
       />
       <Section rhythm="tight">
         <Container width="article">
-          <Link
-            href={`/${locale}/onderzoeken`}
-            className="interactive-motion text-[0.8125rem] font-medium text-gold hover:underline"
-          >
-            ← {onderzoeken.detail.back}
-          </Link>
+          {/* Zichtbaar kruimelpad. De BreadcrumbList-structured-data stond
+              er al, maar de bezoeker zag alleen een losse terugknop en wist
+              daardoor niet waar in de site hij zich bevond. */}
+          <nav aria-label={onderzoeken.detail.breadcrumbLabel}>
+            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem] text-subtle-foreground">
+              <li>
+                <Link href={`/${locale}`} className="interactive-motion hover:text-foreground">
+                  {dictionary.nav.home}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href={`/${locale}/onderzoeken`} className="interactive-motion hover:text-foreground">
+                  {dictionary.nav.onderzoeken}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li className="min-w-0 max-w-full truncate text-muted-foreground" aria-current="page">
+                {study.topic[locale]}
+              </li>
+            </ol>
+          </nav>
 
           <div className="mt-6 flex items-center gap-3">
+            <span className="text-[0.8125rem] tabular-nums tracking-[0.04em] text-subtle-foreground">
+              {String(index + 1).padStart(3, "0")}
+            </span>
             <Eyebrow className="!mb-0">{pillarLabel}</Eyebrow>
             <span
               className="text-eyebrow border-gold-border shrink-0 rounded-[2px] border px-2 py-1 !text-[0.6875rem]"
@@ -184,6 +205,85 @@ export default async function StudyDetail({
           </a>
         </Container>
       </Section>
+
+      {/* Verwant onderzoek — houdt een bezoeker die zich inleest binnen de
+          bibliotheek in plaats van hem terug te sturen naar de index.
+          `getRelatedStudies` valt terug op dezelfde pijler zolang het
+          `relatedStudies`-veld in de brondata nog niet is gevuld. */}
+      {related.length > 0 ? (
+        <Section rhythm="tight" className="!pt-0">
+          <Container width="article">
+            <div className="hairline-fade" />
+            <h2 className="mt-8 !text-base">{onderzoeken.detail.relatedTitle}</h2>
+            <p className="mt-2 text-[0.9375rem] text-subtle-foreground">{onderzoeken.detail.relatedLead}</p>
+            <ul className="mt-6">
+              {related.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={`/${locale}/onderzoeken/${item.slug}`}
+                    className="interactive-motion group flex items-baseline justify-between gap-6 border-b border-divider py-4 hover:border-gold-hairline"
+                  >
+                    <span className="min-w-0">
+                      <span className="block text-[0.9375rem] text-foreground group-hover:text-gold">
+                        {item.topic[locale]}
+                      </span>
+                      <span className="mt-1 block text-[0.8125rem] text-subtle-foreground">
+                        {item.year} · {item.journal.split(/\s\d/)[0]}
+                      </span>
+                    </span>
+                    <span className="text-eyebrow shrink-0 rounded-[var(--radius-control)] border border-gold-border px-2 py-1 !text-[0.6875rem]">
+                      {item.rating}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      ) : null}
+
+      {/* Vorige/volgende publicatie in catalogusvolgorde. */}
+      {previous || next ? (
+        <Section rhythm="tight" className="!pt-0">
+          <Container width="article">
+            <nav
+              aria-label={onderzoeken.detail.breadcrumbLabel}
+              className="grid gap-px border-t border-divider sm:grid-cols-2"
+            >
+              {previous ? (
+                <Link
+                  href={`/${locale}/onderzoeken/${previous.slug}`}
+                  rel="prev"
+                  className="interactive-motion group py-6 pr-4 hover:text-gold sm:border-r sm:border-divider"
+                >
+                  <span className="text-eyebrow !text-[0.6875rem] text-subtle-foreground">
+                    ← {onderzoeken.detail.previous}
+                  </span>
+                  <span className="mt-2 block text-[0.9375rem] text-muted-foreground group-hover:text-gold">
+                    {previous.topic[locale]}
+                  </span>
+                </Link>
+              ) : (
+                <span className="hidden sm:block" />
+              )}
+              {next ? (
+                <Link
+                  href={`/${locale}/onderzoeken/${next.slug}`}
+                  rel="next"
+                  className="interactive-motion group border-t border-divider py-6 sm:border-t-0 sm:pl-8 sm:text-right"
+                >
+                  <span className="text-eyebrow !text-[0.6875rem] text-subtle-foreground">
+                    {onderzoeken.detail.next} →
+                  </span>
+                  <span className="mt-2 block text-[0.9375rem] text-muted-foreground group-hover:text-gold">
+                    {next.topic[locale]}
+                  </span>
+                </Link>
+              ) : null}
+            </nav>
+          </Container>
+        </Section>
+      ) : null}
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="article" className="flex flex-col justify-center gap-4 text-center sm:flex-row">

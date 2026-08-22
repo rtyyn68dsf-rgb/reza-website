@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -28,8 +29,9 @@ export async function generateMetadata({
  * Onderzoeken / evidence library (sitemap-item 6). Content: content-pack/05
  * + content-pack/06 (audit 12-08-2026), uitgebreid op 13-08-2026 met 100
  * publicaties uit een aparte evidence-library-export (zie studies100.ts).
- * Data-driven: alle 160 studies staan in src/data/studies.ts, hier alleen
- * gerenderd via <ResearchLibrary> (clientside pijlerfilter) en
+ * Data-driven: alle publicaties staan in src/data/studies.ts, hier alleen
+ * gerenderd via <ResearchLibrary> (clientside zoeken, filteren, sorteren
+ * en paginering — uitgebreid op 21-08-2026) en
  * <ResearchCard>, die elk doorlinkt naar een eigen detailpagina op
  * /onderzoeken/[slug]. Voorheen toonde deze pagina tien hardcoded studies
  * zonder filter of detailpagina (zie git-historie); dat was bewust
@@ -97,11 +99,22 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
       <Section rhythm="tight" className="!pt-0">
         <Container width="wide">
           <h2 className="mt-10 !text-base">{onderzoeken.library.title}</h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground">{onderzoeken.library.lead}</p>
-          <p className="mt-2 text-sm text-subtle-foreground">Laatst bijgewerkt: {LIBRARY_LAST_UPDATED}</p>
+          {/* Het aantal komt uit de data, niet uit de copy — zie de
+              toelichting bij `library.lead` in de dictionary. */}
+          <p className="mt-4 max-w-2xl text-muted-foreground">
+            {onderzoeken.library.lead.replace("{count}", String(studies.length))}
+          </p>
+          <p className="mt-2 text-sm text-subtle-foreground">
+            {onderzoeken.library.lastUpdatedLabel}: {LIBRARY_LAST_UPDATED}
+          </p>
 
+          {/* <Suspense> is vereist omdat ResearchLibrary de filterstand uit
+              de querystring leest (useSearchParams). Zonder deze grens
+              weigert Next.js de pagina statisch te prerenderen. */}
           <div className="mt-8">
-            <ResearchLibrary studies={toStudySummaries(studies, locale)} locale={locale} onderzoeken={onderzoeken} />
+            <Suspense fallback={<div className="h-24" aria-hidden="true" />}>
+              <ResearchLibrary studies={toStudySummaries(studies, locale)} locale={locale} onderzoeken={onderzoeken} />
+            </Suspense>
           </div>
 
           <p className="mt-8 max-w-2xl text-muted-foreground">{onderzoeken.closing}</p>

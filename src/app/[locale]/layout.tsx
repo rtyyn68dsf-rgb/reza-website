@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -113,6 +114,7 @@ export default async function LocaleLayout({
         <Footer locale={typedLocale} dictionary={dictionary} />
         {/* JARVIS chat widget — floating, zichtbaar op alle /[locale] routes */}
         <JarvisChatWidget locale={typedLocale} />
+        <Analytics />
       </body>
     </html>
   );
