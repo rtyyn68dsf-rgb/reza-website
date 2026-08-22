@@ -11,19 +11,24 @@ import {
   getStudyBySlug,
   getStudiesByPillar,
   pillarOrder,
+  ratingOrder,
   studies,
   toStudySummary,
+  toStudySummaries,
 } from "@/data/studies";
 
 export {
   LIBRARY_LAST_UPDATED,
   pillarOrder,
+  ratingOrder,
   type Locale,
   type LocalizedText,
   type Pillar,
   type Rating,
   type Study,
   type StudySummary,
+  toStudySummary,
+  toStudySummaries,
 };
 
 /**

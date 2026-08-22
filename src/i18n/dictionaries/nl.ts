@@ -460,6 +460,26 @@ export const nl = {
       columnId: "ID / Jaar",
       columnTitle: "Titel & onderwerp",
       columnJournal: "Tijdschrift / verificatie",
+      lastUpdatedLabel: "Laatst bijgewerkt",
+    },
+    /** Controls for the research library filter/sort UI. */
+    controls: {
+      searchLabel: "Zoeken in de bibliotheek",
+      searchPlaceholder: "bijv. 'DPIA', 'hoog-risico', 'hallucinatie'…",
+      searchClear: "Wis zoekopdracht",
+      pillarLabel: "Pijler",
+      ratingLabel: "Niveau",
+      ratingAll: "Alle niveaus",
+      sortLabel: "Sortering",
+      sortNewest: "Nieuwste eerst",
+      sortOldest: "Oudste eerst",
+      sortEvidence: "Sterkste bewijskracht",
+      sortAlpha: "Alfabetisch",
+      showMore: "Toon meer",
+      reset: "Reset filters",
+      showingCount: "{shown} van {total} getoond",
+      emptyTitle: "Geen resultaten gevonden",
+      emptyBody: "Deze combinatie van zoekopdracht en filters heeft geen resultaten.",
     },
     /** Sleutels moeten overeenkomen met `Pillar` in src/data/studies.ts. */
     pillarLabels: {

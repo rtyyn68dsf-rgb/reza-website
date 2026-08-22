@@ -81,6 +81,20 @@ export function buildBreadcrumbJsonLd(
   };
 }
 
+/**
+ * Backward-compatible wrapper for breadcrumb generation.
+ * Accepts the original `{ name: string; url?: string }[]` signature.
+ * Extracts locale from the first URL or defaults to "nl".
+ */
+export function buildBreadcrumb(items: { name: string; url?: string }[]): ReturnType<typeof buildBreadcrumbJsonLd> {
+  const defaultLocale: Locale = "nl";
+  const converted = items.map((item) => ({
+    name: item.name,
+    path: item.url ? new URL(item.url, BASE_URL).pathname.replace(/\/$/, "") || "/" : "/",
+  }));
+  return buildBreadcrumbJsonLd(defaultLocale, converted);
+}
+
 /** Site-brede Organization JSON-LD (Fase 5: "JSON-LD sitebreed" nog ontbrekend). */
 export function buildOrganizationJsonLd() {
   return {

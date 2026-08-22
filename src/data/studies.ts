@@ -26,6 +26,7 @@
  * 160 studies; zie de samengestelde `studies`-export onderaan dit bestand.
  */
 import { studies100 } from "@/data/studies100";
+import type { Locale } from "@/i18n/config";
 
 export type Pillar = "training" | "voeding" | "mentaal" | "prestatie" | "herstel";
 export type Rating = "A" | "B" | "C" | "D";
@@ -54,6 +55,10 @@ export interface Study {
   population?: LocalizedText;
   intervention?: LocalizedText;
   outcomes?: LocalizedText;
+  /** Datum waarop deze studie voor het laatst is bijgewerkt (YYYY-MM-DD). */
+  lastUpdated?: string;
+  /** Slug-aliases naar verwante studies (cross-referencing). */
+  relatedStudies?: string[];
 }
 
 export const pillarOrder: Pillar[] = ["training", "voeding", "mentaal", "prestatie", "herstel"];
@@ -1364,6 +1369,61 @@ const studies60: Study[] = [
  * uitbreiding.
  */
 export const studies: Study[] = [...studies60, ...studies100];
+
+/** Datum van de laatste inhoudelijke wijziging aan de evidence library. */
+export const LIBRARY_LAST_UPDATED = "2026-08-21T00:00:00.000Z";
+
+/** Volgorde van bewijskracht-rating voor sortering (A = hoogste kwaliteit). */
+export const ratingOrder: Rating[] = ["A", "B", "C", "D"];
+
+/** Summary interface used by list views — only the fields that ResearchCard needs. */
+export interface StudySummary {
+  slug: string;
+  topic: string;
+  summary: string;
+  practice: string | null;
+  firstAuthor: string;
+  hasMultipleAuthors: boolean;
+  journal: string;
+  year: number;
+  rating: Rating;
+  pillar: Pillar;
+}
+
+/**
+ * Converts a Study to a locale-specific StudySummary.
+ * Only includes the fields that ResearchCard and list views need.
+ */
+export function toStudySummary(study: Study, locale: Locale): StudySummary {
+  const topicText = locale === "en" ? study.topic.en : study.topic.nl;
+  const summaryText = locale === "en" ? study.summary.en : study.summary.nl;
+  const practiceText = study.practice
+    ? (locale === "en" ? study.practice.en : study.practice.nl)
+    : null;
+
+  // Extract first author from the authors string (semicolon or comma separated)
+  const authorParts = study.authors.split(/[,;]\s*/);
+  const firstAuthor = authorParts[0] ?? "";
+  const hasMultipleAuthors = authorParts.length > 1;
+
+  return {
+    slug: study.slug,
+    topic: topicText,
+    summary: summaryText,
+    practice: practiceText,
+    firstAuthor,
+    hasMultipleAuthors,
+    journal: study.journal,
+    year: study.year,
+    rating: study.rating,
+    pillar: study.pillar,
+  };
+}
+
+/** Converts all studies to locale-specific summaries. */
+export function toStudySummaries(studies: Study[], locale: Locale): StudySummary[] {
+  return studies.map((s) => toStudySummary(s, locale));
+}
 
 export function getStudyBySlug(slug: string): Study | undefined {
   return studies.find((s) => s.slug === slug);

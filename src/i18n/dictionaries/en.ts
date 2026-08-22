@@ -433,6 +433,26 @@ export const en: Dictionary = {
       columnId: "ID / Year",
       columnTitle: "Title & topic",
       columnJournal: "Journal / verification",
+      lastUpdatedLabel: "Last updated",
+    },
+    /** Controls for the research library filter/sort UI. */
+    controls: {
+      searchLabel: "Search the library",
+      searchPlaceholder: "e.g. 'DPIA', 'high-risk', 'hallucination'…",
+      searchClear: "Clear search",
+      pillarLabel: "Pillar",
+      ratingLabel: "Rating",
+      ratingAll: "All ratings",
+      sortLabel: "Sort by",
+      sortNewest: "Newest first",
+      sortOldest: "Oldest first",
+      sortEvidence: "Strongest evidence",
+      sortAlpha: "Alphabetical",
+      showMore: "Show more",
+      reset: "Reset filters",
+      showingCount: "{shown} of {total} shown",
+      emptyTitle: "No results found",
+      emptyBody: "This combination of search and filters has no results.",
     },
     /** Keys must match `Pillar` in src/data/studies.ts. */
     pillarLabels: {
