@@ -639,8 +639,8 @@ const studies60: Study[] = [
     year: 2018,
     journal: "British Journal of Sports Medicine 52(6):376-384",
     doi: "10.1136/bjsports-2017-097608",
-    pmid: "28698222",
-    url: "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+    pmid: "29439952",
+    url: "https://pubmed.ncbi.nlm.nih.gov/29439952/",
     studyType: { nl: "Systematische review, meta-analyse en meta-regressie", en: "Systematic review, meta-analysis and meta-regression" },
     topic: { nl: "Effect van eiwitsuppletie op spiermassa en kracht bij krachttraining", en: "Protein and muscle preservation" },
     summary: {
