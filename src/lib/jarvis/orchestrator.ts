@@ -133,48 +133,90 @@ function readProviderConfig(): ProviderConfig | null {
 /**
  * Statische FAQ-mapping: keyword → fixture-antwoord.
  * Wordt gebruikt wanneer geen AI-provider geconfigureerd is.
- * Kan eenvoudig worden uitgebreid met meer entries.
+ * Locale-specifiek: NL en EN fallbacks beschikbaar.
  */
-const FAQ_FALLBACKS: Array<{ keywords: string[]; answer: string }> = [
-  {
-    keywords: ["herstel", "ultiede", "spier", "recovery"],
-    answer: "Op basis van de ACSM Position Stand (2009, Rating A) en een systematisch overzicht (2019, Rating A): " +
-            "krachttraining vereist 48-72 uur herstel per spiergroep. " +
-            "Bron: https://pubmed.ncbi.nlm.nih.gov/19126975/ · ACSM Position Stand: Resistance Training\n\n" +
-            "Praktijk: plan trainingssessies voor dezelfde spiergroep niet dichter dan 48 uur opeenvolgend.",
-  },
-  {
-    keywords: ["eiwit", "proteïne", "caseïne", "whey", "muscle protein synthesis"],
-    answer: "Een meta-analyse (2013, Rating A) laat zien dat 1.6-2.2 g/kg/d eiwit optimaal is voor spieropbouw. " +
-            "Caseïne (langzaam) beter voor langere intervals; whey (snel) beter direct na training. " +
-            "Bron: https://pubmed.ncbi.nlm.nih.gov/23282245/ · Dietary protein and exercise\n\n" +
-            "Praktijk: 20-30g eiwit binnen 2u na training; caseïne-vaat 30min voor slaap.",
-  },
-  {
-    keywords: ["stress", "cortisol", "overtrainen", "overtraining"],
-    answer: "Een overzicht (2007, Rating B): chronische stress verhoogde cortisol, wat spierherstel ondermijnt. " +
-            "Regeneratie-variabelen (SLAAP, HRV, stemming) zijn sterke voorspellers van overtrainen. " +
-            "Bron: https://pubmed.ncbi.nlm.nih.gov/17686711/ · Overtraining: a practical guide\n\n" +
-            "Praktijk: meet HRV dagelijks; train intensiever als HRV stijgt, minder bij daling.",
-  },
-];
+const FAQ_FALLBACKS: Record<Locale, Array<{ keywords: string[]; answer: string }>> = {
+  nl: [
+    {
+      keywords: ["herstel", "ultiede", "spier", "recovery"],
+      answer: "Op basis van de ACSM Position Stand (2009, Rating A) en een systematisch overzicht (2019, Rating A): " +
+              "krachttraining vereist 48-72 uur herstel per spiergroep. " +
+              "Bron: https://pubmed.ncbi.nlm.nih.gov/19126975/ · ACSM Position Stand: Resistance Training\n\n" +
+              "Praktijk: plan trainingssessies voor dezelfde spiergroep niet dichter dan 48 uur opeenvolgend.",
+    },
+    {
+      keywords: ["eiwit", "proteïne", "caseïne", "whey", "muscle protein synthesis"],
+      answer: "Een meta-analyse (2013, Rating A) laat zien dat 1.6-2.2 g/kg/d eiwit optimaal is voor spieropbouw. " +
+              "Caseïne (langzaam) beter voor langere intervals; whey (snel) beter direct na training. " +
+              "Bron: https://pubmed.ncbi.nlm.nih.gov/23282245/ · Dietary protein and exercise\n\n" +
+              "Praktijk: 20-30g eiwit binnen 2u na training; caseïne-vaat 30min voor slaap.",
+    },
+    {
+      keywords: ["stress", "cortisol", "overtrainen", "overtraining"],
+      answer: "Een overzicht (2007, Rating B): chronische stress verhoogde cortisol, wat spierherstel ondermijnt. " +
+              "Regeneratie-variabelen (SLAAP, HRV, stemming) zijn sterke voorspellers van overtrainen. " +
+              "Bron: https://pubmed.ncbi.nlm.nih.gov/17686711/ · Overtraining: a practical guide\n\n" +
+              "Praktijk: meet HRV dagelijks; train intensiever als HRV stijgt, minder bij daling.",
+    },
+  ],
+  en: [
+    {
+      keywords: ["recovery", "muscle", "rest", "fatigue"],
+      answer: "Based on the ACSM Position Stand (2009, Rating A) and a systematic review (2019, Rating A): " +
+              "strength training requires 48-72 hours of recovery per muscle group. " +
+              "Source: https://pubmed.ncbi.nlm.nih.gov/19126975/ · ACSM Position Stand: Resistance Training\n\n" +
+              "Practice: avoid training the same muscle group within 48 hours consecutively.",
+    },
+    {
+      keywords: ["protein", "whey", "casein", "muscle protein synthesis"],
+      answer: "A meta-analysis (2013, Rating A) shows 1.6-2.2 g/kg/d protein is optimal for muscle growth. " +
+              "Casein (slow) better for longer intervals; whey (fast) better immediately post-workout. " +
+              "Source: https://pubmed.ncbi.nlm.nih.gov/23282245/ · Dietary protein and exercise\n\n" +
+              "Practice: 20-30g protein within 2h post-training; casein drink 30min before sleep.",
+    },
+    {
+      keywords: ["stress", "cortisol", "overtraining"],
+      answer: "A review (2007, Rating B): chronic stress elevates cortisol, which undermines muscle recovery. " +
+              "Recovery variables (SLEEP, HRV, mood) are strong predictors of overtraining. " +
+              "Source: https://pubmed.ncbi.nlm.nih.gov/17686711/ · Overtraining: a practical guide\n\n" +
+              "Practice: measure HRV daily; train more intensely when HRV rises, less when it drops.",
+    },
+  ],
+};
 
 /**
- * Genereren van een antwoord zonder AI — keyword matching op FAQ_FALLBACKS.
- * Retourneert null als geen match.
+ * Locale-specific no-answer fallback messages.
  */
+const FALLBACK_NO_ANSWER_MSG: Record<Locale, (query: string) => string> = {
+  nl: (query: string) => `Ik heb geen directe FAQ voor "${query}" in mijn statische database.`,
+  en: (query: string) => `I don't have a direct FAQ for "${query}" in my static database.`,
+};
+
+const FALLBACK_NO_ANSWER_SUFFIX: Record<Locale, (locale: string) => string> = {
+  nl: (locale: string) => `Bekijk de [volledige evidence library](/${locale}/onderzoeken) of stel een meer specifieke vraag.`,
+  en: (locale: string) => `Check the [full evidence library](/${locale}/onderzoeken) of ask a more specific question.`,
+};
+
+const FALLBACK_AI_ERROR_MSG: Record<Locale, string> = {
+  nl: `Mijn AI-assistent is tijdelijk niet beschikbaar.`,
+  en: `My AI assistant is temporarily unavailable.`,
+};
 function generateFallbackAnswer(
   query: string,
   locale: Locale,
   citedStudies: Array<{ study: import("./data-access").Study; context: import("./data-access").StudyContext }>,
 ): string | null {
   const lower = query.toLowerCase();
+  const localeFallbacks = FAQ_FALLBACKS[locale] ?? FAQ_FALLBACKS.nl;
 
-  for (const entry of FAQ_FALLBACKS) {
+  for (const entry of localeFallbacks) {
     if (entry.keywords.some((kw) => lower.includes(kw))) {
       let answer = `\n${entry.answer}\n`;
       if (citedStudies.length > 0) {
-        answer += `\nContext uit evidence library (${citedStudies.length} studies gematcht):`;
+        const contextLabel = locale === "en" 
+          ? `Context from evidence library (${citedStudies.length} studies matched):`
+          : `Context uit evidence library (${citedStudies.length} studies gematcht):`;
+        answer += `\n${contextLabel}`;
         citedStudies.slice(0, 3).forEach((c, i) => {
           const practice = c.context.practice || c.context.summary;
           answer += `\n[${i + 1}] ${c.context.topic} (${c.study.rating}, ${c.study.year}) — ${practice.slice(0, 200)}...`;
@@ -259,9 +301,9 @@ export async function generateJarvisResponse(
     return {
       answer:
         fallbackAnswer ??
-        `Ik heb geen directe FAQ voor "${query}" in mijn statische database. ` +
+        `${FALLBACK_NO_ANSWER_MSG[locale](query)} ` +
         `Van de ${ranked.length} gestandaardeerde studies komen hier niet direct een antwoord voor. ` +
-        `Bekijk de [volledige evidence library](/${locale}/onderzoeken) of stel een meer specifieke vraag.`,
+        `${FALLBACK_NO_ANSWER_SUFFIX[locale](locale)}`,
       citedStudies,
       source: "fallback" as const,
       generatedAt: new Date().toISOString(),
@@ -313,7 +355,7 @@ export async function generateJarvisResponse(
     return {
       answer:
         fallbackAnswer ??
-        `Mijn AI-assistent is tijdelijk niet beschikbaar. ` +
+        `${FALLBACK_AI_ERROR_MSG[locale]} ` +
         `Ik vond ${ranked.length} relevante studies — bekijk ze rechtstreeks via de ` +
         `[evidence library](/${locale}/onderzoeken).`,
       citedStudies,

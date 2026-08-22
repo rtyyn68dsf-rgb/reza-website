@@ -42,10 +42,8 @@ const WELCOME_MSG =
   "Hoi! Ik ben JARVIS, je wetenschappelijke assistent van REZA. Stel me een vraag over krachttraining, voeding, of herstel — gebaseerd op onze evidence library van 160 studies.";
 
 // Pure helpers (geen Date.now / impure calls tijdens render)
-let idCounter = 0;
 function nextId(): string {
-  idCounter += 1;
-  return `msg_${idCounter}`;
+  return `msg_${crypto.randomUUID().slice(0, 8)}`;
 }
 
 function safeTimestamp(): number {
@@ -120,8 +118,12 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
       });
 
       if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.error ?? "Onbekende fout");
+        const contentType = res.headers.get("content-type");
+        if (contentType?.includes("application/json")) {
+          const err = await res.json();
+          throw new Error(err.error ?? `Server error (${res.status})`);
+        }
+        throw new Error(`Server reageerde niet (probeer het later opnieuw)`);
       }
 
       const data = await res.json();
@@ -213,7 +215,7 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
 
             {isLoading && (
               <div className="py-2 text-sm text-[var(--muted-foreground)]">
-                🤖 Jarvis denkt na...
+                🤖 JARVIS denkt na...
               </div>
             )}
 
@@ -262,20 +264,60 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
 }
 
 /**
- * Ultra-minimal markdown → HTML voor inline rendering.
- * Geen external dependency — alleen bold, italic, links, newlines.
+ * Minimal markdown → HTML renderer with list support.
+ * No external dependency — supports headings, bold, italic, code, links,
+ * unordered lists (- or *), ordered lists, and newlines.
  */
 function markdownToHtml(md: string): string {
-  return md
+  // Process block-level elements first (lists, headings)
+  let html = md;
+
+  // Process unordered lists (- or *)
+  html = html.replace(/(?:^|\n)(?:\s*[-*]\s+.+(?:\n|$)*)+/g, (match) => {
+    const items = match
+      .trim()
+      .split("\n")
+      .filter(line => line.trim().match(/^\s*[-*]\s+/))
+      .map(line => {
+        const content = line.trim().replace(/^[-*]\s+/, "");
+        return `<li>${content}</li>`;
+      })
+      .join("");
+    return `\n<ul>${items}</ul>\n`;
+  });
+
+  // Process ordered lists (1. 2. 3.)
+  html = html.replace(/(?:^|\n)(?:\s*\d+\.\s+.*(?:\n|$)*)+/g, (match) => {
+    const items = match
+      .trim()
+      .split("\n")
+      .filter(line => line.trim().match(/^\s*\d+\.\s+/))
+      .map(line => {
+        const content = line.trim().replace(/^\d+\.\s+/, "");
+        return `<li>${content}</li>`;
+      })
+      .join("");
+    return `\n<ol>${items}</ol>\n`;
+  });
+
+  // Process headings
+  html = html
     .replace(/^### (.*$)/gm, "<h3>$1</h3>")
     .replace(/^## (.*$)/gm, "<h2>$1</h2>")
-    .replace(/^# (.*$)/gm, "<h1>$1</h1>")
+    .replace(/^# (.*$)/gm, "<h1>$1</h1>");
+
+  // Process inline elements
+  html = html
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     .replace(/\*(.*?)\*/g, "<em>$1</em>")
     .replace(/`(.*?)`/g, "<code>$1</code>")
     .replace(
       /\[([^\]]+)\]\(([^)]+)\)/g,
       '<a href="$2">$1</a>',
-    )
-    .replace(/\n/g, "<br>");
+    );
+
+  // Convert remaining newlines to <br>
+  html = html.replace(/\n/g, "<br>");
+
+  return html;
 }

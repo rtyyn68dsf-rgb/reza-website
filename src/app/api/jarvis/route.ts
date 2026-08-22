@@ -59,6 +59,23 @@ function isRateLimited(ip: string): boolean {
 }
 
 // ───────────────────────────────────────────────────────────────
+// Helpers
+// ───────────────────────────────────────────────────────────────
+
+/**
+ * Sanitizes error objects before logging — strips potential secrets
+ * from stack traces and error messages. Logs only error.message
+ * and a sanitized name.
+ */
+function sanitizeError(err: unknown): string {
+  if (err instanceof Error) {
+    // Log only the message, not the full object which may contain headers/env vars
+    return `${err.name}: ${err.message}`;
+  }
+  return String(err).slice(0, 500);
+}
+
+// ───────────────────────────────────────────────────────────────
 // Route handler
 // ───────────────────────────────────────────────────────────────
 
@@ -108,7 +125,7 @@ export async function POST(request: NextRequest) {
       },
     });
   } catch (err) {
-    console.error("[/api/jarvis] Fout:", err);
+    console.error("[/api/jarvis] Fout:", sanitizeError(err));
     return NextResponse.json(
       { error: "Interne server-fout.", source: "error" },
       { status: 500 },
