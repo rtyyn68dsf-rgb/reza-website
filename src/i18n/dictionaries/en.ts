@@ -428,33 +428,11 @@ export const en: Dictionary = {
     ],
     library: {
       title: "The library",
-      /** `{count}` is replaced at render time with the real number of studies. */
-      lead: "The library is organised by the five pillars and holds {count} selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
+      lead: "The library is organised by the five pillars and holds one hundred and sixty selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
       /** Index column headers (Concept 1 pivot, 14-08-2026). */
       columnId: "ID / Year",
       columnTitle: "Title & topic",
       columnJournal: "Journal / verification",
-      lastUpdatedLabel: "Last updated",
-    },
-    /** Search, filter, sort and pagination controls for the library. */
-    controls: {
-      searchLabel: "Search the library",
-      searchPlaceholder: "Search by topic, author, journal or year",
-      searchClear: "Clear search",
-      pillarLabel: "Pillar",
-      ratingLabel: "Evidence level",
-      ratingAll: "All levels",
-      sortLabel: "Sort",
-      sortNewest: "Newest first",
-      sortOldest: "Oldest first",
-      sortEvidence: "Strongest evidence first",
-      sortAlpha: "By topic (A–Z)",
-      showingCount: "Showing {shown} of {total}",
-      showMore: "Show more studies",
-      reset: "Clear filters",
-      emptyTitle: "No studies found",
-      emptyBody:
-        "No publication matches this combination of search term and filters. Try a broader search term or clear the filters.",
     },
     /** Keys must match `Pillar` in src/data/studies.ts. */
     pillarLabels: {
@@ -492,12 +470,11 @@ export const en: Dictionary = {
       population: "Population",
       intervention: "Intervention",
       outcomes: "Outcome measures",
-      /** Navigation within the library — see the NL dictionary for the rationale. */
-      relatedTitle: "Related research",
-      relatedLead: "Other publications within the same pillar.",
-      previous: "Previous publication",
-      next: "Next publication",
-      breadcrumbLabel: "Breadcrumb",
+      /** Breadcrumbs + prev/next navigation (Fase 3.3/3.4, technical inventory 20-08-2026 — replaces the Table of Contents dropped there). */
+      breadcrumbHome: "Home",
+      previousStudy: "Previous study",
+      nextStudy: "Next study",
+      ratingExplainerToggle: "What does this rating mean?",
     },
     closing:
       "This library isn't an appendix. Its contents determine how programmes are built and where the limits sit on what we're willing to promise. Where the evidence is strong, the approach is definite. Where it's thin, we leave room for the idea that it could be different.",
@@ -531,6 +508,13 @@ export const en: Dictionary = {
   notFound: {
     title: "This page doesn't exist",
     lead: "The page you're looking for wasn't found, or has moved.",
+    backHome: "Back to home",
+  },
+  /** error.tsx / global-error.tsx (Fase 5, technical inventory 20-08-2026: missing — visitors saw Next.js' bare error screen on a runtime error). */
+  errorPage: {
+    title: "Something went wrong",
+    lead: "This page couldn't be loaded. Try again, or go back to the homepage.",
+    retry: "Try again",
     backHome: "Back to home",
   },
 };

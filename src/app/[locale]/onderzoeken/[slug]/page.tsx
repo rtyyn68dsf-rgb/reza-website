@@ -5,11 +5,10 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
-import { getRelatedStudies, getStudyBySlug, getStudyNeighbours, studies } from "@/data/studies";
+import { getAdjacentStudiesInPillar, getStudyBySlug, studies } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildScholarlyArticle, buildBreadcrumb } from "@/lib/seo";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { buildAlternates, buildBreadcrumbJsonLd, buildScholarlyArticleJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return studies.map((study) => ({ slug: study.slug }));
@@ -25,15 +24,10 @@ export async function generateMetadata({
   if (!study) return {};
 
   const d = getDictionary(locale);
-
   return {
     title: `${study.topic[locale]} | ${d.onderzoeken.eyebrow}`,
     description: study.summary[locale],
     alternates: buildAlternates(locale, `/onderzoeken/${slug}`),
-    // ScholarlyArticle + BreadcrumbList schemas worden geïnjecteerd via
-    // <JsonLd> componenten in de component tree — Next.js App Router
-    // serialiseert generateMetadata.other als <meta> tags (niet <script>),
-    // wat Google niet als structured data herkent.
   };
 }
 
@@ -60,55 +54,69 @@ export default async function StudyDetail({
   const { onderzoeken } = dictionary;
   const pillarLabel = onderzoeken.pillarLabels[study.pillar];
   const rating = onderzoeken.ratings.find((r) => r.grade === study.rating);
-  const { index, previous, next } = getStudyNeighbours(study.slug);
-  const related = getRelatedStudies(study).slice(0, 3);
+  const { previous, next } = getAdjacentStudiesInPillar(slug);
+
+  const breadcrumbItems = [
+    { name: onderzoeken.detail.breadcrumbHome, path: "" },
+    { name: onderzoeken.eyebrow, path: "/onderzoeken" },
+    { name: pillarLabel, path: `/onderzoeken?pillar=${study.pillar}` },
+    { name: study.topic[locale], path: `/onderzoeken/${slug}` },
+  ];
 
   return (
     <>
-      {/* Structured Data: ScholarlyArticle + BreadcrumbList (schema.org)
-          Geinjecteerd via <JsonLd> component — Next.js serialiseert
-          generateMetadata.other als <meta> tags (niet <script>), wat
-          Google niet als structured data herkent. Zie src/lib/seo.ts. */}
-      <JsonLd
-        data={[
-          buildScholarlyArticle(study, locale, undefined),
-          // BreadcrumbList: Home → Onderzoeken → Studie
-          buildBreadcrumb([
-            { name: dictionary.nav.home, url: `https://rezahealthandperformance.nl/${locale}` },
-            { name: dictionary.nav.onderzoeken, url: `https://rezahealthandperformance.nl/${locale}/onderzoeken` },
-            { name: study.topic[locale] },
-          ]),
-        ]}
+      {/* JSON-LD (Fase 3.5, technische inventarisatie 20-08-2026):
+          ScholarlyArticle voor deze studiepagina + BreadcrumbList die de
+          zichtbare broodkruimels hieronder spiegelt. */}
+      <script
+        type="application/ld+json"
+         
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildScholarlyArticleJsonLd({
+              locale,
+              slug,
+              headline: study.topic[locale],
+              description: study.summary[locale],
+              datePublished: String(study.year),
+              citationUrl: study.url,
+              citationName: `${study.authors} (${study.year}). ${study.journal}.`,
+            }),
+          ),
+        }}
       />
+      <script
+        type="application/ld+json"
+         
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbJsonLd(locale, breadcrumbItems)) }}
+      />
+
       <Section rhythm="tight">
         <Container width="article">
-          {/* Zichtbaar kruimelpad. De BreadcrumbList-structured-data stond
-              er al, maar de bezoeker zag alleen een losse terugknop en wist
-              daardoor niet waar in de site hij zich bevond. */}
-          <nav aria-label={onderzoeken.detail.breadcrumbLabel}>
-            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem] text-subtle-foreground">
+          {/* Broodkruimels (Fase 3.4): vervangen de geschrapte Table of
+              Contents — acht korte secties op één schermhoogte hadden er
+              geen aan; navigatie/context wel. */}
+          <nav aria-label="Breadcrumb" className="text-[0.8125rem] text-subtle-foreground">
+            <ol className="flex flex-wrap items-center gap-x-2">
               <li>
-                <Link href={`/${locale}`} className="interactive-motion hover:text-foreground">
-                  {dictionary.nav.home}
+                <Link href={`/${locale}`} className="interactive-motion hover:text-gold hover:underline">
+                  {onderzoeken.detail.breadcrumbHome}
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href={`/${locale}/onderzoeken`} className="interactive-motion hover:text-foreground">
-                  {dictionary.nav.onderzoeken}
+                <Link href={`/${locale}/onderzoeken`} className="interactive-motion hover:text-gold hover:underline">
+                  {onderzoeken.eyebrow}
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="min-w-0 max-w-full truncate text-muted-foreground" aria-current="page">
+              <li aria-current="page" className="text-foreground">
                 {study.topic[locale]}
               </li>
             </ol>
           </nav>
 
           <div className="mt-6 flex items-center gap-3">
-            <span className="text-[0.8125rem] tabular-nums tracking-[0.04em] text-subtle-foreground">
-              {String(index + 1).padStart(3, "0")}
-            </span>
             <Eyebrow className="!mb-0">{pillarLabel}</Eyebrow>
             <span
               className="text-eyebrow border-gold-border shrink-0 rounded-[2px] border px-2 py-1 !text-[0.6875rem]"
@@ -123,9 +131,12 @@ export default async function StudyDetail({
             {study.authors} · {study.year} · {study.journal}
           </p>
           {rating ? (
-            <p className="mt-2 text-[0.8125rem] text-subtle-foreground">
-              {onderzoeken.ratingTitle} {study.rating}: {rating.label}
-            </p>
+            <details className="mt-2 text-[0.8125rem] text-subtle-foreground">
+              <summary className="interactive-motion cursor-pointer select-none hover:text-gold">
+                {onderzoeken.ratingTitle} {study.rating}: {rating.label} — {onderzoeken.detail.ratingExplainerToggle}
+              </summary>
+              <p className="mt-2 max-w-prose text-muted-foreground">{rating.description}</p>
+            </details>
           ) : null}
         </Container>
       </Section>
@@ -206,81 +217,42 @@ export default async function StudyDetail({
         </Container>
       </Section>
 
-      {/* Verwant onderzoek — houdt een bezoeker die zich inleest binnen de
-          bibliotheek in plaats van hem terug te sturen naar de index.
-          `getRelatedStudies` valt terug op dezelfde pijler zolang het
-          `relatedStudies`-veld in de brondata nog niet is gevuld. */}
-      {related.length > 0 ? (
+      {(previous ?? next) ? (
         <Section rhythm="tight" className="!pt-0">
           <Container width="article">
-            <div className="hairline-fade" />
-            <h2 className="mt-8 !text-base">{onderzoeken.detail.relatedTitle}</h2>
-            <p className="mt-2 text-[0.9375rem] text-subtle-foreground">{onderzoeken.detail.relatedLead}</p>
-            <ul className="mt-6">
-              {related.map((item) => (
-                <li key={item.slug}>
-                  <Link
-                    href={`/${locale}/onderzoeken/${item.slug}`}
-                    className="interactive-motion group flex items-baseline justify-between gap-6 border-b border-divider py-4 hover:border-gold-hairline"
-                  >
-                    <span className="min-w-0">
-                      <span className="block text-[0.9375rem] text-foreground group-hover:text-gold">
-                        {item.topic[locale]}
-                      </span>
-                      <span className="mt-1 block text-[0.8125rem] text-subtle-foreground">
-                        {item.year} · {item.journal.split(/\s\d/)[0]}
-                      </span>
-                    </span>
-                    <span className="text-eyebrow shrink-0 rounded-[var(--radius-control)] border border-gold-border px-2 py-1 !text-[0.6875rem]">
-                      {item.rating}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </Section>
-      ) : null}
-
-      {/* Vorige/volgende publicatie in catalogusvolgorde. */}
-      {previous || next ? (
-        <Section rhythm="tight" className="!pt-0">
-          <Container width="article">
-            <nav
-              aria-label={onderzoeken.detail.breadcrumbLabel}
-              className="grid gap-px border-t border-divider sm:grid-cols-2"
-            >
+            <div className="hairline-fade mb-8" />
+            {/* Vorige/volgende binnen dezelfde pijler (Fase 3.3) — één van
+                beide kan ontbreken aan de rand van de pijler-lijst. */}
+            <div className="flex flex-col gap-4 sm:flex-row sm:justify-between">
               {previous ? (
                 <Link
                   href={`/${locale}/onderzoeken/${previous.slug}`}
-                  rel="prev"
-                  className="interactive-motion group py-6 pr-4 hover:text-gold sm:border-r sm:border-divider"
+                  className="interactive-motion group flex-1 text-left"
                 >
-                  <span className="text-eyebrow !text-[0.6875rem] text-subtle-foreground">
-                    ← {onderzoeken.detail.previous}
+                  <span className="text-eyebrow text-subtle-foreground">
+                    ← {onderzoeken.detail.previousStudy}
                   </span>
-                  <span className="mt-2 block text-[0.9375rem] text-muted-foreground group-hover:text-gold">
+                  <p className="mt-1 text-foreground group-hover:text-gold group-hover:underline">
                     {previous.topic[locale]}
-                  </span>
+                  </p>
                 </Link>
               ) : (
-                <span className="hidden sm:block" />
+                <div className="flex-1" />
               )}
               {next ? (
                 <Link
                   href={`/${locale}/onderzoeken/${next.slug}`}
-                  rel="next"
-                  className="interactive-motion group border-t border-divider py-6 sm:border-t-0 sm:pl-8 sm:text-right"
+                  className="interactive-motion group flex-1 text-right"
                 >
-                  <span className="text-eyebrow !text-[0.6875rem] text-subtle-foreground">
-                    {onderzoeken.detail.next} →
-                  </span>
-                  <span className="mt-2 block text-[0.9375rem] text-muted-foreground group-hover:text-gold">
+                  <span className="text-eyebrow text-subtle-foreground">{onderzoeken.detail.nextStudy} →</span>
+                  <p className="mt-1 text-foreground group-hover:text-gold group-hover:underline">
                     {next.topic[locale]}
-                  </span>
+                  </p>
                 </Link>
-              ) : null}
-            </nav>
+              ) : (
+                <div className="flex-1" />
+              )}
+            </div>
           </Container>
         </Section>
       ) : null}

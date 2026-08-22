@@ -41,7 +41,7 @@ typography:
     fontFamily: Plus Jakarta Sans
     fontSize: 1.5rem
     fontWeight: 600
-    lineHeight: 1.15
+    lineHeight: 1.1
     letterSpacing: 0.14em
   h4:
     fontFamily: Plus Jakarta Sans
@@ -141,6 +141,40 @@ als een regressie naar precies wat op 11-aug al werd afgekeurd.
 (zie "Overview" hieronder) — die app draait nu nog op de 11-aug-
 waarden. Behandel de twee merken als tijdelijk uit sync totdat iemand
 de app-pivot apart uitvoert en beide weer expliciet gelijktrekt.
+
+## Herziening 21-08-2026 — Gemini visuele audit
+
+Op 21-08-2026 leverde Gemini (als Visual Excellence Agent) een visuele audit
+op (`REZA_HEALTH_WEBSITE_VISUAL_AUDIT.md`) die Concept 1 bevestigt maar vier
+gerichte verfijningen aandraagt — geen nieuwe richting, wel scherpere
+uitvoering van dezelfde "Private Atelier"-taal:
+
+1. **Mobiele sectie-afstand:** de ondergrens van `--space-section-y` week af
+   van wat "Layout" hieronder al beschreef (`spacing.xl`–`spacing.2xl`) —
+   56px in plaats van de gedocumenteerde 80px. Op mobiel stond de
+   sectie-afstand daardoor te dicht bij de vaste interne kop→grid-afstand
+   (`mt-12`, 48px), wat als "compacte lijst" oogde. Ondergrens
+   gecorrigeerd naar 80px (`spacing.xl`), bovengrens (160px) ongewijzigd.
+   `--space-section-y-tight` evenredig meegeschaald (40px → 56px
+   ondergrens) omdat vrijwel elke binnenpagina uitsluitend dit "tight"-
+   ritme gebruikt.
+2. **h3-lineHeight:** verkleind van 1.15 naar 1.1 (zie `typography.h3`
+   hierboven) voor een compacter, editorial-serieuzer ritme t.o.v. de
+   Playfair-koppen ernaast. h4 blijft op 1.15.
+3. **Card-grid gap:** de drie `<Card>`-grids met de kleinste gap (`gap-5`,
+   20px — Pijlers, Vorm, Begeleidingsvorm) opgehoogd naar `gap-6`/`sm:gap-8`
+   zodat de negatieve ruimte tussen kaarten dezelfde schaal volgt als de
+   kaart z'n eigen binnenpadding (`p-6 sm:p-8`) in plaats van een losse
+   ad-hoc waarde — consistente "negatieve ruimte", zonder de grotere
+   index-lijst-gaps (ForWho/Method, bewust ander patroon per Do's/Don'ts
+   hieronder) aan te passen.
+4. **Filmkorrel op retina:** dekking van `body::before` verlaagd naar 2,5%
+   op high-density schermen (`min-resolution: 2dppx`), 3,5% blijft
+   ongewijzigd op standaardschermen — voorkomt dat de korrel op
+   scherpere schermen als ruis i.p.v. filmdiepte leest.
+
+Zie de audit zelf en `REZA_HEALTH_WEBSITE_HANDOFF.md` voor de volledige
+motivatie en het geraakte-bestanden-overzicht.
 
 ## Overview
 

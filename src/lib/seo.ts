@@ -1,6 +1,5 @@
 import type { Locale } from "@/i18n/config";
 import { locales } from "@/i18n/config";
-import type { Study } from "@/data/studies";
 
 /**
  * Gedeelde canonical/hreflang-opbouw voor `generateMetadata` op elke
@@ -21,65 +20,55 @@ export function buildAlternates(locale: Locale, path: string) {
   };
 }
 
-/* ------------------------------------------------------------------ *
- * Structured Data (JSON-LD) helpers
- *
- * Implementatie volgens het TASK-HEALTH-004 architectuur:
- * - Organization schema (site-breed via layout.tsx)
- * - ScholarlyArticle schema (per studie-detailpagina)
- * - BreadcrumbList schema (per pagina)
- *
- * Geen externe dependency — native Next.js App Router via
- * generateMetadata → `other: { 'application/ld+json': ... }`.
- * ------------------------------------------------------------------ */
-
 /**
- * Site-brede Organization schema. Injecteer in `layout.tsx` via
- * generateMetadata `other`-veld.
- *
- * Placeholder-afhankelijkheid: adres, telefoon en volledige contactgegevens
- * blijven placeholders in content-pack/07 E1 totdoor de gebruiker
- * geverstrekt. Alleen beschikbare, nieiverzonnen velden worden geëmitteerd.
- * Geen fictieve gegevens.
+ * JSON-LD voor een studie-detailpagina (Fase 3.5 / Fase 5, technische
+ * inventarisatie 20-08-2026: "gemiste kans bij 320 wetenschappelijke
+ * pagina's"). `Organization` in `author`/`publisher` i.p.v. de
+ * oorspronkelijke onderzoekers — REZA publiceert een samenvatting van
+ * bestaand onderzoek, is niet de auteur van de publicatie zelf; de
+ * publicatie zelf staat als `citation`.
  */
-export function buildOrganization() {
+export function buildScholarlyArticleJsonLd(params: {
+  locale: Locale;
+  slug: string;
+  headline: string;
+  description: string;
+  datePublished: string;
+  citationUrl: string;
+  citationName: string;
+}) {
+  const url = `${BASE_URL}/${params.locale}/onderzoeken/${params.slug}`;
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${BASE_URL}#organization`,
-    name: "REZA Health & Performance",
-    url: BASE_URL,
-    logo: `${BASE_URL}/brand/reza-logo-64.png`,
-    // TODO: addressDetails → wachten op content-pack/07 E1 (vestigingsplaats, adres)
-    // address: {
-    //   "@type": "PostalAddress",
-    //   addressLocality: "Baarn",       // placeholder in content-pack
-    //   addressCountry: "NL",
-    // },
-    // TODO: contactDetails → wachten op content-pack/07 E1 (e-mail, telefoon)
-    // contactPoint: [{
-    //   "@type": "ContactPoint",
-    //   email: "info@openairbaarn.nl",  // placeholder in content-pack
-    //   contactType: "customer service",
-    // }],
+    "@type": "ScholarlyArticle",
+    headline: params.headline,
+    description: params.description,
+    url,
+    inLanguage: params.locale,
+    datePublished: `${params.datePublished}-01-01`,
+    isPartOf: {
+      "@type": "CollectionPage",
+      name: "REZA Evidence Library",
+      url: `${BASE_URL}/${params.locale}/onderzoeken`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "REZA Health & Performance",
+      url: BASE_URL,
+    },
+    citation: {
+      "@type": "CreativeWork",
+      name: params.citationName,
+      url: params.citationUrl,
+    },
   };
 }
 
-/**
- * Helptype: één breadcrumb-item.
- */
-export type BreadcrumbItem = {
-  name: string;
-  url?: string;
-};
-
-/**
- * BreadcrumbList schema. `items` moet begaan beginnen met "Home".
- * Elk item (behalve de laatste) krijgt een URL; de laatste heeft geen
- * `item`-property (schema.org-richtlijn: laatste item is de huidige pagina,
- * url optioneel).
- */
-export function buildBreadcrumb(items: BreadcrumbItem[]) {
+/** JSON-LD BreadcrumbList — begeleidt Fase 3.4 (broodkruimels op de detailpagina). */
+export function buildBreadcrumbJsonLd(
+  locale: Locale,
+  items: { name: string; path: string }[],
+) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -87,77 +76,17 @@ export function buildBreadcrumb(items: BreadcrumbItem[]) {
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      ...(item.url ? { item: item.url } : {}),
+      item: `${BASE_URL}/${locale}${item.path}`,
     })),
   };
 }
 
-/**
- * ScholarlyArticle schema voor een individuele studie.
- * Wordt aangeroepen in `onderzoeken/[slug]/page.tsx` generateMetadata.
- *
- * Veld-toewijzing volgt schema.org ScholarlyArticle spec:
- * @see https://schema.org/ScholarlyArticle
- */
-export function buildScholarlyArticle(
-  study: Study,
-  locale: Locale,
-  localeDictionary: { home: { eyebrow: string } } | undefined,
-) {
-  // Authors → Person[]: split op comma, trim whitespace, filter leeg
-  const authorsList = study.authors
-    .split(",")
-    .map((a) => a.trim())
-    .filter(Boolean);
-
-  const authorPersons = authorsList.map((name) => ({
-    "@type": "Person",
-    name,
-  }));
-
-  // Identifier: DOI (altijd) + optionele PMID
-  const identifiers = [
-    {
-      "@type": "PropertyValue",
-      propertyID: "DOI",
-      value: study.doi,
-    },
-    ...(study.pmid
-      ? [
-          {
-            "@type": "PropertyValue",
-            propertyID: "PMID",
-            value: study.pmid,
-          },
-        ]
-      : []),
-  ];
-
-  // Locale-mapping naar BCP 47
-  const bcp47Map: Record<Locale, string> = {
-    nl: "nl-NL",
-    en: "en-US",
-  };
-
-  const canonicalUrl = `${BASE_URL}/${locale}/onderzoeken/${study.slug}`;
-
+/** Site-brede Organization JSON-LD (Fase 5: "JSON-LD sitebreed" nog ontbrekend). */
+export function buildOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    headline: study.topic[locale],
-    description: study.summary[locale],
-    author: authorPersons,
-    datePublished: `${study.year}-01-01`,
-    isPartOf: {
-      "@type": "Periodical",
-      name: study.journal,
-    },
-    identifier: identifiers,
-    url: canonicalUrl,
-    mainEntityOfPage: canonicalUrl,
-    inLanguage: bcp47Map[locale],
-    articleSection: study.pillar,
-    // TODO: rating A/B/C/D → geen gestandaardiseerd schema.org veld;
-    // parkeren als aparte optimalisatie (TASK-HEALTH-004 punt 4)
+    "@type": "Organization",
+    name: "REZA Health & Performance",
+    url: BASE_URL,
   };
 }

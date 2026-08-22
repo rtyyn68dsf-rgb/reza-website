@@ -85,7 +85,7 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
         <Container width="article">
           <h2 className="!text-2xl">{begeleiding.vorm.title}</h2>
           <p className="mt-4 text-muted-foreground">{begeleiding.vorm.lead}</p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-8">
             {begeleiding.vorm.items.map((item, i) => (
               <Reveal key={item.title} delayMs={i * 50}>
                 <Card className="h-full">

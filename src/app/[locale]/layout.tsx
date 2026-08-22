@@ -1,4 +1,3 @@
-import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -6,9 +5,7 @@ import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { JarvisChatWidget } from "@/components/jarvis/ChatWidget";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { buildAlternates, buildOrganization } from "@/lib/seo";
+import { buildAlternates, buildOrganizationJsonLd } from "@/lib/seo";
 import "../globals.css";
 
 /*
@@ -68,11 +65,6 @@ export async function generateMetadata({
       locale: locale === "nl" ? "nl_NL" : "en_US",
       siteName: dictionary.meta.siteName,
     },
-    // Organization schema wordt geïnjecteerd via <JsonLd> component in de
-    // component tree hieronder — Next.js App Router serialiseert
-    // generateMetadata.other als <meta> tags (niet <script>), wat Google
-    // niet als structured data herkent.
-    // Zie: src/components/seo/JsonLd.tsx
   };
 }
 
@@ -91,12 +83,15 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${plusJakarta.variable} ${playfairDisplay.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        {/* Site-brede Structured Data: Organization (schema.org).
-            Geinjecteerd via <JsonLd> component — Next.js verplaatst
-            <script type="application/ld+json"> automatisch naar <head>.
-            Zie src/lib/seo.ts buildOrganization(). Placeholder-afhankelijkheid:
-            adres/telefoon/e-mail wachten op content-pack/07 E1. */}
-        <JsonLd data={buildOrganization()} />
+        {/* Site-brede Organization JSON-LD (Fase 5, technische
+            inventarisatie 20-08-2026: "JSON-LD structured data" ontbrak
+            sitebreed). Eén keer per pagina, in de layout i.p.v. per
+            route herhaald. */}
+        <script
+          type="application/ld+json"
+           
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildOrganizationJsonLd()) }}
+        />
         {/* Toetsenbordgebruikers kunnen zo de header/nav overslaan; alleen
             zichtbaar bij focus (WCAG 2.4.1 "Bypass Blocks"). */}
         <a
@@ -112,9 +107,6 @@ export default async function LocaleLayout({
           {children}
         </main>
         <Footer locale={typedLocale} dictionary={dictionary} />
-        {/* JARVIS chat widget — floating, zichtbaar op alle /[locale] routes */}
-        <JarvisChatWidget locale={typedLocale} />
-        <Analytics />
       </body>
     </html>
   );
