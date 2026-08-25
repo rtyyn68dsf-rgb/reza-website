@@ -7,7 +7,8 @@ import { Section } from "@/components/ui/Section";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({
   params,
@@ -39,6 +40,13 @@ export default async function Contact({ params }: { params: Promise<{ locale: Lo
 
   return (
     <Section>
+      {/* Structured Data: BreadcrumbList (schema.org) — Home → Contact */}
+      <JsonLd
+        data={buildBreadcrumb([
+          { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
+          { name: dictionary.nav.contact },
+        ])}
+      />
       <Container width="wide" className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-start">
         <div>
           <Eyebrow>{contact.hero.eyebrow}</Eyebrow>

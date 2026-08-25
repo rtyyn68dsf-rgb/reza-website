@@ -6,7 +6,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,13 @@ export default async function Werkwijze({ params }: { params: Promise<{ locale: 
 
   return (
     <>
+      {/* Structured Data: BreadcrumbList (schema.org) — Home → Werkwijze */}
+      <JsonLd
+        data={buildBreadcrumb([
+          { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
+          { name: dictionary.nav.werkwijze },
+        ])}
+      />
       <Section rhythm="tight">
         <Container width="article">
           <Eyebrow>{werkwijze.eyebrow}</Eyebrow>

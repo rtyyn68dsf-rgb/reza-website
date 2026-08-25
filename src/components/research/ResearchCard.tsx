@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import type { Study } from "@/data/studies";
+import type { StudySummary } from "@/data/studies";
 
 type ResearchCardProps = {
-  study: Study;
+  study: StudySummary;
   locale: Locale;
   pillarLabel: string;
   labels: Dictionary["onderzoeken"]["studyLabels"];
@@ -25,8 +25,11 @@ type ResearchCardProps = {
  * detailpagina zelf).
  */
 export function ResearchCard({ study, locale, pillarLabel, labels, index }: ResearchCardProps) {
+  // TASK-HEALTH-004: authorLine is server-side voorbereid in StudySummary
+  // (firstAuthor + hasMultipleAuthors). Hier alleen de locale-specifieke
+  // "e.a."/"et al."-suffix toevoegen bij meerdere auteurs.
   const authorLine =
-    study.authors.split(",")[0] + (study.authors.includes(",") ? (locale === "nl" ? " e.a." : " et al.") : "");
+    study.firstAuthor + (study.hasMultipleAuthors ? (locale === "nl" ? " e.a." : " et al.") : "");
   const journalLine = study.journal.split(/\s\d/)[0];
 
   return (
@@ -46,10 +49,10 @@ export function ResearchCard({ study, locale, pillarLabel, labels, index }: Rese
       <div className="min-w-0">
         <span className="text-eyebrow !text-[0.6875rem] text-subtle-foreground">{pillarLabel}</span>
         <h3 className="mt-1.5 !text-lg !normal-case !tracking-normal text-foreground group-hover:text-gold">
-          {study.topic[locale]}
+          {study.topic}
         </h3>
         <p className="mt-3 line-clamp-2 text-[0.9375rem] text-muted-foreground sm:hidden">
-          {study.summary[locale]}
+          {study.summary}
         </p>
         <p className="mt-2 text-[0.8125rem] text-subtle-foreground sm:hidden">
           {authorLine} · {journalLine}

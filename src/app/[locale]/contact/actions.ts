@@ -76,11 +76,11 @@ export async function submitContactForm(
       // verloren te gaan. Duidelijk gelabeld zodat dit vindbaar is.
       console.warn("[REZA contact] Nieuwe aanvraag ontvangen (e-mailverzending nog niet geconfigureerd):", {
         name: values.name,
-        email: values.email,
-        phone: values.phone || undefined,
+        email: values.email.replace(/(.).*(@.*)/, "$1***$2"),
+        phone: values.phone ? values.phone.replace(/^(.+).(.*)$/, "$1***$2") : undefined,
         interest: interestLabel,
-        message: values.message,
-        ip,
+        message: values.message.slice(0, 100) + (values.message.length > 100 ? "..." : ""),
+        ip: "***", // Don't log IP addresses in production logs
         timestamp: new Date().toISOString(),
       });
     } else {

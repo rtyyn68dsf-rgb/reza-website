@@ -7,7 +7,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({
   params,
@@ -36,6 +37,13 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
 
   return (
     <>
+      {/* Structured Data: BreadcrumbList (schema.org) — Home → Over REZA */}
+      <JsonLd
+        data={buildBreadcrumb([
+          { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
+          { name: dictionary.nav.overReza },
+        ])}
+      />
       <Section rhythm="tight">
         <Container width="article">
           <Eyebrow>{overReza.eyebrow}</Eyebrow>

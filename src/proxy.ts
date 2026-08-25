@@ -25,16 +25,65 @@ function detectLocale(request: NextRequest): string {
   return match ?? defaultLocale;
 }
 
-export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  if (pathname !== "/") return NextResponse.next();
+/**
+ * Mock Coach Injector (dev-mode, Fase 2 testing)
+ *
+ * IN PRODUCTION: deze headers komen van de echte auth-provider
+ * (next-auth / Supabase / Clerk middleware). Deze mock is alleen
+ * voor lokale ontwikkeling en testvalidatie van de JARVIS
+ * coach-context pipeline.
+ */
+const MOCK_COACH_ID = "dev-coach-001";
+const MOCK_COACH_EMAIL = "roberto@rezahealthandperformance.nl";
 
-  const locale = detectLocale(request);
-  const url = request.nextUrl.clone();
-  url.pathname = `/${locale}`;
-  return NextResponse.redirect(url);
+function injectMockCoach(response: NextResponse): void {
+  // Use VERCEL_ENV for production-safe check + explicit opt-in flag
+  // production and preview environments never receive mock coach headers
+  // unless ENABLE_DEV_COACH_INJECTION is explicitly set to true
+  const isDevMode =
+    process.env.NODE_ENV === "development" &&
+    process.env.VERCEL_ENV !== "production" &&
+    process.env.VERCEL_ENV !== "preview" &&
+    process.env.ENABLE_DEV_COACH_INJECTION === "true";
+
+  if (isDevMode) {
+    response.headers.set("x-coach-id", MOCK_COACH_ID);
+    response.headers.set("x-coach-email", MOCK_COACH_EMAIL);
+    response.headers.set("x-coach-name", "Roberto (dev)");
+    response.headers.set("x-coach-locale", "nl");
+  }
+}
+
+/**
+ * Next.js 16.3 proxy entry-point (vervangt vroegere middleware.ts).
+ * Combinaties: locale-redirect + JARVIS coach header injection.
+ *
+ * Matcher scope: root ("/") + /api/jarvis routes.
+ */
+export function proxy(request: NextRequest): NextResponse {
+  const { pathname } = request.nextUrl;
+
+  // 1. Locale redirect op root
+  if (pathname === "/") {
+    const locale = detectLocale(request);
+    const url = request.nextUrl.clone();
+    url.pathname = `/${locale}`;
+    const response = NextResponse.redirect(url);
+    injectMockCoach(response);
+    return response;
+  }
+
+  // 2. JARVIS API routes: injecteer mock-coach headers (dev-mode)
+  if (pathname.startsWith("/api/jarvis")) {
+    const response = NextResponse.next();
+    injectMockCoach(response);
+    return response;
+  }
+
+  // 3. Alle andere routes: ongemoeid (zonder coach headers in prod)
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/"],
+  matcher: ["/", "/api/jarvis/:path*"],
 };

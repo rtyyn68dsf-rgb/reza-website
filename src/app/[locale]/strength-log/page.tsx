@@ -5,7 +5,8 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({
   params,
@@ -37,6 +38,13 @@ export default async function StrengthLog({ params }: { params: Promise<{ locale
 
   return (
     <Container width="article" className="flex flex-1 flex-col">
+      {/* Structured Data: BreadcrumbList (schema.org) — Home → REZA Strength Log */}
+      <JsonLd
+        data={buildBreadcrumb([
+          { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
+          { name: dictionary.nav.strengthLog },
+        ])}
+      />
       <Section rhythm="tight">
         <Eyebrow>{strengthLog.eyebrow}</Eyebrow>
         <h1 className="mt-3">{strengthLog.title}</h1>

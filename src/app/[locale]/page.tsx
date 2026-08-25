@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Hero } from "@/components/home/Hero";
 import { ForWho } from "@/components/home/ForWho";
 import { Pillars } from "@/components/home/Pillars";
@@ -23,6 +24,7 @@ export async function generateMetadata({
     title: d.home.meta.title,
     description: d.home.meta.description,
     alternates: buildAlternates(locale, ""),
+    // BreadcrumbList (Home) via <JsonLd> component — zie onder in de component tree
   };
 }
 
@@ -37,6 +39,10 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
 
   return (
     <>
+      {/* Structured Data: BreadcrumbList (schema.org) — Home (zijzelf) */}
+      <JsonLd
+        data={buildBreadcrumb([{ name: dictionary.meta.siteName }])}
+      />
       <Hero locale={locale} dictionary={dictionary} />
       <ForWho dictionary={dictionary} />
       <Pillars locale={locale} dictionary={dictionary} />
