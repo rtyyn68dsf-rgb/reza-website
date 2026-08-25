@@ -1,0 +1,135 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Reveal } from "@/components/ui/Reveal";
+import { Section } from "@/components/ui/Section";
+import { blogPosts, getBlogPost } from "@/data/blog";
+import { type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { buildAlternates } from "@/lib/seo";
+
+/*
+ * Artikeltemplate — werkt zodra src/data/blog.ts echte, tweetalige
+ * records bevat (generateStaticParams is leeg zolang blogPosts leeg is,
+ * dus elke /blog/:slug geeft nu terecht een 404, in beide talen).
+ */
+export function generateStaticParams() {
+  return blogPosts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const post = getBlogPost(slug);
+  if (!post) return {};
+
+  return {
+    title: post.seoTitle[locale],
+    description: post.seoDescription[locale],
+    alternates: buildAlternates(locale, `/blog/${slug}`),
+    openGraph: {
+      title: post.seoTitle[locale],
+      description: post.seoDescription[locale],
+      type: "article",
+      publishedTime: post.gepubliceerdOp,
+      modifiedTime: post.laatstBijgewerktOp,
+      authors: [post.auteur.naam],
+      images: post.ogImage ? [{ url: post.ogImage }] : undefined,
+    },
+  };
+}
+
+export default async function BlogArtikel({
+  params,
+}: {
+  params: Promise<{ locale: Locale; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  const post = getBlogPost(slug);
+  if (!post) notFound();
+
+  const dictionary = getDictionary(locale);
+  const { blog } = dictionary;
+  const gerelateerd = post.gerelateerdeSlugs
+    .map((s) => getBlogPost(s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const dateLocale = locale === "nl" ? "nl-NL" : "en-GB";
+
+  return (
+    <>
+      <Section rhythm="tight">
+        <Container width="article">
+          <Eyebrow>{`${blog.hero.eyebrow} // ${post.categorie[locale]}`}</Eyebrow>
+          <h1 className="mt-3">{post.titel[locale]}</h1>
+          <p className="mt-4 text-[0.8125rem] text-subtle-foreground">
+            {post.auteur.naam} — {post.auteur.rol[locale]} ·{" "}
+            {new Date(post.gepubliceerdOp).toLocaleDateString(dateLocale, {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </p>
+          {post.laatstBijgewerktOp !== post.gepubliceerdOp && (
+            <p className="mt-1 text-[0.75rem] text-subtle-foreground">
+              {blog.updatedLabel}{" "}
+              {new Date(post.laatstBijgewerktOp).toLocaleDateString(dateLocale, {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </p>
+          )}
+        </Container>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <div className="space-y-6 text-muted-foreground">
+            {post.inhoud.map((alinea, i) => (
+              <p key={i}>{alinea[locale]}</p>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {gerelateerd.length > 0 && (
+        <Section rhythm="tight" className="!pt-0">
+          <Container width="wide">
+            <h2 className="!text-base">{blog.relatedTitle}</h2>
+            <ul className="mt-6 grid gap-6 sm:grid-cols-3">
+              {gerelateerd.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${locale}/blog/${p.slug}`} className="group block h-full">
+                    <Reveal>
+                      <Card interactive className="h-full">
+                        <span className="text-eyebrow">{p.categorie[locale]}</span>
+                        <h3 className="mt-3 !text-lg !normal-case !tracking-normal text-foreground group-hover:text-gold">
+                          {p.titel[locale]}
+                        </h3>
+                      </Card>
+                    </Reveal>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      )}
+
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="wide">
+          <Button href={`/${locale}/blog`} variant="ghost">
+            {blog.backToBlog}
+          </Button>
+        </Container>
+      </Section>
+    </>
+  );
+}

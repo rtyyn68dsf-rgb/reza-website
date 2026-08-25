@@ -13,6 +13,8 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
     { href: `/${locale}/werkwijze`, label: dictionary.nav.werkwijze },
     { href: `/${locale}/onderzoeken`, label: dictionary.nav.onderzoeken },
     { href: `/${locale}/strength-log`, label: dictionary.nav.strengthLog },
+    { href: `/${locale}/maaltijdbriefing`, label: dictionary.nav.maaltijdbriefing },
+    { href: `/${locale}/blog`, label: dictionary.nav.blog },
     { href: `/${locale}/contact`, label: dictionary.nav.contact },
   ];
 

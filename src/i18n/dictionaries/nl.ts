@@ -28,7 +28,9 @@ export const nl = {
     begeleiding: "Begeleiding & Diensten",
     werkwijze: "Werkwijze",
     strengthLog: "REZA Strength Log",
+    maaltijdbriefing: "Maaltijdbriefing",
     onderzoeken: "Onderzoeken",
+    blog: "Blog",
     contact: "Contact",
     cta: "Plan een kennismaking",
   },
@@ -437,6 +439,8 @@ export const nl = {
       "Iedere aanbieder in deze branche noemt zichzelf onderbouwd. Wat zelden gebeurt, is dat iemand laat zien wélke bronnen dat dan zijn en wat er precies in staat. Deze bibliotheek doet dat wel. Per onderzoek vindt u de conclusie, hoe zwaar het bewijs weegt, wat REZA ermee doet en een link naar de originele publicatie.",
       "Ook studies die iets anders laten zien dan verwacht staan erin. Een bibliotheek waarin alles het eigen verhaal bevestigt, is geen bibliotheek maar een verkooppraatje.",
     ],
+    /** Over de structuur van deze pagina, niet over elk individueel record — de datum per studie staat al in de bibliografische gegevens zelf. */
+    lastUpdated: "Structuur laatst bijgewerkt: 25 augustus 2026",
     method: {
       title: "Hoe wij onderzoek beoordelen",
       body: [
@@ -531,6 +535,97 @@ export const nl = {
     closing: "Wilt u weten hoe Strength Log in uw traject past? Neem het mee in een kennismaking.",
     ctaPrimary: "Bespreek dit in een kennismaking",
     ctaSecondary: "Bekijk de werkwijze",
+  },
+  /*
+   * Maaltijdbriefing (productonderzoek 25-08-2026, "Idee 1 — kern, 30
+   * dagen"): publieke landingspagina voor de functie, met een niet-
+   * functionele demo. De echte upload-/analyseflow draait in de app
+   * (reza-health-app, nieuwe route /voeding) — deze pagina legt uit,
+   * toont een gefingeerd voorbeeld met watermerk, en verwijst door naar
+   * een kennismaking. Geen kcal, geen diagnose, geen medisch oordeel in
+   * de copy (H1/H4 uit het onderzoek: coaching, geen zorginstelling).
+   */
+  maaltijdbriefing: {
+    meta: {
+      title: "Maaltijdbriefing — voeding vastleggen met een foto",
+      description:
+        "U legt uw eetpatroon vast met een foto. Uw coach ziet daarin patronen en geeft persoonlijke vervolgacties — geen calorieteller, geen chatbot.",
+    },
+    hero: {
+      eyebrow: "Maaltijdbriefing",
+      title: "Een foto van uw bord. Geen calorieteller.",
+      lead: "U legt vast wat u eet. Uw coach ziet daarin patronen, niet een geïsoleerd getal, en koppelt dat aan uw training en herstel.",
+    },
+    uitleg: {
+      title: "Hoe dit werkt",
+      body: [
+        "Bij een maaltijd die u wilt vastleggen maakt u een foto en een paar stempels: moment van de dag, waar u at, hoe vol u zat. Geen minutenlange registratie, geen weegschaal.",
+        "Er verschijnt een voorlopig voorstel van wat er op het bord staat, met een onzekerheidsmarkering per onderdeel. Dat voorstel is geen meting en geen diagnose. Het is een aanzet voor het gesprek met uw coach, en uw eigen correctie telt zwaarder dan het voorstel.",
+        "Na een aantal foto's ontstaat een patroon: een lunch die vaak klein uitvalt, een avondmaaltijd die laat is, weinig zichtbare eiwitbron. Dat patroon bepaalt de vervolgvraag, niet de losse foto.",
+      ],
+    },
+    grenzen: {
+      title: "Wat dit niet is",
+      points: [
+        "Geen calorieteller en geen macro's op de gram — er staat bewust geen groot getal centraal.",
+        "Geen diagnose en geen medisch oordeel. Bij een medische aandoening of voedingsgerelateerde diagnose verwijst REZA door naar een diëtist of arts.",
+        "Geen automatische chat naar u toe. Uw coach kiest zelf welke vraag wél bij u terechtkomt, en niets wordt automatisch verstuurd.",
+      ],
+    },
+    demo: {
+      title: "Zo ziet een briefing eruit",
+      lead: "Een vaste, verzonnen voorbeeldmaaltijd — geen echte foto, geen persoonlijke gegevens, geen echte analyse.",
+      watermark: "Demo — geen persoonlijk advies",
+      componentsLabel: "Vermoedelijke onderdelen",
+      components: [
+        { label: "Eiwitbron", confidence: "Gemiddelde zekerheid" },
+        { label: "Koolhydraatbron", confidence: "Hoge zekerheid" },
+        { label: "Groente", confidence: "Lage zekerheid" },
+      ],
+      disclaimer: "Voorlopig voorstel · geen meting · geen diagnose.",
+    },
+    klantenOnly: {
+      title: "Voor actieve klanten",
+      body: "Het weekpatroon, de reactie van uw coach en de koppeling met uw training en herstel zijn onderdeel van de begeleiding — beschikbaar zodra u klant bent, niet in deze demo.",
+    },
+    cta: {
+      title: "Bespreek dit in een kennismaking",
+      lead: "Wilt u weten hoe de Maaltijdbriefing in uw traject past?",
+      ctaPrimary: "Plan een kennismaking",
+      ctaSecondary: "Bekijk de werkwijze",
+    },
+  },
+  /*
+   * Blogstructuur — nieuwe contentpijler naast de evidence library.
+   * Bewust zonder verzonnen voorbeeldartikelen live (zelfde principe als
+   * de evidence library: geen verzonnen onderzoeken, hier geen verzonnen
+   * publicaties). Zie src/data/blog.ts voor het datamodel.
+   */
+  blog: {
+    meta: {
+      title: "Blog",
+      description:
+        "Artikelen van REZA Health & Performance over training, voeding, herstel en mentale coaching.",
+    },
+    hero: {
+      eyebrow: "Blog",
+      title: "Artikelen over Training, Voeding en Herstel",
+      lead: "Praktische duiding naast de evidence library — geschreven vanuit de begeleiding zelf.",
+    },
+    lastUpdated: "Structuur laatst bijgewerkt: 25 augustus 2026",
+    emptyState: {
+      title: "Nog geen artikelen gepubliceerd",
+      body: "De structuur staat klaar — zoekfunctie, categorieën, auteur, datum en SEO-velden per artikel. Kom binnenkort terug voor de eerste publicatie.",
+    },
+    searchPlaceholder: "Zoek op onderwerp…",
+    filterAllLabel: "Alle categorieën",
+    countLabel: "van",
+    countSuffixSingular: "artikel",
+    countSuffixPlural: "artikelen",
+    noResults: "Geen artikelen gevonden voor deze zoekopdracht.",
+    backToBlog: "← Terug naar de blog",
+    relatedTitle: "Gerelateerde artikelen",
+    updatedLabel: "Laatst bijgewerkt:",
   },
   notFound: {
     title: "Deze pagina bestaat niet",

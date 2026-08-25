@@ -23,12 +23,21 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
     setOpen(false);
   }
 
+  /*
+   * Bewust niet elke nieuwe route hier toegevoegd: dit is een vaste,
+   * niet-uitklappende rij zonder dropdown-mechaniek (in tegenstelling tot
+   * de REZA Legal-header). Blog staat daarom alleen in de footer — zeven
+   * hoofdlinks naast logo, taalwissel en CTA zou op de ondergrens van
+   * `lg:` (1024px) al overlopen. Maaltijdbriefing staat er wel bij: dat
+   * is de functie waar deze uitbreiding om draaide.
+   */
   const links: Array<{ href: string; label: string }> = [
     { href: `/${locale}/over-reza`, label: dictionary.nav.overReza },
     { href: `/${locale}/begeleiding`, label: dictionary.nav.begeleiding },
     { href: `/${locale}/werkwijze`, label: dictionary.nav.werkwijze },
     { href: `/${locale}/onderzoeken`, label: dictionary.nav.onderzoeken },
     { href: `/${locale}/strength-log`, label: dictionary.nav.strengthLog },
+    { href: `/${locale}/maaltijdbriefing`, label: dictionary.nav.maaltijdbriefing },
   ];
 
   const otherLocale: Locale = locale === "nl" ? "en" : "nl";

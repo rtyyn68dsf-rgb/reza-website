@@ -25,7 +25,9 @@ export const en: Dictionary = {
     begeleiding: "Coaching & Services",
     werkwijze: "Approach",
     strengthLog: "REZA Strength Log",
+    maaltijdbriefing: "Meal Briefing",
     onderzoeken: "Research",
+    blog: "Blog",
     contact: "Contact",
     cta: "Book an introduction",
   },
@@ -410,6 +412,7 @@ export const en: Dictionary = {
       "Every provider in this industry calls itself evidence-based. What rarely happens is that someone shows which sources that actually means and what's in them. This library does. For each study you'll find the conclusion, how strong the evidence is, what REZA does with it, and a link to the original publication.",
       "It also includes studies that show something other than expected. A library where everything confirms its own story isn't a library, it's a sales pitch.",
     ],
+    lastUpdated: "Structure last updated: 25 August 2026",
     method: {
       title: "How we appraise research",
       body: [
@@ -504,6 +507,82 @@ export const en: Dictionary = {
     closing: "Want to know how Strength Log fits into your programme? Bring it up during an introduction.",
     ctaPrimary: "Discuss this in an introduction",
     ctaSecondary: "See the approach",
+  },
+  maaltijdbriefing: {
+    meta: {
+      title: "Meal Briefing — logging what you eat with a photo",
+      description:
+        "You log your eating pattern with a photo. Your coach sees patterns in it and gives you personal follow-up actions — no calorie counter, no chatbot.",
+    },
+    hero: {
+      eyebrow: "Meal Briefing",
+      title: "A photo of your plate. No calorie counter.",
+      lead: "You log what you eat. Your coach sees patterns in it, not an isolated number, and connects that to your training and recovery.",
+    },
+    uitleg: {
+      title: "How this works",
+      body: [
+        "For a meal you want to log, you take a photo and add a few tags: time of day, where you ate, how full you felt. No lengthy logging, no scale.",
+        "A provisional suggestion appears of what's on the plate, with a confidence marker per item. That suggestion isn't a measurement or a diagnosis. It's a starting point for the conversation with your coach, and your own correction counts for more than the suggestion.",
+        "After a number of photos, a pattern emerges: a lunch that's often small, a late dinner, little visible protein. That pattern, not the single photo, decides the follow-up question.",
+      ],
+    },
+    grenzen: {
+      title: "What this isn't",
+      points: [
+        "No calorie counter and no macros down to the gram — there's deliberately no large number at the centre.",
+        "No diagnosis and no medical judgement. In case of a medical condition or a nutrition-related diagnosis, REZA refers you to a dietitian or doctor.",
+        "No automatic chat towards you. Your coach chooses which question actually reaches you, and nothing is sent automatically.",
+      ],
+    },
+    demo: {
+      title: "What a briefing looks like",
+      lead: "A fixed, invented example meal — no real photo, no personal data, no real analysis.",
+      watermark: "Demo — not personal advice",
+      componentsLabel: "Likely components",
+      components: [
+        { label: "Protein source", confidence: "Medium confidence" },
+        { label: "Carbohydrate source", confidence: "High confidence" },
+        { label: "Vegetable", confidence: "Low confidence" },
+      ],
+      disclaimer: "Provisional suggestion · not a measurement · not a diagnosis.",
+    },
+    klantenOnly: {
+      title: "For active clients",
+      body: "The weekly pattern, your coach's response, and the link with your training and recovery are part of the coaching — available once you're a client, not in this demo.",
+    },
+    cta: {
+      title: "Discuss this in an introduction",
+      lead: "Want to know how the Meal Briefing fits into your programme?",
+      ctaPrimary: "Book an introduction",
+      ctaSecondary: "See the approach",
+    },
+  },
+  blog: {
+    meta: {
+      title: "Blog",
+      description:
+        "Articles from REZA Health & Performance on training, nutrition, recovery and mental coaching.",
+    },
+    hero: {
+      eyebrow: "Blog",
+      title: "Articles on Training, Nutrition and Recovery",
+      lead: "Practical context alongside the evidence library — written from the coaching itself.",
+    },
+    lastUpdated: "Structure last updated: 25 August 2026",
+    emptyState: {
+      title: "No articles published yet",
+      body: "The structure is ready — search, categories, author, date and SEO fields per article. Check back soon for the first publication.",
+    },
+    searchPlaceholder: "Search by topic…",
+    filterAllLabel: "All categories",
+    countLabel: "of",
+    countSuffixSingular: "article",
+    countSuffixPlural: "articles",
+    noResults: "No articles found for this search.",
+    backToBlog: "← Back to the blog",
+    relatedTitle: "Related articles",
+    updatedLabel: "Last updated:",
   },
   notFound: {
     title: "This page doesn't exist",
