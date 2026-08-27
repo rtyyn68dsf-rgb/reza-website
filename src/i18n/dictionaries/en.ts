@@ -227,6 +227,7 @@ export const en: Dictionary = {
         invalidPhone: "Please enter a valid phone number.",
         rateLimited: "You've already sent a message recently. Please try again in a few minutes.",
         sendFailed: "Something went wrong while sending. Please try again later.",
+        timeout: "Receipt could not be confirmed in time. Your details remain in the form; please try again.",
       },
     },
   },

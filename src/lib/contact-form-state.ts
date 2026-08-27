@@ -1,4 +1,4 @@
-import type { ContactFieldErrors } from "@/lib/contact-validation";
+import type { ContactFieldErrors, ContactFormValues } from "@/lib/contact-validation";
 
 /**
  * Losstaand van `contact/actions.ts` omdat een bestand met de
@@ -10,6 +10,8 @@ export type ContactFormState = {
   status: "idle" | "success" | "error";
   errors: ContactFieldErrors;
   formError?: string;
+  values?: ContactFormValues;
+  receiptId?: string;
 };
 
 export const initialContactFormState: ContactFormState = { status: "idle", errors: {} };

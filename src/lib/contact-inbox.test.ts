@@ -1,0 +1,70 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  ContactDeliveryTimeoutError,
+  deliverContactSubmission,
+  resetContactInboxForTests,
+} from "@/lib/contact-inbox";
+import type { ContactSubmission, DeliveryReceipt } from "@/lib/mailer";
+
+const submission: ContactSubmission = {
+  name: "Test Persoon",
+  email: "test@example.com",
+  phone: "+31 6 12345678",
+  interest: "Personal Training 1-op-1",
+  message: "Ik wil graag kennismaken met REZA.",
+};
+
+const receipt: DeliveryReceipt = {
+  messageId: "provider-message-123",
+  accepted: ["contact@reza.example"],
+};
+
+describe("contact inbox", () => {
+  beforeEach(() => resetContactInboxForTests());
+
+  it("returns success evidence only after the provider confirms acceptance", async () => {
+    const send = vi.fn().mockResolvedValue(receipt);
+
+    await expect(deliverContactSubmission(submission, { send })).resolves.toEqual(receipt);
+    expect(send).toHaveBeenCalledOnce();
+  });
+
+  it("propagates a provider failure and permits a retry", async () => {
+    const send = vi
+      .fn<(value: ContactSubmission) => Promise<DeliveryReceipt>>()
+      .mockRejectedValueOnce(new Error("SMTP unavailable"))
+      .mockResolvedValueOnce(receipt);
+
+    await expect(deliverContactSubmission(submission, { send })).rejects.toThrow("SMTP unavailable");
+    await expect(deliverContactSubmission(submission, { send })).resolves.toEqual(receipt);
+    expect(send).toHaveBeenCalledTimes(2);
+  });
+
+  it("fails closed when the provider does not respond before the timeout", async () => {
+    const send = vi.fn(() => new Promise<DeliveryReceipt>(() => undefined));
+
+    await expect(deliverContactSubmission(submission, { send, timeoutMs: 5 })).rejects.toBeInstanceOf(
+      ContactDeliveryTimeoutError,
+    );
+  });
+
+  it("deduplicates simultaneous and repeated submissions", async () => {
+    let confirm!: (value: DeliveryReceipt) => void;
+    const send = vi.fn(
+      () =>
+        new Promise<DeliveryReceipt>((resolve) => {
+          confirm = resolve;
+        }),
+    );
+
+    const first = deliverContactSubmission(submission, { send });
+    const duplicate = deliverContactSubmission(submission, { send });
+    expect(send).toHaveBeenCalledOnce();
+
+    confirm(receipt);
+    await expect(first).resolves.toEqual(receipt);
+    await expect(duplicate).resolves.toEqual(receipt);
+    await expect(deliverContactSubmission(submission, { send })).resolves.toEqual(receipt);
+    expect(send).toHaveBeenCalledOnce();
+  });
+});
