@@ -119,7 +119,16 @@ export function ContactForm({ locale, dictionary }: { locale: Locale; dictionary
       </Field>
 
       <Field label={form.message} htmlFor="message" error={state.errors.message && form.errors[state.errors.message]}>
-        <textarea id="message" name="message" required minLength={10} maxLength={2000} rows={5} className={fieldClass} />
+        <textarea
+          id="message"
+          name="message"
+          required
+          minLength={10}
+          maxLength={2000}
+          rows={5}
+          placeholder={form.messagePlaceholder}
+          className={fieldClass}
+        />
       </Field>
 
       <label htmlFor="consent" className="flex items-start gap-3 text-[0.8125rem] leading-relaxed text-muted-foreground">

@@ -23,20 +23,29 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
     setOpen(false);
   }
 
+  /*
+   * Bewust niet elke nieuwe route hier toegevoegd: dit is een vaste,
+   * niet-uitklappende rij zonder dropdown-mechaniek (in tegenstelling tot
+   * de REZA Legal-header). Blog staat daarom alleen in de footer — zeven
+   * hoofdlinks naast logo, taalwissel en CTA zou op de ondergrens van
+   * `lg:` (1024px) al overlopen. Maaltijdbriefing staat er wel bij: dat
+   * is de functie waar deze uitbreiding om draaide.
+   */
   const links: Array<{ href: string; label: string }> = [
     { href: `/${locale}/over-reza`, label: dictionary.nav.overReza },
     { href: `/${locale}/begeleiding`, label: dictionary.nav.begeleiding },
     { href: `/${locale}/werkwijze`, label: dictionary.nav.werkwijze },
     { href: `/${locale}/onderzoeken`, label: dictionary.nav.onderzoeken },
     { href: `/${locale}/strength-log`, label: dictionary.nav.strengthLog },
+    { href: `/${locale}/maaltijdbriefing`, label: dictionary.nav.maaltijdbriefing },
   ];
 
   const otherLocale: Locale = locale === "nl" ? "en" : "nl";
   const switchedPath = pathname.replace(`/${locale}`, `/${otherLocale}`) || `/${otherLocale}`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-divider/80 bg-background/85 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-divider bg-[rgba(11,12,14,0.75)] backdrop-blur-[12px]">
+      <div className="mx-auto flex h-[70px] max-w-6xl items-center justify-between px-6 sm:px-8">
         <NavLogo href={`/${locale}`} label={dictionary.meta.siteName} />
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Hoofdnavigatie">
@@ -44,7 +53,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
             <Link
               key={link.href}
               href={link.href}
-              className="text-[0.9375rem] text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground"
+              className="text-[0.75rem] font-medium uppercase tracking-[0.1em] text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground"
             >
               {link.label}
             </Link>
@@ -54,12 +63,12 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
         <div className="hidden items-center gap-5 lg:flex">
           <Link
             href={switchedPath}
-            className="text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-subtle-foreground transition-colors duration-150 ease-out hover:text-gold"
+            className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-subtle-foreground transition-colors duration-150 ease-out hover:text-gold"
             aria-label={dictionary.footer.langSwitchLabel}
           >
             {otherLocale.toUpperCase()}
           </Link>
-          <Button href={`/${locale}/contact`} variant="primary" size="md">
+          <Button href={`/${locale}/contact`} variant="secondary" size="md">
             {dictionary.nav.cta}
           </Button>
         </div>
@@ -97,7 +106,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
       <div
         className={cn(
           styles.panel,
-          "absolute left-0 right-0 top-16 border-b border-divider bg-background px-6 py-6 lg:hidden",
+          "absolute left-0 right-0 top-[70px] border-b border-divider bg-background px-6 py-6 lg:hidden",
         )}
         data-open={open}
         aria-hidden={!open}
@@ -108,7 +117,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
               key={link.href}
               href={link.href}
               tabIndex={open ? 0 : -1}
-              className="rounded-[var(--radius-control)] px-2 py-3 text-base text-foreground transition-colors duration-150 ease-out hover:text-gold"
+              className="rounded-[var(--radius-control)] px-2 py-3 text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-foreground transition-colors duration-150 ease-out hover:text-gold"
             >
               {link.label}
             </Link>
@@ -118,14 +127,14 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
           <Link
             href={switchedPath}
             tabIndex={open ? 0 : -1}
-            className="text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-subtle-foreground hover:text-gold"
+            className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-subtle-foreground hover:text-gold"
           >
             {dictionary.footer.langSwitchLabel}: {otherLocale.toUpperCase()}
           </Link>
         </div>
         <Button
           href={`/${locale}/contact`}
-          variant="primary"
+          variant="secondary"
           size="md"
           className="mt-5 w-full"
           tabIndex={open ? 0 : -1}

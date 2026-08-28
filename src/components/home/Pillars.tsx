@@ -1,10 +1,12 @@
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
+import { Button } from "@/components/ui/Button";
 
-export function Pillars({ dictionary }: { dictionary: Dictionary }) {
+export function Pillars({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { pillars } = dictionary.home;
 
   return (
@@ -16,7 +18,7 @@ export function Pillars({ dictionary }: { dictionary: Dictionary }) {
           <p className="text-lead mt-4">{pillars.lead}</p>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-5">
           {pillars.items.map((item, i) => (
             <Reveal key={item.title} delayMs={i * 60}>
               <Card className="h-full">
@@ -27,6 +29,10 @@ export function Pillars({ dictionary }: { dictionary: Dictionary }) {
             </Reveal>
           ))}
         </div>
+
+        <Button href={`/${locale}/begeleiding`} variant="secondary" size="md" className="mt-8">
+          {pillars.linkLabel}
+        </Button>
       </Container>
     </section>
   );

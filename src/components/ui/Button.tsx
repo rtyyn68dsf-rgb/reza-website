@@ -6,67 +6,59 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "md" | "lg";
 
 /*
- * REZA-knop. Drie varianten, bewust geen vijfde/zesde variant erbij
+ * REZA-knop — Concept 1: The Private Atelier (14-08-2026-pivot, zie
+ * DESIGN.md). Drie varianten, bewust geen vijfde/zesde variant erbij
  * verzinnen (sectie 9: niet over-abstraheren) — primary/secondary/ghost
- * dekt hero-CTA, secundaire CTA en inline tekstlinks (sectie 10 CTA-
- * strategie: "Plan een kennismaking" / "Ontdek onze werkwijze" / "Bekijk
- * onze onderzoeken").
+ * dekt de drie knoptypen uit de richtlijn (sectie 3 hero-CTA / sectie 3
+ * navigatie-CTA / sectie 5 "pure text button met uitklappende underline").
  *
- * Press-feedback: scale(0.97) op :active, 160ms ease-out — rechtstreeks
- * uit de emil-design-eng skill ("Buttons must feel responsive"). Geen
- * scale(0)-achtige entree-animatie nodig: een knop verschijnt niet apart,
- * hij is onderdeel van de paginarender.
- * `motion-safe:` respecteert prefers-reduced-motion (transform valt weg,
- * kleurfeedback op hover/focus blijft staan).
+ * Forbidden styles (richtlijn sectie 5) — bewust NIET meer aanwezig:
+ * geen gradient-vulling, geen box-shadow-gloed, geen rounded-full/pil-
+ * vorm. Alles is 100% vlak mat goud (--gold) met een 1px-rand, gebouwd op
+ * --radius-control (2px, zie globals.css).
  *
- * `--radius-control`: klein, consistent afrondingsritme i.p.v. volledig
- * scherpe hoeken — directe klantfeedback (11 aug 2026): de gele en
- * "zwarte" knop op de homepage oogden "heel standaard", mochten
- * eleganter en warmer (zie globals.css voor de token-rationale).
+ * Press-feedback: scale(0.99) op :active, 160ms ease-out — subtieler dan
+ * voorheen (was 0.97), consistent met "extreme restraint" i.p.v. een
+ * uitbundige tactiele terugkoppeling. `motion-safe:` respecteert
+ * prefers-reduced-motion (transform valt weg, kleurfeedback blijft staan).
  */
 const base =
   "interactive-motion inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] " +
-  "font-medium tracking-[0.02em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold " +
+  "font-medium uppercase tracking-[0.08em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold " +
   "focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none " +
-  "disabled:opacity-50 motion-safe:active:scale-[0.97]";
+  "disabled:opacity-50 motion-safe:active:scale-[0.99]";
 
 /*
- * Primary: was een platte `bg-gold`-vlek, nu dezelfde gouden gradient als
- * het logo/de hero-gloed (--gradient-gold, zie globals.css) plus een
- * dun binnenlicht bovenaan (inset highlight) — dat geeft de knop een
- * warm, licht metallic karakter i.p.v. een vlak geverfd blok, en laat
- * knop en logo optisch uit hetzelfde "materiaal" bestaan (11 aug
- * 2026-feedback: "mooiere overloop met logo"). `hover:brightness` i.p.v.
- * een tweede losse kleur, zodat de gradient zelf intact blijft.
+ * Primary: de hero-/pagina-CTA uit richtlijn sectie 3 — transparante
+ * achtergrond, 1px vlakke mat-gouden rand (--gold), tekst in --foreground
+ * (been-wit), niet in goud (richtlijn: "uppercase text in --text-primary").
+ * Hover verschuift de achtergrond naar een nauwelijks zichtbare gouden
+ * was (8% dekking) i.p.v. een kleurflip.
  *
- * Secondary ("zwarte knop"): was volledig transparant met een dun randje
- * — tegen het zwarte canvas oogde dat als een kale outline zonder eigen
- * materiaal. Een vaag warme surface-vulling + backdrop-blur geeft hem
- * gewicht (Apple-materials-principe: een knop is een laag, geen lijntje)
- * zonder de gouden primary te beconcurreren.
+ * Secondary: de subtielere navigatie-/inline-CTA uit richtlijn sectie 3
+ * ("1px border --border-subtle, text --accent-gold") — een bijna
+ * onzichtbare 12%-gouden hairline-rand (--gold-hairline) die pas bij
+ * hover naar de volle --gold-rand gaat.
  *
- * Beide lagen zitten in dezelfde interactive-motion-transitie
- * (box-shadow/kleur), dus reduced-motion-gedrag blijft consistent met de
- * rest van de knop-feedback.
+ * Ghost: de "pure text button met 1px gouden underline die bij hover
+ * uitklapt" uit richtlijn sectie 5 — een pseudo-element i.p.v. de
+ * standaard `text-decoration`, zodat de lijn van 0 naar volle breedte kan
+ * schalen (transition-all duration-300, exact zoals de richtlijn vraagt).
  */
 const variants: Record<Variant, string> = {
-  primary:
-    "border border-transparent bg-[image:var(--gradient-gold)] bg-[length:170%_170%] bg-[position:20%_20%] text-background " +
-    "shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_0_rgba(212,175,55,0)] " +
-    "hover:bg-[position:80%_80%] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_32px_-6px_rgba(226,190,76,0.65)] " +
-    "focus-visible:bg-[position:80%_80%] focus-visible:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_32px_-6px_rgba(226,190,76,0.65)]",
+  primary: "border border-gold bg-transparent text-foreground hover:bg-gold/[0.08] focus-visible:bg-gold/[0.08]",
   secondary:
-    "border border-gold-border/70 bg-surface/70 text-gold shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-sm " +
-    "hover:border-gold hover:bg-gold/10 " +
-    "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_22px_-8px_rgba(212,175,55,0.45)] " +
-    "focus-visible:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_22px_-8px_rgba(212,175,55,0.45)]",
+    "border border-gold-hairline bg-transparent text-gold hover:border-gold hover:bg-gold/[0.04] " +
+    "focus-visible:border-gold",
   ghost:
-    "border-0 bg-transparent px-0 text-gold underline decoration-gold-border underline-offset-4 hover:decoration-gold",
+    "relative border-0 bg-transparent px-0 text-gold after:absolute after:inset-x-0 after:-bottom-0.5 " +
+    "after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 " +
+    "after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100",
 };
 
 const sizes: Record<Size, string> = {
-  md: "px-6 py-3 text-[0.9375rem]",
-  lg: "px-8 py-4 text-base",
+  md: "px-6 py-3 text-[0.8125rem]",
+  lg: "px-9 py-4 text-[0.875rem]",
 };
 
 type CommonProps = {

@@ -7,7 +7,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({
   params,
@@ -18,18 +19,16 @@ export async function generateMetadata({
   const d = getDictionary(locale);
   return {
     title: d.nav.overReza,
-    description: d.overReza.nameSection.body,
+    description: d.overReza.heroIntro,
     alternates: buildAlternates(locale, "/over-reza"),
   };
 }
 
 /**
- * Over REZA (sitemap-item 2). Content: Notion "✍️ REZA — Websiteteksten
- * aanmaken (Concepten, 11 augustus 2026)". Die bron bevat een tweede
- * sectie ("Perfectie in begeleiding, als persoonlijke overtuiging") die
- * bewust als open placeholder staat — Roberto's eigen achtergrondverhaal
- * is nog niet vastgelegd. Bewust hier weggelaten i.p.v. verzonnen; volgt
- * zodra dat er is (zie Notulen).
+ * Over REZA (sitemap-item 2). Content: content-pack/03 (audit
+ * 12-08-2026). Vervangt de vorige, circa 120 woorden tellende pagina —
+ * de dunste van de site — door de achtergrond van Roberto, wat dat
+ * betekent voor de begeleiding, de naam en de vijf waarden.
  */
 export default async function OverReza({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -38,12 +37,47 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
 
   return (
     <>
+      {/* Structured Data: BreadcrumbList (schema.org) — Home → Over REZA */}
+      <JsonLd
+        data={buildBreadcrumb([
+          { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
+          { name: dictionary.nav.overReza },
+        ])}
+      />
       <Section rhythm="tight">
         <Container width="article">
           <Eyebrow>{overReza.eyebrow}</Eyebrow>
           <h1 className="mt-3">{overReza.title}</h1>
-          <h2 className="mt-8 !text-2xl">{overReza.nameSection.title}</h2>
-          <p className="text-lead mt-4">{overReza.nameSection.body}</p>
+          <p className="text-lead mt-4">{overReza.heroIntro}</p>
+        </Container>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <h2 className="!text-2xl">{overReza.achtergrond.title}</h2>
+          {overReza.achtergrond.body.map((paragraph) => (
+            <p key={paragraph} className="mt-4 text-muted-foreground">
+              {paragraph}
+            </p>
+          ))}
+        </Container>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <h2 className="!text-2xl">{overReza.watDatBetekent.title}</h2>
+          {overReza.watDatBetekent.body.map((paragraph) => (
+            <p key={paragraph} className="mt-4 text-muted-foreground">
+              {paragraph}
+            </p>
+          ))}
+        </Container>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <h2 className="!text-2xl">{overReza.naam.title}</h2>
+          <p className="mt-4 text-muted-foreground">{overReza.naam.body}</p>
         </Container>
       </Section>
 
@@ -65,9 +99,15 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="article" className="text-center">
-          <Button href={`/${locale}/contact`} variant="primary" size="lg">
-            {overReza.cta}
-          </Button>
+          <p className="text-lead">{overReza.slot.body}</p>
+          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+            <Button href={`/${locale}/werkwijze`} variant="primary" size="lg">
+              {overReza.slot.ctaPrimary}
+            </Button>
+            <Button href={`/${locale}/contact`} variant="secondary" size="lg">
+              {overReza.slot.ctaSecondary}
+            </Button>
+          </div>
         </Container>
       </Section>
     </>

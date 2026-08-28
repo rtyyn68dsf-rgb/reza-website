@@ -1,12 +1,18 @@
 @import "tailwindcss";
 
 /*
- * REZA Health & Performance design system — website.
- * Zelfde kleurtokens als de REZA Strength Log-app (reza-app/src/styles.css),
- * zodat merk en app visueel één geheel blijven. Nooit hardcoded kleuren
- * in componenten — altijd deze tokens (Foutenpreventie-regel #75).
- * De website is bewust altijd donker (geen light/dark-toggle) — dit is
- * geen prefers-color-scheme-afhankelijke stijl.
+ * REZA Health & Performance design system — website. "Concept 1: The
+ * Private Atelier" — discrete luxury, extreme restraint, editorial space.
+ * Vervangt vanaf 14-08-2026 het gradient/rounded-warm systeem uit de
+ * 11-aug-2026-klantfeedback (zie git-historie + DESIGN.md "Herziening
+ * 14-08-2026" voor de volledige motivatie): dit is een bewuste, opnieuw
+ * geautoriseerde pivot terug naar vlak mat goud, scherpe hoeken en een
+ * stiller, editorial silhouet — geen ongeautoriseerde regressie.
+ * Zelfde kleurtokens als de REZA Strength Log-app (reza-app/src/styles.css)
+ * *tot aan deze pivot*; de app-tokens zijn nog niet meegenomen, zie
+ * DESIGN.md. Nooit hardcoded kleuren in componenten — altijd deze tokens
+ * (Foutenpreventie-regel #75). De website is bewust altijd donker (geen
+ * light/dark-toggle) — dit is geen prefers-color-scheme-afhankelijke stijl.
  *
  * Fase 3 — design system: typografische schaal, spacing-ritme en
  * motion-tokens komen hieronder bij. Bron voor de motion-regels: de
@@ -22,13 +28,13 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-subtle-foreground: var(--subtle-foreground);
   --color-gold: var(--gold);
-  --color-gold-light: var(--gold-light);
   --color-gold-border: var(--gold-border);
+  --color-gold-hairline: var(--gold-hairline);
   --color-border: var(--border);
   --color-divider: var(--divider);
   --color-error: var(--error);
   --font-sans: var(--font-plus-jakarta), "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
 
   /*
    * Typografische schaal (sectie 10: "rust + vertrouwen + kracht +
@@ -52,19 +58,33 @@
 }
 
 :root {
-  --background: #121212;
-  --foreground: #ffffff;
-  --surface: #1f1f1f;
-  --surface-foreground: #ffffff;
-  --muted-foreground: #b7b7b7;
-  --subtle-foreground: #7f7f7f;
+  /*
+   * Concept 1: The Private Atelier (14-08-2026-pivot — zie DESIGN.md).
+   * Deep Velvet Obsidian als basis, één stap lichtere surface erbovenop,
+   * been-wit (nooit zuiver #fff) als primaire tekstkleur, mat champagnegoud
+   * als enige accent — 100% vlak, geen gradient meer (zie --gradient-gold
+   * hieronder, bewust verwijderd).
+   */
+  --background: #0b0c0e;
+  --foreground: #eaeaea;
+  --surface: #111317;
+  --surface-foreground: #eaeaea;
+  --muted-foreground: #9a9a9a;
+  --subtle-foreground: #6e6e6e;
 
   --gold: #d4af37;
-  --gold-light: #e2be4c;
-  --gold-border: #806514;
+  /*
+   * Twee randtoepassingen van hetzelfde vlakke goud i.p.v. drie losse
+   * tinten: --gold-border is de zichtbare 1px-rand op ghost-knoppen en
+   * geactiveerde staat (volle dekking); --gold-hairline is de bijna
+   * onzichtbare 12%-dekking voor kaartranden en de navigatie-CTA — de
+   * "1px champagne gold hairline" uit de richtlijn.
+   */
+  --gold-border: #d4af37;
+  --gold-hairline: rgb(212 175 55 / 12%);
 
-  --border: #343434;
-  --divider: #2b2b2b;
+  --border: rgb(255 255 255 / 8%);
+  --divider: rgb(255 255 255 / 8%);
 
   /*
    * Foutstatus (formuliervalidatie). Bewust een gedempte, warme
@@ -72,28 +92,31 @@
    * premium zwart/goud-palet, niet concurreren met goud als enige
    * accent (sectie 7: "overmatig goud", maar evenzeer geldt dat er geen
    * tweede, schreeuwerige accentkleur bij moet komen). Contrast tegen
-   * --background (5,6:1) en --surface (4,9:1) ruim boven WCAG AA voor
-   * normale tekst.
+   * --background en --surface ruim boven WCAG AA voor normale tekst.
    */
   --error: #e2665c;
-
-  /*
-   * Dezelfde gouden gradient als de knoppen (Button.tsx primary) en de
-   * hero-gloed hieronder — één gouden "materiaal" dat overal terugkomt
-   * (logo, CTA's, achtergrondgloed) i.p.v. drie losse platte goudtinten,
-   * zodat knop en logo optisch in elkaar overlopen i.p.v. los naast
-   * elkaar te staan (11 aug 2026-feedback: "mooiere overloop met logo").
-   */
-  --gradient-gold: linear-gradient(135deg, #e2be4c 0%, #d4af37 55%, #9e7f1e 100%);
 
   /*
    * Spacing-ritme: consistente verticale afstand tussen pagina-secties,
    * fluid zodat het ritme op elk schermformaat premium blijft aanvoelen
    * in plaats van een vast getal dat op mobiel te veel of op desktop te
-   * weinig lucht geeft.
+   * weinig lucht geeft. Bovengrens opgetrokken naar 120–160px (richtlijn
+   * 2C) voor het "maximaal ademende" editorial ritme van Concept 1 — was
+   * clamp(…,…,7rem)/112px, nu clamp(…,…,10rem)/160px.
+   *
+   * Ondergrens gecorrigeerd (Gemini visuele audit 21-08-2026, punt 1):
+   * de ondergrens was 3.5rem/56px, terwijl "Layout" hierboven al langer
+   * documenteert dat het ritme tussen `spacing.xl` (80px, mobiel) en
+   * `spacing.2xl` (160px, desktop) hoort te schalen — de code week af
+   * van zijn eigen documentatie. Op mobiel lag de sectie-afstand (56px)
+   * daardoor te dicht bij de vaste interne kop→grid-afstand (`mt-12`,
+   * 48px), waardoor secties als "één compacte lijst" aanvoelden i.p.v.
+   * los ademende blokken. Ondergrens nu 5rem/80px (= spacing.xl),
+   * dezelfde bovengrens (10rem/160px); alleen de curve ertussen is
+   * aangepast zodat hij vloeiend van 80px naar 160px loopt.
    */
-  --space-section-y: clamp(3.5rem, 3rem + 3vw, 7rem);
-  --space-section-y-tight: clamp(2.5rem, 2.2rem + 1.6vw, 4rem);
+  --space-section-y: clamp(5rem, 3.5rem + 5vw, 10rem);
+  --space-section-y-tight: clamp(3.5rem, 2.5rem + 3.5vw, 6rem);
 
   /*
    * Motion-tokens (Tip #002 / emil-design-eng skill).
@@ -109,17 +132,15 @@
   --duration-base: 200ms;
 
   /*
-   * Afronding (11 aug 2026 — directe klantfeedback: knoppen en kaarten
-   * ogen "heel standaard"/blokkerig op de homepage). Bewust géén volledig
-   * afgeronde shadcn-achtige `rounded-xl`-vorm — dat is nog steeds niet
-   * de REZA-vorm — maar een klein, consistent afrondingsritme tilt platte
-   * scherpe hoeken naar iets warmers en elegantere op zowel knoppen/velden
-   * (--radius-control) als grotere kaartvlakken (--radius-surface,
-   * groter oppervlak = proportioneel iets ronder). Eén token per schaal,
-   * overal hergebruikt i.p.v. losse rounded-[Npx] per component.
+   * Afronding (14-08-2026-pivot naar Concept 1). Richtlijn verbiedt
+   * expliciet `rounded-full`/pil-vormen en het eerdere 10px/16px-
+   * afrondingsritme; alleen `rounded-sm`/`rounded-none` zijn toegestaan.
+   * --radius-control (knoppen, velden, badges) en --radius-surface
+   * (kaarten, het hero-beeldkader — richtlijn noemt expliciet 4px) zijn nu
+   * bewust klein en bijna vlak i.p.v. warm afgerond.
    */
-  --radius-control: 10px;
-  --radius-surface: 16px;
+  --radius-control: 2px;
+  --radius-surface: 4px;
 }
 
 body {
@@ -128,7 +149,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  line-height: 1.6;
+  font-weight: 300;
+  line-height: 1.75;
   letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
 }
@@ -152,30 +174,59 @@ body::before {
 }
 
 /*
- * Koppen: h1/h2 krijgen het display-serif (Fraunces) voor het luxueuze,
- * editoriale gevoel dat Roberto vroeg — normale hoofdletters i.p.v.
- * all-caps, want een grote getrackte all-caps serif oogt al snel log.
- * h3/h4 blijven de getrackte sans-labelstijl (consistent met Eyebrow) —
- * die combinatie (klein/getrackt label + groot warm serif-statement) is
- * een klassiek boetiek-/premium-patroon.
+ * Gemini visuele audit 21-08-2026, punt 4: op hoge-resolutie (retina)
+ * schermen wordt dezelfde korrel-dekking eerder als "digitale ruis"
+ * gelezen dan als analoge filmdiepte, omdat elke korrel op zo'n scherm
+ * scherper gerenderd wordt. Dekking op die schermen verlaagd van 3,5%
+ * naar 2,5% — zelfde SVG/techniek, alleen minder zichtbaar; op
+ * standaardschermen (1x) blijft de dekking ongewijzigd.
+ */
+@media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
+  body::before {
+    opacity: 0.025;
+  }
+}
+
+/*
+ * Koppen: h1/h2 krijgen het display-serif (Playfair Display) voor het
+ * luxueuze, editoriale gevoel — altijd normaal (nooit cursief, richtlijn
+ * 2B1) en normale hoofdletters i.p.v. all-caps, want een grote getrackte
+ * all-caps serif oogt al snel log. h3/h4 blijven de getrackte
+ * sans-labelstijl (consistent met Eyebrow) — die combinatie (klein/
+ * getrackt label + groot serif-statement) is een klassiek boetiek-/
+ * premium-patroon. Letter-spacing verkrapt naar -0.02em (richtlijn 2B1,
+ * was -0.01em) voor een stiller, strakker titelbeeld.
  */
 h1,
 h2 {
   font-family: var(--font-display);
+  font-style: normal;
   font-weight: 500;
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 h3,
 h4 {
   font-weight: 600;
-  line-height: 1.15;
 }
 
+/*
+ * Gemini visuele audit 21-08-2026, punt 2: h3 deelde tot nu toe de
+ * line-height van h4 (1.15), wat in combinatie met de brede tracking
+ * (0.14em) net iets te luchtig oogde t.o.v. de Playfair-koppen ernaast.
+ * h3 krijgt nu een eigen, iets compactere 1.1 voor een strakker,
+ * "editorial-serieuzer" ritme; h4 (geen uppercase/tracking) blijft op
+ * 1.15.
+ */
 h3 {
+  line-height: 1.1;
   text-transform: uppercase;
   letter-spacing: 0.14em;
+}
+
+h4 {
+  line-height: 1.15;
 }
 
 h1 {
@@ -195,19 +246,23 @@ h4 {
   letter-spacing: 0.01em;
 }
 
-/* Cursieve accentwoorden binnen een kop (bv. één woord in een hero-titel
-   uitlichten) — gebruik spaarzaam, per sectie 10 "rust", niet elk woord. */
+/* Accentwoord binnen een kop (bv. één woord in een hero-titel uitlichten)
+   — gebruik spaarzaam, per sectie 10 "rust", niet elk woord. Was cursief
+   (Fraunces italic); richtlijn 2B1 verbiedt italic op H1/H2, dus het
+   onderscheid komt nu uitsluitend van het vlakke goud (text-gold) i.p.v.
+   een lettervorm-wissel. */
 @utility text-accent {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
 }
 
 @utility hairline {
   border-top: 1px solid var(--color-divider);
 }
 
-/* Verlopende scheidingslijn — subtieler en luxueuzer dan een platte
-   randkleur, gebruikt de bestaande border-tokens (geen nieuwe kleur). */
+/* Scheidingslijn met een subtiele gouden hairline in het midden —
+   richtlijn 2A/3C: 1px champagne gold hairline als enige decoratieve
+   accent op dividers, geen gradient-vulling meer. */
 @utility hairline-fade {
   height: 1px;
   width: 100%;
@@ -215,25 +270,29 @@ h4 {
     90deg,
     transparent,
     var(--color-divider) 15%,
-    var(--color-gold-border) 50%,
+    var(--color-gold-hairline) 50%,
     var(--color-divider) 85%,
     transparent
   );
 }
 
-/* Zachte gouden gloed voor hero-/sectie-achtergronden. Eén keer per
-   sectie toepassen, niet stapelen — sectie 7 waarschuwt expliciet tegen
-   "overmatig goud"; dit is bewust een achtergrond-detail, geen decoratie
-   die met de inhoud concurreert. */
+/* Zeer zachte gouden achtergrondwas voor hero-/sectie-achtergronden. Eén
+ * keer per sectie toepassen, niet stapelen — richtlijn 3 ("Zero AI-glow")
+ * en sectie 7 waarschuwen beide tegen decoratieve gloed die met de inhoud
+ * concurreert; dit is een vlakke radial wash, geen box-shadow-gloed op
+ * een element (die blijft strikt verboden, zie Button/Card). Dekking
+ * verlaagd van 16% naar 8% t.o.v. het vorige systeem.
+ */
 @utility gold-glow {
-  background-image: radial-gradient(60% 50% at 50% 0%, rgb(212 175 55 / 16%), transparent 70%);
+  background-image: radial-gradient(60% 50% at 50% 0%, rgb(212 175 55 / 8%), transparent 70%);
 }
 
+/* Vlakke gouden tekstkleur — richtlijn 3: "MATTE ONLY, 100% flat, NO
+   gradients", dus ook hier geen background-clip-gradient meer. Alias voor
+   text-gold; blijft bestaan voor leesbaarheid op call-sites die expliciet
+   een "accentkleur op tekst" bedoelen. */
 @utility gold-text {
-  background: var(--gradient-gold);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-gold);
 }
 
 /* Hero/display-formaat, groter dan h1 — bewust gereserveerd voor Fase 4

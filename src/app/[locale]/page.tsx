@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Hero } from "@/components/home/Hero";
 import { ForWho } from "@/components/home/ForWho";
 import { Pillars } from "@/components/home/Pillars";
-import { Approach } from "@/components/home/Approach";
 import { Science } from "@/components/home/Science";
 import { ResearchTeaser } from "@/components/home/ResearchTeaser";
+import { Vorm } from "@/components/home/Vorm";
 import { Method } from "@/components/home/Method";
-import { Family } from "@/components/home/Family";
+import { AchterReza } from "@/components/home/AchterReza";
 import { FinalCta } from "@/components/home/FinalCta";
 
 export async function generateMetadata({
@@ -20,17 +21,17 @@ export async function generateMetadata({
   const { locale } = await params;
   const d = getDictionary(locale);
   return {
-    title: d.home.hero.eyebrow,
-    description: d.meta.defaultDescription,
+    title: d.home.meta.title,
+    description: d.home.meta.description,
     alternates: buildAlternates(locale, ""),
+    // BreadcrumbList (Home) via <JsonLd> component — zie onder in de component tree
   };
 }
 
 /**
- * Homepage — het vlaggenschip van Fase 4. Bouwvolgorde uit sectie 6 van
- * de Website-update: Hero → Voor wie → Vier pijlers → Persoonlijke aanpak
- * → Science-based → Onderzoeks-highlights → Werkwijze → Menselijke
- * component (familiethema) → CTA.
+ * Homepage. Sectievolgorde per content-pack/03: Hero → Voor wie → Vijf
+ * pijlers → Begeleidingsvorm (1-op-1/1-op-2) → Wetenschap →
+ * Evidence-library-teaser → Werkwijze (korte versie) → Achter REZA → CTA.
  */
 export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -38,14 +39,18 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
 
   return (
     <>
+      {/* Structured Data: BreadcrumbList (schema.org) — Home (zijzelf) */}
+      <JsonLd
+        data={buildBreadcrumb([{ name: dictionary.meta.siteName }])}
+      />
       <Hero locale={locale} dictionary={dictionary} />
       <ForWho dictionary={dictionary} />
-      <Pillars dictionary={dictionary} />
-      <Approach dictionary={dictionary} />
+      <Pillars locale={locale} dictionary={dictionary} />
+      <Vorm dictionary={dictionary} />
       <Science dictionary={dictionary} />
       <ResearchTeaser locale={locale} dictionary={dictionary} />
-      <Method dictionary={dictionary} />
-      <Family dictionary={dictionary} />
+      <Method locale={locale} dictionary={dictionary} />
+      <AchterReza locale={locale} dictionary={dictionary} />
       <FinalCta locale={locale} dictionary={dictionary} />
     </>
   );

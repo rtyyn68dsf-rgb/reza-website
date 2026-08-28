@@ -15,7 +15,7 @@ export function FinalCta({ locale, dictionary }: { locale: Locale; dictionary: D
           <Button href={`/${locale}/contact`} variant="primary" size="lg">
             {cta.ctaPrimary}
           </Button>
-          <Button href={`/${locale}/werkwijze`} variant="secondary" size="lg">
+          <Button href={`/${locale}/onderzoeken`} variant="secondary" size="lg">
             {cta.ctaSecondary}
           </Button>
         </div>

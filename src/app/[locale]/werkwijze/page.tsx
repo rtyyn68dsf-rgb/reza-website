@@ -6,7 +6,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({
   params,
@@ -23,20 +24,27 @@ export async function generateMetadata({
 }
 
 /**
- * Werkwijze (sitemap-item 4). Hergebruikt bewust dezelfde zes stappen
- * als de homepage-teaser (dictionary.home.method.steps) i.p.v. de
- * identieke tekst te dupliceren — de Notion-brontekst voor deze pagina
- * bevat woordelijk dezelfde zes stappen als de eerder goedgekeurde
- * homepage-sectie.
+ * Werkwijze (sitemap-item 4). Gebruikte voorheen bewust dezelfde zes
+ * stappen als de homepage-teaser (`home.method.steps`) — de audit merkte
+ * dat aan als duplicaat/dunne content (nulmeting §10, content-pack/04).
+ * Deze pagina heeft nu een eigen, volledige tekst per stap
+ * (`werkwijze.steps`, twee alinea's per stap) en een extra sectie "Wat u
+ * kunt verwachten".
  */
 export default async function Werkwijze({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const dictionary = getDictionary(locale);
   const { werkwijze } = dictionary;
-  const { steps } = dictionary.home.method;
 
   return (
     <>
+      {/* Structured Data: BreadcrumbList (schema.org) — Home → Werkwijze */}
+      <JsonLd
+        data={buildBreadcrumb([
+          { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
+          { name: dictionary.nav.werkwijze },
+        ])}
+      />
       <Section rhythm="tight">
         <Container width="article">
           <Eyebrow>{werkwijze.eyebrow}</Eyebrow>
@@ -46,24 +54,39 @@ export default async function Werkwijze({ params }: { params: Promise<{ locale: 
       </Section>
 
       <Section rhythm="tight" className="!pt-0">
-        <Container width="wide">
+        <Container width="article">
           {/*
            * sr-only: zonder deze h2 sprong de documentstructuur van h1
            * direct naar h3 (elke stap), een WCAG 2.4.6-riskante
            * heading-level-skip. Geen visuele wijziging.
            */}
           <h2 className="sr-only">{werkwijze.stepsTitle}</h2>
-          <ol className="grid list-none gap-x-8 gap-y-10 pl-0 sm:grid-cols-2 lg:grid-cols-3">
-            {steps.map((step, i) => (
-              <Reveal key={step.title} delayMs={i * 50}>
+          <ol className="grid list-none gap-y-10 pl-0">
+            {werkwijze.steps.map((step, i) => (
+              <Reveal key={step.title} delayMs={i * 40}>
                 <li className="hairline pt-6">
                   <span className="text-gold text-eyebrow !text-[0.7rem]">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-2 !text-lg !normal-case !tracking-normal">{step.title}</h3>
-                  <p className="mt-2 text-muted-foreground">{step.description}</p>
+                  <h3 className="mt-2 !text-xl !normal-case !tracking-normal">{step.title}</h3>
+                  {step.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="mt-3 text-muted-foreground">
+                      {paragraph}
+                    </p>
+                  ))}
                 </li>
               </Reveal>
             ))}
           </ol>
+        </Container>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <h2 className="!text-2xl">{werkwijze.expect.title}</h2>
+          {werkwijze.expect.body.map((paragraph) => (
+            <p key={paragraph} className="mt-4 text-muted-foreground">
+              {paragraph}
+            </p>
+          ))}
         </Container>
       </Section>
 
