@@ -45,6 +45,10 @@ const WINDOW_MS = 60_000; // 1 minuut
 const MAX_REQUESTS = 10;     // max 10 requests/minuut per IP
 
 const recentIps = new Map<string, number[]>();
+const MAX_BODY_BYTES = 16_384;
+const VALID_LOCALES = ["nl", "en"] as const;
+const VALID_PILLARS = ["training", "voeding", "mentaal", "prestatie", "herstel"] as const;
+const VALID_RATINGS = ["A", "B", "C", "D"] as const;
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
@@ -75,6 +79,13 @@ function sanitizeError(err: unknown): string {
   return String(err).slice(0, 500);
 }
 
+function invalidRequest(error: string, status = 400) {
+  return NextResponse.json(
+    { error },
+    { status, headers: { "Cache-Control": "no-store" } },
+  );
+}
+
 // ───────────────────────────────────────────────────────────────
 // Route handler
 // ───────────────────────────────────────────────────────────────
@@ -93,30 +104,77 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    return invalidRequest("Content-Type moet application/json zijn.", 415);
+  }
+
+  const contentLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return invalidRequest("Verzoek is te groot.", 413);
+  }
+
   try {
-    const body = await request.json();
-    const { query, locale = "nl", pillars, minRating, maxResults } = body;
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return invalidRequest("Ongeldige JSON.");
+    }
+
+    if (typeof body !== "object" || body === null || Array.isArray(body)) {
+      return invalidRequest("Ongeldige aanvraag.");
+    }
+
+    const { query, locale = "nl", pillars, minRating, maxResults } = body as Record<string, unknown>;
 
     // Validatie
     if (!query || typeof query !== "string" || query.trim().length === 0) {
-      return NextResponse.json({ error: "Query is verplichtag." }, { status: 400 });
+      return invalidRequest("Query is verplicht.");
     }
 
     if (query.length > 500) {
-      return NextResponse.json({ error: "Query te lang (max 500 tekens)." }, { status: 400 });
+      return invalidRequest("Query te lang (max 500 tekens).");
     }
 
     // Locale validatie
-    const validLocales: readonly string[] = ["nl", "en"];
-    if (!validLocales.includes(locale)) {
-      return NextResponse.json({ error: `Ongeldige locale: ${locale}` }, { status: 400 });
+    if (typeof locale !== "string" || !VALID_LOCALES.includes(locale as (typeof VALID_LOCALES)[number])) {
+      return invalidRequest("Ongeldige locale.");
+    }
+
+    if (
+      pillars !== undefined &&
+      (!Array.isArray(pillars) ||
+        pillars.length > 1 ||
+        pillars.some((pillar) =>
+          typeof pillar !== "string" || !VALID_PILLARS.includes(pillar as (typeof VALID_PILLARS)[number])
+        ))
+    ) {
+      return invalidRequest("Ongeldige pijlerfilter.");
+    }
+
+    if (
+      minRating !== undefined &&
+      (typeof minRating !== "string" ||
+        !VALID_RATINGS.includes(minRating as (typeof VALID_RATINGS)[number]))
+    ) {
+      return invalidRequest("Ongeldige minimumrating.");
+    }
+
+    if (
+      maxResults !== undefined &&
+      (typeof maxResults !== "number" ||
+        !Number.isInteger(maxResults) ||
+        maxResults < 1 ||
+        maxResults > 10)
+    ) {
+      return invalidRequest("maxResults moet een geheel getal van 1 tot en met 10 zijn.");
     }
 
     const result: JarvisResponse = await generateJarvisResponse(query.trim(), locale as Locale, {
       locale: locale as Locale,
       pillar: pillars?.[0],
-      minRating,
-      maxResults: maxResults ?? 5,
+      minRating: minRating as "A" | "B" | "C" | "D" | undefined,
+      maxResults: (maxResults as number | undefined) ?? 5,
     });
 
     return NextResponse.json(result, {
