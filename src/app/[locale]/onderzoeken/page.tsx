@@ -9,6 +9,7 @@ import { studies, toStudySummaries, LIBRARY_LAST_UPDATED } from "@/data/studies"
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { formatLongDate } from "@/lib/format-date";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({
@@ -105,7 +106,7 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
             {onderzoeken.library.lead.replace("{count}", String(studies.length))}
           </p>
           <p className="mt-2 text-sm text-subtle-foreground">
-            {onderzoeken.library.lastUpdatedLabel}: {LIBRARY_LAST_UPDATED}
+            {onderzoeken.library.lastUpdatedLabel}: {formatLongDate(LIBRARY_LAST_UPDATED, locale)}
           </p>
 
           {/* <Suspense> is vereist omdat ResearchLibrary de filterstand uit

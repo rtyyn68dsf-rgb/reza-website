@@ -126,7 +126,10 @@ export default async function StudyDetail({
             </span>
           </div>
 
-          <h1 className="mt-3">{study.topic[locale]}</h1>
+          {/* break-words: sommige studietitels bevatten lange, ononderbroken
+              woorden (bv. "postmenopausal") die anders bij 320px de
+              h1 buiten de viewport duwen — WCAG 1.4.10 Reflow. */}
+          <h1 className="mt-3 [overflow-wrap:anywhere]">{study.topic[locale]}</h1>
           <p className="mt-3 text-muted-foreground">
             {study.authors} · {study.year} · {study.journal}
           </p>
