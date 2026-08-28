@@ -17,8 +17,9 @@ import { en } from '@/i18n/dictionaries/en';
 describe('Evidence Library Integrity', () => {
   describe('Studies array (composed: studies60 + studies100)', () => {
     it('should have the expected count after deduplication', () => {
-      // studies60 (60) + studies100 (92 after 8 duplicate/removal) = 152
-      expect(studies).toHaveLength(152);
+      // studies60 (60) + studies100 (92 after 8 duplicate/removal) + 12 uit
+      // PR #2 (studies-reza-pr2, 28-08-2026) = 164
+      expect(studies).toHaveLength(164);
     });
 
     it('should have no duplicate slugs', () => {

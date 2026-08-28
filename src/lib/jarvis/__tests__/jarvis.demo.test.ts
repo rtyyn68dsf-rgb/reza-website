@@ -19,9 +19,9 @@ import { getHealthData } from "@/lib/jarvis/health-bridge";
 describe("JARVIS Integration Demo", () => {
   it("L1: Data Access — library stats", () => {
     const all = getAllStudies();
-    // studies60 (60) + studies100 (92 after 8 duplicate/removal) = 152 total
-    expect(all.length).toBe(152);
-    expect(studyCount).toBe(152);
+    // studies60 (60) + studies100 (92 after 8 duplicate/removal) + 12 uit PR #2 = 164 total
+    expect(all.length).toBe(164);
+    expect(studyCount).toBe(164);
   });
 
   it("L2: Intelligence — matchAndRank", () => {
