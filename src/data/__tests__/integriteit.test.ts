@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { studies } from '@/data/studies';
+import { studies, toStudySummaries } from '@/data/studies';
 import { studies100 } from '@/data/studies100';
+import { nl } from '@/i18n/dictionaries/nl';
+import { en } from '@/i18n/dictionaries/en';
 
 /**
  * TASK-HEALTH-007 — Evidence Library Integrity Tests
@@ -159,6 +161,48 @@ describe('Evidence Library Integrity', () => {
     it('volume-gematchte-belasting-hypertrofie-kracht should NOT exist in studies100 (PMID conflict removed)', () => {
       const entry = studies100.find((s) => s.slug === 'volume-gematchte-belasting-hypertrofie-kracht');
       expect(entry).toBeUndefined();
+    });
+  });
+
+  /**
+   * Conclusie-eerst weergave + bronverwijzing (integratie van PR #2 bovenop
+   * de data-driven bibliotheek). De ResearchCard toont per rij de
+   * kernbevinding (`summary`) en linkt door naar een detailpagina met een
+   * externe bronlink; de bibliotheek-lead toont het werkelijke aantal
+   * publicaties uit de data. Deze tests borgen dat die aannames blijven
+   * kloppen bij toekomstige uitbreidingen.
+   */
+  describe('Conclusie-eerst weergave + bronverwijzing', () => {
+    it('elke studie heeft een niet-lege bevinding (summary) in beide talen', () => {
+      const missing = studies.filter(
+        (s) => !s.summary?.nl?.trim() || !s.summary?.en?.trim(),
+      );
+      expect(missing.map((s) => s.slug)).toEqual([]);
+    });
+
+    it('toStudySummaries levert voor elke studie een bruikbare conclusie-tekst per taal', () => {
+      for (const locale of ['nl', 'en'] as const) {
+        const empty = toStudySummaries(studies, locale).filter(
+          (s) => !s.summary?.trim() || !s.topic?.trim(),
+        );
+        expect(empty.map((s) => s.slug)).toEqual([]);
+      }
+    });
+
+    it('elke studie heeft een https-bronlink', () => {
+      const bad = studies.filter((s) => !/^https:\/\//.test(s.url));
+      expect(bad.map((s) => s.slug)).toEqual([]);
+    });
+
+    it('waar een PMID aanwezig is, verwijst de bronlink naar diezelfde PubMed-record', () => {
+      const mismatched = studies.filter((s) => s.pmid && !s.url.includes(`/${s.pmid}`));
+      expect(mismatched.map((s) => [s.slug, s.pmid, s.url])).toEqual([]);
+    });
+
+    it('de bibliotheek-lead gebruikt de {count}-placeholder i.p.v. een hardgecodeerd aantal (NL + EN)', () => {
+      expect(nl.onderzoeken.library.lead).toContain('{count}');
+      expect(en.onderzoeken.library.lead).toContain('{count}');
+      expect(nl.onderzoeken.library.lead).not.toMatch(/honderd/i);
     });
   });
 });
