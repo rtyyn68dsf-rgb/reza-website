@@ -91,11 +91,11 @@ export function ContactForm({ locale, dictionary }: { locale: Locale; dictionary
       </div>
 
       <Field label={form.name} htmlFor="name" error={state.errors.name && form.errors[state.errors.name]}>
-        <input id="name" name="name" type="text" required autoComplete="name" maxLength={100} className={fieldClass} />
+        <input id="name" name="name" type="text" required autoComplete="name" maxLength={100} defaultValue={state.values?.name} className={fieldClass} />
       </Field>
 
       <Field label={form.email} htmlFor="email" error={state.errors.email && form.errors[state.errors.email]}>
-        <input id="email" name="email" type="email" required autoComplete="email" maxLength={254} className={fieldClass} />
+        <input id="email" name="email" type="email" required autoComplete="email" maxLength={254} defaultValue={state.values?.email} className={fieldClass} />
       </Field>
 
       <Field
@@ -104,11 +104,11 @@ export function ContactForm({ locale, dictionary }: { locale: Locale; dictionary
         optionalLabel={form.optionalLabel}
         error={state.errors.phone && form.errors[state.errors.phone]}
       >
-        <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={20} className={fieldClass} />
+        <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={20} defaultValue={state.values?.phone} className={fieldClass} />
       </Field>
 
       <Field label={form.interest} htmlFor="interest" optionalLabel={form.optionalLabel}>
-        <select id="interest" name="interest" defaultValue="" className={cn(fieldClass, "appearance-none")}>
+        <select id="interest" name="interest" defaultValue={state.values?.interest ?? ""} className={cn(fieldClass, "appearance-none")}>
           <option value="">{form.interestPlaceholder}</option>
           {Object.entries(form.interestOptions).map(([key, label]) => (
             <option key={key} value={key}>
@@ -127,6 +127,7 @@ export function ContactForm({ locale, dictionary }: { locale: Locale; dictionary
           maxLength={2000}
           rows={5}
           placeholder={form.messagePlaceholder}
+          defaultValue={state.values?.message}
           className={fieldClass}
         />
       </Field>
@@ -137,6 +138,7 @@ export function ContactForm({ locale, dictionary }: { locale: Locale; dictionary
           name="consent"
           type="checkbox"
           required
+          defaultChecked={state.values?.consent}
           className="mt-0.5 h-4 w-4 shrink-0 accent-gold"
           aria-describedby={state.errors.consent ? "consent-error" : undefined}
         />

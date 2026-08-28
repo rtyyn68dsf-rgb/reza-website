@@ -4,7 +4,8 @@ import { headers } from "next/headers";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isRateLimited } from "@/lib/rate-limit";
-import { MailerNotConfiguredError, sendContactEmail } from "@/lib/mailer";
+import { MailerNotConfiguredError } from "@/lib/mailer";
+import { ContactDeliveryTimeoutError, deliverContactSubmission } from "@/lib/contact-inbox";
 import { isInterestKey, validateContactForm } from "@/lib/contact-validation";
 import type { ContactFormState } from "@/lib/contact-form-state";
 
@@ -26,11 +27,11 @@ export async function submitContactForm(
 
   // Honeypot: onzichtbaar veld voor mensen (visueel verborgen, niet
   // display:none — sommige bots negeren display:none), wel invulbaar
-  // voor simpele formulier-bots. Gevuld → doe alsof het gelukt is,
-  // verstuur en log niets.
+  // voor simpele formulier-bots. Gevuld → stil negeren, zonder een
+  // ontvangstbevestiging te faken.
   const honeypot = String(formData.get("website") ?? "");
   if (honeypot.trim() !== "") {
-    return { status: "success", errors: {} };
+    return { status: "idle", errors: {} };
   }
 
   const rawInterest = String(formData.get("interest") ?? "").trim();
@@ -46,13 +47,13 @@ export async function submitContactForm(
 
   const errors = validateContactForm(values);
   if (Object.keys(errors).length > 0) {
-    return { status: "error", errors };
+    return { status: "error", errors, values };
   }
 
   const requestHeaders = await headers();
   const ip = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (isRateLimited(ip)) {
-    return { status: "error", errors: {}, formError: dictionary.contact.form.errors.rateLimited };
+    return { status: "error", errors: {}, formError: dictionary.contact.form.errors.rateLimited, values };
   }
 
   // Onbekende `interest`-waarde (bv. een handmatige POST buiten de
@@ -61,33 +62,24 @@ export async function submitContactForm(
   const interestLabel = isInterestKey(rawInterest) ? dictionary.contact.form.interestOptions[rawInterest] : undefined;
 
   try {
-    await sendContactEmail({
+    await deliverContactSubmission({
       name: values.name,
       email: values.email,
       phone: values.phone || undefined,
       interest: interestLabel,
       message: values.message,
     });
+    return { status: "success", errors: {} };
   } catch (error) {
     if (error instanceof MailerNotConfiguredError) {
-      // Bewuste tussenstand (Roberto's keuze "Wachten op Zoho", Notulen
-      // 11 augustus 2026): totdat de Zoho-omgevingsvariabelen zijn
-      // ingevuld landt een aanvraag hier in de Vercel-functielogs i.p.v.
-      // verloren te gaan. Duidelijk gelabeld zodat dit vindbaar is.
-      console.warn("[REZA contact] Nieuwe aanvraag ontvangen (e-mailverzending nog niet geconfigureerd):", {
-        name: values.name,
-        email: values.email.replace(/(.).*(@.*)/, "$1***$2"),
-        phone: values.phone ? values.phone.replace(/^(.+).(.*)$/, "$1***$2") : undefined,
-        interest: interestLabel,
-        message: values.message.slice(0, 100) + (values.message.length > 100 ? "..." : ""),
-        ip: "***", // Don't log IP addresses in production logs
-        timestamp: new Date().toISOString(),
-      });
+      console.error("[REZA contact] Mailer is niet geconfigureerd; aanvraag niet verzonden.");
+      return { status: "error", errors: {}, formError: dictionary.contact.form.errors.sendFailed, values };
+    } else if (error instanceof ContactDeliveryTimeoutError) {
+      console.error("[REZA contact] Provider-timeout; bezorging niet bevestigd.");
+      return { status: "error", errors: {}, formError: dictionary.contact.form.errors.timeout, values };
     } else {
-      console.error("[REZA contact] Verzenden van contactaanvraag mislukt:", error);
-      return { status: "error", errors: {}, formError: dictionary.contact.form.errors.sendFailed };
+      console.error("[REZA contact] Providerfout; bezorging niet bevestigd.");
+      return { status: "error", errors: {}, formError: dictionary.contact.form.errors.sendFailed, values };
     }
   }
-
-  return { status: "success", errors: {} };
 }

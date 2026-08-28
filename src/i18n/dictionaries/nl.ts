@@ -246,6 +246,7 @@ export const nl = {
         invalidPhone: "Vul een geldig telefoonnummer in.",
         rateLimited: "U heeft recent al een bericht verstuurd. Probeert u het over enkele minuten opnieuw.",
         sendFailed: "Er ging iets mis bij het versturen. Probeert u het later nogmaals.",
+        timeout: "De ontvangst kon niet op tijd worden bevestigd. Uw gegevens staan nog in het formulier; probeer het opnieuw.",
       },
     },
   },

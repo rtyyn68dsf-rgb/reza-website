@@ -73,10 +73,11 @@ function isRateLimited(ip: string): boolean {
  */
 function sanitizeError(err: unknown): string {
   if (err instanceof Error) {
-    // Log only the message, not the full object which may contain headers/env vars
-    return `${err.name}: ${err.message}`;
+    // Provider- en parsermeldingen kunnen URL's, payloadfragmenten of
+    // credentials bevatten. Alleen het fouttype is operationeel nodig.
+    return err.name;
   }
-  return String(err).slice(0, 500);
+  return "UnknownError";
 }
 
 function invalidRequest(error: string, status = 400) {

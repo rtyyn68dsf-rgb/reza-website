@@ -81,4 +81,16 @@ describe("POST /api/jarvis input boundary", () => {
       maxResults: 3,
     });
   });
+
+  it("does not log provider error messages that may contain secrets", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    generateJarvisResponse.mockRejectedValueOnce(new Error("provider failed with token SECRET_MARKER"));
+
+    const response = await POST(request(JSON.stringify({ query: "herstel" })));
+
+    expect(response.status).toBe(500);
+    expect(log).toHaveBeenCalledWith("[/api/jarvis] Fout:", "Error");
+    expect(JSON.stringify(log.mock.calls)).not.toContain("SECRET_MARKER");
+    log.mockRestore();
+  });
 });

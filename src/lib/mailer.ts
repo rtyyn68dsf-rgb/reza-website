@@ -10,8 +10,8 @@ import nodemailer from "nodemailer";
  * bouwen ("Wachten op Zoho") en pas echt te laten verzenden zodra de
  * Zoho-SMTP-gegevens er zijn. Tot die tijd ontbreken de environment
  * variables hieronder bewust; `sendContactEmail` gooit dan
- * `MailerNotConfiguredError` en de aanroepende server action logt de
- * aanvraag in plaats van een verzending te faken (zie contact/actions.ts).
+ * `MailerNotConfiguredError`. De aanroepende server action toont in dat
+ * geval een fout en meldt nooit dat een bericht is ontvangen.
  *
  * Zodra Zoho actief is: vul in Vercel (Project Settings → Environment
  * Variables) de variabelen uit `.env.example` in. Geen codewijziging
@@ -31,6 +31,11 @@ export type ContactSubmission = {
   phone?: string;
   interest?: string;
   message: string;
+};
+
+export type DeliveryReceipt = {
+  messageId: string;
+  accepted: string[];
 };
 
 type MailerConfig = {
@@ -73,7 +78,7 @@ function sanitizeHeaderValue(value: string): string {
   return value.replace(/[\r\n]+/g, " ").trim();
 }
 
-export async function sendContactEmail(submission: ContactSubmission): Promise<void> {
+export async function sendContactEmail(submission: ContactSubmission): Promise<DeliveryReceipt> {
   const config = readMailerConfig();
   if (!config) throw new MailerNotConfiguredError();
 
@@ -82,13 +87,16 @@ export async function sendContactEmail(submission: ContactSubmission): Promise<v
     port: config.port,
     secure: config.port === 465,
     auth: { user: config.user, pass: config.pass },
+    connectionTimeout: 8_000,
+    greetingTimeout: 8_000,
+    socketTimeout: 12_000,
   });
 
   const safeName = sanitizeHeaderValue(submission.name);
   const safeInterest = submission.interest ? sanitizeHeaderValue(submission.interest) : undefined;
   const safePhone = submission.phone ? sanitizeHeaderValue(submission.phone) : undefined;
 
-  await transporter.sendMail({
+  const result = await transporter.sendMail({
     from: `"REZA-website" <${config.from}>`,
     to: config.to,
     replyTo: `"${safeName}" <${submission.email}>`,
@@ -104,4 +112,11 @@ export async function sendContactEmail(submission: ContactSubmission): Promise<v
       .filter((line): line is string => line !== null)
       .join("\n"),
   });
+
+  const accepted = result.accepted.map(String);
+  if (!result.messageId || accepted.length === 0) {
+    throw new Error("Mail provider did not confirm delivery acceptance.");
+  }
+
+  return { messageId: result.messageId, accepted };
 }
