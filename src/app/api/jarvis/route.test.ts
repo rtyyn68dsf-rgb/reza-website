@@ -1,0 +1,84 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { NextRequest } from "next/server";
+
+const { generateJarvisResponse } = vi.hoisted(() => ({
+  generateJarvisResponse: vi.fn(),
+}));
+
+vi.mock("@/lib/jarvis/orchestrator", () => ({ generateJarvisResponse }));
+vi.mock("@/lib/jarvis/faq", () => ({ jarvisFaqs: [] }));
+
+import { POST } from "./route";
+
+function request(body: BodyInit | null, init: RequestInit = {}) {
+  return new NextRequest("https://reza.nl/api/jarvis", {
+    method: "POST",
+    body,
+    headers: {
+      "content-type": "application/json",
+      "x-forwarded-for": `192.0.2.${Math.floor(Math.random() * 200) + 1}`,
+      ...init.headers,
+    },
+  });
+}
+
+beforeEach(() => {
+  generateJarvisResponse.mockReset();
+  generateJarvisResponse.mockResolvedValue({
+    answer: "test",
+    citedStudies: [],
+    source: "fallback",
+    generatedAt: "2026-08-28T00:00:00.000Z",
+  });
+});
+
+describe("POST /api/jarvis input boundary", () => {
+  it("rejects non-JSON content", async () => {
+    const response = await POST(request("query=test", {
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+    }));
+
+    expect(response.status).toBe(415);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(generateJarvisResponse).not.toHaveBeenCalled();
+  });
+
+  it("returns a client error for malformed JSON", async () => {
+    const response = await POST(request("{"));
+
+    expect(response.status).toBe(400);
+    await expect(response.json()).resolves.toEqual({ error: "Ongeldige JSON." });
+    expect(generateJarvisResponse).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [{ query: "test", pillars: ["training", "voeding"] }, "Ongeldige pijlerfilter."],
+    [{ query: "test", pillars: ["onbekend"] }, "Ongeldige pijlerfilter."],
+    [{ query: "test", minRating: "E" }, "Ongeldige minimumrating."],
+    [{ query: "test", maxResults: 1000 }, "maxResults moet een geheel getal van 1 tot en met 10 zijn."],
+  ])("rejects unsupported filters: %o", async (payload, error) => {
+    const response = await POST(request(JSON.stringify(payload)));
+
+    expect(response.status).toBe(400);
+    await expect(response.json()).resolves.toEqual({ error });
+    expect(generateJarvisResponse).not.toHaveBeenCalled();
+  });
+
+  it("passes a bounded, normalized request to the orchestrator", async () => {
+    const response = await POST(request(JSON.stringify({
+      query: "  herstel  ",
+      locale: "en",
+      pillars: ["herstel"],
+      minRating: "B",
+      maxResults: 3,
+    })));
+
+    expect(response.status).toBe(200);
+    expect(generateJarvisResponse).toHaveBeenCalledWith("herstel", "en", {
+      locale: "en",
+      pillar: "herstel",
+      minRating: "B",
+      maxResults: 3,
+    });
+  });
+});
