@@ -22,7 +22,12 @@ type ResearchCardProps = {
  * [Titel & Onderwerp] | [Tijdschrift/Verificatie] — gescheiden door een
  * 1px onderrand i.p.v. een omkaderde kaart. Linkt door naar de
  * detailpagina, niet rechtstreeks naar de externe bron (die staat op de
- * detailpagina zelf).
+ * detailpagina zelf) — één klikbaar element per rij, geen geneste links.
+ *
+ * Conclusie-eerst: onder de titel staat de kernbevinding (`summary`) op
+ * elk formaat, zodat de bezoeker de uitkomst van een studie kan scannen
+ * zonder eerst door te klikken. De bibliografische verificatie
+ * (auteur · tijdschrift) blijft de rechterkolom.
  */
 export function ResearchCard({ study, locale, pillarLabel, labels, index }: ResearchCardProps) {
   // TASK-HEALTH-004: authorLine is server-side voorbereid in StudySummary
@@ -35,7 +40,7 @@ export function ResearchCard({ study, locale, pillarLabel, labels, index }: Rese
   return (
     <Link
       href={`/${locale}/onderzoeken/${study.slug}`}
-      className="interactive-motion group grid grid-cols-[3.5rem_1fr] gap-x-4 gap-y-2 border-b border-divider py-6 hover:border-gold-hairline sm:grid-cols-[4.5rem_1fr_14rem] sm:gap-x-8"
+      className="interactive-motion group grid grid-cols-[3.5rem_1fr] gap-x-4 gap-y-2 border-b border-divider py-6 hover:border-gold-hairline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset sm:grid-cols-[4.5rem_1fr_14rem] sm:gap-x-8"
     >
       {/* [ID / Jaar] */}
       <div className="text-subtle-foreground">
@@ -51,7 +56,8 @@ export function ResearchCard({ study, locale, pillarLabel, labels, index }: Rese
         <h3 className="mt-1.5 !text-lg !normal-case !tracking-normal text-foreground group-hover:text-gold">
           {study.topic}
         </h3>
-        <p className="mt-3 line-clamp-2 text-[0.9375rem] text-muted-foreground sm:hidden">
+        {/* Conclusie-eerst: kernbevinding onder de titel, op elk formaat zichtbaar. */}
+        <p className="mt-3 line-clamp-2 text-[0.9375rem] text-muted-foreground sm:max-w-[52ch]">
           {study.summary}
         </p>
         <p className="mt-2 text-[0.8125rem] text-subtle-foreground sm:hidden">
