@@ -24,8 +24,11 @@
  * 13-08-2026: uitgebreid met 100 publicaties uit een aparte "Science-Based
  * Evidence Library" (zie studies100.ts voor herkomst en aanpak). Totaal nu
  * 160 studies; zie de samengestelde `studies`-export onderaan dit bestand.
+ * 28-08-2026: uitgebreid met 12 werkelijk nieuwe studies uit REZA Health
+ * PR #2 (zie studies-reza-pr2.ts) → 164 studies.
  */
 import { studies100 } from "@/data/studies100";
+import { studiesRezaPr2 } from "@/data/studies-reza-pr2";
 import type { Locale } from "@/i18n/config";
 
 export type Pillar = "training" | "voeding" | "mentaal" | "prestatie" | "herstel";
@@ -1365,13 +1368,18 @@ const studies60: Study[] = [
 /**
  * Volledige bibliotheek: eerste 60 (content-pack audit 12-08-2026) +
  * uitbreiding met 100 publicaties (Science-Based Evidence Library,
- * 13-08-2026) = 160 studies. Zie studies100.ts voor de herkomst van de
- * uitbreiding.
+ * 13-08-2026) + 12 werkelijk nieuwe studies uit REZA Health PR #2
+ * (statisch stretchen, cafeïne, bèta-alanine, depressieve klachten,
+ * cognitie >50, voeding opbouwfase, sportvoeding, warming-up,
+ * stretchen/blessurepreventie, botdichtheid postmenopauzaal, krachttraining
+ * ouderen, gestructureerde training bij type 2 diabetes) =
+ * 152 + 12 = 164 studies. Zie studies100.ts en studies-reza-pr2.ts voor de
+ * herkomst van de uitbreidingen.
  */
-export const studies: Study[] = [...studies60, ...studies100];
+export const studies: Study[] = [...studies60, ...studies100, ...studiesRezaPr2];
 
 /** Datum van de laatste inhoudelijke wijziging aan de evidence library. */
-export const LIBRARY_LAST_UPDATED = "2026-08-21T00:00:00.000Z";
+export const LIBRARY_LAST_UPDATED = "2026-08-28T00:00:00.000Z";
 
 /** Volgorde van bewijskracht-rating voor sortering (A = hoogste kwaliteit). */
 export const ratingOrder: Rating[] = ["A", "B", "C", "D"];
