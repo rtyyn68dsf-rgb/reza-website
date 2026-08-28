@@ -62,14 +62,14 @@ export async function submitContactForm(
   const interestLabel = isInterestKey(rawInterest) ? dictionary.contact.form.interestOptions[rawInterest] : undefined;
 
   try {
-    const receipt = await deliverContactSubmission({
+    await deliverContactSubmission({
       name: values.name,
       email: values.email,
       phone: values.phone || undefined,
       interest: interestLabel,
       message: values.message,
     });
-    return { status: "success", errors: {}, receiptId: receipt.messageId };
+    return { status: "success", errors: {} };
   } catch (error) {
     if (error instanceof MailerNotConfiguredError) {
       console.error("[REZA contact] Mailer is niet geconfigureerd; aanvraag niet verzonden.");

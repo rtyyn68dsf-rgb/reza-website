@@ -11,7 +11,6 @@ export type ContactFormState = {
   errors: ContactFieldErrors;
   formError?: string;
   values?: ContactFormValues;
-  receiptId?: string;
 };
 
 export const initialContactFormState: ContactFormState = { status: "idle", errors: {} };
