@@ -36,7 +36,23 @@ function detectLocale(request: NextRequest): string {
 const MOCK_COACH_ID = "dev-coach-001";
 const MOCK_COACH_EMAIL = "roberto@rezahealthandperformance.nl";
 
-function injectMockCoach(response: NextResponse): void {
+const COACH_IDENTITY_HEADERS = [
+  "x-coach-id",
+  "x-coach-email",
+  "x-coach-name",
+  "x-coach-locale",
+] as const;
+
+function createJarvisRequestHeaders(request: NextRequest): Headers {
+  const requestHeaders = new Headers(request.headers);
+
+  // Coach identity is trusted server context. Never forward values supplied by
+  // a public caller: doing so would turn these headers into an auth bypass as
+  // soon as the Health API integration is enabled.
+  for (const header of COACH_IDENTITY_HEADERS) {
+    requestHeaders.delete(header);
+  }
+
   // Use VERCEL_ENV for production-safe check + explicit opt-in flag
   // production and preview environments never receive mock coach headers
   // unless ENABLE_DEV_COACH_INJECTION is explicitly set to true
@@ -47,11 +63,13 @@ function injectMockCoach(response: NextResponse): void {
     process.env.ENABLE_DEV_COACH_INJECTION === "true";
 
   if (isDevMode) {
-    response.headers.set("x-coach-id", MOCK_COACH_ID);
-    response.headers.set("x-coach-email", MOCK_COACH_EMAIL);
-    response.headers.set("x-coach-name", "Roberto (dev)");
-    response.headers.set("x-coach-locale", "nl");
+    requestHeaders.set("x-coach-id", MOCK_COACH_ID);
+    requestHeaders.set("x-coach-email", MOCK_COACH_EMAIL);
+    requestHeaders.set("x-coach-name", "Roberto (dev)");
+    requestHeaders.set("x-coach-locale", "nl");
   }
+
+  return requestHeaders;
 }
 
 /**
@@ -68,16 +86,14 @@ export function proxy(request: NextRequest): NextResponse {
     const locale = detectLocale(request);
     const url = request.nextUrl.clone();
     url.pathname = `/${locale}`;
-    const response = NextResponse.redirect(url);
-    injectMockCoach(response);
-    return response;
+    return NextResponse.redirect(url);
   }
 
   // 2. JARVIS API routes: injecteer mock-coach headers (dev-mode)
   if (pathname.startsWith("/api/jarvis")) {
-    const response = NextResponse.next();
-    injectMockCoach(response);
-    return response;
+    return NextResponse.next({
+      request: { headers: createJarvisRequestHeaders(request) },
+    });
   }
 
   // 3. Alle andere routes: ongemoeid (zonder coach headers in prod)
