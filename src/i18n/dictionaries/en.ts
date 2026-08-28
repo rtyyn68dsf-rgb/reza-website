@@ -425,14 +425,16 @@ export const en: Dictionary = {
     },
     ratingTitle: "REZA evidence rating",
     ratings: [
-      { grade: "A", label: "High confidence", description: "Multiple consistent meta-analyses or a position stand. Sufficient basis for a fixed choice in the coaching." },
+{ grade: "A", label: "High confidence", description: "Multiple consistent meta-analyses or a position stand. Sufficient basis for a fixed choice in the coaching." },
       { grade: "B", label: "Reasonable confidence", description: "A solid systematic review with caveats, or consistent indications with a limited scope." },
       { grade: "C", label: "Interpret with caution", description: "Limited, mixed or hard-to-translate evidence. Useful as direction, not as a rule." },
       { grade: "D", label: "Not usable as a basis", description: "Insufficient quality or insufficient applicability to our target group. Included for illustration or refutation." },
+
     ],
     library: {
       title: "The library",
-      lead: "The library is organised by the five pillars and holds one hundred and sixty selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
+      /** `{count}` is replaced in page.tsx with the real publication count (studies.length). Keep the placeholder — a hard-coded number in the copy drifts out of sync with the data. */
+      lead: "The library is organised by the five pillars and holds {count} selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
       /** Index column headers (Concept 1 pivot, 14-08-2026). */
       columnId: "ID / Year",
       columnTitle: "Title & topic",

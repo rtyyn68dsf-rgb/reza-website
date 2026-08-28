@@ -453,14 +453,16 @@ export const nl = {
     },
     ratingTitle: "REZA evidence rating",
     ratings: [
-      { grade: "A", label: "Hoog vertrouwen", description: "Meerdere consistente meta-analyses of een position stand. Voldoende basis voor een vaste keuze in de begeleiding." },
+{ grade: "A", label: "Hoog vertrouwen", description: "Meerdere consistente meta-analyses of een position stand. Voldoende basis voor een vaste keuze in de begeleiding." },
       { grade: "B", label: "Redelijk vertrouwen", description: "Een goede systematische review met kanttekeningen, of consistente aanwijzingen met beperkte omvang." },
       { grade: "C", label: "Voorzichtig interpreteren", description: "Beperkt, wisselend of moeilijk vertaalbaar bewijs. Bruikbaar als richting, niet als regel." },
       { grade: "D", label: "Niet bruikbaar als basis", description: "Onvoldoende kwaliteit of onvoldoende toepasbaar op onze doelgroep. Opgenomen ter illustratie of ter weerlegging." },
+
     ],
     library: {
       title: "De bibliotheek",
-      lead: "De bibliotheek is ingedeeld naar de vijf pijlers en bevat honderdzestig geselecteerde publicaties. Deze verzameling groeit: nieuw onderzoek wordt toegevoegd wanneer het de bestaande kennis daadwerkelijk aanvult of tegenspreekt.",
+      /** `{count}` wordt in page.tsx vervangen door het werkelijke aantal publicaties (studies.length). Laat de placeholder staan — een hardgecodeerd getal in de copy raakt uit de pas met de data. */
+      lead: "De bibliotheek is ingedeeld naar de vijf pijlers en bevat {count} geselecteerde publicaties. Deze verzameling groeit: nieuw onderzoek wordt toegevoegd wanneer het de bestaande kennis daadwerkelijk aanvult of tegenspreekt.",
       /** Kolomkoppen van de bibliografische index (Concept 1-pivot, 14-08-2026). */
       columnId: "ID / Jaar",
       columnTitle: "Titel & onderwerp",
