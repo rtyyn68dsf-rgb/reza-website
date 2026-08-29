@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { Button } from "@/components/ui/Button";
@@ -41,19 +41,50 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
   ];
 
   const otherLocale: Locale = locale === "nl" ? "en" : "nl";
-  const switchedPath = pathname.replace(`/${locale}`, `/${otherLocale}`) || `/${otherLocale}`;
+  /*
+   * Alleen het localeprefix vervangen, niet de eerste voorkomende
+   * `/nl`/`/en` ergens in het pad. Een studie-slug die toevallig met de
+   * taalcode begint zou anders stukgaan.
+   */
+  const switchedPath = pathname.startsWith(`/${locale}`)
+    ? `/${otherLocale}${pathname.slice(locale.length + 1)}`
+    : `/${otherLocale}`;
+
+  /**
+   * Is deze link de huidige sectie? Exact match, of een subpad ervan
+   * (een studie-detailpagina hoort onder "Onderzoeken"). De homepage
+   * wordt exact vergeleken, anders zou hij overal actief zijn.
+   */
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  // Escape sluit het mobiele menu — verwachte toetsenbordconventie voor
+  // een overlay, en de enige uitweg voor wie geen muis gebruikt.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-divider bg-[rgba(11,12,14,0.75)] backdrop-blur-[12px]">
       <div className="mx-auto flex h-[70px] max-w-6xl items-center justify-between px-6 sm:px-8">
         <NavLogo href={`/${locale}`} label={dictionary.meta.siteName} />
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Hoofdnavigatie">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label={dictionary.a11y.mainNav}>
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-[0.75rem] font-medium uppercase tracking-[0.1em] text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground"
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={cn(
+                "relative text-[0.75rem] font-medium uppercase tracking-[0.1em] transition-colors duration-150 ease-out",
+                isActive(link.href)
+                  ? "text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:bg-gold after:content-['']"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
             >
               {link.label}
             </Link>
@@ -63,8 +94,10 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
         <div className="hidden items-center gap-5 lg:flex">
           <Link
             href={switchedPath}
+            hrefLang={otherLocale}
+            lang={otherLocale}
             className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-subtle-foreground transition-colors duration-150 ease-out hover:text-gold"
-            aria-label={dictionary.footer.langSwitchLabel}
+            aria-label={`${dictionary.footer.langSwitchLabel}: ${otherLocale.toUpperCase()}`}
           >
             {otherLocale.toUpperCase()}
           </Link>
@@ -78,7 +111,8 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
           onClick={() => setOpen((v) => !v)}
           className="interactive-motion flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
           aria-expanded={open}
-          aria-label={open ? "Menu sluiten" : "Menu openen"}
+          aria-controls="mobile-nav-panel"
+          aria-label={open ? dictionary.a11y.closeMenu : dictionary.a11y.openMenu}
         >
           <span className="relative block h-4 w-5">
             <span
@@ -104,6 +138,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
       </div>
 
       <div
+        id="mobile-nav-panel"
         className={cn(
           styles.panel,
           "absolute left-0 right-0 top-[70px] border-b border-divider bg-background px-6 py-6 lg:hidden",
@@ -111,13 +146,17 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
         data-open={open}
         aria-hidden={!open}
       >
-        <nav className="flex flex-col gap-1" aria-label="Mobiele navigatie">
+        <nav className="flex flex-col gap-1" aria-label={dictionary.a11y.mobileNav}>
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               tabIndex={open ? 0 : -1}
-              className="rounded-[var(--radius-control)] px-2 py-3 text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-foreground transition-colors duration-150 ease-out hover:text-gold"
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={cn(
+                "rounded-[var(--radius-control)] px-2 py-3 text-[0.8125rem] font-medium uppercase tracking-[0.08em] transition-colors duration-150 ease-out hover:text-gold",
+                isActive(link.href) ? "text-gold" : "text-foreground",
+              )}
             >
               {link.label}
             </Link>
@@ -126,6 +165,8 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
         <div className="hairline mt-4 flex items-center justify-between pt-4">
           <Link
             href={switchedPath}
+            hrefLang={otherLocale}
+            lang={otherLocale}
             tabIndex={open ? 0 : -1}
             className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-subtle-foreground hover:text-gold"
           >

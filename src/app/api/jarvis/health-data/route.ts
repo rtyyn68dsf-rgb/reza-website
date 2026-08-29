@@ -1,4 +1,4 @@
-import { type NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 import { getHealthData } from "@/lib/jarvis/health-bridge";
 import { getCurrentCoach } from "@/lib/jarvis/auth";
@@ -18,7 +18,7 @@ import { getCurrentCoach } from "@/lib/jarvis/auth";
  * Zie TASK-HEALTH-006 Fase 3 — architectuurdefinitie.
  */
 
-export async function GET(_req: NextRequest) {
+export async function GET() {
   // 1. Auth-gating: geen coach → 401
   const coach = await getCurrentCoach();
   if (!coach) {

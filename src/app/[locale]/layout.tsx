@@ -1,40 +1,12 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { buildAlternates, buildOrganizationJsonLd } from "@/lib/seo";
+import { playfairDisplay, plusJakarta } from "@/fonts";
 import "../globals.css";
-
-/*
- * Was Inter Tight — directe klantfeedback (11 aug 2026): "het lettertype
- * is nu zo blokkerig". Plus Jakarta Sans heeft rondere, humanistische
- * lettervormen (zachtere terminals) die beter aansluiten bij "rust +
- * vertrouwen + kracht + menselijke warmte" — zonder in te leveren op
- * leesbaarheid/professionaliteit voor UI-tekst. Blijft ongewijzigd onder
- * de 14-08-2026-pivot naar Concept 1: The Private Atelier (zie
- * DESIGN.md), die alleen het kop-lettertype vervangt.
- *
- * Playfair Display vervangt Fraunces als display-serif voor koppen
- * (14-08-2026-pivot, richtlijn 2B1) — alleen "normal", geen "italic"
- * subset meer nodig, want cursieve koppen zijn expliciet verboden.
- * Let op: de REZA-app deelt dit token nog niet met de website, zie
- * DESIGN.md-notitie over de pivot.
- */
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  display: "swap",
-  style: ["normal"],
-});
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

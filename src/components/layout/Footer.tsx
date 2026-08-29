@@ -31,7 +31,7 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
           />
           <p className="text-lead mt-4 max-w-sm !text-[0.9375rem]">{dictionary.footer.tagline}</p>
         </div>
-        <nav className="grid grid-cols-2 gap-x-6 gap-y-3 sm:justify-items-end" aria-label="Footer-navigatie">
+        <nav className="grid grid-cols-2 gap-x-6 gap-y-3 sm:justify-items-end" aria-label={dictionary.a11y.footerNav}>
           {links.map((link) => (
             <Link
               key={link.href}

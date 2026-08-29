@@ -41,6 +41,17 @@ export const nl = {
   },
   a11y: {
     skipToContent: "Ga direct naar de inhoud",
+    /**
+     * Stonden hardcoded in het Nederlands in Header.tsx/Footer.tsx en in het
+     * Engels ("Breadcrumb") op de studiepagina — een schermlezer kreeg
+     * daardoor landmark-namen in de verkeerde taal te horen.
+     */
+    mainNav: "Hoofdnavigatie",
+    mobileNav: "Mobiele navigatie",
+    footerNav: "Footernavigatie",
+    openMenu: "Menu openen",
+    closeMenu: "Menu sluiten",
+    breadcrumb: "Kruimelpad",
   },
   home: {
     /**
@@ -461,7 +472,13 @@ export const nl = {
     ],
     library: {
       title: "De bibliotheek",
-      /** `{count}` wordt in page.tsx vervangen door het werkelijke aantal publicaties (studies.length). Laat de placeholder staan — een hardgecodeerd getal in de copy raakt uit de pas met de data. */
+      /**
+       * `{count}` wordt bij het renderen vervangen door het werkelijke
+       * aantal publicaties uit src/data/studies.ts. Er stond "honderdzestig"
+       * voluit; na het verwijderen van de dubbele DOI's (TASK-HEALTH-007)
+       * klopte dat getal niet meer. Een token voorkomt dat de tekst opnieuwk
+       * uit de pas gaat lopen met de data.
+       */
       lead: "De bibliotheek is ingedeeld naar de vijf pijlers en bevat {count} geselecteerde publicaties. Deze verzameling groeit: nieuw onderzoek wordt toegevoegd wanneer het de bestaande kennis daadwerkelijk aanvult of tegenspreekt.",
       /** Kolomkoppen van de bibliografische index (Concept 1-pivot, 14-08-2026). */
       columnId: "ID / Jaar",
@@ -472,7 +489,10 @@ export const nl = {
     /** Controls for the research library filter/sort UI. */
     controls: {
       searchLabel: "Zoeken in de bibliotheek",
-      searchPlaceholder: "bijv. 'creatine', 'slaap', 'eiwit'…",
+      /* Stond met voorbeelden uit het REZA Legal-domein ("DPIA",
+         "hoog-risico", "hallucinatie"); die zeggen een bezoeker van een
+         gezondheidssite niets. */
+      searchPlaceholder: "Zoek op onderwerp, auteur, tijdschrift of jaartal",
       searchClear: "Wis zoekopdracht",
       pillarLabel: "Pijler",
       ratingLabel: "Niveau",

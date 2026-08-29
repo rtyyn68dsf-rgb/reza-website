@@ -1,11 +1,11 @@
 "use client";
 
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { defaultLocale } from "@/i18n/config";
 import { nl } from "@/i18n/dictionaries/nl";
+import { playfairDisplay, plusJakarta } from "@/fonts";
 import "./globals.css";
 
 /**
@@ -13,23 +13,10 @@ import "./globals.css";
  * zelfde reden als root `not-found.tsx`: dit vangt fouten in de root
  * layout zelf op, waar `[locale]/error.tsx` niet bij kan (dat zit ín de
  * boom die net gefaald is). Moet daarom zelf `<html>`/`<body>` renderen
- * en de merklettertypes importeren. "use client" is verplicht voor
+ * en de merklettertypes uit `@/fonts` importeren. "use client" is verplicht voor
  * global-error.tsx — importeert daarom `nl` rechtstreeks i.p.v. de
  * `server-only`-afgeschermde `getDictionary()` (zie error.tsx).
  */
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  display: "swap",
-  style: ["normal"],
-});
-
 export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const dictionary = nl;
 
