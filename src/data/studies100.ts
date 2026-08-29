@@ -14,7 +14,11 @@
  * eerste 60. `topic` bevat de letterlijke Engelse publicatietitel in beide
  * talen (geen creatieve NL/EN-parafrase zoals bij de eerste 60), om er
  * zeker van te zijn dat er niets aan de betekenis wordt toegevoegd of
- * weggelaten.
+ * weggelaten. Dit is bewust behoud: deze publicaties zijn Engelstalig en de
+ * letterlijke Engelstalige publicatietitel IS de officiële titel. Er bestaat
+ * geen officiële Nederlandse titel, dus `topic.nl` wordt niet vertaald — een
+ * (machine)vertaling zou ten onrechte als officiële NL-titel kunnen worden
+ * gelezen en de provenance vervagen.
  */
 import type { Study } from "@/data/studies";
 

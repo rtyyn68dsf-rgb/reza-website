@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+/**
+ * Gezaghebbend testtotaal (test-inventory-gate).
+ *
+ * Draait `vitest list` met de ónze config (zelfde discovery als `npm test`)
+ * en verifieert dat precies het bedoelde stelsel testbestanden én het
+ * verwachte aantal tests wordt ontdekt. Dit is de enige plek waar het
+ * "officiële" testtotaal vastligt (15 bestanden / 110 tests).
+ *
+ * Doel:
+ * - Voorkomt dat een testbestand stilzwijgend buiten de discovery valt
+ *   (het "testdiscovery-gat" rond src/proxy.test.ts en
+ *   src/app/api/jarvis/route.test.ts: zodra een bestand wél in de boom
+ *   stond maar door config/plaatsing niet werd meegenomen).
+ * - Er wordt níets dubbel geteld: `vitest list` voert geen tests uit, het
+ *   rapporteert uitsluitend wat de standaard `npm test`-run zou draaien.
+ *
+ * Bij een mismatch: werk de verwachte set/totalen hieronder bij náást de
+ * daadwerkelijke wijziging — nooit in plaats daarvan.
+ */
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+/** De bedoelde testsuites — deze moeten ALLEMAAL door `npm test` worden gevonden. */
+const EXPECTED_FILES = [
+  "src/app/api/jarvis/route.test.ts",
+  "src/data/__tests__/integriteit.test.ts",
+  "src/data/__tests__/reza-pr2.test.ts",
+  "src/lib/contact-action-readiness.test.ts",
+  "src/lib/contact-inbox.test.ts",
+  "src/lib/contact-validation.test.ts",
+  "src/lib/format-date.test.ts",
+  "src/lib/jarvis/__tests__/jarvis.demo.test.ts",
+  "src/lib/jarvis/__tests__/jarvis.intelligence.test.ts",
+  "src/lib/jarvis/__tests__/jarvis.personalization.test.ts",
+  "src/lib/locale-content.test.ts",
+  "src/lib/mailer-readiness.test.ts",
+  "src/lib/production-policy.test.ts",
+  "src/lib/story.test.ts",
+  "src/proxy.test.ts",
+];
+
+/** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
+const EXPECTED_TEST_COUNT = 112;
+
+const result = spawnSync("npx", ["vitest", "list"], {
+  cwd: ROOT,
+  encoding: "utf8",
+  shell: process.platform === "win32",
+});
+
+if (result.status !== 0) {
+  console.error("[verify-test-inventory] `vitest list` mislukt:");
+  console.error(result.stderr || result.stdout);
+  process.exit(1);
+}
+
+const lines = result.stdout.split("\n").filter(Boolean);
+
+function parseFile(line) {
+  const match = line.match(/^(.+?\.(?:test|spec)\.(?:ts|tsx)) > /);
+  return match ? match[1] : null;
+}
+
+const files = [...new Set(lines.map(parseFile).filter(Boolean))].sort();
+const total = lines.length;
+
+console.log("Discovered test files (via `npm test`-discovery):");
+for (const file of files.sort()) console.log(`  - ${file}`);
+console.log("");
+console.log(`AUTHORITATIVE TEST TOTAL: ${files.length} files / ${total} tests`);
+
+let ok = true;
+
+const missing = EXPECTED_FILES.filter((f) => !files.includes(f));
+const extra = files.filter((f) => !EXPECTED_FILES.includes(f));
+if (missing.length > 0) {
+  ok = false;
+  console.error(`MISSING from discovery: ${missing.join(", ")}`);
+}
+if (extra.length > 0) {
+  ok = false;
+  console.error(`Unexpected test files discovered: ${extra.join(", ")}`);
+}
+if (files.length !== EXPECTED_FILES.length) {
+  ok = false;
+  console.error(`Expected ${EXPECTED_FILES.length} files, got ${files.length}.`);
+}
+if (total !== EXPECTED_TEST_COUNT) {
+  ok = false;
+  console.error(`Expected ${EXPECTED_TEST_COUNT} tests, got ${total}.`);
+}
+
+if (!ok) {
+  console.error(
+    "\nTest-inventory komt niet overeen met het gezaghebbende totaal " +
+      `(${EXPECTED_FILES.length} files / ${EXPECTED_TEST_COUNT} tests). Werk ` +
+      "`EXPECTED_FILES`/`EXPECTED_TEST_COUNT` in scripts/verify-test-inventory.mjs " +
+      "alleen bij samen met de daadwerkelijke wijziging.",
+  );
+  process.exit(1);
+}
+
+console.log("\nOK: standaard `npm test` ontdekt alle bedoelde suites.");

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { studies, toStudySummaries } from '@/data/studies';
 import { studies100 } from '@/data/studies100';
+import sitemap from '@/app/sitemap';
 import { nl } from '@/i18n/dictionaries/nl';
 import { en } from '@/i18n/dictionaries/en';
 
@@ -132,6 +133,33 @@ describe('Evidence Library Integrity', () => {
       );
       const intersection = [...pmids60].filter((p) => pmids100.has(p));
       expect(intersection).toEqual([]);
+    });
+  });
+
+  describe('Detailroutes + sitemap-integratie', () => {
+    it('elke study heeft in beide talen een niet-leeg veld voor studyType, topic en summary', () => {
+      const missing = studies.filter(
+        (s) =>
+          !s.studyType?.nl?.trim() || !s.studyType?.en?.trim() ||
+          !s.topic?.nl?.trim() || !s.topic?.en?.trim() ||
+          !s.summary?.nl?.trim() || !s.summary?.en?.trim(),
+      );
+      expect(missing.map((s) => s.slug)).toEqual([]);
+    });
+
+    it('de sitemap verwijst naar precies 164 unieke studie-detailroutes per taal', () => {
+      const urls = sitemap().map((entry) => entry.url);
+      expect(new Set(urls).size).toBe(urls.length);
+      const nlStudy = urls.filter((u) => u.startsWith('https://rezahealthandperformance.nl/nl/onderzoeken/'));
+      const enStudy = urls.filter((u) => u.startsWith('https://rezahealthandperformance.nl/en/onderzoeken/'));
+      expect(nlStudy).toHaveLength(164);
+      expect(enStudy).toHaveLength(164);
+
+      const slugs = studies.map((s) => s.slug).sort();
+      const nlSlugs = nlStudy.map((u) => u.split('/onderzoeken/')[1]).sort();
+      const enSlugs = enStudy.map((u) => u.split('/onderzoeken/')[1]).sort();
+      expect(nlSlugs).toEqual(slugs);
+      expect(enSlugs).toEqual(slugs);
     });
   });
 
