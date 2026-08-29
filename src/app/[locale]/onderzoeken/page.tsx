@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { ResearchLibrary } from "@/components/research/ResearchLibrary";
+import { ResearchLibrarySkeleton } from "@/components/research/ResearchLibrarySkeleton";
 import { studies, toStudySummaries, LIBRARY_LAST_UPDATED } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -121,7 +122,7 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
               de querystring leest (useSearchParams). Zonder deze grens
               weigert Next.js de pagina statisch te prerenderen. */}
           <div className="mt-8">
-            <Suspense fallback={<div className="h-24" aria-hidden="true" />}>
+            <Suspense fallback={<ResearchLibrarySkeleton />}>
               <ResearchLibrary studies={toStudySummaries(studies, locale)} locale={locale} onderzoeken={onderzoeken} />
             </Suspense>
           </div>

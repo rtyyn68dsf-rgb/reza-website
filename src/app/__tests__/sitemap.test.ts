@@ -4,7 +4,7 @@ import robots from "@/app/robots";
 import { studies } from "@/data/studies";
 import { locales } from "@/i18n/config";
 
-const PAGE_ROUTES = 9; // Home, over-reza, begeleiding, werkwijze, strength-log, maaltijdbriefing, onderzoeken, blog, contact
+const PAGE_ROUTES = 10; // Home, over-reza, begeleiding, werkwijze, strength-log, maaltijdbriefing, onderzoeken, blog, contact, privacy
 
 describe("sitemap", () => {
   const entries = sitemap();
