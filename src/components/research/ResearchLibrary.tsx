@@ -299,9 +299,9 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
 
           {rating !== "alles" ? (
             <FilterChip
-              label={`Niveau ${rating}`}
+              label={`${controls.ratingLabel} ${rating}`}
               onRemove={() => setRating("alles")}
-              removeLabel={`${controls.clearFilter}: Niveau ${rating}`}
+              removeLabel={`${controls.clearFilter}: ${controls.ratingLabel} ${rating}`}
             />
           ) : null}
 
@@ -340,7 +340,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
           <p className="text-lg font-medium text-foreground">{controls.emptyTitle}</p>
           <p className="mt-2 max-w-md mx-auto text-[0.9375rem] text-muted-foreground">
             {controls.emptyBody}
-            {query ? <span className="block mt-1 text-subtle-foreground font-mono text-xs">Zoekterm: &quot;{query}&quot;</span> : null}
+            {query ? <span className="block mt-1 text-subtle-foreground font-mono text-xs">{locale === "en" ? "Search query" : "Zoekopdracht"}: &quot;{query}&quot;</span> : null}
           </p>
           <button
             type="button"

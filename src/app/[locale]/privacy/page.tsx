@@ -31,7 +31,7 @@ export async function generateMetadata({
  * een lege map en STATUS.md beweerde 'Gereed' — dat is rechtgezet met echte
  * inhoud die de code volgt (fail-closed contactformulier, geen tracking).
  * De ondernemingsidentiteit komt uit de centrale config src/data/company.ts
- * (KvK 42121379, Databankenweg 26, 3821 AL Amersfoort).
+ * (KvK 42121379, Databankenweg 26, Amersfoort).
  */
 export default async function Privacy({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
