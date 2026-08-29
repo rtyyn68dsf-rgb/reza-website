@@ -466,6 +466,9 @@ export const en: Dictionary = {
       showingCount: "{shown} of {total} shown",
       emptyTitle: "No results found",
       emptyBody: "This combination of search and filters has no results.",
+      activeFiltersLabel: "Active filters",
+      clearAll: "Clear all",
+      clearFilter: "Remove filter",
     },
     /** Keys must match `Pillar` in src/data/studies.ts. */
     pillarLabels: {

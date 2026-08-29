@@ -507,6 +507,9 @@ export const nl = {
       showingCount: "{shown} van {total} getoond",
       emptyTitle: "Geen resultaten gevonden",
       emptyBody: "Deze combinatie van zoekopdracht en filters heeft geen resultaten.",
+      activeFiltersLabel: "Actieve filters",
+      clearAll: "Alles wissen",
+      clearFilter: "Verwijder filter",
     },
     /** Sleutels moeten overeenkomen met `Pillar` in src/data/studies.ts. */
     pillarLabels: {
