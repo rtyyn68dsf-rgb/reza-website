@@ -11,7 +11,7 @@
 
 | Criterium | Score | Status | Toelichting |
 |---|:---:|:---:|---|
-| **Kwaliteitscontroles (Typecheck, Lint, Test, Build)** | 100% | ✅ Groen | 0 TypeScript errors, 0 ESLint errors/warnings, 23/23 suites (155/155 tests) groen, 356 SSG pagina's gebouwd |
+| **Kwaliteitscontroles (Typecheck, Lint, Test, Build)** | 100% | ✅ Groen | 0 TypeScript errors, 0 ESLint errors/warnings, 23/23 suites (156/156 tests) groen, 356 SSG pagina's gebouwd |
 | **Evidence Library Discovery Flow** | 96% | ✅ Groen | Volledig interactief: zoeken, filteren op pijler & rating, sorteren, actieve chips, chevron indicators, lege toestand & skeleton suspense fallback |
 | **Contact & Intake Flow** | 95% | ✅ Groen | Validatie, honeypot, rate limiting, fail-closed bezorging via Zoho/SMTP zodra credentials aanwezig zijn (élke verzendingsstap geverifieerd; géén verzonnen inbox-opslag) |
 | **UX & Visual Polish (Atelier Design Tokens)** | 94% | ✅ Groen | Obsidian black (#0E0F11), champagne gold accenten, Plus Jakarta Sans + Playfair Display, keyboard shortcuts |
@@ -32,7 +32,7 @@ $ npm run lint
 # 0 errors, 0 warnings
 
 $ npm test
-# 23 testbestanden, 155 tests geslaagd (gezaghebbend totaal uit verify-test-inventory.mjs)
+# 23 testbestanden, 156 tests geslaagd (gezaghebbend totaal uit verify-test-inventory.mjs)
 
 $ npm run build
 # Compiled successfully in 787ms

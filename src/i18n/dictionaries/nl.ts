@@ -686,7 +686,7 @@ export const nl = {
    * opslag zonder levering, fail-closed contactformulier (zie
    * src/lib/mailer.ts). Verwerkingsverantwoordelijke leest uit
    * src/data/company.ts (KvK 42121379, Databankenweg 26, Amersfoort —
-   * bewust geen postcode, niet door Roberto bevestigd).
+   * vastgesteld door Roberto op 29-08-2026).
    */
   privacy: {
     eyebrow: "Juridisch // Privacy",

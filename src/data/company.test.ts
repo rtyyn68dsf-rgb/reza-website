@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { company, companyAddressLine } from "./company";
+import { company, companyAddressLine, companyIdentityLine } from "./company";
 
 describe("company — centrale ondernemingsidentiteit", () => {
   it("bevat de door Roberto bevestigde KvK en vestiging zonder verzonnen postcode", () => {
@@ -9,7 +9,8 @@ describe("company — centrale ondernemingsidentiteit", () => {
     expect("postcode" in company).toBe(false);
   });
 
-  it("bouwt een leesbare adresregel", () => {
+  it("bouwt een leesbare adres- en identiteitsregel", () => {
     expect(companyAddressLine).toBe("Databankenweg 26, Amersfoort");
+    expect(companyIdentityLine).toBe("REZA Health & Performance · KvK 42121379 · Databankenweg 26, Amersfoort");
   });
 });

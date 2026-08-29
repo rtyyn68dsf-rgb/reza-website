@@ -122,6 +122,26 @@ describe("ResearchLibrary (Nederlands & Engels)", () => {
     expect(screen.getByText("Hypertrofie en trainingsvolume")).toBeDefined();
   });
 
+  it("filtert resultaten op bewijskracht en toont actieve ratingchip", () => {
+    render(<ResearchLibrary studies={mockStudies} locale="nl" onderzoeken={nl.onderzoeken} />);
+    const ratingSelect = screen.getByLabelText(nl.onderzoeken.controls.ratingLabel);
+
+    fireEvent.change(ratingSelect, { target: { value: "A" } });
+
+    expect(screen.getByText("Hypertrofie en trainingsvolume")).toBeDefined();
+    expect(screen.getByText("Eiwitinname bij krachttraining")).toBeDefined();
+    expect(screen.queryByText("Slaapkwaliteit en herstelcapaciteit")).toBeNull();
+
+    // Verwijder ratingfilter via de chip
+    const removeRatingBtn = screen.getByRole("button", {
+      name: `${nl.onderzoeken.controls.clearFilter}: ${nl.onderzoeken.controls.ratingLabel} A`,
+    });
+    fireEvent.click(removeRatingBtn);
+
+    // Alle studies weer zichtbaar
+    expect(screen.getByText("Slaapkwaliteit en herstelcapaciteit")).toBeDefined();
+  });
+
   it("wist alle gecombineerde filters met de 'Alles wissen'-knop", () => {
     render(<ResearchLibrary studies={mockStudies} locale="nl" onderzoeken={nl.onderzoeken} />);
     const searchInput = screen.getByRole("searchbox");

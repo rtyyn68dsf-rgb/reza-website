@@ -4,10 +4,8 @@
  *
  * Vastgesteld door Roberto (eigenaar) op 29 augustus 2026: KvK 42121379,
  * vestigingsadres Databankenweg 26, Amersfoort. Bewust géén postcode — die
- * is niet bevestigd en wordt daarom niet gepubliceerd (de "zeven feiten" uit
- * de content-audit die niét verzonnen mogen worden, zie het hoofdcommentaar
- * van src/i18n/dictionaries/nl.ts). De privacyverklaring op
- * /[locale]/privacy en de vaste voetregels lezen uit deze ene config.
+ * staat niet in de bron en mag niet verzonnen worden. De privacyverklaring
+ * op /[locale]/privacy en de vaste voetregels lezen uit deze ene config.
  */
 export const company = {
   name: "REZA Health & Performance",
@@ -17,3 +15,4 @@ export const company = {
 } as const;
 
 export const companyAddressLine = `${company.street}, ${company.city}` as const;
+export const companyIdentityLine = `${company.name} · KvK ${company.kvk} · ${companyAddressLine}` as const;

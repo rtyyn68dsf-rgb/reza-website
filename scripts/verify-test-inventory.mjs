@@ -52,7 +52,7 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 155;
+const EXPECTED_TEST_COUNT = 156;
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,

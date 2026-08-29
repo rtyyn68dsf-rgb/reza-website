@@ -25,9 +25,9 @@ Het sluiten van de zichtbare releasegap in de **Research Library Discovery Flow*
 | `src/app/[locale]/onderzoeken/page.tsx` | Gewijzigd | Gekoppeld aan `ResearchLibrarySkeleton` als suspense-fallback en import-typo hersteld. |
 | `src/i18n/dictionaries/nl.ts` | Gewijzigd | Toegevoegde dictionary-keys (`activeFiltersLabel`, `clearAll`, `clearFilter`). |
 | `src/i18n/dictionaries/en.ts` | Gewijzigd | Exact corresponderende Engelse dictionary-keys. |
-| `src/components/research/__tests__/ResearchLibrary.test.tsx` | **Nieuw** | 5 unit- en integratietests voor zoekgedrag, filtering, chips en lege toestand. |
+| `src/components/research/__tests__/ResearchLibrary.test.tsx` | **Nieuw** | 6 unit- en integratietests voor zoekgedrag, filtering, ratingchip, chips en lege toestand. |
 | `src/components/research/__tests__/ResearchLibrarySkeleton.test.tsx` | **Nieuw** | 2 tests voor toegankelijkheidsattributen en laadlabels. |
-| `scripts/verify-test-inventory.mjs` | Gewijzigd | Gezaghebbende inventarisatie bijgewerkt naar 23 suites en 155 tests. |
+| `scripts/verify-test-inventory.mjs` | Gewijzigd | Gezaghebbende inventarisatie bijgewerkt naar 23 suites en 156 tests. |
 | `STATUS.md`, `CURRENT_TASK.md`, `HANDOFF.md`, `DECISIONS.md` | **Nieuw** | Vier verplichte waarheidsbestanden voor releasecoördinatie. |
 
 ---
@@ -36,7 +36,7 @@ Het sluiten van de zichtbare releasegap in de **Research Library Discovery Flow*
 
 - **TypeScript Compilation:** `npx tsc --noEmit` → **0 fouten**
 - **ESLint Code Quality:** `npm run lint` → **0 fouten, 0 waarschuwingen**
-- **Vitest Suites & Inventory Gate:** `npm test` → **23 bestanden, 155 tests geslaagd** (gezaghebbend totaal uit `verify-test-inventory.mjs`)
+- **Vitest Suites & Inventory Gate:** `npm test` → **23 bestanden, 156 tests geslaagd** (gezaghebbend totaal uit `verify-test-inventory.mjs`)
 - **Production Build:** `npm run build` → **356 statische HTML pagina's succesvol gegenereerd**
 
 ---
