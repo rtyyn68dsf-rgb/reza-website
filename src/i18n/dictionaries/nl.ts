@@ -472,7 +472,7 @@ export const nl = {
     /** Controls for the research library filter/sort UI. */
     controls: {
       searchLabel: "Zoeken in de bibliotheek",
-      searchPlaceholder: "bijv. 'DPIA', 'hoog-risico', 'hallucinatie'…",
+      searchPlaceholder: "bijv. 'creatine', 'slaap', 'eiwit'…",
       searchClear: "Wis zoekopdracht",
       pillarLabel: "Pijler",
       ratingLabel: "Niveau",

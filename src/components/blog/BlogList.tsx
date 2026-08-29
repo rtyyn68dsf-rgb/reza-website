@@ -60,7 +60,7 @@ export function BlogList({ posts, locale, labels }: BlogListProps) {
             placeholder={labels.searchPlaceholder}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="w-full rounded-[var(--radius-control)] border border-border bg-surface px-4 py-3 text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
+            className="w-full rounded-[var(--radius-control)] border border-border-strong bg-surface px-4 py-3 text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
           />
         </label>
         <label className="block text-sm">
@@ -68,7 +68,7 @@ export function BlogList({ posts, locale, labels }: BlogListProps) {
           <select
             value={categorie}
             onChange={(event) => setCategorie(event.target.value)}
-            className="w-full rounded-[var(--radius-control)] border border-border bg-surface px-4 py-3 text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold sm:w-64"
+            className="w-full rounded-[var(--radius-control)] border border-border-strong bg-surface px-4 py-3 text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold sm:w-64"
           >
             {categorieen.map((c) => (
               <option key={c} value={c}>
