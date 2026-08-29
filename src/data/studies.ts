@@ -48,6 +48,14 @@ export interface Study {
   pmid?: string;
   url: string;
   studyType: LocalizedText;
+  /**
+   * Titel/onderwerp. Conventie (bewust behoud):
+   * - eerste 60 + studies-reza-pr2 (72 studies): REZA-eigen beknopte
+   *   NL-parafrase met korte EN-tegenhanger;
+   * - studies100 (92 studies): de letterlijke officiële Engelstalige
+   *   publicatietitel in beide locales, niet vertaald — een vertaling zou
+   *   ten onrechte als officiële NL-titel kunnen worden gelezen.
+   */
   topic: LocalizedText;
   summary: LocalizedText;
   /** Ontbreekt bewust bij nrs. 46 en 47 (eerste 60) en bij alle 100 uit de uitbreiding — brontekst geeft geen praktijkvertaling. */

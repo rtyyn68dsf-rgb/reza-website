@@ -8,7 +8,7 @@ const BASE_URL = "https://rezahealthandperformance.nl";
 /**
  * Datum van de laatste inhoudelijke wijziging aan de site (routes +
  * evidence library). Bewust géén `new Date()` bij elke build/deploy —
- * dat meldde bij elke deploy dat alle 334 URL's gewijzigd waren en
+ * dat zou bij elke deploy melden dat alle 346 URL's gewijzigd waren en
  * verzwakte daarmee het lastmod-signaal voor zoekmachines (technische
  * inventarisatie 20-08-2026, risico 9). Werk dit bij wanneer er
  * daadwerkelijk content wijzigt.
@@ -30,7 +30,7 @@ const ROUTES = [
   "/contact",
 ];
 
-// Eén route per studie in de evidence library (60), zie content-pack/07
+// Eén route per studie in de evidence library (164), zie content-pack/07
 // sectie F1 punt 8: elke studie krijgt een eigen URL onder /onderzoeken/.
 const STUDY_ROUTES = studies.map((study) => `/onderzoeken/${study.slug}`);
 
