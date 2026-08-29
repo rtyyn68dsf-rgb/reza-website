@@ -31,6 +31,7 @@
   --color-gold-border: var(--gold-border);
   --color-gold-hairline: var(--gold-hairline);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-divider: var(--divider);
   --color-error: var(--error);
   --font-sans: var(--font-plus-jakarta), "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
@@ -70,7 +71,14 @@
   --surface: #111317;
   --surface-foreground: #eaeaea;
   --muted-foreground: #9a9a9a;
-  --subtle-foreground: #6e6e6e;
+  /*
+   * Kleine tertiaire tekst (rijtellingen, kolomkoppen, "x van y getoond",
+   * zoekhint). Opgetrokken van #6e6e6e — dat haalde op #0b0c0e maar ~3.9:1
+   * en zakte daarmee onder WCAG 2.2 AA voor kleine tekst (4.5:1), terwijl
+   * deze token informatieve inhoud draagt. #8a8a8a geeft ~5.7:1 en blijft
+   * duidelijk stiller dan --muted-foreground.
+   */
+  --subtle-foreground: #8a8a8a;
 
   --gold: #d4af37;
   /*
@@ -85,6 +93,15 @@
 
   --border: rgb(255 255 255 / 8%);
   --divider: rgb(255 255 255 / 8%);
+  /*
+   * Rand voor interactieve bedieningselementen (zoekveld, selectievelden
+   * in de evidence library en de blogfilters). De 8%-hairline haalde geen
+   * 3:1 tegen --background en voldeed daarmee niet aan WCAG 2.2 SC 1.4.11
+   * voor de begrenzing van invoervelden. 36% wit geeft ~3.1:1; bewust
+   * alléén op formuliervelden toegepast, niet op kaarten/dividers, zodat
+   * het editorial hairline-beeld intact blijft.
+   */
+  --border-strong: rgb(255 255 255 / 36%);
 
   /*
    * Foutstatus (formuliervalidatie). Bewust een gedempte, warme

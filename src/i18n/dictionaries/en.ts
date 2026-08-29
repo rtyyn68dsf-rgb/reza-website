@@ -444,7 +444,7 @@ export const en: Dictionary = {
     /** Controls for the research library filter/sort UI. */
     controls: {
       searchLabel: "Search the library",
-      searchPlaceholder: "e.g. 'DPIA', 'high-risk', 'hallucination'…",
+      searchPlaceholder: "e.g. 'creatine', 'sleep', 'protein'…",
       searchClear: "Clear search",
       pillarLabel: "Pillar",
       ratingLabel: "Rating",
