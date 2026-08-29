@@ -23,6 +23,17 @@ describe("production response policies", () => {
     );
   });
 
+  it("keeps every health-data response out of shared caches", async () => {
+    const policies = await nextConfig.headers?.();
+    const healthDataHeaders = policies?.find(
+      (policy) => policy.source === "/api/jarvis/health-data",
+    )?.headers;
+
+    expect(healthDataHeaders).toContainEqual(
+      { key: "Cache-Control", value: "private, no-store, max-age=0" },
+    );
+  });
+
   it("keeps public pages crawlable while excluding API routes", () => {
     const policy = robots();
 
