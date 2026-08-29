@@ -19,7 +19,7 @@ Het sluiten van de zichtbare releasegap in de **Research Library Discovery Flow*
 |---|:---:|---|
 | `src/components/research/ResearchLibrary.tsx` | Gewijzigd | Actieve filter chips, dropdown chevrons, keyboard shortcuts (`/` & `Escape`), verfijnde empty state en ARIA live feedback. |
 | `src/components/research/ResearchLibrarySkeleton.tsx` | **Nieuw** | Toegankelijke laadskelet-component voor `<Suspense fallback={...}>` in de bibliotheek. |
-| `src/data/company.ts` | **Nieuw** | Centrale ondernemingsidentiteit REZA Health & Performance (KvK 42121379, Databankenweg 26, Amersfoort) — één bron van waarheid voor footer en privacyverklaring, bewust zonder postcode. |
+| `src/data/company.ts` | **Nieuw** | Centrale ondernemingsidentiteit REZA Health & Performance (KvK 42121379, Databankenweg 26, 3821 AL Amersfoort) — één bron van waarheid voor footer en privacyverklaring. |
 | `src/data/company.test.ts` | **Nieuw** | Verifieert de eigenaar-bevestigde KvK/vestiging en dat géén postcode bedacht is. |
 | `src/app/[locale]/privacy/page.tsx` | **Nieuw** | Privacyverklaring — de route was een lege map die STATUS.md ten onrechte 'Gereed' noemde; inhoud volgt de échte fail-closed contactflow. |
 | `src/app/[locale]/onderzoeken/page.tsx` | Gewijzigd | Gekoppeld aan `ResearchLibrarySkeleton` als suspense-fallback en import-typo hersteld. |
