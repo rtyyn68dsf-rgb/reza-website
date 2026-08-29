@@ -72,13 +72,17 @@
   --surface-foreground: #eaeaea;
   --muted-foreground: #9a9a9a;
   /*
-   * Kleine tertiaire tekst (rijtellingen, kolomkoppen, "x van y getoond",
-   * zoekhint). Opgetrokken van #6e6e6e — dat haalde op #0b0c0e maar ~3.9:1
-   * en zakte daarmee onder WCAG 2.2 AA voor kleine tekst (4.5:1), terwijl
-   * deze token informatieve inhoud draagt. #8a8a8a geeft ~5.7:1 en blijft
-   * duidelijk stiller dan --muted-foreground.
+   * Was #6e6e6e. Dat gaf 3,84:1 tegen #0b0c0e en 3,65:1 tegen
+   * --surface, terwijl WCAG 2.1 AA voor normale tekst 4,5:1 vraagt — en
+   * dit token wordt juist op de kleinste tekst gebruikt (11-13px:
+   * kolomkoppen, taalwissel, "laatst bijgewerkt", copyright, de
+   * filterlabels in de bibliotheek). Een axe-core-scan op 21-08-2026
+   * meldde het op elke pagina als "serious". #838383 geeft 5,16:1
+   * respectievelijk 4,90:1 en blijft duidelijk ondergeschikt aan
+   * --foreground (#eaeaea) en --muted-foreground (#9a9a9a); de
+   * drietrapshiërarchie blijft dus intact, alleen leesbaar.
    */
-  --subtle-foreground: #8a8a8a;
+  --subtle-foreground: #838383;
 
   --gold: #d4af37;
   /*

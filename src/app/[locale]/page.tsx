@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Hero } from "@/components/home/Hero";
 import { ForWho } from "@/components/home/ForWho";
@@ -20,10 +20,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
+  const title = d.home.meta.title;
+  const description = d.home.meta.description;
   return {
-    title: d.home.meta.title,
-    description: d.home.meta.description,
+    title,
+    description,
     alternates: buildAlternates(locale, ""),
+    ...buildSocialCard({ locale, path: "", title, description, siteName: d.meta.siteName }),
     // BreadcrumbList (Home) via <JsonLd> component — zie onder in de component tree
   };
 }

@@ -5,7 +5,7 @@
  * Draait `vitest list` met de ónze config (zelfde discovery als `npm test`)
  * en verifieert dat precies het bedoelde stelsel testbestanden én het
  * verwachte aantal tests wordt ontdekt. Dit is de enige plek waar het
- * "officiële" testtotaal vastligt (15 bestanden / 110 tests).
+ * "officiële" testtotaal vastligt (20 bestanden / 143 tests).
  *
  * Doel:
  * - Voorkomt dat een testbestand stilzwijgend buiten de discovery valt
@@ -26,14 +26,19 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** De bedoelde testsuites — deze moeten ALLEMAAL door `npm test` worden gevonden. */
 const EXPECTED_FILES = [
+  "src/app/__tests__/sitemap.test.ts",
   "src/app/api/jarvis/route.test.ts",
+  "src/components/ui/__tests__/Reveal.test.tsx",
+  "src/data/__tests__/bibliotheek-navigatie.test.ts",
   "src/data/__tests__/integriteit.test.ts",
   "src/data/__tests__/reza-pr2.test.ts",
+  "src/i18n/__tests__/dictionaries.test.ts",
   "src/lib/contact-action-readiness.test.ts",
   "src/lib/contact-inbox.test.ts",
   "src/lib/contact-validation.test.ts",
   "src/lib/format-date.test.ts",
   "src/lib/jarvis/__tests__/jarvis.demo.test.ts",
+  "src/lib/jarvis/__tests__/jarvis.intelligence-flow.test.ts",
   "src/lib/jarvis/__tests__/jarvis.intelligence.test.ts",
   "src/lib/jarvis/__tests__/jarvis.personalization.test.ts",
   "src/lib/locale-content.test.ts",
@@ -44,7 +49,7 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 112;
+const EXPECTED_TEST_COUNT = 143;
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,

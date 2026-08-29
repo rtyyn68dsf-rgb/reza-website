@@ -17,12 +17,10 @@ export function Method({ locale, dictionary }: { locale: Locale; dictionary: Dic
 
         <ol className="mt-10 grid list-none gap-x-8 gap-y-10 pl-0 sm:grid-cols-2 lg:grid-cols-3">
           {method.steps.map((step, i) => (
-            <Reveal key={step.title} delayMs={i * 50}>
-              <li className="hairline pt-6">
-                <span className="text-gold text-eyebrow !text-[0.7rem]">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-2 !text-lg !normal-case !tracking-normal">{step.title}</h3>
-                <p className="mt-2 text-muted-foreground">{step.description}</p>
-              </li>
+            <Reveal as="li" key={step.title} delayMs={i * 50} className="hairline pt-6">
+              <span className="text-gold text-eyebrow !text-[0.7rem]">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-2 !text-lg !normal-case !tracking-normal">{step.title}</h3>
+              <p className="mt-2 text-muted-foreground">{step.description}</p>
             </Reveal>
           ))}
         </ol>

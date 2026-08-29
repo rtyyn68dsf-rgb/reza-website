@@ -38,6 +38,13 @@ export const en: Dictionary = {
   },
   a11y: {
     skipToContent: "Skip to main content",
+    /** See the NL dictionary — these were hardcoded in the wrong language before. */
+    mainNav: "Main navigation",
+    mobileNav: "Mobile navigation",
+    footerNav: "Footer navigation",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    breadcrumb: "Breadcrumb",
   },
   home: {
     meta: {
@@ -433,7 +440,7 @@ export const en: Dictionary = {
     ],
     library: {
       title: "The library",
-      /** `{count}` is replaced in page.tsx with the real publication count (studies.length). Keep the placeholder — a hard-coded number in the copy drifts out of sync with the data. */
+      /** `{count}` is replaced at render time with the real number of studies. */
       lead: "The library is organised by the five pillars and holds {count} selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
       /** Index column headers (Concept 1 pivot, 14-08-2026). */
       columnId: "ID / Year",
@@ -444,7 +451,7 @@ export const en: Dictionary = {
     /** Controls for the research library filter/sort UI. */
     controls: {
       searchLabel: "Search the library",
-      searchPlaceholder: "e.g. 'creatine', 'sleep', 'protein'…",
+      searchPlaceholder: "Search by topic, author, journal or year",
       searchClear: "Clear search",
       pillarLabel: "Pillar",
       ratingLabel: "Rating",
