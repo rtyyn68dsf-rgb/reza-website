@@ -34,6 +34,7 @@ const EXPECTED_FILES = [
   "src/data/__tests__/bibliotheek-navigatie.test.ts",
   "src/data/__tests__/integriteit.test.ts",
   "src/data/__tests__/reza-pr2.test.ts",
+  "src/data/company.test.ts",
   "src/i18n/__tests__/dictionaries.test.ts",
   "src/lib/contact-action-readiness.test.ts",
   "src/lib/contact-inbox.test.ts",
@@ -51,7 +52,7 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 153;
+const EXPECTED_TEST_COUNT = 155;
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,

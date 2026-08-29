@@ -21,8 +21,8 @@
    - Twee nieuwe testbestanden toegevoegd:
      - `src/components/research/__tests__/ResearchLibrary.test.tsx` (5 tests)
      - `src/components/research/__tests__/ResearchLibrarySkeleton.test.tsx` (2 tests)
-   - `scripts/verify-test-inventory.mjs` bijgewerkt naar het nieuwe gezaghebbende totaal (22 bestanden / 150 tests).
-   - Alle checks groen: `tsc` (0 errors), `lint` (0 warnings), `test` (150/150 passed), `build` (354 static pages generated).
+   - `scripts/verify-test-inventory.mjs` bijgewerkt naar het nieuwe gezaghebbende totaal (23 bestanden / 155 tests).
+   - Alle checks groen: `tsc` (0 errors), `lint` (0 warnings), `test` (155/155 passed), `build` (356 static pages generated).
 
 ---
 

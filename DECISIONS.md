@@ -32,7 +32,7 @@ Dit bestand documenteert alle formele ontwerp- en architectuurbesluiten voor de 
 
 ---
 
-### DEC-005: Form Submission met Inbox-Fallback & Delivery Receipts
-- **Status:** Aanvaard & Geïmplementeerd
-- **Context:** Bij uitval of ontbrekende configuratie van externe mailproviders (Zoho/Postmark) mogen contactaanvragen nooit verloren gaan.
-- **Besluit:** `deliverContactSubmission` probeert verzending via SMTP en slaat bij uitval de aanvraag op in een gestructureerd lokaal inbox-bestand met een unieke `receiptId`.
+### DEC-005: Form Submission — Fail-Closed Bezorging met Delivery Receipts
+- **Status:** Aanvaard & Geïmplementeerd (hersteld 29-08-2026: claim sloot niet aan op de code)
+- **Context:** Zonder geconfigureerde mailprovider (Zoho/Postmark) mogen contactaanvragen nooit "ontvangen" of "bewaard" lijken terwijl ze nergens heen kunnen.
+- **Besluit:** `deliverContactSubmission` probeert verzending via SMTP; zónder credentials gooit `sendContactEmail` `MailerNotConfiguredError` en toont het formulier eerlijk een fout (fail-closed, `src/lib/mailer.ts`). Een geslaagde bezorging levert pas dan een `DeliveryReceipt` (`messageId`) op. Er is géén lokaal inbox-bestand en géén `receiptId` bij uitval — de flow bewaart NIETS tot de provider een receipt bevestigt.
