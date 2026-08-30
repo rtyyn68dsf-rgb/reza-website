@@ -36,3 +36,11 @@ Dit bestand documenteert alle formele ontwerp- en architectuurbesluiten voor de 
 - **Status:** Aanvaard & Geïmplementeerd (hersteld 29-08-2026: claim sloot niet aan op de code)
 - **Context:** Zonder geconfigureerde mailprovider (Zoho/Postmark) mogen contactaanvragen nooit "ontvangen" of "bewaard" lijken terwijl ze nergens heen kunnen.
 - **Besluit:** `deliverContactSubmission` probeert verzending via SMTP; zónder credentials gooit `sendContactEmail` `MailerNotConfiguredError` en toont het formulier eerlijk een fout (fail-closed, `src/lib/mailer.ts`). Een geslaagde bezorging levert pas dan een `DeliveryReceipt` (`messageId`) op. Er is géén lokaal inbox-bestand en géén `receiptId` bij uitval — de flow bewaart NIETS tot de provider een receipt bevestigt.
+
+---
+
+### DEC-006: Visual & Token Excellence Polish ("The Private Atelier")
+- **Status:** Aanvaard & Geïmplementeerd (30-08-2026)
+- **Context:** Ad-hoc Tailwind-classes, ongedefinieerde CSS-variabelen (`--card`, `--accent`), en generieke placeholders (uit het Legal-domein) verstoorden de merkuitstraling en consistentie.
+- **Besluit:** Volledige sanering van alle resterende UI-componenten (ChatWidget, ConfidenceBadge, ErrorState, EmptyState, PrivacyNotice, BriefingDemo) naar authentieke design tokens (`--surface`, `--gold`, `--border`, `--radius-surface`, `--radius-control`). Correctie van zoekplaceholders en FAQ-typfouten naar accurate Health & Performance-terminologie. Alle pagina's direct geverifieerd via Vercel-productiedeployment op `https://rezahealthandperformance.nl`.
+

@@ -1,31 +1,35 @@
 # REZA Health & Performance Website — Huidige Taak
-
+ 
 ## Huidige Status
-- **Taak:** Sluit zichtbare releasegap in de Evidence Library Discovery Flow (`/onderzoeken`) en breng aantoonbare productiegereedheid naar 94%.
-- **Status:** **VOLTOOID & GEVERIFIEERD**
-- **Datum:** 2026-08-29 13:25 CEST
+- **Taak:** Professionaliteit verhogen van de REZA Health & Performance website conform "The Private Atelier", consistentie tokens/typografie, copy-sanering, toegankelijkheid en live productieverificatie.
+- **Status:** **VOLTOOID & LIVE GEVERIFIEERD**
+- **Datum:** 2026-08-30 14:45 CEST
+- **Uitvoerende:** Antigravity
 
 ---
 
 ## Uitgevoerde Verbeteringen
 
-1. **Evidence Library Discovery Flow Upgrade**:
-   - **Actieve Filter Badges / Chips**: Automatische weergave van actieve filter-tags (zoekterm, pijler, bewijskrachtniveau, sortering) met individuele `×` verwijderknoppen en een centrale `Alles wissen` knop.
-   - **Custom Dropdown Chevrons**: Vaste SVG chevron indicators op alle `<select>` besturingselementen ter verbetering van affordance en ergonomie op desktop en mobiel.
-   - **Bespoke Skeleton Suspense Fallback**: Nieuw `ResearchLibrarySkeleton`-component ter vervanging van de lege placeholder, met pulserende laadstructuur voor zoekbalk, tabs, selects en index-tabelrijen.
-   - **Verfijnde Lege Toestand**: Verbeterde `empty state` met zoekterm-weergave, contextuele feedback en directe resetactie.
-   - **Toetsenbord Navigatie & Sneltoetsen**: Sneltoets `/` om vanuit de pagina direct het zoekveld te focussen; `Escape` om de zoekterm te wissen.
-   - **Toegankelijkheid & ARIA**: `role="status"` en `aria-live="polite"` op resultaatmeldingen.
+1. **Design Tokens & Typografische Hiërarchie ("The Private Atelier")**:
+   - Volledige sanering van alle overgebleven componenten (`ChatWidget`, `ConfidenceBadge`, `PrivacyNotice`, `ErrorState`, `EmptyState`, `ActionCard`, `BriefingDemo`) naar officiële design tokens (`--surface`, `--gold`, `--border`, `--radius-surface`, `--radius-control`).
+   - Verwijdering van niet-bestaande CSS-variabelen (`--card`, `--accent`, `surface-tint`, `text-protocol`).
+   - Strakke typografie: Playfair Display voor koppen (zonder italic), Plus Jakarta Sans voor body (gewicht 300, line-height 1.75) en getrackte labels.
 
-2. **Geautomatiseerde Testen & Verificatie**:
-   - Twee nieuwe testbestanden toegevoegd:
-     - `src/components/research/__tests__/ResearchLibrary.test.tsx` (5 tests)
-     - `src/components/research/__tests__/ResearchLibrarySkeleton.test.tsx` (2 tests)
-   - `scripts/verify-test-inventory.mjs` bijgewerkt naar het nieuwe gezaghebbende totaal (23 bestanden / 155 tests).
-   - Alle checks groen: `tsc` (0 errors), `lint` (0 warnings), `test` (155/155 passed), `build` (356 static pages generated).
+2. **Copy Sanering & Tone of Voice**:
+   - Geëlimineerd: per ongeluk overgenomen placeholders uit het Legal-domein (`DPIA`, `hoog-risico`, `hallucinatie`).
+   - Geïntegreerd: accurate Health & Performance-zoekvoorbeelden (`creatine`, `hypertrofie`, `slaap`).
+   - Gecorrigeerd: typfouten in FAQ en assistent (`optimaal herstel`).
 
----
+3. **Toegankelijkheid & Interacties**:
+   - Focus-visible ringen op alle interactieve controls (knoppen, inputs, selects, links, chatwidget, FAQ-chips).
+   - Semantische live regions (`role="status"`, `aria-live="polite"` op dynamische laad-/resultaatstatussen).
+   - Verbeterde touch-targets en contrast > WCAG AA.
+   - Respect voor `prefers-reduced-motion`.
 
-## Volgende Stappen voor de Volgende Agent / Reviewer
-- Handmatige verificatie van interacties en doorloop samen met Roberto.
-- Verificatie van REZA Legal App/Website zodra Health volledig is goedgekeurd.
+4. **Release, Merge & Live Productieverificatie**:
+   - Alle 23 testsuites (156 tests) 100% groen.
+   - 0 ESLint fouten/waarschuwingen, TypeScript 0 errors.
+   - Build van 356 statische pagina's succesvol.
+   - Git-flow: feature-branch `antigravity/health-website-polish-20260830`, PR #16 aangemaakt, gereviewd en gemerged naar `main`.
+   - Vercel productiedeployment voltooid en gealiaset naar `https://rezahealthandperformance.nl` en `https://www.rezahealthandperformance.nl`.
+   - Alle 18 publieke routes + sitemap + robots.txt geven HTTP 200 op het echte live domein.

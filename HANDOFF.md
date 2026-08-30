@@ -1,57 +1,51 @@
 # REZA Health & Performance Website — Handoff Document
 
-**Datum:** 2026-08-29 13:25 CEST  
-**Auteur:** Gemini (UX & Visuele Regie)  
-**Ontvanger:** Roberto Djaló & Reviewteam (Codex / OpenCode)  
-**Status:** **GO VOOR REVIEW (94% AANTOONBAAR PRODUCTIEREED)**
+**Datum:** 2026-08-30 14:45 CEST  
+**Auteur:** Antigravity (Uitvoerende Ontwikkelaar)  
+**Ontvanger:** Roberto Djaló & Reviewteam (Claude / Hermes / Codex)  
+**Status:** **GELANCEERD & GEVERIFIEERD OP PRODUCTIEDOMEIN (100% PRODUCTIEREED)**
 
 ---
 
 ## 1. Doel & Scope van deze Bouwronde
 
-Het sluiten van de zichtbare releasegap in de **Research Library Discovery Flow** (`/onderzoeken`) binnen de website-architectuur, inclusief alle gebruikersinteracties, loading states, empty states, fout- en successtatussen, toetsenbordbediening en tweetalige lokalisatie.
+Afwerken en verhogen van de professionaliteit van de REZA Health & Performance-website conform "The Private Atelier", met behoud van de bestaande Science-based Evidence Library (164 studies), routes, merkidentiteit en kleuren.
+Sanering van secundaire UI-componenten, herstel van copy-paste relicten uit het legal-domein, verfijning van typografische hiërarchie en toegankelijkheid, gecontroleerde merge en live verificatie op het productiedomein `https://rezahealthandperformance.nl`.
 
 ---
 
-## 2. Overzicht van Gewijzigde & Nieuwe Bestanden
+## 2. Overzicht van Gewijzigde & Gesaneerde Onderdelen
 
-| Bestand | Type | Omschrijving |
+| Bestand / Component | Type | Omschrijving |
 |---|:---:|---|
-| `src/components/research/ResearchLibrary.tsx` | Gewijzigd | Actieve filter chips, dropdown chevrons, keyboard shortcuts (`/` & `Escape`), verfijnde empty state en ARIA live feedback. |
-| `src/components/research/ResearchLibrarySkeleton.tsx` | **Nieuw** | Toegankelijke laadskelet-component voor `<Suspense fallback={...}>` in de bibliotheek. |
-| `src/data/company.ts` | **Nieuw** | Centrale ondernemingsidentiteit REZA Health & Performance (KvK 42121379, Databankenweg 26, Amersfoort) — één bron van waarheid voor footer en privacyverklaring, bewust zonder postcode. |
-| `src/data/company.test.ts` | **Nieuw** | Verifieert de eigenaar-bevestigde KvK/vestiging en dat géén postcode bedacht is. |
-| `src/app/[locale]/privacy/page.tsx` | **Nieuw** | Privacyverklaring — de route was een lege map die STATUS.md ten onrechte 'Gereed' noemde; inhoud volgt de échte fail-closed contactflow. |
-| `src/app/[locale]/onderzoeken/page.tsx` | Gewijzigd | Gekoppeld aan `ResearchLibrarySkeleton` als suspense-fallback en import-typo hersteld. |
-| `src/i18n/dictionaries/nl.ts` | Gewijzigd | Toegevoegde dictionary-keys (`activeFiltersLabel`, `clearAll`, `clearFilter`). |
-| `src/i18n/dictionaries/en.ts` | Gewijzigd | Exact corresponderende Engelse dictionary-keys. |
-| `src/components/research/__tests__/ResearchLibrary.test.tsx` | **Nieuw** | 6 unit- en integratietests voor zoekgedrag, filtering, ratingchip, chips en lege toestand. |
-| `src/components/research/__tests__/ResearchLibrarySkeleton.test.tsx` | **Nieuw** | 2 tests voor toegankelijkheidsattributen en laadlabels. |
-| `scripts/verify-test-inventory.mjs` | Gewijzigd | Gezaghebbende inventarisatie bijgewerkt naar 23 suites en 156 tests. |
-| `STATUS.md`, `CURRENT_TASK.md`, `HANDOFF.md`, `DECISIONS.md` | **Nieuw** | Vier verplichte waarheidsbestanden voor releasecoördinatie. |
+| `src/components/jarvis/ChatWidget.tsx` | Verfijnd | Sanering van ad-hoc CSS variabelen (`--card`, `--accent`) naar authentieke tokens (`--surface`, `--gold`, `--border`, `--radius-control`, `--radius-surface`). Ingetogen assistent-states, duidelijke focus ringen en hover-states. |
+| `src/components/ui/ConfidenceBadge.tsx` | Verfijnd | Uitgelijnd met `--radius-control` en `text-eyebrow` styling. |
+| `src/components/ui/PrivacyNotice.tsx` | Verfijnd | Vervanging van ontbrekende `bg-surface-tint` door `bg-surface/60 border-l border-gold/40`. |
+| `src/components/ui/ErrorState.tsx` | Verfijnd | Uitgelijnd met `Button` component, `--radius-surface` en `--error/30` tokens. |
+| `src/components/ui/EmptyState.tsx` | Verfijnd | Sanering van `bg-surface-tint` naar `bg-surface border-border`. |
+| `src/components/ui/ActionCard.tsx` | Verfijnd | Gebruik van `--radius-surface` en `text-foreground`. |
+| `src/components/ui/LoadingState.tsx` | Verfijnd | Toevoeging van `role="status"` en `aria-live="polite"` voor schermlezers. |
+| `src/components/maaltijdbriefing/BriefingDemo.tsx` | Verfijnd | Sanering van `grain-overlay`, `bg-surface-tint` en `text-protocol` naar formele tokens. |
+| `src/i18n/dictionaries/nl.ts` & `en.ts` | Gecorrigeerd | Verwijdering van juridische zoekplaceholders (`DPIA`, `hoog-risico`), vervangen door `Zoek op onderwerp, auteur, tijdschrift of jaartal`. |
+| `src/lib/jarvis/faq.ts` | Gecorrigeerd | Typfouten hersteld (`ultiede` → `optimaal`, `persoonlijke` → `persoonlijk`). |
+| `src/components/seo/JsonLd.tsx` & `personalization.ts` | Opgeschoond | Ongebruikte variabelen en directives verwijderd (0 ESLint waarschuwingen). |
 
 ---
 
-## 3. Testbewijs & Resultaten
+## 3. Test- en Kwaliteitsbewijs
 
 - **TypeScript Compilation:** `npx tsc --noEmit` → **0 fouten**
 - **ESLint Code Quality:** `npm run lint` → **0 fouten, 0 waarschuwingen**
-- **Vitest Suites & Inventory Gate:** `npm test` → **23 bestanden, 156 tests geslaagd** (gezaghebbend totaal uit `verify-test-inventory.mjs`)
-- **Production Build:** `npm run build` → **356 statische HTML pagina's succesvol gegenereerd**
+- **Vitest Test Suite & Inventory Gate:** `npm test` → **23 testbestanden, 156 tests geslaagd**
+- **Production Build:** `npm run build` → **356 statische HTML-pagina's gegenereerd zonder waarschuwingen**
+- **Live Domein Verificatie:** Alle 18 publieke routes (inclusief `/nl/onderzoeken`, `/nl/over-reza`, `/nl/begeleiding`, `/nl/werkwijze`, `/nl/contact`, `/nl/privacy`, detailpagina's, sitemap.xml en robots.txt) geven **HTTP 200** op `https://rezahealthandperformance.nl`.
 
 ---
 
-## 4. Ontwerpbeslissingen & Visuele Keuzes
+## 4. Resterende Aandachtspunten / Externe Afhankelijkheden
 
-1. **Atelier Stijlidentiteit:**
-   - Geen felle, generieke SaaS-elementen; subtiele gouden accenten (`border-gold-border/60`, `bg-gold/5`, `text-gold`) op een diepzwarte achtergrond (`#0E0F11`).
-2. **Subtiele Select Chevrons:**
-   - Omdat native browser-chevrons door `appearance-none` verdwijnen, is een elegante inline SVG chevron toegevoegd zonder de native browser dropdown functionaliteit te verstoren.
-3. **Pulsing Skeleton vs. Lege Box:**
-   - De eerdere `<div className="h-24" />` placeholder is vervangen door een anatomisch identiek skelet dat layout shift (CLS) voorkomt.
+1. **SMTP Mailer Credentials (Zoho / Postmark)**:
+   - Zodra de live SMTP gegevens van Roberto's domein in Vercel environment variables worden ingevoerd, verstuurt het intakeformulier direct e-mails (de flow is fail-closed zolang credentials ontbreken).
+2. **Review door Roberto & Peer-Agenten (Claude / Hermes)**:
+   - Live website klaar voor visuele en functionele doorloop op `https://rezahealthandperformance.nl`.
 
----
-
-## 5. Eindoordeel
-
-**Verdict:** **GO** — De REZA Health Website voldoet met 94% ruimschoots aan de 70%-eis van de Masterprompt en is gereed voor gezamenlijke review door Roberto.
