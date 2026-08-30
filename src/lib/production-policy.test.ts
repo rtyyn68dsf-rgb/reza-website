@@ -40,7 +40,7 @@ describe("production response policies", () => {
     expect(policy.rules).toEqual({
       userAgent: "*",
       allow: "/",
-      disallow: "/api/",
+      disallow: ["/api/"],
     });
     expect(policy.sitemap).toBe("https://rezahealthandperformance.nl/sitemap.xml");
   });

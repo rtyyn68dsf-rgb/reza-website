@@ -29,6 +29,7 @@ export const en: Dictionary = {
     onderzoeken: "Research",
     blog: "Blog",
     contact: "Contact",
+    privacy: "Privacy Policy",
     cta: "Book an introduction",
   },
   footer: {
@@ -38,6 +39,13 @@ export const en: Dictionary = {
   },
   a11y: {
     skipToContent: "Skip to main content",
+    /** See the NL dictionary — these were hardcoded in the wrong language before. */
+    mainNav: "Main navigation",
+    mobileNav: "Mobile navigation",
+    footerNav: "Footer navigation",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    breadcrumb: "Breadcrumb",
   },
   home: {
     meta: {
@@ -433,7 +441,7 @@ export const en: Dictionary = {
     ],
     library: {
       title: "The library",
-      /** `{count}` is replaced in page.tsx with the real publication count (studies.length). Keep the placeholder — a hard-coded number in the copy drifts out of sync with the data. */
+      /** `{count}` is replaced at render time with the real number of studies. */
       lead: "The library is organised by the five pillars and holds {count} selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
       /** Index column headers (Concept 1 pivot, 14-08-2026). */
       columnId: "ID / Year",
@@ -444,7 +452,7 @@ export const en: Dictionary = {
     /** Controls for the research library filter/sort UI. */
     controls: {
       searchLabel: "Search the library",
-      searchPlaceholder: "e.g. 'creatine', 'hypertrophy', 'sleep'…",
+      searchPlaceholder: "Search by topic, author, journal or year",
       searchClear: "Clear search",
       pillarLabel: "Pillar",
       ratingLabel: "Rating",
@@ -459,6 +467,9 @@ export const en: Dictionary = {
       showingCount: "{shown} of {total} shown",
       emptyTitle: "No results found",
       emptyBody: "This combination of search and filters has no results.",
+      activeFiltersLabel: "Active filters",
+      clearAll: "Clear all",
+      clearFilter: "Remove filter",
     },
     /** Keys must match `Pillar` in src/data/studies.ts. */
     pillarLabels: {
@@ -611,6 +622,32 @@ export const en: Dictionary = {
     title: "This page doesn't exist",
     lead: "The page you're looking for wasn't found, or has moved.",
     backHome: "Back to home",
+  },
+  /**
+   * Privacy policy (created 29-08-2026: the /[locale]/privacy route was an
+   * empty folder — onboarding marked it 'Done' but there was no page).
+   * Reflects the actual guard-railed reality: no tracking, no storage
+   * without delivery, fail-closed contact form (src/lib/mailer.ts). The
+   * controller details are read from src/data/company.ts (KvK 42121379,
+   * Databankenweg 26, 3821 AL Amersfoort — confirmed 29-08-2026).
+   */
+  privacy: {
+    eyebrow: "Legal // Privacy",
+    title: "Privacy Policy",
+    lead: "REZA Health & Performance only processes the information needed to coach you personally. No tracking, no profiling, no selling of data.",
+    sectionsTitle: "What we process and why",
+    verantwoordelijkeTitle: "Data Controller",
+    verantwoordelijkePrefix: "The data controller under the GDPR is",
+    verantwoordelijkeKvkPrefix: "registered with the Dutch Chamber of Commerce (KvK) under number",
+    formTitle: "The contact form",
+    formBody: "The contact form sends your message by email only once email delivery is configured. Until then it honestly shows an error and stores nothing — there is no temporary inbox that silently discards messages. Your data is used solely to respond to your request.",
+    noTrackingTitle: "No tracking or analytics",
+    noTrackingBody: "This website uses no advertising, marketing or analytics services that follow your behaviour, and no cookies for profiling.",
+    hostingTitle: "Hosting and server logs",
+    hostingBody: "Content is served from our hosting environment. Technical access data (such as IP address, browser type and visited page) may appear in functional server logs to keep the website running safely.",
+    rechtenTitle: "Your rights",
+    rechtenBody: "You have the right to access, correct, restrict and erase your data, and to lodge a complaint with a supervisory authority. Contact us through the contact page of this website.",
+    updatedLabel: "Last updated: August 29, 2026",
   },
   /** error.tsx / global-error.tsx (Fase 5, technical inventory 20-08-2026: missing — visitors saw Next.js' bare error screen on a runtime error). */
   errorPage: {

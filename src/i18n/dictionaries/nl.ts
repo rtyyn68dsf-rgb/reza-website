@@ -32,6 +32,7 @@ export const nl = {
     onderzoeken: "Onderzoeken",
     blog: "Blog",
     contact: "Contact",
+    privacy: "Privacyverklaring",
     cta: "Plan een kennismaking",
   },
   footer: {
@@ -41,6 +42,17 @@ export const nl = {
   },
   a11y: {
     skipToContent: "Ga direct naar de inhoud",
+    /**
+     * Stonden hardcoded in het Nederlands in Header.tsx/Footer.tsx en in het
+     * Engels ("Breadcrumb") op de studiepagina — een schermlezer kreeg
+     * daardoor landmark-namen in de verkeerde taal te horen.
+     */
+    mainNav: "Hoofdnavigatie",
+    mobileNav: "Mobiele navigatie",
+    footerNav: "Footernavigatie",
+    openMenu: "Menu openen",
+    closeMenu: "Menu sluiten",
+    breadcrumb: "Kruimelpad",
   },
   home: {
     /**
@@ -461,7 +473,13 @@ export const nl = {
     ],
     library: {
       title: "De bibliotheek",
-      /** `{count}` wordt in page.tsx vervangen door het werkelijke aantal publicaties (studies.length). Laat de placeholder staan — een hardgecodeerd getal in de copy raakt uit de pas met de data. */
+      /**
+       * `{count}` wordt bij het renderen vervangen door het werkelijke
+       * aantal publicaties uit src/data/studies.ts. Er stond "honderdzestig"
+       * voluit; na het verwijderen van de dubbele DOI's (TASK-HEALTH-007)
+       * klopte dat getal niet meer. Een token voorkomt dat de tekst opnieuwk
+       * uit de pas gaat lopen met de data.
+       */
       lead: "De bibliotheek is ingedeeld naar de vijf pijlers en bevat {count} geselecteerde publicaties. Deze verzameling groeit: nieuw onderzoek wordt toegevoegd wanneer het de bestaande kennis daadwerkelijk aanvult of tegenspreekt.",
       /** Kolomkoppen van de bibliografische index (Concept 1-pivot, 14-08-2026). */
       columnId: "ID / Jaar",
@@ -472,7 +490,7 @@ export const nl = {
     /** Controls for the research library filter/sort UI. */
     controls: {
       searchLabel: "Zoeken in de bibliotheek",
-      searchPlaceholder: "bijv. 'creatine', 'hypertrofie', 'slaap'…",
+      searchPlaceholder: "Zoek op onderwerp, auteur, tijdschrift of jaartal",
       searchClear: "Wis zoekopdracht",
       pillarLabel: "Pijler",
       ratingLabel: "Niveau",
@@ -487,6 +505,9 @@ export const nl = {
       showingCount: "{shown} van {total} getoond",
       emptyTitle: "Geen resultaten gevonden",
       emptyBody: "Deze combinatie van zoekopdracht en filters heeft geen resultaten.",
+      activeFiltersLabel: "Actieve filters",
+      clearAll: "Alles wissen",
+      clearFilter: "Verwijder filter",
     },
     /** Sleutels moeten overeenkomen met `Pillar` in src/data/studies.ts. */
     pillarLabels: {
@@ -654,6 +675,33 @@ export const nl = {
     title: "Deze pagina bestaat niet",
     lead: "De pagina die u zoekt is niet gevonden of is verplaatst.",
     backHome: "Terug naar home",
+  },
+  /**
+   * Privacyverklaring (aangemaakt 29-08-2026: de route /[locale]/privacy was
+   * een lege map — de status beweerde 'Gereed' maar er was geen pagina).
+   * Tekst beschrijft de échte, bewaakte werkelijkheid: geen tracking, geen
+   * opslag zonder levering, fail-closed contactformulier (zie
+   * src/lib/mailer.ts). Verwerkingsverantwoordelijke leest uit
+   * src/data/company.ts (KvK 42121379, Databankenweg 26,
+   * 3821 AL Amersfoort — bevestigd door Roberto op 29-08-2026).
+   */
+  privacy: {
+    eyebrow: "Juridisch // Privacy",
+    title: "Privacyverklaring",
+    lead: "REZA Health & Performance verwerkt uitsluitend de gegevens die nodig zijn om u persoonlijk te begeleiden. Geen tracking, geen profilering, geen verkoop van gegevens.",
+    sectionsTitle: "Wat wij verwerken en waarom",
+    verantwoordelijkeTitle: "Verwerkingsverantwoordelijke",
+    verantwoordelijkePrefix: "Verwerkingsverantwoordelijke in de zin van de AVG is",
+    verantwoordelijkeKvkPrefix: "ingeschreven bij de Kamer van Koophandel onder nummer",
+    formTitle: "Het contactformulier",
+    formBody: "Het formulier op de contactpagina stuurt uw bericht uitsluitend per e-mail zodra de e-mailverzending is geconfigureerd. Zolang die configuratie ontbreekt, toont het formulier eerlijk een fout en wordt er niets opgeslagen — er is geen tijdelijke inbox die berichten wegleegt. Uw gegevens worden alleen gebruikt om contact met u op te nemen naar aanleiding van uw aanvraag.",
+    noTrackingTitle: "Geen tracking of analytics",
+    noTrackingBody: "Deze website gebruikt geen advertentie-, marketing- of analysediensten die uw gedrag volgen. Er worden geen cookies geplaatst voor profilering.",
+    hostingTitle: "Hosting en serverlogs",
+    hostingBody: "De inhoud wordt geleverd vanaf onze hostingomgeving. Daarbij kunnen technische toegangsgegevens (zoals IP-adres, browsertype en bezochte pagina) in functionele serverlogs terechtkomen om de veilige werking van de website te waarborgen.",
+    rechtenTitle: "Uw rechten",
+    rechtenBody: "U hebt recht op inzage, correctie, beperking en wissen van uw gegevens, en op het indienen van een klacht bij de Autoriteit Persoonsgegevens. Neem daarvoor contact op via de contactpagina van deze website.",
+    updatedLabel: "Laatst bijgewerkt: 29 augustus 2026",
   },
   /** error.tsx / global-error.tsx (Fase 5, technische inventarisatie 20-08-2026: ontbrak — bezoeker zag Next.js' kale foutscherm bij een runtime-fout). */
   errorPage: {

@@ -1,10 +1,11 @@
 /*
  * Hero-logo: eenmalige, rijke entree (fade + subtiele scale, ease-out —
- * "entering" per Tip #002 §3) plus een trage, doorlopende schittering.
- * De schittering is bewust traag (4.4s) en zeer subtiel — dit is een
- * hero-element dat één keer per bezoek prominent in beeld komt, geen
- * knop of navigatie-item dat tientallen keren per dag wordt gezien
- * (emil-design-eng: animatiefrequentie bepaalt hoeveel beweging gepast is).
+ * "entering" per Tip #002 §3) plus één enkele, subtiele schittering die
+ * met de entree meeloopt en daarna volledig stopt. Geen doorlopende
+ * decoratieve animatie (emil-design-eng: animatiefrequentie bepaalt
+ * hoeveel beweging gepast is) — de sweep speelt precies één keer per
+ * bezoek en laat geen zichtbare band achter. Bij prefers-reduced-motion
+ * blijft de shimmer volledig onzichtbaar (opacity 0, geen animatie).
  */
 .heroMark {
   position: relative;
@@ -40,18 +41,24 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .heroMark[data-visible="true"] .shimmer {
-    opacity: 1;
-    animation: shimmer-sweep 4400ms var(--ease-in-out) 900ms infinite;
+    animation: shimmer-sweep 2600ms var(--ease-out) 700ms 1 both;
   }
 }
 
 @keyframes shimmer-sweep {
   0% {
     background-position: -40% -40%;
+    opacity: 0;
   }
-  55%,
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
   100% {
     background-position: 140% 140%;
+    opacity: 0;
   }
 }
 

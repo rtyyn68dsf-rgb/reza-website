@@ -1,51 +1,92 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
-import { studies } from "@/data/studies";
+import { studies, LIBRARY_LAST_UPDATED } from "@/data/studies";
 import { blogPosts } from "@/data/blog";
 
 const BASE_URL = "https://rezahealthandperformance.nl";
 
 /**
- * Datum van de laatste inhoudelijke wijziging aan de site (routes +
- * evidence library). Bewust géén `new Date()` bij elke build/deploy —
- * dat zou bij elke deploy melden dat alle 346 URL's gewijzigd waren en
- * verzwakte daarmee het lastmod-signaal voor zoekmachines (technische
- * inventarisatie 20-08-2026, risico 9). Werk dit bij wanneer er
- * daadwerkelijk content wijzigt.
+ * Route-lijst volgt de sitemap uit de REZA Notulen (10 augustus 2026, Fase 2).
+ * Aangevuld 25-08-2026 met /maaltijdbriefing en /blog (productonderzoek
+ * klantenapp voeding/coaching/maaltijdfoto).
+ *
+ * `priority` en `changeFrequency` zijn expliciet gezet: zonder die velden
+ * behandelt een crawler elke URL als even belangrijk, terwijl de site 160+
+ * studiepagina's heeft tegenover negen inhoudelijke pagina's. De homepage
+ * en de conversiepagina's horen zwaarder te wegen dan een losse publicatie.
+ *
+ * `lastModified` stond eerder op `new Date()`. Dat betekende: bij elke
+ * deploy claimt élke URL vandaag gewijzigd te zijn, ook als er niets aan
+ * veranderde. Crawlers leren dat signaal negeren. Nu staan er vaste data
+ * — de bibliotheekdatum voor studiepagina's, de laatste inhoudelijke
+ * contentrevisie voor de vaste pagina's.
  */
-const CONTENT_LAST_MODIFIED = new Date("2026-08-21");
+type RouteConfig = {
+  path: string;
+  priority: number;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+};
 
-// Route-lijst volgt de sitemap uit de REZA Notulen (10 augustus 2026, Fase 2).
-// Aangevuld 25-08-2026 met /maaltijdbriefing en /blog (productonderzoek
-// klantenapp voeding/coaching/maaltijdfoto).
-const ROUTES = [
-  "",
-  "/over-reza",
-  "/begeleiding",
-  "/werkwijze",
-  "/strength-log",
-  "/maaltijdbriefing",
-  "/onderzoeken",
-  "/blog",
-  "/contact",
+const ROUTES: RouteConfig[] = [
+  { path: "", priority: 1, changeFrequency: "monthly" },
+  { path: "/over-reza", priority: 0.7, changeFrequency: "yearly" },
+  { path: "/begeleiding", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/werkwijze", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/strength-log", priority: 0.6, changeFrequency: "yearly" },
+  { path: "/maaltijdbriefing", priority: 0.6, changeFrequency: "yearly" },
+  { path: "/onderzoeken", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/contact", priority: 0.9, changeFrequency: "yearly" },
+  { path: "/privacy", priority: 0.4, changeFrequency: "yearly" },
 ];
 
-// Eén route per studie in de evidence library (164), zie content-pack/07
-// sectie F1 punt 8: elke studie krijgt een eigen URL onder /onderzoeken/.
-const STUDY_ROUTES = studies.map((study) => `/onderzoeken/${study.slug}`);
+/**
+ * Datum van de laatste inhoudelijke revisie van de vaste pagina's.
+ * Handmatig bijwerken bij een contentwijziging — bewust geen build-datum,
+ * zie de toelichting hierboven.
+ */
+const PAGES_LAST_MODIFIED = new Date("2026-08-21");
+const LIBRARY_LAST_MODIFIED = new Date(LIBRARY_LAST_UPDATED);
+
+function alternates(route: string) {
+  return {
+    languages: Object.fromEntries(locales.map((l) => [l, `${BASE_URL}/${l}${route}`])),
+  };
+}
 
 // Leeg zolang blogPosts leeg is (zie src/data/blog.ts) — geen verzonnen
 // artikel-URL's in de sitemap.
 const BLOG_ROUTES = blogPosts.map((post) => `/blog/${post.slug}`);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return locales.flatMap((locale) =>
-    [...ROUTES, ...STUDY_ROUTES, ...BLOG_ROUTES].map((route) => ({
-      url: `${BASE_URL}/${locale}${route}`,
-      lastModified: CONTENT_LAST_MODIFIED,
-      alternates: {
-        languages: Object.fromEntries(locales.map((l) => [l, `${BASE_URL}/${l}${route}`])),
-      },
+  return locales.flatMap((locale) => [
+    // Vaste pagina's met expliciete priority/changeFrequency
+    ...ROUTES.map((route) => ({
+      url: `${BASE_URL}/${locale}${route.path}`,
+      lastModified: PAGES_LAST_MODIFIED,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+      alternates: alternates(route.path),
     })),
-  );
+    // Eén route per studie in de evidence library (164), zie content-pack/07
+    // sectie F1 punt 8: elke studie krijgt een eigen URL onder /onderzoeken/.
+    ...studies.map((study) => {
+      const route = `/onderzoeken/${study.slug}`;
+      return {
+        url: `${BASE_URL}/${locale}${route}`,
+        lastModified: LIBRARY_LAST_MODIFIED,
+        changeFrequency: "yearly" as const,
+        priority: 0.5,
+        alternates: alternates(route),
+      };
+    }),
+    // Blog routes (leeg zolang blogPosts leeg is)
+    ...BLOG_ROUTES.map((route) => ({
+      url: `${BASE_URL}/${locale}${route}`,
+      lastModified: PAGES_LAST_MODIFIED,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      alternates: alternates(route),
+    })),
+  ]);
 }

@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({
@@ -17,10 +17,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
+  const title = d.nav.overReza;
+  const description = d.overReza.heroIntro;
   return {
-    title: d.nav.overReza,
-    description: d.overReza.heroIntro,
+    title,
+    description,
     alternates: buildAlternates(locale, "/over-reza"),
+    ...buildSocialCard({ locale, path: "/over-reza", title, description, siteName: d.meta.siteName }),
   };
 }
 
@@ -86,7 +89,7 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
           <h3 className="!text-base">{overReza.values.title}</h3>
           <ul className="mt-8 grid list-none gap-6 pl-0 sm:grid-cols-2 lg:grid-cols-5">
             {overReza.values.items.map((value, i) => (
-              <Reveal key={value.title} delayMs={i * 50}>
+              <Reveal as="li" key={value.title} delayMs={i * 50}>
                 <Card>
                   <h4>{value.title}</h4>
                   <p className="mt-2 text-muted-foreground">{value.description}</p>

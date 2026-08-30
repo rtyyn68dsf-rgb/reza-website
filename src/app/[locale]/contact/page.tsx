@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/Section";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({
@@ -17,10 +17,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
+  const title = d.nav.contact;
+  const description = d.contact.hero.lead;
   return {
-    title: d.nav.contact,
-    description: d.contact.hero.lead,
+    title,
+    description,
     alternates: buildAlternates(locale, "/contact"),
+    ...buildSocialCard({ locale, path: "/contact", title, description, siteName: d.meta.siteName }),
   };
 }
 

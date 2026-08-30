@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# aide-tooling / cross-agent artifacts (28-08-2026: nooit committen)
+.aider.chat.history.md
+.aider.tags.cache.v4/
+RELEASE_COORDINATION_REPORT.md

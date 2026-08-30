@@ -1,9 +1,9 @@
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { defaultLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { playfairDisplay, plusJakarta } from "@/fonts";
 import "./globals.css";
 
 /**
@@ -15,23 +15,10 @@ import "./globals.css";
  * daar zijn eigen ongestylede standaard 404-pagina, wat middenin een
  * verder volledig gemerkte donker/goud-site opvalt (Productieklaar-audit,
  * 12 augustus 2026). Importeert daarom zelf `globals.css` en de
- * merklettertypes (`[locale]/layout.tsx` wordt hier niet doorlopen) en
+ * merklettertypes uit `@/fonts` (`[locale]/layout.tsx` wordt hier niet doorlopen) en
  * gebruikt dezelfde standaardtaal-aanpak als `[locale]/not-found.tsx`, om
  * dezelfde reden: Next.js kan dit bestand geen route-params meegeven.
  */
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  display: "swap",
-  style: ["normal"],
-});
-
 export default function RootNotFound() {
   const dictionary = getDictionary(defaultLocale);
 

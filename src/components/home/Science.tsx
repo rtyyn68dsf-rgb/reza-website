@@ -17,17 +17,25 @@ export function Science({ dictionary }: { dictionary: Dictionary }) {
 
         <ol className="mt-12 grid list-none gap-8 pl-0 sm:grid-cols-4">
           {science.steps.map((step, i) => (
-            <Reveal key={step.label} delayMs={i * 60}>
-              <li className="flex flex-col">
-                <span className="text-eyebrow !text-[0.7rem] text-subtle-foreground">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="mt-2 !text-lg font-medium">{step.label}</span>
-                <span className="mt-1 text-[0.9375rem] text-muted-foreground">{step.description}</span>
-                {i < science.steps.length - 1 && (
-                  <span className="hairline-fade mt-6 hidden sm:block" aria-hidden="true" />
-                )}
-              </li>
+            <Reveal
+              as="li"
+              key={step.label}
+              delayMs={i * 60}
+              className="flex flex-col"
+            >
+              <span className="text-eyebrow !text-[0.7rem] text-subtle-foreground">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="mt-2 !text-lg font-medium">{step.label}</span>
+              <span className="mt-1 text-[0.9375rem] text-muted-foreground">
+                {step.description}
+              </span>
+              {i < science.steps.length - 1 && (
+                <span
+                  className="hairline-fade mt-6 hidden sm:block"
+                  aria-hidden="true"
+                />
+              )}
             </Reveal>
           ))}
         </ol>

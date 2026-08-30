@@ -82,17 +82,29 @@ export function buildBreadcrumbJsonLd(
 }
 
 /**
- * Backward-compatible wrapper for breadcrumb generation.
- * Accepts the original `{ name: string; url?: string }[]` signature.
- * Extracts locale from the first URL or defaults to "nl".
+ * Compatibele wrapper voor de oude `{ name, url }[]`-signatuur.
+ *
+ * Fix 21-08-2026: de locale stond hier vast op "nl" én de al volledige
+ * paden werden opnieuw van een localeprefix voorzien. Op een Engelse
+ * pagina leverde dat breadcrumb-URL's als
+ * `https://…/nl/en/onderzoeken` op — bestaande adressen die naar de
+ * verkeerde taal wezen. De locale wordt nu uit het eerste pad gehaald en
+ * dat pad wordt van zijn prefix ontdaan voordat het opnieuw wordt
+ * samengesteld.
  */
 export function buildBreadcrumb(items: { name: string; url?: string }[]): ReturnType<typeof buildBreadcrumbJsonLd> {
-  const defaultLocale: Locale = "nl";
-  const converted = items.map((item) => ({
-    name: item.name,
-    path: item.url ? new URL(item.url, BASE_URL).pathname.replace(/\/$/, "") || "/" : "/",
-  }));
-  return buildBreadcrumbJsonLd(defaultLocale, converted);
+  let locale: Locale = "nl";
+  const converted = items.map((item) => {
+    if (!item.url) return { name: item.name, path: "" };
+    const pathname = new URL(item.url, BASE_URL).pathname.replace(/\/$/, "");
+    const [, maybeLocale, ...rest] = pathname.split("/");
+    if ((locales as readonly string[]).includes(maybeLocale)) {
+      locale = maybeLocale as Locale;
+      return { name: item.name, path: rest.length ? `/${rest.join("/")}` : "" };
+    }
+    return { name: item.name, path: pathname };
+  });
+  return buildBreadcrumbJsonLd(locale, converted);
 }
 
 /** Site-brede Organization JSON-LD (Fase 5: "JSON-LD sitebreed" nog ontbrekend). */
@@ -103,4 +115,66 @@ export function buildOrganizationJsonLd() {
     name: "REZA Health & Performance",
     url: BASE_URL,
   };
+}
+
+/**
+ * Deelkaart (Open Graph + Twitter/X) per pagina.
+ *
+ * Stond er niet: de layout zette alleen `openGraph.type/locale/siteName`,
+ * zonder `images`, `title`, `description` of `url`, en er was helemaal
+ * geen twitter-blok. Een gedeelde link — in WhatsApp, LinkedIn, iMessage
+ * — toonde daardoor een kale tekstregel zonder beeld. Voor een merk dat
+ * op vertrouwen en uitstraling verkoopt is dat het eerste wat iemand
+ * ziet, nog vóór de site zelf.
+ *
+ * De afbeeldingen staan per taal in /public/og en zijn opgebouwd uit het
+ * merklogo en de merklettertypes (1200x630, de maat die alle platforms
+ * verwachten).
+ */
+export function buildSocialCard({
+  locale,
+  path,
+  title,
+  description,
+  siteName,
+}: {
+  locale: Locale;
+  path: string;
+  title: string;
+  description: string;
+  siteName: string;
+}) {
+  const url = `${BASE_URL}/${locale}${path}`;
+  const image = {
+    url: `${BASE_URL}/og/reza-og-${locale}.png`,
+    width: 1200,
+    height: 630,
+    alt: siteName,
+  };
+
+  return {
+    openGraph: {
+      type: "website" as const,
+      locale: locale === "nl" ? "nl_NL" : "en_US",
+      siteName,
+      url,
+      title,
+      description,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images: [image.url],
+    },
+  };
+}
+
+/** Kort een tekst in op de laatste woordgrens vóór `max` tekens. */
+export function truncateForMeta(value: string, max = 155): string {
+  if (value.length <= max) return value;
+  const cut = value.slice(0, max);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:]$/, "")}\u2026`;
 }

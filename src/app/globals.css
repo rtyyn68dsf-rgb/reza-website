@@ -31,6 +31,7 @@
   --color-gold-border: var(--gold-border);
   --color-gold-hairline: var(--gold-hairline);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-divider: var(--divider);
   --color-error: var(--error);
   --font-sans: var(--font-plus-jakarta), "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
@@ -70,7 +71,18 @@
   --surface: #111317;
   --surface-foreground: #eaeaea;
   --muted-foreground: #9a9a9a;
-  --subtle-foreground: #6e6e6e;
+  /*
+   * Was #6e6e6e. Dat gaf 3,84:1 tegen #0b0c0e en 3,65:1 tegen
+   * --surface, terwijl WCAG 2.1 AA voor normale tekst 4,5:1 vraagt — en
+   * dit token wordt juist op de kleinste tekst gebruikt (11-13px:
+   * kolomkoppen, taalwissel, "laatst bijgewerkt", copyright, de
+   * filterlabels in de bibliotheek). Een axe-core-scan op 21-08-2026
+   * meldde het op elke pagina als "serious". #838383 geeft 5,16:1
+   * respectievelijk 4,90:1 en blijft duidelijk ondergeschikt aan
+   * --foreground (#eaeaea) en --muted-foreground (#9a9a9a); de
+   * drietrapshiërarchie blijft dus intact, alleen leesbaar.
+   */
+  --subtle-foreground: #838383;
 
   --gold: #d4af37;
   /*
@@ -85,6 +97,15 @@
 
   --border: rgb(255 255 255 / 8%);
   --divider: rgb(255 255 255 / 8%);
+  /*
+   * Rand voor interactieve bedieningselementen (zoekveld, selectievelden
+   * in de evidence library en de blogfilters). De 8%-hairline haalde geen
+   * 3:1 tegen --background en voldeed daarmee niet aan WCAG 2.2 SC 1.4.11
+   * voor de begrenzing van invoervelden. 36% wit geeft ~3.1:1; bewust
+   * alléén op formuliervelden toegepast, niet op kaarten/dividers, zodat
+   * het editorial hairline-beeld intact blijft.
+   */
+  --border-strong: rgb(255 255 255 / 36%);
 
   /*
    * Foutstatus (formuliervalidatie). Bewust een gedempte, warme

@@ -89,6 +89,21 @@ export interface JarvisResponse {
   generatedAt: string;
   /** Eventuele warnings (bv. provider niet geconfigureerd). */
   warnings?: string[];
+  /** Intelligence flow velden (TASK-HEALTH-006-FASE4). */
+  intelligence?: {
+    question: string;
+    context: string;
+    analysis: string;
+    evidence: string;
+    uncertainty: string;
+    risk: string;
+    options: string;
+    nextAction: string;
+  };
+  /** Informatieniveau van de resultaten. */
+  uncertaintyLevel?: UncertaintyLevel;
+  /** Actiepunten voor de gebruiker. */
+  nextActions?: NextAction[];
 }
 
 /** Een studie die in het antwoord wordt geciteerd. */
@@ -100,6 +115,36 @@ export interface CitedStudy {
   authors: string;
   url: string;
   doi: string;
+  /** Praktijkgeregelde samenvatting (waar beschikbaar). */
+  practice?: string;
+  /** Waarom deze studie relevant is voor de query. */
+  relevance?: string;
+}
+
+/** Niveau van onzekerheid in de matchingsresultaten. */
+export type UncertaintyLevel = "insufficient" | "low" | "moderate" | "strong" | "conflicting";
+
+/**
+ * Label-mapping per onzekerheidsniveau, tweetalig.
+ * Gebruikt door de JARVIS UI om het niveau in begrijpelijke taal te tonen.
+ */
+export const UNCERTAINTY_LABEL: Record<UncertaintyLevel, { nl: string; en: string }> = {
+  insufficient: { nl: "Onvoldoende informatie", en: "Insufficient information" },
+  low: { nl: "Laag", en: "Low" },
+  moderate: { nl: "Matig", en: "Moderate" },
+  strong: { nl: "Sterk", en: "Strong" },
+  conflicting: { nl: "Conflicterend", en: "Conflicting" },
+};
+
+/** Een actiepunt dat JARVIS de gebruiker aandraagt. */
+export interface NextAction {
+  type: "open-source" | "document" | "investigate";
+  /** Unieke ID binnen het type (bv. "document", "investigate"). */
+  id: string;
+  /** Label in beide talen. */
+  label: { nl: string; en: string };
+  /** URL of pad waarheen de actie leidt. */
+  href?: string;
 }
 
 // ───────────────────────────────────────────────────────────────
@@ -231,6 +276,127 @@ function generateFallbackAnswer(
 }
 
 // ───────────────────────────────────────────────────────────────
+// Intelligence flow: uncertainty inference + next actions
+// ───────────────────────────────────────────────────────────────
+
+/**
+ * Bepaalt het onzekerheidsniveau op basis van de gerankte studies.
+ *
+ * - "insufficient": geen studies gevonden
+ * - "strong": alleen A-rated studies
+ * - "conflicting": zowel A als D (of C/D) ratings aanwezig
+ * - "moderate": B- en/of A-rated studies zonder D
+ * - "low": alleen C/D-rated studies
+ *
+ * @param ranked   De geclasseerde studies uit matchAndRank
+ * @returns        Het onzekerheidsniveau
+ */
+export function inferUncertaintyLevel(ranked: import("./intelligence").RankedStudy[]): UncertaintyLevel {
+  if (ranked.length === 0) return "insufficient";
+
+  const ratings = ranked.map((r) => r.context.rating);
+  const hasA = ratings.includes("A");
+  const hasB = ratings.includes("B");
+  const hasC = ratings.includes("C");
+  const hasD = ratings.includes("D");
+
+  if (hasA && (hasD || hasC)) return "conflicting";
+  if (hasA && hasB) return "strong";
+  if (hasA) return "strong";
+  if (hasB) return "moderate";
+  return "low";
+}
+
+/**
+ * Genereert actiepunten voor de gebruiker op basis van de matchingsresultaten.
+ *
+ * Acties:
+ * - "open-source": link naar de bovenzijn drie relevante studies (max 3)
+ * - "document": een vast actiepunt om het gesprek te documenteren
+ * - "investigate": als geen studies matchen, link naar de volledige bibliotheek
+ *
+ * @param query    De originele gebruikersvraag
+ * @param locale   Taal (nl/en)
+ * @param ranked   De geclasseerde studies
+ * @returns        Array van NextAction-objecten
+ */
+export function buildNextActions(
+  query: string,
+  locale: Locale,
+  ranked: import("./intelligence").RankedStudy[],
+): NextAction[] {
+  const actions: NextAction[] = [];
+
+  if (ranked.length === 0) {
+    actions.push({
+      type: "investigate",
+      id: "investigate",
+      label: {
+        nl: "Bekijk de volledige evidence library",
+        en: "Browse the full evidence library",
+      },
+      href: `/${locale}/onderzoeken`,
+    });
+    return actions;
+  }
+
+  // Max 3 open-source actions for top studies
+  const topStudies = ranked.slice(0, 3);
+  for (const rankedStudy of topStudies) {
+    actions.push({
+      type: "open-source",
+      id: `study-${rankedStudy.context.slug}`,
+      label: {
+        nl: `Bekijk: ${rankedStudy.context.topic}`,
+        en: `View: ${rankedStudy.context.topic}`,
+      },
+      href: `/${locale}/onderzoeken/${rankedStudy.context.slug}`,
+    });
+  }
+
+  // Always include a document action
+  actions.push({
+    type: "document",
+    id: "document",
+    label: {
+      nl: "Documenteer dit gesprek in de Strength Log",
+      en: "Document this conversation in the Strength Log",
+    },
+  });
+
+  return actions;
+}
+
+function buildIntelligenceStructure(
+  query: string,
+  locale: Locale,
+  ranked: import("./intelligence").RankedStudy[],
+) {
+  const lang = locale === "en" ? "en" : "nl";
+  const uncertainty = inferUncertaintyLevel(ranked);
+  const topStudy = ranked[0];
+
+  return {
+    question: query,
+    context: `REZA Evidence Library: ${ranked.length} studies matched. Top result: ${topStudy?.context.topic ?? "none"}.`,
+    analysis: ranked.length > 0
+      ? `Matched ${ranked.length} relevant studies across ratings A–D. Top study: ${topStudy?.context.rating} (${topStudy?.context.year}).`
+      : "No studies matched the query.",
+    evidence: ranked.slice(0, 3).map((r) => r.context.url).join(", ") || "Geen studies gevonden voor deze vraag.",
+    uncertainty: UNCERTAINTY_LABEL[uncertainty][lang],
+    risk: ranked.length > 0
+      ? `Resultaten zijn gebaseerd op wetenschappelijke literatuur; individuele respons kan variëren.`
+      : `Geen ondersteunende literatuur gevonden voor deze vraag.`,
+    options: ranked.length > 0
+      ? `Bekijk ${ranked.length} studie(s) of formuleer een specifiekere vraag.`
+      : `Probeer een andere formulering of bekijk de volledige bibliotheek.`,
+    nextAction: (ranked.length > 0 && topStudy)
+      ? `Bekijk studie: ${topStudy.context.topic}`
+      : `Verken de volledige evidence library`,
+  };
+}
+
+// ───────────────────────────────────────────────────────────────
 // Haupt entry-point
 // ───────────────────────────────────────────────────────────────
 
@@ -283,6 +449,8 @@ export async function generateJarvisResponse(
     authors: r.context.authors,
     url: r.context.url,
     doi: r.context.doi,
+    practice: r.context.practice ?? undefined,
+    relevance: r.matchReasons.join(", "),
   }));
 
   // 4. Probeer AI-provider (L3 orchestration)
@@ -308,6 +476,9 @@ export async function generateJarvisResponse(
       source: "fallback" as const,
       generatedAt: new Date().toISOString(),
       warnings,
+      intelligence: buildIntelligenceStructure(query, locale, ranked),
+      uncertaintyLevel: inferUncertaintyLevel(ranked),
+      nextActions: buildNextActions(query, locale, ranked),
     };
   }
 
@@ -342,6 +513,9 @@ export async function generateJarvisResponse(
       source: "ai",
       generatedAt: new Date().toISOString(),
       warnings,
+      intelligence: buildIntelligenceStructure(query, locale, ranked),
+      uncertaintyLevel: inferUncertaintyLevel(ranked),
+      nextActions: buildNextActions(query, locale, ranked),
     };
   } catch (err) {
     warnings.push(`AI-provider fout: ${err instanceof Error ? err.message : String(err)} — val terug naar FAQ.`);
@@ -362,6 +536,9 @@ export async function generateJarvisResponse(
       source: "fallback" as const,
       generatedAt: new Date().toISOString(),
       warnings,
+      intelligence: buildIntelligenceStructure(query, locale, ranked),
+      uncertaintyLevel: inferUncertaintyLevel(ranked),
+      nextActions: buildNextActions(query, locale, ranked),
     };
   }
 }

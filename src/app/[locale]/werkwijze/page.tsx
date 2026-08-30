@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
+import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({
@@ -16,10 +16,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
+  const title = d.nav.werkwijze;
+  const description = d.werkwijze.lead;
   return {
-    title: d.nav.werkwijze,
-    description: d.werkwijze.lead,
+    title,
+    description,
     alternates: buildAlternates(locale, "/werkwijze"),
+    ...buildSocialCard({ locale, path: "/werkwijze", title, description, siteName: d.meta.siteName }),
   };
 }
 
@@ -63,16 +66,14 @@ export default async function Werkwijze({ params }: { params: Promise<{ locale: 
           <h2 className="sr-only">{werkwijze.stepsTitle}</h2>
           <ol className="grid list-none gap-y-10 pl-0">
             {werkwijze.steps.map((step, i) => (
-              <Reveal key={step.title} delayMs={i * 40}>
-                <li className="hairline pt-6">
-                  <span className="text-gold text-eyebrow !text-[0.7rem]">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-2 !text-xl !normal-case !tracking-normal">{step.title}</h3>
-                  {step.paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="mt-3 text-muted-foreground">
-                      {paragraph}
-                    </p>
-                  ))}
-                </li>
+              <Reveal as="li" key={step.title} delayMs={i * 40} className="hairline pt-6">
+                <span className="text-gold text-eyebrow !text-[0.7rem]">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-2 !text-xl !normal-case !tracking-normal">{step.title}</h3>
+                {step.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="mt-3 text-muted-foreground">
+                    {paragraph}
+                  </p>
+                ))}
               </Reveal>
             ))}
           </ol>

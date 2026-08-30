@@ -8,7 +8,13 @@ import { Section } from "@/components/ui/Section";
 import { getAdjacentStudiesInPillar, getStudyBySlug, studies } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildBreadcrumbJsonLd, buildScholarlyArticleJsonLd } from "@/lib/seo";
+import {
+  buildAlternates,
+  buildBreadcrumbJsonLd,
+  buildScholarlyArticleJsonLd,
+  buildSocialCard,
+  truncateForMeta,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return studies.map((study) => ({ slug: study.slug }));
@@ -24,10 +30,25 @@ export async function generateMetadata({
   if (!study) return {};
 
   const d = getDictionary(locale);
+  const title = `${study.topic[locale]} | ${d.onderzoeken.eyebrow}`;
+  /*
+   * Meta-beschrijvingen boven ~160 tekens worden door zoekmachines
+   * afgekapt; de samenvattingen in de brondata zijn vaak langer. Netjes
+   * inkorten op een woordgrens leest beter dan midden in een woord
+   * afbreken zoals Google zelf doet.
+   */
+  const description = truncateForMeta(study.summary[locale]);
   return {
-    title: `${study.topic[locale]} | ${d.onderzoeken.eyebrow}`,
-    description: study.summary[locale],
+    title,
+    description,
     alternates: buildAlternates(locale, `/onderzoeken/${slug}`),
+    ...buildSocialCard({
+      locale,
+      path: `/onderzoeken/${slug}`,
+      title: study.topic[locale],
+      description,
+      siteName: d.meta.siteName,
+    }),
   };
 }
 
@@ -96,7 +117,7 @@ export default async function StudyDetail({
           {/* Broodkruimels (Fase 3.4): vervangen de geschrapte Table of
               Contents — acht korte secties op één schermhoogte hadden er
               geen aan; navigatie/context wel. */}
-          <nav aria-label="Breadcrumb" className="text-[0.8125rem] text-subtle-foreground">
+          <nav aria-label={dictionary.a11y.breadcrumb} className="text-[0.8125rem] text-subtle-foreground">
             <ol className="flex flex-wrap items-center gap-x-2">
               <li>
                 <Link href={`/${locale}`} className="interactive-motion hover:text-gold hover:underline">

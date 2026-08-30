@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { Container } from "@/components/ui/Container";
+import { company, companyAddressLine } from "@/data/company";
 
 export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const year = new Date().getFullYear();
@@ -15,6 +16,7 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
     { href: `/${locale}/strength-log`, label: dictionary.nav.strengthLog },
     { href: `/${locale}/maaltijdbriefing`, label: dictionary.nav.maaltijdbriefing },
     { href: `/${locale}/blog`, label: dictionary.nav.blog },
+    { href: `/${locale}/privacy`, label: dictionary.nav.privacy },
     { href: `/${locale}/contact`, label: dictionary.nav.contact },
   ];
 
@@ -31,7 +33,7 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
           />
           <p className="text-lead mt-4 max-w-sm !text-[0.9375rem]">{dictionary.footer.tagline}</p>
         </div>
-        <nav className="grid grid-cols-2 gap-x-6 gap-y-3 sm:justify-items-end" aria-label="Footer-navigatie">
+        <nav className="grid grid-cols-2 gap-x-6 gap-y-3 sm:justify-items-end" aria-label={dictionary.a11y.footerNav}>
           {links.map((link) => (
             <Link
               key={link.href}
@@ -44,7 +46,7 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
         </nav>
       </Container>
       <Container width="wide" className="hairline pb-10 pt-6 text-[0.8125rem] text-subtle-foreground">
-        © {year} REZA Health & Performance. {dictionary.footer.rights}
+        © {year} {company.name} · KvK {company.kvk} · {companyAddressLine}. {dictionary.footer.rights}
       </Container>
     </footer>
   );

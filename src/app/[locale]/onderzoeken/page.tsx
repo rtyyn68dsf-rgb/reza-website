@@ -5,11 +5,11 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { ResearchLibrary } from "@/components/research/ResearchLibrary";
+import { ResearchLibrarySkeleton } from "@/components/research/ResearchLibrarySkeleton";
 import { studies, toStudySummaries, LIBRARY_LAST_UPDATED } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildBreadcrumb } from "@/lib/seo";
-import { formatLongDate } from "@/lib/format-date";
+import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({
@@ -19,10 +19,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
+  const title = d.nav.onderzoeken;
+  const description = d.onderzoeken.heroIntro[0];
   return {
-    title: d.nav.onderzoeken,
-    description: d.onderzoeken.heroIntro[0],
+    title,
+    description,
     alternates: buildAlternates(locale, "/onderzoeken"),
+    ...buildSocialCard({ locale, path: "/onderzoeken", title, description, siteName: d.meta.siteName }),
   };
 }
 
@@ -105,15 +108,21 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
           <p className="mt-4 max-w-2xl text-muted-foreground">
             {onderzoeken.library.lead.replace("{count}", String(studies.length))}
           </p>
+          {/* LIBRARY_LAST_UPDATED is een ISO-tijdstempel; die stond hier
+              onbewerkt op de pagina ("2026-08-21T00:00:00.000Z"). Per taal
+              geformatteerd leest hij als een datum in plaats van als data. */}
           <p className="mt-2 text-sm text-subtle-foreground">
-            {onderzoeken.library.lastUpdatedLabel}: {formatLongDate(LIBRARY_LAST_UPDATED, locale)}
+            {onderzoeken.library.lastUpdatedLabel}:{" "}
+            {new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+              new Date(LIBRARY_LAST_UPDATED),
+            )}
           </p>
 
           {/* <Suspense> is vereist omdat ResearchLibrary de filterstand uit
               de querystring leest (useSearchParams). Zonder deze grens
               weigert Next.js de pagina statisch te prerenderen. */}
           <div className="mt-8">
-            <Suspense fallback={<div className="h-24" aria-hidden="true" />}>
+            <Suspense fallback={<ResearchLibrarySkeleton />}>
               <ResearchLibrary studies={toStudySummaries(studies, locale)} locale={locale} onderzoeken={onderzoeken} />
             </Suspense>
           </div>
