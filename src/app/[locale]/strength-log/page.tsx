@@ -59,7 +59,7 @@ export default async function StrengthLog({ params }: { params: Promise<{ locale
           <div key={section.title} className="hairline pt-6">
             <h2 className="!text-lg !normal-case !tracking-normal">{section.title}</h2>
             {section.body.map((paragraph) => (
-              <p key={paragraph} className="mt-3 text-muted-foreground">
+              <p key={paragraph} className="mt-3 max-w-prose text-muted-foreground">
                 {paragraph}
               </p>
             ))}

@@ -72,7 +72,7 @@ export default async function Privacy({ params }: { params: Promise<{ locale: Lo
               <Reveal key={section.title} delayMs={i * 40}>
                 <li className="hairline pt-6 first:border-t-0 first:pt-0">
                   <h3 className="!text-xl !normal-case !tracking-normal">{section.title}</h3>
-                  <p className="mt-3 text-muted-foreground">{section.body}</p>
+                  <p className="mt-3 max-w-prose text-muted-foreground">{section.body}</p>
                 </li>
               </Reveal>
             ))}

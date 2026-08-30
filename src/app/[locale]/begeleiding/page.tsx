@@ -73,7 +73,7 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
                 <div className="hairline pt-8">
                   <h3 className="!text-xl !normal-case !tracking-normal">{service.title}</h3>
                   {service.paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="mt-4 text-muted-foreground">
+                    <p key={paragraph} className="mt-4 max-w-prose text-muted-foreground">
                       {paragraph}
                     </p>
                   ))}

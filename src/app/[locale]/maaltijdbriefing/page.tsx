@@ -57,7 +57,7 @@ export default async function Maaltijdbriefing({
         <Container width="article">
           <h2 className="!text-base">{maaltijdbriefing.uitleg.title}</h2>
           {maaltijdbriefing.uitleg.body.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-muted-foreground">
+            <p key={paragraph} className="mt-4 max-w-prose text-muted-foreground">
               {paragraph}
             </p>
           ))}

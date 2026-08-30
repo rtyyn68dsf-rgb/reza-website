@@ -59,7 +59,7 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
         <Container width="article">
           <h2 className="!text-2xl">{overReza.achtergrond.title}</h2>
           {overReza.achtergrond.body.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-muted-foreground">
+            <p key={paragraph} className="mt-4 max-w-prose text-muted-foreground">
               {paragraph}
             </p>
           ))}
@@ -70,7 +70,7 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
         <Container width="article">
           <h2 className="!text-2xl">{overReza.watDatBetekent.title}</h2>
           {overReza.watDatBetekent.body.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-muted-foreground">
+            <p key={paragraph} className="mt-4 max-w-prose text-muted-foreground">
               {paragraph}
             </p>
           ))}
@@ -80,7 +80,7 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
       <Section rhythm="tight" className="!pt-0">
         <Container width="article">
           <h2 className="!text-2xl">{overReza.naam.title}</h2>
-          <p className="mt-4 text-muted-foreground">{overReza.naam.body}</p>
+          <p className="mt-4 max-w-prose text-muted-foreground">{overReza.naam.body}</p>
         </Container>
       </Section>
 

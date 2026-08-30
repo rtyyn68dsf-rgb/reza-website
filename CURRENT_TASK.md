@@ -1,17 +1,18 @@
 # REZA Health & Performance Website — Huidige Taak
  
 ## Huidige Status
-- **Taak:** Professionaliteit verhogen van de REZA Health & Performance website conform "The Private Atelier", consistentie tokens/typografie, copy-sanering, toegankelijkheid en live productieverificatie.
+- **Taak:** Professionaliteit verhogen van de REZA Health & Performance website conform "The Private Atelier", 65ch bodytekst-ritme (`max-w-prose`), consistentie tokens/typografie, copy-sanering, a11y en live productieverificatie.
 - **Status:** **VOLTOOID & LIVE GEVERIFIEERD**
-- **Datum:** 2026-08-30 14:45 CEST
+- **Datum:** 2026-08-30 15:10 CEST
 - **Uitvoerende:** Antigravity
 
 ---
 
 ## Uitgevoerde Verbeteringen
 
-1. **Design Tokens & Typografische Hiërarchie ("The Private Atelier")**:
+1. **Design Tokens, Typografische Hiërarchie & 65ch Ritme ("The Private Atelier")**:
    - Volledige sanering van alle overgebleven componenten (`ChatWidget`, `ConfidenceBadge`, `PrivacyNotice`, `ErrorState`, `EmptyState`, `ActionCard`, `BriefingDemo`) naar officiële design tokens (`--surface`, `--gold`, `--border`, `--radius-surface`, `--radius-control`).
+   - Bodytekst geoptimaliseerd naar ca. 65ch via `max-w-prose` op lange artikels en pagina-secties (`OverReza`, `Begeleiding`, `Werkwijze`, `Privacy`, `StrengthLog`, `Maaltijdbriefing`).
    - Verwijdering van niet-bestaande CSS-variabelen (`--card`, `--accent`, `surface-tint`, `text-protocol`).
    - Strakke typografie: Playfair Display voor koppen (zonder italic), Plus Jakarta Sans voor body (gewicht 300, line-height 1.75) en getrackte labels.
 

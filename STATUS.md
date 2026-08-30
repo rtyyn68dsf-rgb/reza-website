@@ -1,8 +1,8 @@
 # REZA Health & Performance Website — Status
 
-**Laatst bijgewerkt:** 2026-08-30 14:45 CEST  
+**Laatst bijgewerkt:** 2026-08-30 15:10 CEST  
 **Verantwoordelijke AI:** Antigravity (Uitvoerende Ontwikkelaar)  
-**Status:** **100% PRODUCTIEREED (GEVERIFIEERD OP LIVE DOMEIN)**  
+**Status:** **100% PRODUCTIEREED (GEVERIFIEERD OP LIVE DOMEIN & LOKALE RENDERS)**  
 **Verdict:** **GELANCEERD & GEVERIFIEERD OP HTTPS://REZAHEALTHANDPERFORMANCE.NL**
 
 ---
@@ -14,7 +14,7 @@
 | **Kwaliteitscontroles (Typecheck, Lint, Test, Build)** | 100% | ✅ Groen | 0 TypeScript errors, 0 ESLint errors/warnings, 23/23 suites (156/156 tests) groen, 356 SSG pagina's gebouwd |
 | **Evidence Library Discovery Flow** | 100% | ✅ Groen | Volledig interactief: zoeken (met health placeholders), filteren op pijler & rating, sorteren, actieve chips, chevron indicators, lege toestand & skeleton suspense fallback |
 | **Contact & Intake Flow** | 95% | ✅ Groen | Validatie, honeypot, rate limiting, fail-closed bezorging via Zoho/SMTP zodra credentials aanwezig zijn (élke verzendingsstap geverifieerd; géén verzonnen inbox-opslag) |
-| **UX & Visual Polish (Atelier Design Tokens)** | 100% | ✅ Groen | Volledige sanering naar authentieke tokens (#0b0c0e, #111317, #d4af37), Playfair Display + Plus Jakarta Sans, rustige assistent-interface, nul 3D of afleidende gloed |
+| **UX & Visual Polish (Atelier Design Tokens & 65ch Ritme)** | 100% | ✅ Groen | Volledige sanering naar authentieke tokens (#0b0c0e, #111317, #d4af37), Playfair Display + Plus Jakarta Sans, 65ch bodytekst (`max-w-prose`), rustige assistent-interface, nul 3D of afleidende gloed |
 | **Toegankelijkheid & A11y (WCAG 2.1 AA)** | 98% | ✅ Groen | Semantische HTML, duidelijke focus-visible rings, contrast ratios > AA, aria-live politeness, reduced motion support, toetsenbordnavigatie |
 | **Lokalisatie & SEO** | 100% | ✅ Groen | Volledig tweetalig (NL/EN), gecorrigeerde domeintermen, JSON-LD (ScholarlyArticle, Breadcrumbs, Organization), dynamische sitemap (356 URL's) & robots.txt |
 

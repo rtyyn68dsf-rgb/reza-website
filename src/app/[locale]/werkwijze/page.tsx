@@ -70,7 +70,7 @@ export default async function Werkwijze({ params }: { params: Promise<{ locale: 
                 <span className="text-gold text-eyebrow !text-[0.7rem]">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-2 !text-xl !normal-case !tracking-normal">{step.title}</h3>
                 {step.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="mt-3 text-muted-foreground">
+                  <p key={paragraph} className="mt-3 max-w-prose text-muted-foreground">
                     {paragraph}
                   </p>
                 ))}
@@ -84,7 +84,7 @@ export default async function Werkwijze({ params }: { params: Promise<{ locale: 
         <Container width="article">
           <h2 className="!text-2xl">{werkwijze.expect.title}</h2>
           {werkwijze.expect.body.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-muted-foreground">
+            <p key={paragraph} className="mt-4 max-w-prose text-muted-foreground">
               {paragraph}
             </p>
           ))}
