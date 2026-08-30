@@ -164,26 +164,26 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-lg transition-all duration-200 hover:scale-105 hover:border-[var(--accent)]"
+          className="interactive-motion flex h-12 w-12 items-center justify-center rounded-[var(--radius-control)] border border-gold-border bg-surface text-gold shadow-none hover:bg-gold/[0.08] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           aria-label="Open JARVIS assistent"
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2L2 7v10c0 5 5 12 10 12s10-7 10-12L12 2z" stroke="currentColor" strokeWidth="2" />
-            <path d="M9 12l2 2 2-2" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7v10c0 5 5 12 10 12s10-7 10-12L12 2z" stroke="currentColor" strokeWidth="1.5" />
+            <path d="M9 12l2 2 2-2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
           </svg>
         </button>
       )}
 
       {/* Chat window */}
       {isOpen && (
-        <div className="flex h-96 w-80 flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-xl">
+        <div className="flex h-96 w-80 flex-col rounded-[var(--radius-surface)] border border-border bg-surface text-foreground shadow-2xl">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
-            <span className="font-medium">JARVIS — REZA Assistant</span>
+          <div className="flex items-center justify-between border-b border-divider px-4 py-3">
+            <span className="text-eyebrow !text-[0.6875rem] text-gold">JARVIS // EVIDENCE ASSISTANT</span>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+              className="interactive-motion rounded-[var(--radius-control)] text-subtle-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
               aria-label="Sluiten"
             >
               ✕
@@ -191,20 +191,20 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
           </div>
 
           {/* Messages */}
-          <div ref={messagesEndRef} className="flex-1 overflow-y-auto px-4 py-4">
+          <div ref={messagesEndRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
             {messages.map((msg) => (
-              <div key={msg.id} className="mb-4">
+              <div key={msg.id}>
                 {msg.role === "system" ? (
-                  <div className="rounded-lg bg-[var(--accent)]/10 px-3 py-2 text-sm text-[var(--muted-foreground)]">
+                  <div className="rounded-[var(--radius-control)] border border-border bg-background/60 px-3 py-2 text-xs text-muted-foreground">
                     {msg.content}
                   </div>
                 ) : msg.role === "user" ? (
-                  <div className="ml-auto max-w-[80%] rounded-lg bg-[var(--accent)] px-3 py-2 text-sm">
+                  <div className="ml-auto max-w-[85%] rounded-[var(--radius-control)] border border-gold-hairline bg-gold/[0.08] px-3 py-2 text-xs text-foreground">
                     {msg.content}
                   </div>
                 ) : (
                   <div
-                    className="prose prose-sm max-w-[90%] text-sm text-[var(--foreground)] [prose_a]:text-[var(--accent)] [prose_a]:underline"
+                    className="prose prose-sm max-w-[95%] rounded-[var(--radius-control)] border border-border bg-background/40 p-3 text-xs text-foreground [prose_a]:text-gold [prose_a]:underline"
                     dangerouslySetInnerHTML={{
                       __html: markdownToHtml(msg.content),
                     }}
@@ -214,20 +214,20 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
             ))}
 
             {isLoading && (
-              <div className="py-2 text-sm text-[var(--muted-foreground)]">
-                🤖 JARVIS denkt na...
+              <div className="py-2 text-xs text-muted-foreground">
+                JARVIS raadpleegt de evidence library…
               </div>
             )}
 
             {/* FAQ buttons */}
             {showFaqs && faqs.length > 0 && !isLoading && (
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div className="mt-2 flex flex-wrap gap-1.5 pt-1">
                 {faqs.map((f) => (
                   <button
                     key={f.id}
                     type="button"
                     onClick={() => handleFaqClick(f.query)}
-                    className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--muted-foreground)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/10"
+                    className="interactive-motion rounded-[var(--radius-control)] border border-border bg-background/50 px-2.5 py-1 text-[0.6875rem] uppercase tracking-[0.04em] text-muted-foreground hover:border-gold-border hover:text-gold hover:bg-gold/[0.04] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
                   >
                     {f.label}
                   </button>
@@ -237,21 +237,21 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
           </div>
 
           {/* Input */}
-          <form onSubmit={handleSubmit} className="flex gap-2 border-t border-[var(--border)] p-3">
+          <form onSubmit={handleSubmit} className="flex gap-2 border-t border-divider p-3">
             <input
               ref={inputRef}
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Stel een vraag..."
-              className="flex-1 border-0 bg-transparent text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)] focus:outline-none"
+              placeholder="Stel een wetenschappelijke vraag…"
+              className="flex-1 rounded-[var(--radius-control)] border border-border bg-background px-3 py-2 text-xs text-foreground placeholder:text-subtle-foreground focus-visible:border-gold-border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
               disabled={isLoading}
               maxLength={500}
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
-              className="text-[var(--accent)] hover:text-[var(--accent)]/80 disabled:opacity-50"
+              className="interactive-motion flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] border border-gold-border bg-transparent text-gold hover:bg-gold/[0.08] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold disabled:opacity-40"
               aria-label="Versturen"
             >
               →

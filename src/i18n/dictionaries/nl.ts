@@ -490,9 +490,6 @@ export const nl = {
     /** Controls for the research library filter/sort UI. */
     controls: {
       searchLabel: "Zoeken in de bibliotheek",
-      /* Stond met voorbeelden uit het REZA Legal-domein ("DPIA",
-         "hoog-risico", "hallucinatie"); die zeggen een bezoeker van een
-         gezondheidssite niets. */
       searchPlaceholder: "Zoek op onderwerp, auteur, tijdschrift of jaartal",
       searchClear: "Wis zoekopdracht",
       pillarLabel: "Pijler",

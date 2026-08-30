@@ -40,10 +40,10 @@ export const jarvisFaqs: FaqEntry[] = [
   {
     id: "recovery",
     label: {
-      nl: "Krachttraining en ultiede herstel?",
+      nl: "Krachttraining en optimaal herstel?",
       en: "Strength training and recovery time?",
     },
-    query: "krachttraining herstel ultiede spiergroep",
+    query: "krachttraining herstel spiergroep",
     pillar: "training",
     minRating: "A",
   },
@@ -94,7 +94,7 @@ export const jarvisFaqs: FaqEntry[] = [
       nl: "Mijn hersteltraining aanpassen...",
       en: "Personalize my recovery training...",
     },
-    query: "persoonlijke hersteladvies op basis van mijn data",
+    query: "persoonlijk hersteladvies op basis van mijn data",
     pillar: "herstel",
     minRating: "A",
     requiresAuth: true,
