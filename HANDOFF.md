@@ -1,16 +1,16 @@
 # REZA Health & Performance Website — Handoff Document
 
-**Datum:** 2026-08-30 15:10 CEST  
+**Datum:** 2026-08-30 19:25 CEST  
 **Auteur:** Antigravity (Uitvoerende Ontwikkelaar)  
 **Ontvanger:** Roberto Djaló & Reviewteam (Claude / Hermes / Codex)  
-**Status:** **GELANCEERD & GEVERIFIEERD OP PRODUCTIEDOMEIN (100% PRODUCTIEREED)**
+**Status:** **VORMGEVING & EVIDENCE 100% PRODUCTIEGEREED | CONTACTMAIL FAIL-CLOSED (WACHT OP ZOHO SECRETS INVOER)**
 
 ---
 
 ## 1. Doel & Scope van deze Bouwronde
 
 Afwerken en verhogen van de professionaliteit van de REZA Health & Performance-website conform "The Private Atelier", met behoud van de bestaande Science-based Evidence Library (164 studies), routes, merkidentiteit en kleuren.
-Sanering van secundaire UI-componenten, herstel van copy-paste relicten uit het legal-domein, verfijning van typografische hiërarchie (65ch bodytekst via `max-w-prose`), toegankelijkheid, gecontroleerde merge en live verificatie op het productiedomein `https://rezahealthandperformance.nl`.
+Toevoeging van gedeelde publicatie-endpoint (`/api/evidence`) voor synchroon versiebeheer met de app, scheiding van vormgeving- en mailoperationaliteitsstatus, implementatie van veilige mailerverificatie en gecontroleerde release.
 
 ---
 
@@ -18,6 +18,11 @@ Sanering van secundaire UI-componenten, herstel van copy-paste relicten uit het 
 
 | Bestand / Component | Type | Omschrijving |
 |---|:---:|---|
+| `src/app/api/evidence/route.ts` | Nieuw | Gedeelde publicatie-API voor de Evidence Library (164 studies, versie `2026.08.28`, metadata, caching, fail-safe fallback). |
+| `src/app/api/evidence/route.test.ts` | Nieuw | 6 geautomatiseerde integratietests voor het evidence endpoint. |
+| `scripts/verify-mailer.mjs` | Nieuw | Veilige CLI-verificatietool voor Zoho SMTP verbinding & testmail zonder secret logging. |
+| `scripts/verify-test-inventory.mjs` | Bijgewerkt | Test-inventory gate aangepast naar 24 suites / 162 tests. |
+| `src/data/studies.ts` | Bijgewerkt | Exporteert `EVIDENCE_PUBLICATION_VERSION = "2026.08.28"`. |
 | `src/components/jarvis/ChatWidget.tsx` | Verfijnd | Sanering van ad-hoc CSS variabelen (`--card`, `--accent`) naar authentieke tokens (`--surface`, `--gold`, `--border`, `--radius-control`, `--radius-surface`). Ingetogen assistent-states, duidelijke focus ringen en hover-states. |
 | `src/components/ui/ConfidenceBadge.tsx` | Verfijnd | Uitgelijnd met `--radius-control` en `text-eyebrow` styling. |
 | `src/components/ui/PrivacyNotice.tsx` | Verfijnd | Vervanging van ontbrekende `bg-surface-tint` door `bg-surface/60 border-l border-gold/40`. |

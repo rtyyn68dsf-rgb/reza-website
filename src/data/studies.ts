@@ -1389,6 +1389,9 @@ export const studies: Study[] = [...studies60, ...studies100, ...studiesRezaPr2]
 /** Datum van de laatste inhoudelijke wijziging aan de evidence library. */
 export const LIBRARY_LAST_UPDATED = "2026-08-28T00:00:00.000Z";
 
+/** Gezaghebbende publicatieversie van de Evidence Library (gesynchroniseerd met App en API). */
+export const EVIDENCE_PUBLICATION_VERSION = "2026.08.28";
+
 /** Volgorde van bewijskracht-rating voor sortering (A = hoogste kwaliteit). */
 export const ratingOrder: Rating[] = ["A", "B", "C", "D"];
 

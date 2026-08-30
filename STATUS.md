@@ -1,24 +1,23 @@
 # REZA Health & Performance Website — Status
 
-**Laatst bijgewerkt:** 2026-08-30 15:10 CEST  
+**Laatst bijgewerkt:** 2026-08-30 19:25 CEST  
 **Verantwoordelijke AI:** Antigravity (Uitvoerende Ontwikkelaar)  
-**Status:** **100% PRODUCTIEREED (GEVERIFIEERD OP LIVE DOMEIN & LOKALE RENDERS)**  
+**Status Vormgeving & Front-end:** **100% PRODUCTIEREED (GEVERIFIEERD OP LIVE DOMEIN & RENDERS)**  
+**Status Operationele Mailbezorging:** **GEPREPAREERD & FAIL-CLOSED (WACHT OP ZOHO SECRETS INVOER DOOR ROBERTO)**  
 **Verdict:** **GELANCEERD & GEVERIFIEERD OP HTTPS://REZAHEALTHANDPERFORMANCE.NL**
 
 ---
 
-## 1. Executive Summary & Readiness Score
+## 1. Executive Summary & Readiness Score (Gescheiden per Domein)
 
 | Criterium | Score | Status | Toelichting |
 |---|:---:|:---:|---|
-| **Kwaliteitscontroles (Typecheck, Lint, Test, Build)** | 100% | ✅ Groen | 0 TypeScript errors, 0 ESLint errors/warnings, 23/23 suites (156/156 tests) groen, 356 SSG pagina's gebouwd |
-| **Evidence Library Discovery Flow** | 100% | ✅ Groen | Volledig interactief: zoeken (met health placeholders), filteren op pijler & rating, sorteren, actieve chips, chevron indicators, lege toestand & skeleton suspense fallback |
-| **Contact & Intake Flow** | 95% | ✅ Groen | Validatie, honeypot, rate limiting, fail-closed bezorging via Zoho/SMTP zodra credentials aanwezig zijn (élke verzendingsstap geverifieerd; géén verzonnen inbox-opslag) |
-| **UX & Visual Polish (Atelier Design Tokens & 65ch Ritme)** | 100% | ✅ Groen | Volledige sanering naar authentieke tokens (#0b0c0e, #111317, #d4af37), Playfair Display + Plus Jakarta Sans, 65ch bodytekst (`max-w-prose`), rustige assistent-interface, nul 3D of afleidende gloed |
+| **Kwaliteitscontroles (Typecheck, Lint, Test, Build)** | 100% | ✅ Groen | 0 TypeScript errors, 0 ESLint errors/warnings, 24/24 suites (162/162 tests) groen, 357 SSG/API endpoints gebouwd |
+| **Vormgeving & Atelier UI (Gemini-kader)** | 100% | ✅ Groen | Volledige sanering naar authentieke tokens (#0b0c0e, #111317, #d4af37), Playfair Display + Plus Jakarta Sans, 65ch bodytekst (`max-w-prose`), rustige assistent-interface, nul 3D |
+| **Evidence Library (Discovery & Gedeelde API)** | 100% | ✅ Groen | 164 publicaties in `src/data/studies.ts` + gedeelde endpoint `/api/evidence` (v2026.08.28) met ETag/cache-control, fail-safe fallback & volledige zoek-/filterinteractie |
 | **Toegankelijkheid & A11y (WCAG 2.1 AA)** | 98% | ✅ Groen | Semantische HTML, duidelijke focus-visible rings, contrast ratios > AA, aria-live politeness, reduced motion support, toetsenbordnavigatie |
 | **Lokalisatie & SEO** | 100% | ✅ Groen | Volledig tweetalig (NL/EN), gecorrigeerde domeintermen, JSON-LD (ScholarlyArticle, Breadcrumbs, Organization), dynamische sitemap (356 URL's) & robots.txt |
-
-**Gewogen Totaalscore:** **99% Productiegereed (Live & Geverifieerd)**
+| **Operationele Contact Mailbezorging** | 80% (Geprepareerd) | ⚠️ Wacht op Secrets | Volledig geïmplementeerd met rate-limiting, honeypot, anti-injectie en fail-closed beveiliging; live verzending wordt geactiveerd zodra Roberto de Zoho SMTP secrets toevoegt |
 
 ---
 
@@ -32,11 +31,11 @@ $ npm run lint
 # 0 errors, 0 warnings
 
 $ npm test
-# 23 testbestanden, 156 tests geslaagd (gezaghebbend totaal uit verify-test-inventory.mjs)
+# 24 testbestanden, 162 tests geslaagd (gezaghebbend totaal uit verify-test-inventory.mjs)
 
 $ npm run build
-# Compiled successfully in 787ms
-# Generating static pages (356/356)
+# Compiled successfully in 1083ms
+# Generating static pages (357/357)
 # 0 fouten
 ```
 
@@ -49,7 +48,8 @@ $ npm run build
 | `/[locale]` (Home) | ✅ | ✅ | ✅ | Hero, Pijlers, Vorm, Science, Achter REZA | Gereed |
 | `/[locale]/onderzoeken` (Library) | ✅ | ✅ | ✅ | Search, Pillar & Rating filter, Sort, Active Chips, Skeleton, Empty State | **Voltooid & Verfijnd** |
 | `/[locale]/onderzoeken/[slug]` (Detail) | ✅ | ✅ | ✅ | ScholarlyArticle JSON-LD, Breadcrumbs, Prev/Next in Pillar | Gereed |
-| `/[locale]/contact` (Intake) | ✅ | ✅ | ✅ | Server action, **fail-closed** zónder SMTP, Delivery-Receipt bij geslaagde bezorging, Error/Success | Gereed |
+| `/api/evidence` (Shared Source) | NVT | NVT | NVT | JSON manifest v2026.08.28, 164 studies, cache headers | **Voltooid & Getest** |
+| `/[locale]/contact` (Intake) | ✅ | ✅ | ✅ | Server action, **fail-closed** zónder SMTP, Delivery-Receipt bij geslaagde bezorging, Error/Success | Geprepareerd |
 | `/[locale]/werkwijze` (Methode) | ✅ | ✅ | ✅ | 6 fasen, Reveal items, Rhythm tight | Gereed |
 | `/[locale]/begeleiding` (Diensten) | ✅ | ✅ | ✅ | 5 Pijlers, 1-op-1 / 1-op-2 verduidelijking | Gereed |
 | `/[locale]/over-reza` (Story) | ✅ | ✅ | ✅ | Roberto Djaló herkomst & kernwaarden | Gereed |

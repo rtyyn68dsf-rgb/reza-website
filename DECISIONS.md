@@ -44,3 +44,10 @@ Dit bestand documenteert alle formele ontwerp- en architectuurbesluiten voor de 
 - **Context:** Ad-hoc Tailwind-classes, ongedefinieerde CSS-variabelen (`--card`, `--accent`), en generieke placeholders (uit het Legal-domein) verstoorden de merkuitstraling en consistentie.
 - **Besluit:** Volledige sanering van alle resterende UI-componenten (ChatWidget, ConfidenceBadge, ErrorState, EmptyState, PrivacyNotice, BriefingDemo) naar authentieke design tokens (`--surface`, `--gold`, `--border`, `--radius-surface`, `--radius-control`). Correctie van zoekplaceholders en FAQ-typfouten naar accurate Health & Performance-terminologie. Alle pagina's direct geverifieerd via Vercel-productiedeployment op `https://rezahealthandperformance.nl`.
 
+---
+
+### DEC-007: Gedeelde Publicatie-Endpoint voor Evidence Library (Website & App)
+- **Status:** Aanvaard & Geïmplementeerd (30-08-2026)
+- **Context:** De website en mobiele applicatie moeten dezelfde publicatieversie van de Evidence Library (164 studies) gebruiken zonder dat data uiteenloopt.
+- **Besluit:** Creatie van `/api/evidence` (`src/app/api/evidence/route.ts`) met vaste `EVIDENCE_PUBLICATION_VERSION = "2026.08.28"`, `LIBRARY_LAST_UPDATED`, counts per pijler, veilige fallback en HTTP cache-headers (`public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800`).
+

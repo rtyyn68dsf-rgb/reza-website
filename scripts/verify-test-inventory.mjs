@@ -27,6 +27,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 /** De bedoelde testsuites — deze moeten ALLEMAAL door `npm test` worden gevonden. */
 const EXPECTED_FILES = [
   "src/app/__tests__/sitemap.test.ts",
+  "src/app/api/evidence/route.test.ts",
   "src/app/api/jarvis/route.test.ts",
   "src/components/research/__tests__/ResearchLibrary.test.tsx",
   "src/components/research/__tests__/ResearchLibrarySkeleton.test.tsx",
@@ -52,7 +53,7 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 156;
+const EXPECTED_TEST_COUNT = 162;
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,
