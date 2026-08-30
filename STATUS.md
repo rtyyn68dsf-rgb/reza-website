@@ -1,8 +1,11 @@
 # REZA Health & Performance Website — Status
 
-**Laatst bijgewerkt:** 2026-08-30 19:25 CEST  
+**Laatst bijgewerkt:** 2026-08-30 19:35 CEST  
 **Verantwoordelijke AI:** Antigravity (Uitvoerende Ontwikkelaar)  
+**Geteste Commit SHA:** `cb7eb3737651cd3452b8531793dc1597c4e49348`  
+**Deployment-ID:** `dpl_FroGZh3xR3prQHcrmGvd8y5Er6D9`  
 **Status Vormgeving & Front-end:** **100% PRODUCTIEREED (GEVERIFIEERD OP LIVE DOMEIN & RENDERS)**  
+**Status Evidence Library Gedeelde Bron:** **WEBSITEZIJDE GEREED, GEZAMENLIJKE INTEGRATIE OPEN**  
 **Status Operationele Mailbezorging:** **GEPREPAREERD & FAIL-CLOSED (WACHT OP ZOHO SECRETS INVOER DOOR ROBERTO)**  
 **Verdict:** **GELANCEERD & GEVERIFIEERD OP HTTPS://REZAHEALTHANDPERFORMANCE.NL**
 
@@ -14,10 +17,10 @@
 |---|:---:|:---:|---|
 | **Kwaliteitscontroles (Typecheck, Lint, Test, Build)** | 100% | ✅ Groen | 0 TypeScript errors, 0 ESLint errors/warnings, 24/24 suites (162/162 tests) groen, 357 SSG/API endpoints gebouwd |
 | **Vormgeving & Atelier UI (Gemini-kader)** | 100% | ✅ Groen | Volledige sanering naar authentieke tokens (#0b0c0e, #111317, #d4af37), Playfair Display + Plus Jakarta Sans, 65ch bodytekst (`max-w-prose`), rustige assistent-interface, nul 3D |
-| **Evidence Library (Discovery & Gedeelde API)** | 100% | ✅ Groen | 164 publicaties in `src/data/studies.ts` + gedeelde endpoint `/api/evidence` (v2026.08.28) met ETag/cache-control, fail-safe fallback & volledige zoek-/filterinteractie |
+| **Evidence Library (Publicatie & API)** | 95% | 🔄 Websitezijde gereed, gezamenlijke integratie open | 164 publicaties in `src/data/studies.ts` + gedeelde endpoint `/api/evidence` (v2026.08.28) met ETag/cache-control, fail-safe fallback & volledige zoek-/filterinteractie |
 | **Toegankelijkheid & A11y (WCAG 2.1 AA)** | 98% | ✅ Groen | Semantische HTML, duidelijke focus-visible rings, contrast ratios > AA, aria-live politeness, reduced motion support, toetsenbordnavigatie |
 | **Lokalisatie & SEO** | 100% | ✅ Groen | Volledig tweetalig (NL/EN), gecorrigeerde domeintermen, JSON-LD (ScholarlyArticle, Breadcrumbs, Organization), dynamische sitemap (356 URL's) & robots.txt |
-| **Operationele Contact Mailbezorging** | 80% (Geprepareerd) | ⚠️ Wacht op Secrets | Volledig geïmplementeerd met rate-limiting, honeypot, anti-injectie en fail-closed beveiliging; live verzending wordt geactiveerd zodra Roberto de Zoho SMTP secrets toevoegt |
+| **Operationele Contact Mailbezorging** | 80% (Geprepareerd) | ⚠️ Wacht op Secrets & Ontvangstest | Volledig geïmplementeerd met rate-limiting, honeypot, anti-injectie en fail-closed beveiliging; live verzending wordt geactiveerd zodra Roberto de Zoho SMTP secrets toevoegt |
 
 ---
 
