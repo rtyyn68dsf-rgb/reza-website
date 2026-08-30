@@ -5,7 +5,8 @@ interface PrivacyNoticeProps {
 }
 
 export const PrivacyNotice: React.FC<PrivacyNoticeProps> = ({ message }) => (
-  <div className="p-4 border-l-2 border-subtle-foreground bg-surface-tint rounded-r text-sm text-muted-foreground italic">
+  <div className="p-4 border-l border-gold/40 bg-surface/60 rounded-r-[var(--radius-surface)] text-sm text-muted-foreground">
     {message}
   </div>
 );
+

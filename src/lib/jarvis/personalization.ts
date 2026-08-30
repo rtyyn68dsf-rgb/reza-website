@@ -132,9 +132,8 @@ function calculateConfidence(baseScore: number, ctx: PersonalizationContext): nu
   }
 
   // Fase 4: boost confidence based on training-context alignment
-  const { dominantPillars } = ctx.trainingContext;
   const clientCount = ctx.healthSummary?.clientCount ?? 0;
   const base = Math.min(1.0, Math.max(0.7, baseScore / 10));
-  const coverageBoost = Math.min(0.3, clientCount / 50); // meer clients = me confidence
+  const coverageBoost = Math.min(0.3, clientCount / 50); // meer clients = meer confidence
   return Math.min(1.0, base + coverageBoost * 0.3);
 }

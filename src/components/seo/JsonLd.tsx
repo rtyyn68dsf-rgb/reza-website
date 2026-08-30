@@ -1,5 +1,3 @@
-import { ReactNode } from "react";
-
 /**
  * Injecteert een <script type="application/ld+json"> tag in de HTML <head>.
  *
@@ -15,7 +13,6 @@ export function JsonLd({ data }: { data: unknown }) {
   return (
     <script
       type="application/ld+json"
-      // eslint-disable-next-line react/no-danger
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(data),
       }}
