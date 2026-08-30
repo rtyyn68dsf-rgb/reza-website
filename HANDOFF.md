@@ -1,9 +1,18 @@
 # REZA Health & Performance Website — Handoff Document
 
-**Datum:** 2026-08-30 19:25 CEST  
-**Auteur:** Antigravity (Uitvoerende Ontwikkelaar)  
-**Ontvanger:** Roberto Djaló & Reviewteam (Claude / Hermes / Codex)  
-**Status:** **VORMGEVING & EVIDENCE 100% PRODUCTIEGEREED | CONTACTMAIL FAIL-CLOSED (WACHT OP ZOHO SECRETS INVOER)**
+| Veld | Waarde |
+|---|---|
+| **Werkmap** | `/Users/robertodjalo/Developer/reza/reza-health-website` |
+| **Remote** | `origin` (`https://github.com/rtyyn68dsf-rgb/reza-website.git`) |
+| **Branch** | `main` |
+| **Volledige Commit-SHA** | `c6d9b86594e3578a5cdc403a2c1d70724ce727fa` (Codebase SHA: `cb7eb3737651cd3452b8531793dc1597c4e49348`) |
+| **Deployment-ID & URL** | `dpl_FroGZh3xR3prQHcrmGvd8y5Er6D9` → `https://rezahealthandperformance.nl` |
+| **Datum** | 2026-08-30 19:55 CEST |
+| **Auteur** | Antigravity (Uitvoerende Ontwikkelaar) |
+| **Ontvanger** | Roberto Djaló & Reviewteam (Claude / Hermes / Codex) |
+| **Status Vormgeving** | **100% Geverifieerd & Productiegereed** |
+| **Status Evidence Bron** | **Websitezijde gereed, gezamenlijke integratie open** |
+| **Status Contactmail** | **Geprepareerd (Fail-Closed, wacht op Zoho secrets invoer)** |
 
 ---
 
@@ -42,16 +51,26 @@ Toevoeging van gedeelde publicatie-endpoint (`/api/evidence`) voor synchroon ver
 
 - **TypeScript Compilation:** `npx tsc --noEmit` → **0 fouten**
 - **ESLint Code Quality:** `npm run lint` → **0 fouten, 0 waarschuwingen**
-- **Vitest Test Suite & Inventory Gate:** `npm test` → **23 testbestanden, 156 tests geslaagd**
-- **Production Build:** `npm run build` → **356 statische HTML-pagina's gegenereerd zonder waarschuwingen**
-- **Live Domein Verificatie:** Alle 18 publieke routes (inclusief `/nl/onderzoeken`, `/nl/over-reza`, `/nl/begeleiding`, `/nl/werkwijze`, `/nl/contact`, `/nl/privacy`, detailpagina's, sitemap.xml en robots.txt) geven **HTTP 200** op `https://rezahealthandperformance.nl`.
+- **Vitest Test Suite & Inventory Gate:** `npm test` → **24 testbestanden, 162 tests geslaagd (100% groen)**
+- **Production Build:** `npm run build` → **357 statische/API routes gegenereerd zonder waarschuwingen**
+- **Live Domein Verificatie:** Alle publieke routes geven **HTTP 200** op `https://rezahealthandperformance.nl`.
 
 ---
 
-## 4. Resterende Aandachtspunten / Externe Afhankelijkheden
+## 4. Cross-Repo & Peer-Agent Verificaties
 
-1. **SMTP Mailer Credentials (Zoho / Postmark)**:
-   - Zodra de live SMTP gegevens van Roberto's domein in Vercel environment variables worden ingevoerd, verstuurt het intakeformulier direct e-mails (de flow is fail-closed zolang credentials ontbreken).
-2. **Review door Roberto & Peer-Agenten (Claude / Hermes)**:
-   - Live website klaar voor visuele en functionele doorloop op `https://rezahealthandperformance.nl`.
+1. **Hermes Commits Controle (`reza-health-app`):**
+   - Commit `10199ad` (`10199ad7f48c264256e2a57ba24067d5e10893b3`): `feat(wandel): volledige handmatige wandelregistratie in PWA` → **BEHOUDEN**.
+   - Commit `8ab2184` (`8ab2184663ab60a3a38c2136b71af3c3df02c9db`): `chore(wandel): routeTree + Supabase types + icons voor wandelen routes` → **BEHOUDEN**.
+2. **Claude PR #11 Head-SHA Controle (`reza-website`):**
+   - PR #11 Actuele Head-SHA: **`e00c72d55cbb1101cce3f1002826fa49a5759ed7`** (Branch: `claude/health-polish-20260829`, Merge-commit: `ae098741009233495d593800aa0db805315d58c2`).
+
+---
+
+## 5. Resterende Aandachtspunten / Externe Afhankelijkheden
+
+1. **SMTP Mailer Credentials (Zoho Europe `smtppro.zoho.eu`):**
+   - Zodra de live SMTP-gegevens via Vercel environment variables worden ingevoerd, kan met `node scripts/verify-mailer.mjs --send` de live ontvangstest in Roberto's inbox worden uitgevoerd.
+2. **Gezamenlijke Evidence Integratie:**
+   - Websitezijde (`/api/evidence`) is operationeel; Claude sluit de app-lezerszijde aan op dit endpoint.
 
