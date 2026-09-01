@@ -38,7 +38,7 @@ export default async function FlowsPage({
           { name: "Solutions Flows", url: `https://rezahealthandperformance.nl/${locale}/flows` },
         ])}
       />
-      <FlowsPortal />
+      <FlowsPortal locale={locale} />
     </>
   );
 }
