@@ -29,6 +29,8 @@ const EXPECTED_FILES = [
   "src/app/__tests__/sitemap.test.ts",
   "src/app/api/evidence/route.test.ts",
   "src/app/api/jarvis/route.test.ts",
+  "src/components/flows/__tests__/ClientFlowDemo.test.tsx",
+  "src/components/flows/__tests__/ServiceFlowDemo.test.tsx",
   "src/components/research/__tests__/ResearchLibrary.test.tsx",
   "src/components/research/__tests__/ResearchLibrarySkeleton.test.tsx",
   "src/components/ui/__tests__/Reveal.test.tsx",
@@ -53,7 +55,7 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 162;
+const EXPECTED_TEST_COUNT = 174;
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,

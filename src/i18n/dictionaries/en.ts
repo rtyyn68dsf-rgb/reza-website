@@ -31,6 +31,7 @@ export const en: Dictionary = {
     contact: "Contact",
     privacy: "Privacy Policy",
     cta: "Book an introduction",
+    solutionsFlows: "Solutions Flows (Demo)",
   },
   footer: {
     tagline: "Personal, science-based coaching for strength, health and performance.",
