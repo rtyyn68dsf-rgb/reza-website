@@ -39,12 +39,11 @@ export function AchterReza({ locale, dictionary }: { locale: Locale; dictionary:
             ))}
           </div>
 
-          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-5">
+          <dl className="mt-10 flex snap-x snap-mandatory gap-0 overflow-x-auto overscroll-x-contain pb-3 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0">
             {achterReza.values.map((value, i) => (
-              <Reveal key={value.title} delayMs={i * 50}>
-                <dt className="!text-base font-medium text-gold">{value.title}</dt>
-                <dd className="mt-1 text-[0.9375rem] text-muted-foreground">{value.description}</dd>
-              </Reveal>
+              <div key={value.title} className="min-w-[78vw] snap-start border-l border-border/60 px-6 first:border-l-0 first:pl-0 sm:min-w-0 sm:px-5 sm:first:pl-0 sm:last:pr-0">
+                <Reveal delayMs={i * 50}><dt className="!text-base font-medium text-gold">{value.title}</dt><dd className="mt-1 text-[0.9375rem] text-muted-foreground">{value.description}</dd></Reveal>
+              </div>
             ))}
           </dl>
 

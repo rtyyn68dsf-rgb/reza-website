@@ -1,6 +1,5 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -18,17 +17,16 @@ export function Pillars({ locale, dictionary }: { locale: Locale; dictionary: Di
           <p className="text-lead mt-4">{pillars.lead}</p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-5">
+        <ol className="mt-12 divide-y divide-border/70">
           {pillars.items.map((item, i) => (
-            <Reveal key={item.title} delayMs={i * 60}>
-              <Card className="h-full">
-                <p className="text-eyebrow !text-[0.7rem]">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 !text-lg !normal-case !tracking-normal">{item.title}</h3>
-                <p className="mt-2 text-muted-foreground">{item.description}</p>
-              </Card>
-            </Reveal>
+            <li key={item.title} className="flex gap-5 py-8 first:pt-0 last:pb-0">
+              <Reveal delayMs={i * 60} className="flex gap-5">
+                <span className="mt-0.5 shrink-0 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold/60" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <div><h3 className="!text-lg !normal-case !tracking-normal">{item.title}</h3><p className="mt-2 text-muted-foreground">{item.description}</p></div>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ol>
 
         <Button href={`/${locale}/begeleiding`} variant="secondary" size="md" className="mt-8">
           {pillars.linkLabel}
