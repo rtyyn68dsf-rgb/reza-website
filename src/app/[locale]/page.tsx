@@ -12,6 +12,7 @@ import { Vorm } from "@/components/home/Vorm";
 import { Method } from "@/components/home/Method";
 import { AchterReza } from "@/components/home/AchterReza";
 import { FinalCta } from "@/components/home/FinalCta";
+import { AppLaunchBand } from "@/components/app-launch/AppLaunch";
 
 export async function generateMetadata({
   params,
@@ -47,6 +48,12 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
         data={buildBreadcrumb([{ name: dictionary.meta.siteName }])}
       />
       <Hero locale={locale} dictionary={dictionary} />
+      {/*
+        * Aankondiging van de app-lancering (1 januari 2027) direct onder de
+        * hero, zodat de datum in het eerste scherm zichtbaar is; het hele
+        * hoofdstuk staat op /strength-log (4 september 2026).
+        */}
+      <AppLaunchBand t={dictionary.appLaunch} locale={locale} />
       <ForWho dictionary={dictionary} />
       <Pillars locale={locale} dictionary={dictionary} />
       <Vorm dictionary={dictionary} />
