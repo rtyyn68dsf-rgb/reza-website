@@ -7,6 +7,7 @@ import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { AppLaunchSection } from "@/components/app-launch/AppLaunch";
 
 export async function generateMetadata({
   params,
@@ -66,6 +67,14 @@ export default async function StrengthLog({ params }: { params: Promise<{ locale
           </div>
         ))}
       </Section>
+
+      {/*
+        * Aankondiging van de app (4 september 2026, verzoek van Roberto:
+        * "dit wil ik ook voor REZA Health, daar onder het kopje Strength
+        * Tracker"). Staat hier onder de uitleg over Strength Log, met de
+        * iPhone-vooruitblik op het inlogscherm.
+        */}
+      <AppLaunchSection t={dictionary.appLaunch} locale={locale} />
 
       <Section rhythm="tight" className="!pb-0 !pt-0">
         <p className="text-lead">{strengthLog.closing}</p>

@@ -582,6 +582,37 @@ export const nl = {
     ctaSecondary: "Bekijk de werkwijze",
   },
   /*
+   * Aankondiging van de REZA-app (4 september 2026, verzoek van Roberto:
+   * dezelfde prominente aankondiging als op REZA Legal, hier onder het
+   * kopje Strength Log). Alleen de lanceerdatum en de platformen; geen
+   * functiebeloftes, want de contentregel voor deze site is dat
+   * onbevestigde appfuncties niet als beschikbaar gepresenteerd worden.
+   */
+  appLaunch: {
+    eyebrow: "De app",
+    badge: "Lancering 1 januari 2027",
+    title: "Strength Log komt op uw telefoon",
+    lead: "De REZA-app wordt de plek waar u uw trainingen vastlegt en waar uw coach meekijkt. De app is in ontwikkeling en wordt voorbereid voor iOS en Android.",
+    dateLabel: "Lanceerdatum",
+    dateValue: "1 januari 2027",
+    platformLabel: "Platformen",
+    platformValue: "iOS en Android, in voorbereiding",
+    disclaimer: "Er is nog niets te downloaden en er kan nog niet worden ingelogd. Wat u hier ziet is een vooruitblik op het inlogscherm, geen werkende app.",
+    ctaPrimary: "Plan een kennismaking",
+    ctaSecondary: "Lees over Strength Log",
+    screen: {
+      portal: "Begeleiding",
+      emailLabel: "E-mailadres",
+      emailPlaceholder: "naam@voorbeeld.nl",
+      passwordLabel: "Wachtwoord",
+      show: "TONEN",
+      signIn: "Inloggen",
+      forgot: "Wachtwoord vergeten?",
+      available: "Beschikbaar vanaf 1 januari 2027",
+      preview: "Vooruitblik · nog niet in gebruik",
+    },
+  },
+  /*
    * Maaltijdbriefing (productonderzoek 25-08-2026, "Idee 1 — kern, 30
    * dagen"): publieke landingspagina voor de functie, met een niet-
    * functionele demo. De echte upload-/analyseflow draait in de app
