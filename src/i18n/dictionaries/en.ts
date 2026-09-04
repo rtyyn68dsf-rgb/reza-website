@@ -654,7 +654,7 @@ export const en: Dictionary = {
    * Reflects the actual guard-railed reality: no tracking, no storage
    * without delivery, fail-closed contact form (src/lib/mailer.ts). The
    * controller details are read from src/data/company.ts (KvK 42121379,
-   * Databankenweg 26, 3821 AL Amersfoort — confirmed 29-08-2026).
+   * Stadsring 201, 3817 BA Amersfoort — address changed and confirmed 02-09-2026).
    */
   privacy: {
     eyebrow: "Legal // Privacy",

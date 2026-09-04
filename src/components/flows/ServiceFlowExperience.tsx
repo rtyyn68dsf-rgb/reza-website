@@ -427,7 +427,7 @@ export function ServiceFlowExperience() {
       {/* Main Grid: Service Intake & Conceptwerkbon */}
       <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
         {/* Left Column: Service Request Form & Missing Info */}
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card className="p-6 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-divider pb-4">
               <div>
@@ -578,7 +578,7 @@ export function ServiceFlowExperience() {
         </div>
 
         {/* Right Column: Conceptwerkbon & Human Confirmation */}
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           {/* Conceptwerkbon Card */}
           <Card className="p-6 space-y-5 border border-gold/40 bg-surface relative overflow-hidden">
             <div className="flex items-center justify-between border-b border-divider pb-3">

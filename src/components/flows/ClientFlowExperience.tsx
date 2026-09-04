@@ -336,7 +336,7 @@ export function ClientFlowExperience() {
       {/* Main Grid: Flow Form & Interactive UI */}
       <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
         {/* Left Column: Intake & Actions */}
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card className="p-6 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-divider pb-4">
               <div>
@@ -607,7 +607,7 @@ export function ClientFlowExperience() {
         </div>
 
         {/* Right Column: Audit Timeline & State Diagnostics */}
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           {/* Next Action Card */}
           <Card className="p-5 border-l-4 border-l-gold bg-surface space-y-2">
             <p className="text-xs font-semibold uppercase tracking-widest text-gold">
