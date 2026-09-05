@@ -68,9 +68,28 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  /*
+   * REZA Digital Upgrade (5 september 2026): zwevende glasbalk i.p.v.
+   * de eerdere edge-to-edge vaste header. Kleine, vlakke hoek
+   * (.glass-nav-flat) i.p.v. een pil-vorm — die blijft verboden op
+   * deze site (richtlijn sectie 5). Zelfde kleuren/blur als voorheen.
+   */
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-divider bg-[rgba(11,12,14,0.75)] backdrop-blur-[12px]">
-      <div className="mx-auto flex h-[70px] max-w-6xl items-center justify-between px-6 sm:px-8">
+    <header className="fixed inset-x-0 top-3 z-50 px-0">
+      <div
+        className={cn(
+          "glass-nav-flat mx-auto flex h-16 w-[min(94%,1200px)] items-center justify-between px-6 sm:px-8",
+          scrolled && "glass-nav-flat-scrolled",
+        )}
+      >
         <NavLogo href={`/${locale}`} label={dictionary.meta.siteName} />
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label={dictionary.a11y.mainNav}>
@@ -141,7 +160,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
         id="mobile-nav-panel"
         className={cn(
           styles.panel,
-          "absolute left-0 right-0 top-[70px] border-b border-divider bg-background px-6 py-6 lg:hidden",
+          "absolute left-1/2 top-[76px] w-[min(94%,1200px)] -translate-x-1/2 rounded-[var(--radius-surface)] border border-divider bg-background px-6 py-6 lg:hidden",
         )}
         data-open={open}
         aria-hidden={!open}

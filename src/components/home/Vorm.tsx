@@ -17,9 +17,15 @@ export function Vorm({ dictionary }: { dictionary: Dictionary }) {
           <p className="text-lead mt-4">{vorm.lead}</p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 sm:gap-8">
+        {/*
+          * Asymmetrisch grid (REZA Digital Upgrade, 5 september 2026):
+          * 1-op-1 krijgt iets meer ruimte dan 1-op-2, i.p.v. twee
+          * identiek brede kaarten. Kaarten blijven niet-klikbaar (geen
+          * `interactive`), dus geen hover-randkleur toegevoegd.
+          */}
+        <div className="mt-12 grid gap-6 sm:grid-cols-5 sm:gap-8">
           {vorm.items.map((item, i) => (
-            <Reveal key={item.title} delayMs={i * 60}>
+            <Reveal key={item.title} delayMs={i * 60} className={i === 0 ? "sm:col-span-3" : "sm:col-span-2"}>
               <Card className="h-full">
                 <h3 className="!text-lg !normal-case !tracking-normal">{item.title}</h3>
                 <p className="mt-2 text-muted-foreground">{item.description}</p>

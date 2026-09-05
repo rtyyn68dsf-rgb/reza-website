@@ -405,3 +405,72 @@ h4 {
     transition: opacity 400ms ease;
   }
 }
+
+/* ============================================================
+ * REZA Digital Upgrade (5 september 2026, opdracht Roberto).
+ * BELANGRIJK: richtlijn sectie 5 verbiedt op deze site expliciet
+ * gradients, box-shadow-gloed en rounded-full/pil-vormen (zie
+ * Button.tsx/Card.tsx) — "Zero AI-glow", "MATTE ONLY". De opdracht
+ * zelf vraagt ook om hetzelfde kleurenpalet/typografie te behouden;
+ * onderstaande utilities vertalen de gevraagde "Apple-glas"-navbar en
+ * statuscapsules daarom naar vlakke, matte varianten (kleine
+ * --radius-surface hoeken, kleur-only hover, geen schaduw/gradient),
+ * i.p.v. de letterlijke pil-/glow-voorbeelden uit de opdracht.
+ * ============================================================ */
+
+/* Zwevende glasbalk voor de header — vervangt de eerdere edge-to-edge
+ * vaste bar. Kleine, vlakke hoek (--radius-surface, zelfde als Card),
+ * geen rounded-full: dat blijft verboden op deze site. */
+.glass-nav-flat {
+  background: rgba(11, 12, 14, 0.78);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  transition: border-color var(--duration-base) var(--ease-out);
+}
+
+.glass-nav-flat-scrolled {
+  border-color: var(--gold-hairline);
+}
+
+/* Statuscapsule met puls-bolletje voor feitelijke, niet-verzonnen
+ * labels (bv. de vijf pijlers). Vlakke hoek i.p.v. pil-vorm, geen
+ * glow — alleen een rustige opacity-puls op het bolletje zelf. */
+.status-chip-flat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.status-chip-flat-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--gold);
+  animation: reza-status-pulse 1.8s var(--ease-in-out) infinite;
+}
+
+@keyframes reza-status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-chip-flat-dot {
+    animation: none;
+  }
+}

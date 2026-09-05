@@ -35,7 +35,22 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
             <span className="text-accent text-gold">{hero.titleAccent}</span>
           </h1>
           <p className="text-lead mt-6 max-w-xl">{hero.lead}</p>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+          {/*
+            * Statuscapsules (REZA Digital Upgrade, 5 september 2026): de
+            * vijf pijlers die verderop op de pagina staan (dictionary.home.
+            * pillars) — feitelijke inhoud, geen verzonnen telemetrie/
+            * gezondheidscijfer. Vlakke capsules (.status-chip-flat),
+            * bewust geen pil-vorm of glow (richtlijn sectie 5).
+            */}
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label={dictionary.home.pillars.eyebrow}>
+            {dictionary.home.pillars.items.map((item) => (
+              <li key={item.title} className="status-chip-flat">
+                <span className="status-chip-flat-dot" aria-hidden="true" />
+                {item.title}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <Button href={`/${locale}/contact`} variant="primary" size="lg">
               {hero.ctaPrimary}
             </Button>
