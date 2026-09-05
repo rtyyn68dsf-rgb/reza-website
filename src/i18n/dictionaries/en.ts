@@ -167,8 +167,8 @@ export const en: Dictionary = {
       values: [
         { title: "Strength", description: "Growing physically and mentally stronger, at your pace." },
         { title: "Results-driven", description: "Results you notice in your daily life." },
-        { title: "Family", description: "Health that benefits the people around you too." },
         { title: "Health", description: "Lasting vitality, not a quick fix." },
+        { title: "Family", description: "Health that benefits the people around you too." },
         { title: "Science", description: "Evidence-based, not assumed." },
       ],
       linkLabel: "Read more about REZA",
@@ -268,8 +268,8 @@ export const en: Dictionary = {
       items: [
         { title: "Strength", description: "Growing physically and mentally stronger, at your pace." },
         { title: "Results-driven", description: "Results you feel, in your daily life and beyond." },
-        { title: "Family", description: "Health that benefits the people around you too." },
         { title: "Health", description: "Lasting vitality, not a quick fix." },
+        { title: "Family", description: "Health that benefits the people around you too." },
         { title: "Science", description: "Evidence-based, not assumed." },
       ],
     },
@@ -603,7 +603,7 @@ export const en: Dictionary = {
       title: "Articles on Training, Nutrition and Recovery",
       lead: "Practical context alongside the evidence library — written from the coaching itself.",
     },
-    lastUpdated: "Structure last updated: 25 August 2026",
+    lastUpdated: "Four articles published: 2 September 2026",
     emptyState: {
       title: "No articles published yet",
       body: "The structure is ready — search, categories, author, date and SEO fields per article. Check back soon for the first publication.",
@@ -629,7 +629,7 @@ export const en: Dictionary = {
    * Reflects the actual guard-railed reality: no tracking, no storage
    * without delivery, fail-closed contact form (src/lib/mailer.ts). The
    * controller details are read from src/data/company.ts (KvK 42121379,
-   * Databankenweg 26, 3821 AL Amersfoort — confirmed 29-08-2026).
+   * Stadsring 201, 3817 BA Amersfoort — updated on Roberto's instruction 02-09-2026).
    */
   privacy: {
     eyebrow: "Legal // Privacy",

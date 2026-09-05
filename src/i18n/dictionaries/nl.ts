@@ -190,8 +190,8 @@ export const nl = {
       values: [
         { title: "Krachtig", description: "Fysiek en mentaal sterker, op uw tempo." },
         { title: "Prestatiegericht", description: "Resultaat dat u merkt in uw dagelijks leven." },
-        { title: "Familie", description: "Gezondheid die ook de mensen om u heen ten goede komt." },
         { title: "Gezondheid", description: "Duurzame vitaliteit, geen snelle oplossing." },
+        { title: "Familie", description: "Gezondheid die ook de mensen om u heen ten goede komt." },
         { title: "Wetenschap", description: "Onderbouwd, niet aangenomen." },
       ],
       linkLabel: "Lees meer over REZA",
@@ -291,8 +291,8 @@ export const nl = {
       items: [
         { title: "Krachtig", description: "Fysiek en mentaal sterker worden, op uw tempo." },
         { title: "Prestatiegericht", description: "Resultaat dat u voelt, in uw dagelijks leven en daarbuiten." },
-        { title: "Familie", description: "Gezondheid die ook aan de mensen om u heen ten goede komt." },
         { title: "Gezondheid", description: "Duurzame vitaliteit, geen quick fix." },
+        { title: "Familie", description: "Gezondheid die ook aan de mensen om u heen ten goede komt." },
         { title: "Wetenschap", description: "Onderbouwd, niet aangenomen." },
       ],
     },
@@ -656,7 +656,7 @@ export const nl = {
       title: "Artikelen over Training, Voeding en Herstel",
       lead: "Praktische duiding naast de evidence library — geschreven vanuit de begeleiding zelf.",
     },
-    lastUpdated: "Structuur laatst bijgewerkt: 25 augustus 2026",
+    lastUpdated: "Vier artikelen gepubliceerd: 2 september 2026",
     emptyState: {
       title: "Nog geen artikelen gepubliceerd",
       body: "De structuur staat klaar — zoekfunctie, categorieën, auteur, datum en SEO-velden per artikel. Kom binnenkort terug voor de eerste publicatie.",
@@ -682,8 +682,8 @@ export const nl = {
    * Tekst beschrijft de échte, bewaakte werkelijkheid: geen tracking, geen
    * opslag zonder levering, fail-closed contactformulier (zie
    * src/lib/mailer.ts). Verwerkingsverantwoordelijke leest uit
-   * src/data/company.ts (KvK 42121379, Databankenweg 26,
-   * 3821 AL Amersfoort — bevestigd door Roberto op 29-08-2026).
+   * src/data/company.ts (KvK 42121379, Stadsring 201,
+   * 3817 BA Amersfoort — bijgewerkt op instructie van Roberto op 02-09-2026).
    */
   privacy: {
     eyebrow: "Juridisch // Privacy",

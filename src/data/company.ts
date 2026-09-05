@@ -2,16 +2,16 @@
  * REZA Health & Performance — centrale ondernemingsidentiteit (één bron
  * van waarheid).
  *
- * Vastgesteld en bevestigd door Roberto (eigenaar) op 29 augustus 2026:
- * KvK 42121379, vestigingsadres Databankenweg 26, 3821 AL Amersfoort.
+ * Bijgewerkt op instructie van Roberto (eigenaar) op 2 september 2026:
+ * KvK 42121379, nieuw vestigingsadres Stadsring 201, 3817 BA Amersfoort.
  * De privacyverklaring op /[locale]/privacy en de vaste voetregels lezen
  * uit deze ene config.
  */
 export const company = {
   name: "REZA Health & Performance",
   kvk: "42121379",
-  street: "Databankenweg 26",
-  postcode: "3821 AL",
+  street: "Stadsring 201",
+  postcode: "3817 BA",
   city: "Amersfoort",
 } as const;
 

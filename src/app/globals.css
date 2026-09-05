@@ -95,8 +95,9 @@
   --gold-border: #d4af37;
   --gold-hairline: rgb(212 175 55 / 12%);
 
-  --border: rgb(255 255 255 / 8%);
-  --divider: rgb(255 255 255 / 8%);
+  /* Verfijnd van 8% naar 6% (02-09-2026): stiller, Apple-conform hairline. */
+  --border: rgba(255, 255, 255, 0.06);
+  --divider: rgba(255, 255, 255, 0.06);
   /*
    * Rand voor interactieve bedieningselementen (zoekveld, selectievelden
    * in de evidence library en de blogfilters). De 8%-hairline haalde geen
@@ -146,9 +147,13 @@
    * beweging die op het scherm van A naar B gaat. Nooit ease-in op
    * UI-elementen — dat voelt traag aan op het moment dat de gebruiker
    * het meest let op directe feedback.
+   *
+   * --ease: Apple-standaard cubic-bezier(0.25, 0.1, 0.25, 1) — strakke
+   * systeem-curve voor knop/element-feedback en korte micro-interacties.
    */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --duration-fast: 160ms;
   --duration-base: 200ms;
 
@@ -159,9 +164,12 @@
    * --radius-control (knoppen, velden, badges) en --radius-surface
    * (kaarten, het hero-beeldkader — richtlijn noemt expliciet 4px) zijn nu
    * bewust klein en bijna vlak i.p.v. warm afgerond.
+   * --radius-button: 6px — Apple HIG-gebaseerde knopafronding, iets warmer
+   * dan de vlakke 2px voor control-elementen maar geen pil-vorm.
    */
   --radius-control: 2px;
   --radius-surface: 4px;
+  --radius-button: 6px;
 }
 
 body {

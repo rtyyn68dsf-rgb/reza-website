@@ -97,11 +97,16 @@ export function BlogList({ posts, locale, labels }: BlogListProps) {
                   <p className="mt-3 text-[0.9375rem] text-muted-foreground">{post.samenvatting[locale]}</p>
                   <p className="mt-4 text-[0.8125rem] text-subtle-foreground">
                     {post.auteur.naam} ·{" "}
-                    {new Date(post.gepubliceerdOp).toLocaleDateString(locale === "nl" ? "nl-NL" : "en-GB", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
+                    {post.redactioneleMaand
+                      ? new Date(`${post.redactioneleMaand}-01`).toLocaleDateString(locale === "nl" ? "nl-NL" : "en-GB", {
+                          year: "numeric",
+                          month: "long",
+                        })
+                      : new Date(post.gepubliceerdOp).toLocaleDateString(locale === "nl" ? "nl-NL" : "en-GB", {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                        })}
                   </p>
                 </Card>
               </Link>

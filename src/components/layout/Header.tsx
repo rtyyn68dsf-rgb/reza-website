@@ -36,8 +36,8 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
     { href: `/${locale}/begeleiding`, label: dictionary.nav.begeleiding },
     { href: `/${locale}/werkwijze`, label: dictionary.nav.werkwijze },
     { href: `/${locale}/onderzoeken`, label: dictionary.nav.onderzoeken },
+    { href: `/${locale}/blog`, label: dictionary.nav.blog },
     { href: `/${locale}/strength-log`, label: dictionary.nav.strengthLog },
-    { href: `/${locale}/maaltijdbriefing`, label: dictionary.nav.maaltijdbriefing },
   ];
 
   const otherLocale: Locale = locale === "nl" ? "en" : "nl";
@@ -69,7 +69,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-divider bg-[rgba(11,12,14,0.75)] backdrop-blur-[12px]">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-divider bg-background">
       <div className="mx-auto flex h-[70px] max-w-6xl items-center justify-between px-6 sm:px-8">
         <NavLogo href={`/${locale}`} label={dictionary.meta.siteName} />
 

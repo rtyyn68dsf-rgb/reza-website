@@ -38,6 +38,7 @@ const ROUTES: RouteConfig[] = [
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/contact", priority: 0.9, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.4, changeFrequency: "yearly" },
+  { path: "/app", priority: 0.7, changeFrequency: "yearly" },
 ];
 
 /**

@@ -1,10 +1,15 @@
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 
-/** Begeleidingsvorm (1-op-1 / 1-op-2), losstaand van de vijf inhoudelijke pijlers — voorheen "Approach". */
+/*
+ * Begeleidingsvorm (individuele training / training met twee personen),
+ * losstaand van de vijf inhoudelijke pijlers. Presentatie als een rustige
+ * tekst-sectie met een subtiele verticale lijn als scheidselement — geen
+ * zware kaartblokken, geen pijlen. De titels staan als inloop-koppen; de
+ * beschrijvingen als doorlopende tekst eronder.
+ */
 export function Vorm({ dictionary }: { dictionary: Dictionary }) {
   const { vorm } = dictionary.home;
 
@@ -17,13 +22,15 @@ export function Vorm({ dictionary }: { dictionary: Dictionary }) {
           <p className="text-lead mt-4">{vorm.lead}</p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 sm:gap-8">
+        <div className="mt-12 grid gap-0 sm:grid-cols-2 sm:divide-x sm:divide-border">
           {vorm.items.map((item, i) => (
-            <Reveal key={item.title} delayMs={i * 60}>
-              <Card className="h-full">
-                <h3 className="!text-lg !normal-case !tracking-normal">{item.title}</h3>
-                <p className="mt-2 text-muted-foreground">{item.description}</p>
-              </Card>
+            <Reveal key={item.title} delayMs={i * 80}>
+              <div className={`hairline py-8 sm:border-t-0 ${i > 0 ? "sm:pl-10" : "sm:pr-10"}`}>
+                <p className="text-eyebrow !text-[0.7rem]">{item.title}</p>
+                <p className="mt-4 max-w-prose text-[0.9375rem] leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+              </div>
             </Reveal>
           ))}
         </div>

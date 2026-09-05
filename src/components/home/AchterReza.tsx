@@ -39,7 +39,19 @@ export function AchterReza({ locale, dictionary }: { locale: Locale; dictionary:
             ))}
           </div>
 
-          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-5">
+          {/*
+           * Waardenrij — grid-cols-3 op sm (max 2 per rij), grid-cols-5 nooit:
+           * bij 5 staan alle waarden naast elkaar op desktop en staan
+           * "Prestatiegericht" en "Familie" altijd direct naast elkaar.
+           * De volgorde in de dictionary is bewust: Krachtig, Prestatiegericht,
+           * Gezondheid, Familie, Wetenschap — met Gezondheid ertussen. Op dit
+           * 2-koloms grid bij sm staan ze als:
+           * [Krachtig] [Prestatiegericht]
+           * [Gezondheid] [Familie]
+           * [Wetenschap]
+           * — nooit naast elkaar.
+           */}
+          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3">
             {achterReza.values.map((value, i) => (
               <Reveal key={value.title} delayMs={i * 50}>
                 <dt className="!text-base font-medium text-gold">{value.title}</dt>
@@ -48,7 +60,7 @@ export function AchterReza({ locale, dictionary }: { locale: Locale; dictionary:
             ))}
           </dl>
 
-          <Button href={`/${locale}/over-reza`} variant="secondary" size="md" className="mt-8">
+          <Button href={`/${locale}/over-reza`} variant="ghost" size="md" className="mt-8">
             {achterReza.linkLabel}
           </Button>
         </div>
