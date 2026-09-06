@@ -65,17 +65,17 @@ export const nl = {
          * toegevoegd zonder de rest te herschrijven.
      */
     meta: {
-      title: "Personal training, 1-op-1 en 1-op-2 | REZA Health & Performance",
+      title: "Persoonlijke kracht- en gezondheidsbegeleiding in Amersfoort | REZA",
       description:
-        "Individuele begeleiding in kracht, gezondheid en herstel. Vijf pijlers, een persoonlijk plan en een werkwijze die u kunt navragen. Uitsluitend 1-op-1 en 1-op-2.",
+        "1-op-1 of 1-op-2 begeleiding in training, voeding en herstel. Een plan dat past bij uw lichaam, agenda en doelen. Start met een kennismaking.",
     },
     hero: {
       eyebrow: "REZA Health & Performance",
-      title: "Perfectie in begeleiding.",
-      titleAccent: "Voor u. Voor wie op u rekent.",
-      lead: "Individuele begeleiding in kracht, gezondheid en herstel. Uitsluitend 1-op-1 of 1-op-2, altijd op basis van uw uitgangspunt en niet op basis van een schema dat toevallig voorhanden was.",
+      title: "Sterker worden op een manier",
+      titleAccent: "die in uw leven past.",
+      lead: "Persoonlijke begeleiding in kracht, voeding en herstel. Geen standaardprogramma, maar een plan dat begint bij uw lichaam, uw agenda en wat u daadwerkelijk wilt kunnen.",
       ctaPrimary: "Plan een kennismaking",
-      ctaSecondary: "Bekijk de werkwijze",
+      ctaSecondary: "Bekijk hoe het werkt",
     },
     forWho: {
       eyebrow: "Voor wie",
@@ -106,7 +106,7 @@ export const nl = {
       items: [
         {
           title: "Training & beweging",
-          description: "Techniek, belasting en opbouw. Wat u traint en hoe zwaar volgt uit wat uw lichaam nu aankan.",
+          description: "Techniek, belasting en opbouw, afgestemd op wat uw lichaam nu aankan.",
         },
         {
           title: "Voeding",
@@ -131,7 +131,7 @@ export const nl = {
     vorm: {
       eyebrow: "Hoe wij werken",
       title: "Alleen 1-op-1 en 1-op-2",
-      lead: "REZA biedt geen groepslessen en geen small-group training. Dat is een bewuste beperking. Bij meer dan twee mensen kan een trainer niet meer per herhaling zien wat er gebeurt, en dan wordt corrigeren gokken.",
+      lead: "REZA biedt geen groepslessen en geen training in kleine groepen. Dat is een bewuste keuze. Bij meer dan twee mensen kan een trainer niet meer per herhaling zien wat er gebeurt, en dan wordt corrigeren gokken.",
       items: [
         {
           title: "1-op-1",
@@ -293,7 +293,7 @@ export const nl = {
         { title: "Krachtig", description: "Fysiek en mentaal sterker worden, op uw tempo." },
         { title: "Prestatiegericht", description: "Resultaat dat u voelt, in uw dagelijks leven en daarbuiten." },
         { title: "Familie", description: "Gezondheid die ook aan de mensen om u heen ten goede komt." },
-        { title: "Gezondheid", description: "Duurzame vitaliteit, geen quick fix." },
+        { title: "Gezondheid", description: "Duurzame vitaliteit, geen snelle oplossing." },
         { title: "Wetenschap", description: "Onderbouwd, niet aangenomen." },
       ],
     },
@@ -311,23 +311,17 @@ export const nl = {
       {
         title: "Training & beweging",
         paragraphs: [
-          "Hard trainen is het makkelijke deel. De vraag is wat u traint, hoe zwaar, hoe vaak en waarom precies zo. Daar zit het verschil tussen vooruitgang en drie jaar hetzelfde gewicht tillen.",
-          "Het begint bij de beweging zelf. Hoe een oefening wordt uitgevoerd bepaalt welke spieren het werk doen en welke gewrichten de belasting krijgen. Twee mensen die dezelfde squat doen, belasten hun heup en knie totaal verschillend, afhankelijk van beenlengte, enkelmobiliteit en de manier waarop ze de beweging aansturen. Bij REZA wordt daarom eerst gekeken hoe u beweegt, voordat er iets aan gewicht wordt toegevoegd. Techniek is geen inleiding op de training. Het is de training.",
-          "Daarna komt de opbouw. Spieren en pezen worden sterker doordat ze een prikkel krijgen die net iets zwaarder is dan wat ze gewend zijn, en daarna de tijd krijgen om zich aan te passen. Blijft die prikkel gelijk, dan stopt de aanpassing. Wordt hij te snel te groot, dan loopt u tegen overbelasting aan. Progressieve overload is de kunst om dat verschil steeds precies goed te houden. Dat kan door meer gewicht, maar even goed door meer herhalingen, een extra set, betere uitvoering of minder rust.",
-          "Hoeveel training u nodig heeft is een vraag met een antwoord dat per persoon verschilt. Uit onderzoek naar trainingsvolume komt een duidelijk beeld: meer wekelijkse sets leveren gemiddeld meer spiergroei op, maar die relatie vlakt af en er is een punt waarop extra werk vooral extra herstel kost. Waar dat punt bij u ligt hangt af van uw trainingsjaren, leeftijd, slaap, stress en hoeveel u verder op een dag doet. Voor de meeste mensen met een drukke baan ligt het optimum lager dan ze zelf denken, en de winst zit in betere sessies in plaats van meer sessies.",
-          "Intensiteit werkt op dezelfde manier. Trainen tot het punt waarop een herhaling niet meer lukt is niet nodig voor kracht of spiergroei, en de literatuur is daar redelijk consistent over. Wat wel nodig is, is dat u in de buurt komt van dat punt: een set met vier herhalingen in reserve doet aantoonbaar minder dan een set met één of twee. Elke week alles tot het uiterste doen kost meer herstel dan het oplevert.",
-          "Dat alles wordt vertaald naar een programma met een richting. Wat u in week twaalf doet volgt uit wat er in week één gebeurde, en niet uit een sjabloon dat toevallig beschikbaar was.",
+          "Hard trainen is niet het ingewikkelde deel. De vraag is wat u traint, hoe zwaar, hoe vaak en waarom precies zo.",
+          "We beginnen bij hoe u beweegt en wat u op dit moment aankunt. Daarna bouwen we de belasting op: soms met meer gewicht, soms met meer herhalingen, soms juist door een oefening eenvoudiger te maken. Niet omdat één methode altijd de beste is, maar omdat uw lichaam en uw week bepalen wat verstandig is.",
+          "U krijgt geen schema dat wekenlang onaangeroerd blijft. We kijken wat er gebeurt en passen aan wanneer de werkelijkheid daarom vraagt.",
         ],
       },
       {
         title: "Voeding",
         paragraphs: [
-          "De meeste voedingsadviezen op internet zijn niet fout. Ze zijn alleen niet van u. \"Eet gezond\" en \"drink meer water\" zeggen niets over hoeveel u nodig heeft, wanneer, en wat er moet gebeuren in een week met drie zakendiners.",
-          "Voedingsbegeleiding bij REZA begint bij twee getallen. Hoeveel energie u binnenkrijgt ten opzichte van wat u verbruikt, en hoeveel eiwit u eet. Die twee bepalen samen het grootste deel van wat er met uw lichaamssamenstelling gebeurt. Wilt u afvallen met behoud van spiermassa, dan is een tekort nodig dat groot genoeg is om iets te doen en klein genoeg om uw training niet te ondermijnen. Uit onderzoek blijkt dat een fors energietekort de opbouw van spiermassa aantoonbaar remt, terwijl krachttoename vaak beter overeind blijft. Dat is een reden om een tekort met beleid te kiezen in plaats van zo groot mogelijk.",
-          "Eiwit is de tweede knop. De literatuur is hier ongewoon consistent: bij mensen die krachttraining doen levert extra eiwit een kleine maar reële winst op in kracht en vetvrije massa, met een punt waarboven meer nauwelijks iets toevoegt. Dat punt ligt hoger dan de gemiddelde Nederlander haalt en lager dan de fitnessindustrie suggereert. Voor mensen boven de vijftig is er bovendien reden om er wat scherper op te letten, omdat de spieropbouw met de jaren minder gevoelig wordt voor dezelfde hoeveelheid.",
-          "Daarna komt de kwaliteit van wat u eet, en dat is meer dan een gezondheidskwestie. Voedingsmiddelen met veel vezels, water en volume houden u langer verzadigd bij dezelfde hoeveelheid energie. Wie dat goed regelt heeft minder wilskracht nodig, en wilskracht is nu eenmaal het onderdeel dat als eerste opraakt.",
-          "Wat er niet gebeurt: geen verboden producten, geen maaltijdschema's tot op de gram, geen adviezen die alleen werken in een week zonder verjaardagen. Wat wel gebeurt is dat we uitzoeken wat u werkelijk eet, waar de ruimte zit, en welke twee of drie aanpassingen het meeste opleveren voor de minste moeite.",
-          "Grens: REZA geeft voedingsbegeleiding binnen sport en gezondheid. Bij een medische aandoening, een voedingsgerelateerde diagnose of medicatie die aanpassingen vereist, verwijst REZA door naar een diëtist of arts. Dat is geen formaliteit maar een grens die we bewaken.",
+          "Een voedingsplan werkt niet omdat het op papier perfect is. Het werkt als u het kunt uitvoeren op een drukke werkdag, na een slechte nacht en in een week met een verjaardag of zakendiner.",
+          "We kijken naar energie, eiwit, verzadiging en de gewoontes die uw resultaat bepalen. Daarna kiezen we een paar aanpassingen die het meeste opleveren zonder uw leven over te nemen.",
+          "Bij medische aandoeningen, diagnoses of medicatie verwijst REZA door naar een arts of diëtist.",
         ],
       },
       {
@@ -343,18 +337,17 @@ export const nl = {
       {
         title: "Prestatie",
         paragraphs: [
-          "Prestatie betekent hier niet dat u ergens aan de start moet verschijnen. Het gaat over wat uw lichaam op een gewone dag kan: een trap op zonder erover na te denken, een koffer in het bagagerek, een lange werkdag zonder dat de avond verloren is.",
-          "Kracht is daarbij de meest bruikbare graadmeter, en niet alleen omdat het meetbaar is. Uit bevolkingsonderzoek komt een consistent verband tussen spierversterkende activiteit en een lager risico op ernstige aandoeningen, en tussen knijpkracht en algemene gezondheidsuitkomsten bij ouderen. Dat zijn observationele gegevens, dus voorzichtigheid met oorzaak en gevolg is op zijn plaats. Maar de richting is stabiel genoeg om kracht serieus te nemen als iets dat verder reikt dan de gym.",
-          "Wat er gemeten wordt hangt af van uw doel. Meestal komt daar een combinatie uit van belastbaarheid in de belangrijkste oefeningen, lichaamssamenstelling en enkele functionele testen. Die getallen zijn geen doel op zich. Ze zijn het middel om vast te stellen of de aanpak werkt, want dat is de enige vraag die er in week acht toe doet.",
+          "Prestatie betekent hier niet dat u ergens aan de start moet verschijnen. Het gaat om een trap op zonder erover na te denken, een koffer optillen, een lange werkdag doorstaan.",
+          "Kracht is daarbij de meest bruikbare graadmeter. Uit bevolkingsonderzoek komt een samenhang tussen spierversterkende activiteit en een lager risico op ernstige aandoeningen; dat is observationeel onderzoek, dus voorzichtigheid met oorzaak en gevolg is op zijn plaats, maar de richting is stabiel genoeg om kracht serieus te nemen.",
+          "Wat we meten hangt af van uw doel: belastbaarheid in de belangrijkste oefeningen, lichaamssamenstelling en enkele functionele testen. Die getallen zijn een middel, geen doel op zich.",
         ],
       },
       {
         title: "Herstel",
         paragraphs: [
-          "Training is de prikkel. De aanpassing gebeurt daarna. Wie dat omdraait komt op het punt waarop meer trainen minder oplevert, en dat punt ligt dichterbij dan de meeste mensen aannemen.",
-          "Slaap is daarin het zwaarst wegende onderdeel en tegelijk het meest onderschatte. Onderzoek naar acuut slaaptekort laat een meetbare terugval zien in fysieke prestaties, en bij mensen die intensief trainen hangt slechter slapen samen met periodes van te hoge belasting. Voor iemand die vier nachten per week te kort slaapt en zich afvraagt waarom de vooruitgang stokt, is dat vaak een relevanter aangrijpingspunt dan het trainingsprogramma zelf.",
-          "Daarnaast wordt de verhouding tussen belasting en herstel actief gestuurd. Een goed programma bevat lichtere weken, en die zijn niet ingebouwd omdat er iets misging. Ze zijn ingebouwd omdat aanpassing tijd kost en omdat continu opvoeren op enig moment vastloopt.",
-          "Wat u hier concreet van merkt: het aantal sessies wordt afgestemd op wat u kunt verwerken, niet op wat er in theorie maximaal kan. En in een periode met veel werkdruk, slecht slapen of ziekte gaat het programma omlaag in plaats van dat u het laat vallen.",
+          "Training is de prikkel, de aanpassing gebeurt daarna. Wie dat omdraait komt op het punt waarop meer trainen minder oplevert — dichterbij dan de meeste mensen denken.",
+          "Slaap weegt daarin het zwaarst en wordt het meest onderschat: onderzoek naar acuut slaaptekort laat een meetbare terugval in fysieke prestaties zien. Daarnaast bouwen we lichtere weken in, niet omdat er iets misging, maar omdat aanpassing tijd kost.",
+          "Het aantal sessies wordt afgestemd op wat u kunt verwerken. In een periode met veel werkdruk of slecht slapen gaat het programma omlaag, in plaats van dat u het laat vallen.",
         ],
       },
     ],
@@ -362,7 +355,7 @@ export const nl = {
     servicesTitle: "Onze diensten",
     vorm: {
       title: "1-op-1 of 1-op-2",
-      lead: "REZA werkt uitsluitend met één of twee mensen tegelijk. Geen groepslessen, geen small-group. De reden is praktisch: bij meer mensen kunt u niet meer iedere herhaling zien, en dan verandert corrigeren in achteraf iets opmerken.",
+      lead: "REZA werkt uitsluitend met één of twee mensen tegelijk. Geen groepslessen, geen training in kleine groepen. De reden is praktisch: bij meer mensen kunt u niet meer iedere herhaling zien, en dan verandert corrigeren in achteraf iets opmerken.",
       items: [
         {
           title: "1-op-1",
