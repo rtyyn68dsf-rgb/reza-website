@@ -98,7 +98,7 @@ export const en: Dictionary = {
           description: "Energy intake, protein and quality, translated into what you actually eat on an ordinary Tuesday.",
         },
         {
-          title: "Mental coaching",
+          title: "Behavior and habits",
           description: "Habits that hold up in the weeks things go wrong. Aimed at behaviour, not motivational talk.",
         },
         {
@@ -215,7 +215,7 @@ export const en: Dictionary = {
         pt1op1: "Personal Training one-on-one",
         pt1op2: "Personal Training one-on-two",
         voeding: "Nutrition coaching",
-        mentaal: "Mental coaching",
+        mentaal: "Behavior and habits",
         herstel: "Performance & recovery",
         anders: "Something else",
         weetNogNiet: "I don't know yet",
@@ -308,7 +308,7 @@ export const en: Dictionary = {
         ],
       },
       {
-        title: "Mental coaching",
+        title: "Behavior and habits",
         paragraphs: [
           "Almost no one drops out because the programme was wrong. People drop out in week seven, after a busy stretch, when two missed sessions turn into a missed month. That's what this part focuses on.",
           "Motivation is the least useful lever here. Motivation shifts with sleep, work pressure and the weather, and anyone who makes their training depend on it ends up training exactly on the days that were easy anyway. What does hold up are commitments so small and so fixed that they stop requiring a decision. Research on habit formation shows behaviour sticks better when it's tied to a fixed moment or an existing routine than when it depends on an intention.",
@@ -432,7 +432,7 @@ export const en: Dictionary = {
         "What we don't do is select only the sources that suit us. Where the literature is divided on a point, that's stated.",
       ],
     },
-    ratingTitle: "REZA evidence rating",
+    ratingTitle: "REZA's practical assessment of the evidence strength",
     ratings: [
 { grade: "A", label: "High confidence", description: "Multiple consistent meta-analyses or a position stand. Sufficient basis for a fixed choice in the coaching." },
       { grade: "B", label: "Reasonable confidence", description: "A solid systematic review with caveats, or consistent indications with a limited scope." },
@@ -476,7 +476,7 @@ export const en: Dictionary = {
     pillarLabels: {
       training: "Training & movement",
       voeding: "Nutrition",
-      mentaal: "Mental coaching",
+      mentaal: "Behavior and habits",
       prestatie: "Performance",
       herstel: "Recovery",
     },
@@ -621,7 +621,7 @@ export const en: Dictionary = {
     meta: {
       title: "Blog",
       description:
-        "Articles from REZA Health & Performance on training, nutrition, recovery and mental coaching.",
+        "Articles from REZA Health & Performance on training, nutrition, recovery and behavior and habits.",
     },
     hero: {
       eyebrow: "Blog",

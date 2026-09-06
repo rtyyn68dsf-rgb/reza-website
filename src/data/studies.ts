@@ -578,7 +578,7 @@ const studies60: Study[] = [
       en: "The preventive effect correlates strongly with how faithfully participants actually carried out the programme.",
     },
     practice: {
-      nl: "Een van de duidelijkste voorbeelden dat het beste programma waardeloos is als het niet wordt gedaan. Wordt gebruikt in de onderbouwing van de pijler mentale coaching.",
+      nl: "Een van de duidelijkste voorbeelden dat het beste programma waardeloos is als het niet wordt gedaan. Wordt gebruikt in de onderbouwing van de pijler gedrag en gewoontes.",
       en: "One of the clearest examples that the best programme is worthless if it isn't done. Used to support the mental-coaching pillar.",
     },
   },
@@ -1013,7 +1013,7 @@ const studies60: Study[] = [
     },
   },
 
-  // ---- Pijler 3 — Mentale coaching (3) ----
+  // ---- Pijler 3 — Gedrag en gewoontes (3) ----
   {
     slug: "gewoontevorming-en-beweeggedrag",
     pillar: "mentaal",

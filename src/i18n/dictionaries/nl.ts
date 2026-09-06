@@ -113,7 +113,7 @@ export const nl = {
           description: "Energie-inname, eiwit en kwaliteit, vertaald naar wat u werkelijk eet op een doordeweekse dinsdag.",
         },
         {
-          title: "Mentale coaching",
+          title: "Gedrag en gewoontes",
           description: "Gewoontes die standhouden op de weken dat het tegenzit. Gericht op gedrag, niet op motivatiepraat.",
         },
         {
@@ -238,7 +238,7 @@ export const nl = {
         pt1op1: "Personal Training 1-op-1",
         pt1op2: "Personal Training 1-op-2",
         voeding: "Voedingsbegeleiding",
-        mentaal: "Mentale coaching",
+        mentaal: "Gedrag en gewoontes",
         herstel: "Prestatie & herstel",
         anders: "Anders",
         weetNogNiet: "Ik weet het nog niet",
@@ -325,13 +325,11 @@ export const nl = {
         ],
       },
       {
-        title: "Mentale coaching",
+        title: "Gedrag en gewoontes",
         paragraphs: [
-          "Bijna niemand haakt af omdat het programma verkeerd was. Mensen haken af in week zeven, na een drukke periode, wanneer twee gemiste sessies veranderen in een gemiste maand. Daar richt dit onderdeel zich op.",
-          "Motivatie is daarbij het minst bruikbare aangrijpingspunt. Motivatie schommelt met slaap, werkdruk en het weer, en wie zijn training daarvan afhankelijk maakt traint precies op de dagen dat het toch al makkelijk was. Wat wel houdbaar is, zijn afspraken die zo klein en zo vast zijn dat ze geen beslissing meer vergen. Onderzoek naar gewoontevorming laat zien dat gedrag beter beklijft wanneer het aan een vast moment of een bestaande routine wordt gekoppeld dan wanneer het van een voornemen afhangt.",
-          "Vervolgens gaat het over consistentie in plaats van perfectie. Iemand die 80 procent van zijn sessies haalt over twee jaar komt verder dan iemand die drie maanden alles perfect doet en dan stopt. Dat betekent concreet: een plan met een minimumversie voor drukke weken, vooraf bedacht in plaats van geïmproviseerd op het moment dat het misgaat.",
-          "Verder gaat het over hoe u met belasting omgaat. Een periode waarin het zwaarder gaat is normaal en hoort erbij, maar het onderscheid tussen gezonde vermoeidheid en een signaal om terug te schakelen is er een dat de meeste mensen niet zelf maken. Dat is precies iets waar een buitenstaander die uw gegevens bijhoudt het verschil maakt.",
-          "Grens: dit is coaching gericht op gedrag, gewoontes en consistentie. Het is geen psychologische behandeling en het vervangt die ook niet. Bij klachten die daarom vragen, verwijst REZA door.",
+          "Bijna niemand haakt af omdat het programma verkeerd was. Mensen haken af in een drukke week, wanneer twee gemiste sessies een gemiste maand worden.",
+          "Motivatie is daarbij het minst bruikbare aangrijpingspunt; die schommelt met slaap en werkdruk. Wat wel werkt zijn afspraken die zo klein en vast zijn dat ze geen beslissing meer vergen, gekoppeld aan een bestaand moment in uw week. Consistentie weegt zwaarder dan een perfecte week: een minimumversie voor drukke periodes staat vooraf vast, in plaats van geïmproviseerd op het moment dat het misgaat.",
+          "Dit is coaching gericht op gedrag en gewoontes. Het is geen psychologische behandeling en vervangt die ook niet; bij klachten die daarom vragen, verwijst REZA door.",
         ],
       },
       {
@@ -457,7 +455,7 @@ export const nl = {
         "Wat we niet doen is uitsluitend bronnen selecteren die ons uitkomen. Als de literatuur op een punt verdeeld is, staat dat er.",
       ],
     },
-    ratingTitle: "REZA evidence rating",
+    ratingTitle: "REZA's praktische inschatting van de bewijskracht",
     ratings: [
 { grade: "A", label: "Hoog vertrouwen", description: "Meerdere consistente meta-analyses of een position stand. Voldoende basis voor een vaste keuze in de begeleiding." },
       { grade: "B", label: "Redelijk vertrouwen", description: "Een goede systematische review met kanttekeningen, of consistente aanwijzingen met beperkte omvang." },
@@ -507,7 +505,7 @@ export const nl = {
     pillarLabels: {
       training: "Training & beweging",
       voeding: "Voeding",
-      mentaal: "Mentale coaching",
+      mentaal: "Gedrag en gewoontes",
       prestatie: "Prestatie",
       herstel: "Herstel",
     },
@@ -674,7 +672,7 @@ export const nl = {
     meta: {
       title: "Blog",
       description:
-        "Artikelen van REZA Health & Performance over training, voeding, herstel en mentale coaching.",
+        "Artikelen van REZA Health & Performance over training, voeding, herstel en gedrag en gewoontes.",
     },
     hero: {
       eyebrow: "Blog",

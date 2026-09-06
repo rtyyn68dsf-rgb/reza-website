@@ -30,7 +30,7 @@ export async function generateMetadata({
 /**
  * Begeleiding & Diensten (sitemap-item 3). Content: content-pack/04
  * (audit 12-08-2026). De vijf blokken zijn nu de vijf inhoudelijke
- * pijlers (Training & beweging, Voeding, Mentale coaching, Prestatie,
+ * pijlers (Training & beweging, Voeding, Gedrag en gewoontes, Prestatie,
  * Herstel) met uitgewerkte, meeralinea-tekst; 1-op-1/1-op-2 staan apart
  * in de sectie "vorm" — voorheen telde de lead-tekst ze nog mee als
  * pijler, wat botste met de "vier pijlers" op de homepage (nulmeting §10).

@@ -21,7 +21,7 @@ import type { Study } from "@/data/studies";
  * - `summary` is de (genuanceerde) kernconclusie, gebaseerd op titel + abstract.
  *   Observationele verbanden (depressie, cognitie, HbA1c) zijn bewust
  *   associatief geformuleerd ("hangt samen") en niet causaal.
- * - `rating` volgt de bestaande REZA Evidence Rating-schaal (A–D) op grond van
+ * - `rating` volgt de bestaande REZA-bewijskracht-schaal (A–D) op grond van
  *   studieopzet en bewijskracht, niet de rating die PR #2 toekende.
  */
 export const studiesRezaPr2: Study[] = [
