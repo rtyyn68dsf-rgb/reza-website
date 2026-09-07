@@ -5,7 +5,11 @@ import {
   blogPosts,
   draftBlogPosts,
   getPublishedBlogPost,
+  passesBlogPublicationGate,
   publishedBlogPosts,
+  selectPublishedBlogPosts,
+  type BlogPost,
+  type BlogPostPublished,
 } from "@/data/blog";
 import { studies } from "@/data/studies";
 import sitemap from "@/app/sitemap";
@@ -15,6 +19,32 @@ import {
 } from "@/app/[locale]/blog/[slug]/page";
 
 describe("medische blogpublicatiepoort", () => {
+  function volledigGereviewdTestrecord(): BlogPostPublished {
+    const basis = draftBlogPosts[0];
+    return {
+      ...basis,
+      slug: "synthetisch-volledig-gereviewd",
+      status: "published",
+      review: {
+        status: "gereviewd",
+        reviewerNaam: "Menselijke testreviewer",
+        gereviewdOp: "2026-09-07",
+        evidenceGeverifieerd: true,
+        vertalingenGeverifieerd: true,
+        beperkingen: {
+          nl: "Synthetisch testrecord; geen echte publicatie.",
+          en: "Synthetic test record; not a real publication.",
+        },
+        medischeDisclaimer: {
+          nl: "Algemene informatie; geen medisch advies.",
+          en: "General information; not medical advice.",
+        },
+      },
+      gepubliceerdOp: "2026-09-08",
+      laatstBijgewerktOp: "2026-09-08",
+    };
+  }
+
   it("houdt precies vier tweetalige concepten achter de poort", () => {
     expect(blogPosts).toHaveLength(4);
     expect(draftBlogPosts).toHaveLength(4);
@@ -73,5 +103,36 @@ describe("medische blogpublicatiepoort", () => {
     });
 
     expect(metadata).toEqual({});
+  });
+
+  it("laat een synthetisch volledig gereviewd record de formele poort passeren", () => {
+    const record = volledigGereviewdTestrecord();
+
+    expect(passesBlogPublicationGate(record)).toBe(true);
+    expect(selectPublishedBlogPosts([record])).toEqual([record]);
+  });
+
+  it.each([
+    ["reviewstatus", (post: BlogPostPublished) => ({ ...post, status: "review" })],
+    ["formele reviewuitkomst", (post: BlogPostPublished) => ({ ...post, review: { ...post.review, status: undefined } })],
+    ["reviewrecord", (post: BlogPostPublished) => ({ ...post, review: undefined })],
+    ["reviewernaam", (post: BlogPostPublished) => ({ ...post, review: { ...post.review, reviewerNaam: "" } })],
+    ["reviewdatum", (post: BlogPostPublished) => ({ ...post, review: { ...post.review, gereviewdOp: "07-09-2026" } })],
+    ["evidencecontrole", (post: BlogPostPublished) => ({ ...post, review: { ...post.review, evidenceGeverifieerd: false } })],
+    ["vertaalcontrole", (post: BlogPostPublished) => ({ ...post, review: { ...post.review, vertalingenGeverifieerd: false } })],
+    ["beperkingsnotitie", (post: BlogPostPublished) => ({ ...post, review: { ...post.review, beperkingen: { nl: "", en: "" } } })],
+    ["medische disclaimer", (post: BlogPostPublished) => ({ ...post, review: { ...post.review, medischeDisclaimer: { nl: "", en: "" } } })],
+    ["bestaande evidence", (post: BlogPostPublished) => ({ ...post, evidenceSlugs: ["bestaat-niet"] })],
+    ["Nederlandse en Engelse inhoud", (post: BlogPostPublished) => ({ ...post, inhoud: [{ nl: "Tekst", en: "" }] })],
+    ["SEO-velden", (post: BlogPostPublished) => ({ ...post, seoDescription: { nl: "", en: "" } })],
+    ["Open Graph-afbeelding", (post: BlogPostPublished) => ({ ...post, ogImage: "" })],
+    ["auteurvelden", (post: BlogPostPublished) => ({ ...post, auteur: { ...post.auteur, naam: "" } })],
+    ["publicatiedatum", (post: BlogPostPublished) => ({ ...post, gepubliceerdOp: "morgen" })],
+    ["updatedatum", (post: BlogPostPublished) => ({ ...post, laatstBijgewerktOp: "2026-09-07" })],
+  ])("weigert publicatie zonder geldige %s", (_veld, wijzig) => {
+    const onvolledig = wijzig(volledigGereviewdTestrecord()) as BlogPost;
+
+    expect(passesBlogPublicationGate(onvolledig)).toBe(false);
+    expect(selectPublishedBlogPosts([onvolledig])).toEqual([]);
   });
 });

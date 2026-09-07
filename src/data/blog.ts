@@ -6,7 +6,7 @@
  * auteur, categorie, datum (gepubliceerd + laatst bijgewerkt) en
  * tweetalige inhoud (`LocalizedText`, hergebruikt van studies.ts).
  */
-import type { LocalizedText } from "@/data/studies";
+import { studies, type LocalizedText } from "@/data/studies";
 
 export type BlogAuthor = {
   /** Persoonsnaam — taalonafhankelijk. */
@@ -14,7 +14,17 @@ export type BlogAuthor = {
   rol: LocalizedText;
 };
 
-export type BlogStatus = "draft" | "published";
+export type BlogStatus = "draft" | "review" | "published";
+
+export type BlogReview = {
+  status: "gereviewd";
+  reviewerNaam: string;
+  gereviewdOp: string;
+  evidenceGeverifieerd: boolean;
+  vertalingenGeverifieerd: boolean;
+  beperkingen: LocalizedText;
+  medischeDisclaimer: LocalizedText;
+};
 
 export type BlogPostBase = {
   slug: string;
@@ -36,13 +46,20 @@ export type BlogPostDraft = BlogPostBase & {
   geplandVoor?: string; // optioneel, ISO-datum, geen publicatiedatum
 };
 
+export type BlogPostInReview = BlogPostBase & {
+  status: "review";
+  review?: Partial<BlogReview>;
+  geplandVoor?: string;
+};
+
 export type BlogPostPublished = BlogPostBase & {
   status: "published";
+  review: BlogReview;
   gepubliceerdOp: string; // ISO-datum
   laatstBijgewerktOp: string; // ISO-datum
 };
 
-export type BlogPost = BlogPostDraft | BlogPostPublished;
+export type BlogPost = BlogPostDraft | BlogPostInReview | BlogPostPublished;
 
 export const blogPosts: BlogPost[] = [
   // ---- Concept 1: Training — trainen tot spierfalen ----
@@ -54,8 +71,8 @@ export const blogPosts: BlogPost[] = [
       en: "Do you need to train to muscle failure for results?",
     },
     samenvatting: {
-      nl: "Een meta-analyse toont aan dat trainen tot het punt waarop geen herhaling meer lukt niet noodzakelijk is voor kracht- of spiermassa-opbouw. Wat wel telt, is voldoende inspanning — niet per se volledig falen.",
-      en: "A meta-analysis shows that training to the point where no further rep is possible is not necessary to build strength or muscle mass. What matters is sufficient effort — not necessarily complete failure.",
+      nl: "Een meta-analyse concludeert dat trainen tot het punt waarop geen herhaling meer lukt niet noodzakelijk is voor kracht- of spiermassa-opbouw.",
+      en: "A meta-analysis concludes that training to the point where no further rep is possible is not necessary to build strength or muscle mass.",
     },
     auteur: {
       naam: "Roberto",
@@ -69,26 +86,26 @@ export const blogPosts: BlogPost[] = [
       en: "Training to muscle failure: necessary or not? | REZA Health & Performance",
     },
     seoDescription: {
-      nl: "Onderzoek laat zien dat trainen tot volledig falen niet vereist is voor kracht en hypertrofie. Lees wat de evidence zegt over inspanningsgraad en herstel.",
-      en: "Research shows training to complete failure isn't required for strength and hypertrophy. Read what evidence says about effort level and recovery.",
+      nl: "Een meta-analyse over trainen tot spierfalen en uitkomsten voor kracht en spiermassa, met een terughoudende praktische duiding.",
+      en: "A meta-analysis on training to muscular failure and strength and muscle-mass outcomes, with a cautious practical interpretation.",
     },
     ogImage: "/blog/trainen-tot-falen-og.png",
     inhoud: [
       {
-        nl: "Veel sporters geloven dat een set pas 'telt' als je hem tot volledig falen uitvoert — het moment waarop je de gewicht niet meer kunt tillen. De wetenschappelijke literatuur geeft echter een genuanceerder beeld.",
-        en: "Many athletes believe a set only 'counts' if taken to complete failure — the moment you can no longer lift the weight. The scientific literature, however, paints a more nuanced picture.",
+        nl: "Volledig spierfalen is het punt waarop geen volgende herhaling meer lukt. De vraag is of iedere set dat punt moet bereiken om kracht of spiermassa op te bouwen. De onderzochte literatuur geeft daar een genuanceerd antwoord op.",
+        en: "Complete muscular failure is the point at which another repetition is no longer possible. The question is whether every set must reach that point to build strength or muscle mass. The reviewed literature gives a nuanced answer.",
       },
       {
         nl: "Een systematische review met meta-analyse (Grgic et al., 2022) vergeleek krachttraining tot spierfalen met training die eerder stopte. De kernbevinding in de REZA Evidence Library is bescheiden maar bruikbaar: volledig spierfalen is niet noodzakelijk om kracht of spiermassa op te bouwen.",
         en: "A systematic review with meta-analysis (Grgic et al., 2022) compared resistance training to muscular failure with training that stopped earlier. The key finding in the REZA Evidence Library is modest but useful: complete failure is not necessary to build strength or muscle mass.",
       },
       {
-        nl: "In de praktijk hoeft volledig falen dus niet het vaste eindpunt van iedere set te zijn. Hoe dicht iemand bij falen traint, blijft een programmeerkeuze die afhangt van oefening, trainingsfase, ervaring en herstel. Dit artikel schrijft geen individuele intensiteit voor.",
-        en: "In practice, complete failure does not need to be the fixed endpoint of every set. How close someone trains to failure remains a programming choice shaped by the exercise, training phase, experience and recovery. This article does not prescribe individual intensity.",
+        nl: "In de praktijk hoeft volledig falen dus niet het vaste eindpunt van iedere set te zijn. De review bepaalt niet welke afstand tot falen voor één persoon passend is. Dit artikel schrijft geen individuele intensiteit voor.",
+        en: "In practice, complete failure does not need to be the fixed endpoint of every set. The review does not determine what proximity to failure is appropriate for one person. This article does not prescribe individual intensity.",
       },
       {
-        nl: "Bij REZA hanteren we daarom standaard geen 'elke set tot falen'-instructie. De afstand tot falen wordt per oefening, per fase en per cliënt afgestemd — met als uitgangspunt: voldoende prikkel voor adaptatie, onnodige vermoeidheid vermijden. Let op: dit is geen vrijbrief om 'licht' te trainen. De inspanning moet wel voldoende hoog zijn om een adaptatieprikkel te geven.",
-        en: "At REZA we therefore don't use a standard 'every set to failure' instruction. The proximity to failure is tailored per exercise, phase, and client — with the principle: sufficient stimulus for adaptation, avoid unnecessary fatigue. Note: this is not a licence to train 'light'. The effort must still be high enough to provide an adaptive stimulus.",
+        nl: "De bron ondersteunt dus geen algemene regel dat iedere set tot volledig falen moet gaan. Hoe een trainingsprogramma de afstand tot falen invult, vraagt meer context dan deze ene review biedt. Dit artikel geeft geen individueel trainingsadvies.",
+        en: "The source therefore does not support a general rule that every set must reach complete failure. How a programme handles proximity to failure requires more context than this single review provides. This article is not individual training advice.",
       },
     ],
     gerelateerdeSlugs: [],
@@ -106,8 +123,8 @@ export const blogPosts: BlogPost[] = [
       en: "How much protein, and when? What evidence says about timing",
     },
     samenvatting: {
-      nl: "Een systematische review analyseert hoeveelheid en timing van eiwitinname in relatie tot lichaamssamenstelling en spierfunctie. In de praktische REZA-vertaling komt totale inname eerst, daarna spreiding en pas dan timing.",
-      en: "A systematic review analyses protein amount and timing in relation to body composition and muscle function. In REZA's practical interpretation, total intake comes first, followed by distribution and only then timing.",
+      nl: "Een systematische review analyseert hoeveelheid en timing van eiwitinname in relatie tot lichaamssamenstelling en spierfunctie. De Evidence Library noteert als praktische prioritering: totaal, spreiding en daarna timing.",
+      en: "A systematic review analyses protein amount and timing in relation to body composition and muscle function. The Evidence Library records a practical priority: total intake, distribution and then timing.",
     },
     auteur: {
       naam: "Roberto",
@@ -121,8 +138,8 @@ export const blogPosts: BlogPost[] = [
       en: "Protein intake: amount, distribution and timing | REZA Health & Performance",
     },
     seoDescription: {
-      nl: "Totale dagelijkse eiwitinname is belangrijker dan timing. Lees wat een meta-analyse zegt over de hiërarchie van eiwitinname voor spierbehoud en -opbouw.",
-      en: "Total daily protein intake matters more than timing. Read what a meta-analysis says about the hierarchy of protein intake for muscle preservation and growth.",
+      nl: "Een review over hoeveelheid en timing van eiwitinname in relatie tot lichaamssamenstelling en spierfunctie, met grenzen voor persoonlijke toepassing.",
+      en: "A review of protein amount and timing in relation to body composition and muscle function, including limits on personal application.",
     },
     ogImage: "/blog/eiwitinname-timing-og.png",
     inhoud: [
@@ -131,8 +148,8 @@ export const blogPosts: BlogPost[] = [
         en: "Considerable research has examined whether the timing of protein intake (before or after training, morning or evening) makes a difference for muscle building and preservation. A systematic review with meta-analysis of RCTs (Wirth et al., 2020) investigated precisely this question.",
       },
       {
-        nl: "De Evidence Library vat deze bron bewust terughoudend samen: zij bekijkt zowel hoeveelheid als tijdstip in relatie tot lichaamssamenstelling en spierfunctie. De praktische volgorde bij REZA is totaal, spreiding en daarna timing. Dat is een prioritering voor begeleiding, geen universele dosering.",
-        en: "The Evidence Library deliberately summarises this source cautiously: it examines both amount and timing in relation to body composition and muscle function. REZA's practical order is total intake, distribution and then timing. This is a coaching priority, not a universal dose.",
+        nl: "De Evidence Library vat deze bron bewust terughoudend samen: zij bekijkt zowel hoeveelheid als tijdstip in relatie tot lichaamssamenstelling en spierfunctie. De bijbehorende praktische notitie prioriteert totaal, spreiding en daarna timing. Dat is geen universele dosering.",
+        en: "The Evidence Library deliberately summarises this source cautiously: it examines both amount and timing in relation to body composition and muscle function. Its practical note prioritises total intake, distribution and then timing. This is not a universal dose.",
       },
       {
         nl: "Kijk daarom eerst naar het dagelijkse totaal en vervolgens naar een haalbare spreiding. Timing rond een training is pas een vervolgvraag. Een passende inname is persoonlijk; bij medische vragen hoort beoordeling door een bevoegde zorgprofessional.",
@@ -150,12 +167,12 @@ export const blogPosts: BlogPost[] = [
     slug: "slaaptekort-en-prestatie",
     categorie: { nl: "Herstel", en: "Recovery" },
     titel: {
-      nl: "Wat één nacht slecht slapen met je prestatie doet",
-      en: "What one night of poor sleep does to your performance",
+      nl: "Wat onderzoek zegt over acuut slaaptekort en fysieke prestaties",
+      en: "What research says about acute sleep deprivation and physical performance",
     },
     samenvatting: {
-      nl: "Een systematische en meta-analytische review toont aan dat acuut slaaptekort (één nacht of een korte periode te weinig slaap) samenhangt met een meetbare afname in fysieke prestaties. Bij structureel slechte slaap past REZA de trainingsbelasting aan in plaats van op te voeren.",
-      en: "A systematic and meta-analytic review shows that acute sleep deprivation (one night or a short period of insufficient sleep) is associated with a measurable drop in physical performance. With structurally poor sleep, REZA adjusts training load rather than increasing it.",
+      nl: "Een systematische en meta-analytische review vond op groepsniveau een samenhang tussen acuut slaaptekort en lagere fysieke prestaties. De uitkomst voorspelt niet exact wat één persoon ervaart.",
+      en: "A systematic and meta-analytic review found a group-level association between acute sleep deprivation and lower physical performance. The result does not predict exactly what one person will experience.",
     },
     auteur: {
       naam: "Roberto",
@@ -169,8 +186,8 @@ export const blogPosts: BlogPost[] = [
       en: "Sleep deprivation and athletic performance: what evidence says | REZA Health & Performance",
     },
     seoDescription: {
-      nl: "Acuut slaaptekort verlaagt meetbaar je fysieke prestatie. Lees wat een meta-analyse zegt over slaap, herstel en trainingsbelasting.",
-      en: "Acute sleep deprivation measurably reduces physical performance. Read what a meta-analysis says about sleep, recovery and training load.",
+      nl: "Wat een meta-analyse op groepsniveau vond over acuut slaaptekort en fysieke prestaties, inclusief grenzen aan individuele toepassing.",
+      en: "What a meta-analysis found at group level about acute sleep deprivation and physical performance, including limits on individual application.",
     },
     ogImage: "/blog/slaaptekort-prestatie-og.png",
     inhoud: [
@@ -183,8 +200,8 @@ export const blogPosts: BlogPost[] = [
         en: "The key finding is that a night or short period of insufficient sleep is associated with a measurable decrease in physical performance. That group-level result does not predict exactly what one person will experience on a given day. The source also does not diagnose or treat sleep disorders.",
       },
       {
-        nl: "Praktisch betekent dit dat slaap geen bijzaak is in een trainingsgesprek. Na een slechte nacht kan de geplande belasting opnieuw worden afgewogen in plaats van automatisch verhoogd. Bij aanhoudende slaapproblemen geeft een blog geen medisch advies; bespreek die met een bevoegde zorgprofessional.",
-        en: "Practically, sleep is not an afterthought in a training conversation. After a poor night, the planned load can be reconsidered rather than increased automatically. A blog cannot advise on persistent sleep problems; discuss those with a qualified healthcare professional.",
+        nl: "De bevinding maakt slaap relevant als context bij het bespreken van fysieke prestaties, maar schrijft geen concrete trainingsaanpassing voor. Dit artikel stelt geen diagnose en geeft geen medisch advies. Bespreek aanhoudende slaapproblemen met een bevoegde zorgprofessional.",
+        en: "The finding makes sleep relevant context when discussing physical performance, but it does not prescribe a specific training adjustment. This article does not diagnose or provide medical advice. Discuss persistent sleep problems with a qualified healthcare professional.",
       },
     ],
     gerelateerdeSlugs: [],
@@ -198,12 +215,12 @@ export const blogPosts: BlogPost[] = [
     slug: "gewoontes-vormen-voor-consistentie",
     categorie: { nl: "Gedrag & Gewoontes", en: "Behaviour & Habits" },
     titel: {
-      nl: "Hoe je bewegen een gewoonte maakt die blijft",
-      en: "How to make exercise a habit that sticks",
+      nl: "Hoe gewoontevorming bewegen kan ondersteunen",
+      en: "How habit formation can support exercise",
     },
     samenvatting: {
-      nl: "Een meta-analyse met meta-regressie vond dat interventies gericht op gewoontevorming kunnen ondersteunen dat bewegen automatischer wordt. REZA vertaalt dit naar vaste momenten en koppelingen aan bestaande routines, zonder termijn- of resultaatgarantie.",
-      en: "A meta-analysis with meta-regression found that habit-formation interventions can support exercise becoming more automatic. REZA translates this into fixed moments and links to existing routines, without a timeline or outcome guarantee.",
+      nl: "Een meta-analyse met meta-regressie vond dat interventies gericht op gewoontevorming kunnen ondersteunen dat bewegen automatischer wordt. De Evidence Library noemt vaste momenten en koppelingen aan bestaande routines als praktische duiding, zonder termijn- of resultaatgarantie.",
+      en: "A meta-analysis with meta-regression found that habit-formation interventions can support exercise becoming more automatic. The Evidence Library notes fixed moments and links to existing routines as a practical interpretation, without a timeline or outcome guarantee.",
     },
     auteur: {
       naam: "Roberto",
@@ -223,16 +240,16 @@ export const blogPosts: BlogPost[] = [
     ogImage: "/blog/gewoontes-vormen-og.png",
     inhoud: [
       {
-        nl: "Motivatie wisselt, gewoontes blijven. Dat is de kern van waarom REZA niet op motivatie inzet, maar op structuur. Een meta-analyse met meta-regressie (Ma et al., 2023) onderzocht welke interventies de gewoontevorming rond beweeggedrag effectief versterken.",
-        en: "Motivation fluctuates, habits persist. That's the core of why REZA doesn't rely on motivation but on structure. A meta-analysis with meta-regression (Ma et al., 2023) examined which interventions effectively strengthen habit formation around exercise behaviour.",
+        nl: "Beweeggedrag volhouden hangt niet alleen af van een voornemen. Een meta-analyse met meta-regressie (Ma et al., 2023) onderzocht interventies die zich richten op gewoontevorming rond bewegen.",
+        en: "Maintaining exercise behaviour depends on more than intention alone. A meta-analysis with meta-regression (Ma et al., 2023) examined interventions focused on habit formation around exercise.",
       },
       {
-        nl: "De kernbevinding is dat interventies die zich op gewoontevorming richten de mate kunnen versterken waarin bewegen een automatisme wordt. De praktische REZA-vertaling gebruikt vaste momenten en koppelingen aan bestaande routines. De bron biedt geen garantie dat dit voor iedereen hetzelfde werkt of binnen een vaste termijn lukt.",
-        en: "The key finding is that interventions focused on habit formation can strengthen the degree to which exercise becomes automatic. REZA's practical interpretation uses fixed moments and links to existing routines. The source does not guarantee that this works identically for everyone or within a fixed timeframe.",
+        nl: "De kernbevinding is dat interventies die zich op gewoontevorming richten de mate kunnen versterken waarin bewegen een automatisme wordt. De praktische notitie in de Evidence Library noemt vaste momenten en koppelingen aan bestaande routines. De bron biedt geen garantie dat dit voor iedereen hetzelfde werkt of binnen een vaste termijn lukt.",
+        en: "The key finding is that interventions focused on habit formation can strengthen the degree to which exercise becomes automatic. The practical note in the Evidence Library mentions fixed moments and links to existing routines. The source does not guarantee that this works identically for everyone or within a fixed timeframe.",
       },
       {
-        nl: "Bij REZA vertalen we dit naar: samen met de cliënt zoeken we naar een vast moment in de week dat logisch aansluit bij bestaande routines, en bouwen we de planning daaromheen. We beloven geen vaste termijn waarop het 'automatisch' gaat — we bouwen de voorwaarden waarbinnen gewoontevorming kans krijgt. Consistentie is een individueel proces, geen garantie.",
-        en: "At REZA we translate this into: together with the client we find a fixed moment in the week that logically connects to existing routines, and build the schedule around it. We promise no fixed timeline when it becomes 'automatic' — we create the conditions in which habit formation gets a chance. Consistency is an individual process, not a guarantee.",
+        nl: "Een voorzichtige praktische vertaling is om een beweegmoment aan een bestaande routine of vaste context te koppelen. De bron biedt geen gegarandeerde termijn of uitkomst, en dit artikel vervangt geen individuele begeleiding.",
+        en: "A cautious practical interpretation is to link an exercise moment to an existing routine or fixed context. The source offers no guaranteed timeline or outcome, and this article does not replace individual guidance.",
       },
     ],
     gerelateerdeSlugs: [],
@@ -242,10 +259,48 @@ export const blogPosts: BlogPost[] = [
   },
 ];
 
-/** Alleen gepubliceerde posts — voor publieke lijsten, sitemap, static params, metadata. */
-export const publishedBlogPosts = blogPosts.filter(
-  (post): post is BlogPostPublished => post.status === "published",
-);
+const evidenceSlugs = new Set(studies.map((study) => study.slug));
+
+function hasLocalizedText(value: unknown): value is LocalizedText {
+  if (!value || typeof value !== "object") return false;
+  const localized = value as Partial<LocalizedText>;
+  return Boolean(localized.nl?.trim() && localized.en?.trim());
+}
+
+function isIsoDate(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+}
+
+/**
+ * Formele, fail-closed publicatiepoort. `status: published` alleen is nooit
+ * voldoende: ook inhoud, evidence, menselijke review en data worden runtime
+ * gevalideerd voordat een publieke consumer het record kan zien.
+ */
+export function passesBlogPublicationGate(post: BlogPost): post is BlogPostPublished {
+  if (post.status !== "published") return false;
+  if (!post.slug.trim() || !hasLocalizedText(post.categorie) || !hasLocalizedText(post.titel)) return false;
+  if (!hasLocalizedText(post.samenvatting) || !hasLocalizedText(post.seoTitle)) return false;
+  if (!hasLocalizedText(post.seoDescription) || !post.ogImage?.trim()) return false;
+  if (!post.auteur || !post.auteur.naam?.trim() || !hasLocalizedText(post.auteur.rol)) return false;
+  if (!Array.isArray(post.inhoud) || !post.inhoud.length || post.inhoud.some((alinea) => !hasLocalizedText(alinea))) return false;
+  if (!Array.isArray(post.evidenceSlugs) || !post.evidenceSlugs.length) return false;
+  if (post.evidenceSlugs.some((slug) => !evidenceSlugs.has(slug))) return false;
+  if (!post.review || post.review.status !== "gereviewd") return false;
+  if (!post.review.reviewerNaam?.trim() || !isIsoDate(post.review.gereviewdOp)) return false;
+  if (!post.review.evidenceGeverifieerd || !post.review.vertalingenGeverifieerd) return false;
+  if (!hasLocalizedText(post.review.beperkingen) || !hasLocalizedText(post.review.medischeDisclaimer)) return false;
+  if (!isIsoDate(post.gepubliceerdOp) || !isIsoDate(post.laatstBijgewerktOp)) return false;
+  return post.review.gereviewdOp <= post.gepubliceerdOp && post.gepubliceerdOp <= post.laatstBijgewerktOp;
+}
+
+export function selectPublishedBlogPosts(posts: readonly BlogPost[]): BlogPostPublished[] {
+  return posts.filter(passesBlogPublicationGate);
+}
+
+/** Enige publieke collectie — alle publieke consumers importeren deze selectie. */
+export const publishedBlogPosts = selectPublishedBlogPosts(blogPosts);
 
 /** Alle draft posts — voor interne previews, CMS, etc. */
 export const draftBlogPosts = blogPosts.filter(
