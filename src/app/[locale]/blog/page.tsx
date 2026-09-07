@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { BlogList } from "@/components/blog/BlogList";
-import { blogPosts } from "@/data/blog";
+import { publishedBlogPosts } from "@/data/blog";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates } from "@/lib/seo";
@@ -40,7 +40,7 @@ export default async function Blog({ params }: { params: Promise<{ locale: Local
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="wide">
-          <BlogList posts={blogPosts} locale={locale} labels={blog} />
+          <BlogList posts={publishedBlogPosts} locale={locale} labels={blog} />
         </Container>
       </Section>
     </>
