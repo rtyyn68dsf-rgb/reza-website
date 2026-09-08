@@ -115,6 +115,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
             href={switchedPath}
             hrefLang={otherLocale}
             lang={otherLocale}
+            data-locale-switch="desktop"
             className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-subtle-foreground transition-colors duration-150 ease-out hover:text-gold"
             aria-label={`${dictionary.footer.langSwitchLabel}: ${otherLocale.toUpperCase()}`}
           >
@@ -125,35 +126,47 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
           </Button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="interactive-motion flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav-panel"
-          aria-label={open ? dictionary.a11y.closeMenu : dictionary.a11y.openMenu}
-        >
-          <span className="relative block h-4 w-5">
-            <span
-              className={cn(
-                "absolute left-0 top-0 h-px w-5 bg-current transition-transform duration-200 ease-out",
-                open && "translate-y-2 rotate-45",
-              )}
-            />
-            <span
-              className={cn(
-                "absolute left-0 top-2 h-px w-5 bg-current transition-opacity duration-200 ease-out",
-                open && "opacity-0",
-              )}
-            />
-            <span
-              className={cn(
-                "absolute left-0 top-4 h-px w-5 bg-current transition-transform duration-200 ease-out",
-                open && "-translate-y-2 -rotate-45",
-              )}
-            />
-          </span>
-        </button>
+        <div className="flex items-center gap-3 lg:hidden">
+          <Link
+            href={switchedPath}
+            hrefLang={otherLocale}
+            lang={otherLocale}
+            data-locale-switch="mobile"
+            className="inline-flex h-10 min-w-10 items-center justify-center rounded-[var(--radius-control)] px-2 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            aria-label={`${dictionary.footer.langSwitchLabel}: ${otherLocale.toUpperCase()}`}
+          >
+            {otherLocale.toUpperCase()}
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="interactive-motion flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            aria-expanded={open}
+            aria-controls="mobile-nav-panel"
+            aria-label={open ? dictionary.a11y.closeMenu : dictionary.a11y.openMenu}
+          >
+            <span className="relative block h-4 w-5">
+              <span
+                className={cn(
+                  "absolute left-0 top-0 h-px w-5 bg-current transition-transform duration-200 ease-out",
+                  open && "translate-y-2 rotate-45",
+                )}
+              />
+              <span
+                className={cn(
+                  "absolute left-0 top-2 h-px w-5 bg-current transition-opacity duration-200 ease-out",
+                  open && "opacity-0",
+                )}
+              />
+              <span
+                className={cn(
+                  "absolute left-0 top-4 h-px w-5 bg-current transition-transform duration-200 ease-out",
+                  open && "-translate-y-2 -rotate-45",
+                )}
+              />
+            </span>
+          </button>
+        </div>
       </div>
 
       <div
@@ -181,17 +194,6 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
             </Link>
           ))}
         </nav>
-        <div className="hairline mt-4 flex items-center justify-between pt-4">
-          <Link
-            href={switchedPath}
-            hrefLang={otherLocale}
-            lang={otherLocale}
-            tabIndex={open ? 0 : -1}
-            className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-subtle-foreground hover:text-gold"
-          >
-            {dictionary.footer.langSwitchLabel}: {otherLocale.toUpperCase()}
-          </Link>
-        </div>
         <Button
           href={`/${locale}/contact`}
           variant="secondary"

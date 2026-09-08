@@ -5,7 +5,7 @@
  * Draait `vitest list` met de ónze config (zelfde discovery als `npm test`)
  * en verifieert dat precies het bedoelde stelsel testbestanden én het
  * verwachte aantal tests wordt ontdekt. Dit is de enige plek waar het
- * officiële testtotaal vastligt (28 bestanden / 198 tests).
+ * officiële testtotaal vastligt (29 bestanden / 202 tests).
  *
  * Doel:
  * - Voorkomt dat een testbestand stilzwijgend buiten de discovery valt
@@ -32,6 +32,7 @@ const EXPECTED_FILES = [
   "src/components/flows/__tests__/ClientFlowDemo.test.tsx",
   "src/components/flows/__tests__/FlowsPortal.test.tsx",
   "src/components/flows/__tests__/ServiceFlowDemo.test.tsx",
+  "src/components/layout/__tests__/Header.test.tsx",
   "src/components/research/__tests__/ResearchLibrary.test.tsx",
   "src/components/research/__tests__/ResearchLibrarySkeleton.test.tsx",
   "src/components/ui/__tests__/Reveal.test.tsx",
@@ -57,7 +58,7 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 198;
+const EXPECTED_TEST_COUNT = 202;
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,
