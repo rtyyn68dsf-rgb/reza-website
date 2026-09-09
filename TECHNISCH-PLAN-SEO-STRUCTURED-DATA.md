@@ -109,7 +109,7 @@ Dit is relevant voor de **Organization schema** — deze mag pas volledig geïmp
   },
   "contactPoint": [{
     "@type": "ContactPoint",
-    "email": "info@openairbaarn.nl",
+    "url": "https://rezahealthandperformance.nl/nl/contact",
     "contactType": "customer service"
   }]
 }
