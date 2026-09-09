@@ -20,7 +20,7 @@ import {
 
 describe("medische blogpublicatiepoort", () => {
   function volledigGereviewdTestrecord(): BlogPostPublished {
-    const basis = draftBlogPosts[0];
+    const basis = blogPosts[0];
     return {
       ...basis,
       slug: "synthetisch-volledig-gereviewd",
@@ -45,13 +45,13 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("houdt precies vier tweetalige concepten achter de poort", () => {
+  it("publiceert precies vier tweetalige, gereviewde artikelen", () => {
     expect(blogPosts).toHaveLength(4);
-    expect(draftBlogPosts).toHaveLength(4);
-    expect(publishedBlogPosts).toHaveLength(0);
+    expect(draftBlogPosts).toHaveLength(0);
+    expect(publishedBlogPosts).toHaveLength(4);
 
-    for (const post of draftBlogPosts) {
-      expect(post.status).toBe("draft");
+    for (const post of publishedBlogPosts) {
+      expect(post.status).toBe("published");
       expect(post.slug.trim()).not.toBe("");
       expect(post.categorie.nl.trim()).not.toBe("");
       expect(post.categorie.en.trim()).not.toBe("");
@@ -84,21 +84,19 @@ describe("medische blogpublicatiepoort", () => {
     }
   });
 
-  it("sluit drafts uit van lookup, static params en sitemap", () => {
-    expect(generateStaticParams()).toEqual([]);
+  it("sluit een niet-bestaand concept uit van lookup en metadata", async () => {
+    expect(generateStaticParams()).toHaveLength(4);
     const urls = sitemap().map((entry) => entry.url);
 
-    for (const draft of draftBlogPosts) {
-      expect(getPublishedBlogPost(draft.slug)).toBeUndefined();
-      expect(urls.some((url) => url.endsWith(`/blog/${draft.slug}`))).toBe(false);
-    }
+    expect(getPublishedBlogPost("tijdelijk-concept")).toBeUndefined();
+    expect(urls.some((url) => url.endsWith("/blog/tijdelijk-concept"))).toBe(false);
   });
 
-  it("maakt voor een draft geen canonical, Open Graph of andere metadata", async () => {
+  it("maakt voor een niet-bestaand concept geen canonical, Open Graph of metadata", async () => {
     const metadata = await generateMetadata({
       params: Promise.resolve({
         locale: "nl",
-        slug: draftBlogPosts[0].slug,
+        slug: "tijdelijk-concept",
       }),
     });
 

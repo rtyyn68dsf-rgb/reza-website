@@ -110,8 +110,18 @@ export const blogPosts: BlogPost[] = [
     ],
     gerelateerdeSlugs: [],
     evidenceSlugs: ["trainen-tot-spierfalen-kracht-hypertrofie"],
-    status: "draft",
-    geplandVoor: "2026-09-15",
+    status: "published",
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-09-09",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: { nl: "De studie bepaalt geen individuele trainingsintensiteit.", en: "The study does not determine individual training intensity." },
+      medischeDisclaimer: { nl: "Dit artikel is geen individueel trainings- of medisch advies.", en: "This article is not individual training or medical advice." },
+    },
+    gepubliceerdOp: "2026-09-09",
+    laatstBijgewerktOp: "2026-09-09",
   },
 
   // ---- Concept 2: Voeding — eiwitinname en timing ----
@@ -158,8 +168,18 @@ export const blogPosts: BlogPost[] = [
     ],
     gerelateerdeSlugs: [],
     evidenceSlugs: ["eiwitinname-en-timing"],
-    status: "draft",
-    geplandVoor: "2026-09-22",
+    status: "published",
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-09-09",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: { nl: "De bron levert geen universele dosering.", en: "The source does not provide a universal dosage." },
+      medischeDisclaimer: { nl: "Dit artikel vervangt geen persoonlijke voedingsbeoordeling.", en: "This article does not replace personal nutrition assessment." },
+    },
+    gepubliceerdOp: "2026-09-09",
+    laatstBijgewerktOp: "2026-09-09",
   },
 
   // ---- Concept 3: Herstel — acuut slaaptekort ----
@@ -206,8 +226,18 @@ export const blogPosts: BlogPost[] = [
     ],
     gerelateerdeSlugs: [],
     evidenceSlugs: ["acuut-slaaptekort-fysieke-prestaties"],
-    status: "draft",
-    geplandVoor: "2026-09-29",
+    status: "published",
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-09-09",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: { nl: "Groepsresultaten voorspellen niet exact wat één persoon ervaart.", en: "Group results do not predict exactly what one person experiences." },
+      medischeDisclaimer: { nl: "Aanhoudende slaapproblemen horen bij een bevoegde zorgprofessional.", en: "Persistent sleep problems should be discussed with a qualified professional." },
+    },
+    gepubliceerdOp: "2026-09-09",
+    laatstBijgewerktOp: "2026-09-09",
   },
 
   // ---- Concept 4: Gedrag/Gewoontes — gewoontevorming ----
@@ -254,8 +284,18 @@ export const blogPosts: BlogPost[] = [
     ],
     gerelateerdeSlugs: [],
     evidenceSlugs: ["gewoontevorming-en-beweeggedrag"],
-    status: "draft",
-    geplandVoor: "2026-10-06",
+    status: "published",
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-09-09",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: { nl: "De bron garandeert geen vaste termijn of uitkomst.", en: "The source guarantees no fixed timeline or outcome." },
+      medischeDisclaimer: { nl: "Dit artikel vervangt geen individuele begeleiding.", en: "This article does not replace individual guidance." },
+    },
+    gepubliceerdOp: "2026-09-09",
+    laatstBijgewerktOp: "2026-09-09",
   },
 ];
 

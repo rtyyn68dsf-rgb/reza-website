@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { studies } from "@/data/studies";
+import { publishedBlogPosts } from "@/data/blog";
 import { locales } from "@/i18n/config";
 
 const PAGE_ROUTES = 10; // Home, over-reza, begeleiding, werkwijze, strength-log, maaltijdbriefing, onderzoeken, blog, contact, privacy
@@ -10,7 +11,7 @@ describe("sitemap", () => {
   const entries = sitemap();
 
   it("bevat elke pagina en elke publicatie in elke taal", () => {
-    expect(entries).toHaveLength((PAGE_ROUTES + studies.length) * locales.length);
+    expect(entries).toHaveLength((PAGE_ROUTES + studies.length + publishedBlogPosts.length) * locales.length);
   });
 
   it("bevat geen dubbele URL's", () => {
