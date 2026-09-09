@@ -11,11 +11,11 @@ export function FinalCta({ locale, dictionary }: { locale: Locale; dictionary: D
       <Container width="article" className="text-center">
         <h2>{cta.title}</h2>
         <p className="text-lead mx-auto mt-4 max-w-lg">{cta.lead}</p>
-        <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-          <Button href={`/${locale}/contact`} variant="primary" size="lg">
+        <div className="mt-8 flex w-full flex-col justify-center gap-4 sm:w-auto sm:flex-row">
+          <Button href={`/${locale}/contact`} variant="primary" size="lg" className="w-full sm:w-auto">
             {cta.ctaPrimary}
           </Button>
-          <Button href={`/${locale}/onderzoeken`} variant="secondary" size="lg">
+          <Button href={`/${locale}/onderzoeken`} variant="secondary" size="lg" className="w-full sm:w-auto">
             {cta.ctaSecondary}
           </Button>
         </div>

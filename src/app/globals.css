@@ -69,6 +69,7 @@
   --background: #0b0c0e;
   --foreground: #eaeaea;
   --surface: #111317;
+  --surface-tint: rgba(255, 255, 255, 0.02);
   --surface-foreground: #eaeaea;
   --muted-foreground: #9a9a9a;
   /*
@@ -473,4 +474,19 @@ h4 {
   .status-chip-flat-dot {
     animation: none;
   }
+}
+
+/* --- Invoerveld-grens: WCAG 2.2 SC 1.4.11 -----------------------------
+   Alle tekst-/keuze-invoervelden dragen --border-strong (36% wit, ≥3.1:1 tegen
+   --background/--surface) zodat ze voldoen aan WCAG 2.2 SC 1.4.11 voor
+   UI-componentgrenzen. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not(.border-error),
+select:not(.border-error),
+textarea:not(.border-error) {
+  border-color: var(--border-strong);
+}
+
+/* Voorkom overlap tussen mobiele sticky bar en de cookie/analytics-toestemmingsbanner */
+body:has(#reza-analytics-consent) .mobile-sticky-bar {
+  display: none !important;
 }

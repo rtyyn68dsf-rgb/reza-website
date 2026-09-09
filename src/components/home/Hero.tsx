@@ -50,11 +50,11 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <Button href={`/${locale}/contact`} variant="primary" size="lg">
+          <div className="mt-8 flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
+            <Button href={`/${locale}/contact`} variant="primary" size="lg" className="w-full sm:w-auto">
               {hero.ctaPrimary}
             </Button>
-            <Button href={`/${locale}/werkwijze`} variant="ghost" size="lg" className="sm:ml-2 sm:self-center">
+            <Button href={`/${locale}/werkwijze`} variant="ghost" size="lg" className="w-full sm:w-auto sm:ml-2 sm:self-center">
               {hero.ctaSecondary}
             </Button>
           </div>
