@@ -36,6 +36,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
     { href: `/${locale}/begeleiding`, label: dictionary.nav.begeleiding },
     { href: `/${locale}/werkwijze`, label: dictionary.nav.werkwijze },
     { href: `/${locale}/onderzoeken`, label: dictionary.nav.onderzoeken },
+    { href: `/${locale}/blog`, label: dictionary.nav.blog },
     { href: `/${locale}/strength-log`, label: dictionary.nav.strengthLog },
     { href: `/${locale}/maaltijdbriefing`, label: dictionary.nav.maaltijdbriefing },
   ];
@@ -92,7 +93,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
       >
         <NavLogo href={`/${locale}`} label={dictionary.meta.siteName} />
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label={dictionary.a11y.mainNav}>
+        <nav className="hidden items-center gap-5 lg:flex" aria-label={dictionary.a11y.mainNav}>
           {links.map((link) => (
             <Link
               key={link.href}
