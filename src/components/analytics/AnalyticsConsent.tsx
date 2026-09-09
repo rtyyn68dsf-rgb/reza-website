@@ -30,6 +30,7 @@ function subscribeToConsent(callback: () => void) {
 }
 
 function getConsentSnapshot(): ConsentValue | null {
+  if (typeof window === "undefined") return null;
   return window.localStorage.getItem(STORAGE_KEY) as ConsentValue | null;
 }
 
@@ -66,11 +67,13 @@ function trackMeaningfulAction(event: MouseEvent) {
 
 export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
   const pathname = usePathname();
-  const isEnglish = pathname.startsWith("/en");
   const choice = useSyncExternalStore(subscribeToConsent, getConsentSnapshot, () => null);
+  const isEnglish = pathname?.startsWith("/en") ?? false;
 
   useEffect(() => {
-    if (choice === "granted") loadAnalytics(measurementId);
+    if (choice === "granted") {
+      loadAnalytics(measurementId);
+    }
   }, [choice, measurementId]);
 
   useEffect(() => {
@@ -94,16 +97,18 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
 
   const accent =
     brand === "legal"
-      ? "border-[#C5A059]/40 bg-[#061E14] text-white"
-      : "border-[#D4AF37]/40 bg-[#0B0C10] text-white";
+      ? "border-gold-border/50 bg-[rgba(6,12,20,0.95)] text-foreground backdrop-blur-md"
+      : "border-gold-hairline bg-[rgba(11,12,14,0.95)] text-foreground backdrop-blur-md";
 
   return (
     <aside
-      className={`fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-2xl rounded-2xl border p-5 shadow-2xl ${accent}`}
+      id="reza-analytics-consent"
+      data-consent-banner
+      className={`fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-2xl rounded-[var(--radius-surface)] border p-5 shadow-2xl ${accent}`}
       role="dialog"
       aria-label={isEnglish ? "Analytics preferences" : "Analyticsvoorkeuren"}
     >
-      <p className="text-sm leading-6 text-white/85">
+      <p className="text-sm leading-6 text-foreground/85">
         {isEnglish
           ? "We use privacy-friendly analytics only with your permission to improve this website. No advertising profiles."
           : "We gebruiken alleen met uw toestemming privacyvriendelijke statistieken om deze website te verbeteren. Geen advertentieprofielen."}
@@ -112,18 +117,18 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
         <button
           type="button"
           onClick={() => decide("granted")}
-          className="rounded-xl bg-[#C5A059] px-4 py-2 text-sm font-semibold text-[#061E14]"
+          className="rounded-[var(--radius-control)] border border-gold bg-gold px-4 py-2 text-sm font-semibold text-background transition-colors duration-150 ease-out hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           {isEnglish ? "Allow analytics" : "Statistieken toestaan"}
         </button>
         <button
           type="button"
           onClick={() => decide("denied")}
-          className="rounded-xl border border-white/25 px-4 py-2 text-sm font-semibold text-white"
+          className="rounded-[var(--radius-control)] border border-border-strong px-4 py-2 text-sm font-semibold text-foreground transition-colors duration-150 ease-out hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           {isEnglish ? "Decline" : "Weigeren"}
         </button>
-        <a className="text-sm underline underline-offset-4" href={privacyHref}>
+        <a className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground" href={privacyHref}>
           {isEnglish ? "Privacy statement" : "Privacyverklaring"}
         </a>
       </div>

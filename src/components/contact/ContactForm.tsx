@@ -16,9 +16,9 @@ import { cn } from "@/lib/cn";
  * consistente afrondingsritme in plaats van scherpe losse hoeken.
  */
 const fieldClass =
-  "interactive-motion w-full rounded-[var(--radius-control)] border border-border bg-background px-4 py-3 text-[0.9375rem] " +
-  "text-foreground placeholder:text-subtle-foreground focus-visible:border-gold-border focus-visible:outline-none " +
-  "focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
+  "interactive-motion w-full rounded-[var(--radius-control)] border border-border bg-surface px-4 py-3.5 text-[0.9375rem] " +
+  "text-foreground placeholder:text-subtle-foreground transition-colors duration-150 ease-out focus-visible:border-gold " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
 
 function Field({
   label,
@@ -35,9 +35,9 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="text-[0.9375rem] font-medium text-foreground">
+      <label htmlFor={htmlFor} className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         {label}
-        {optionalLabel ? <span className="text-subtle-foreground font-normal"> ({optionalLabel})</span> : null}
+        {optionalLabel ? <span className="text-subtle-foreground font-normal lowercase"> ({optionalLabel})</span> : null}
       </label>
       <div className="mt-2">{children}</div>
       {error ? (
@@ -94,18 +94,20 @@ export function ContactForm({ locale, dictionary }: { locale: Locale; dictionary
         <input id="name" name="name" type="text" required autoComplete="name" maxLength={100} defaultValue={state.values?.name} className={fieldClass} />
       </Field>
 
-      <Field label={form.email} htmlFor="email" error={state.errors.email && form.errors[state.errors.email]}>
-        <input id="email" name="email" type="email" required autoComplete="email" maxLength={254} defaultValue={state.values?.email} className={fieldClass} />
-      </Field>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field label={form.email} htmlFor="email" error={state.errors.email && form.errors[state.errors.email]}>
+          <input id="email" name="email" type="email" required autoComplete="email" maxLength={254} defaultValue={state.values?.email} className={fieldClass} />
+        </Field>
 
-      <Field
-        label={form.phone}
-        htmlFor="phone"
-        optionalLabel={form.optionalLabel}
-        error={state.errors.phone && form.errors[state.errors.phone]}
-      >
-        <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={20} defaultValue={state.values?.phone} className={fieldClass} />
-      </Field>
+        <Field
+          label={form.phone}
+          htmlFor="phone"
+          optionalLabel={form.optionalLabel}
+          error={state.errors.phone && form.errors[state.errors.phone]}
+        >
+          <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={20} defaultValue={state.values?.phone} className={fieldClass} />
+        </Field>
+      </div>
 
       <Field label={form.interest} htmlFor="interest" optionalLabel={form.optionalLabel}>
         <select id="interest" name="interest" defaultValue={state.values?.interest ?? ""} className={cn(fieldClass, "appearance-none")}>
