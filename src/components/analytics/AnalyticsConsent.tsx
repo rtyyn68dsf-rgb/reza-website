@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 
 type ConsentValue = "granted" | "denied";
 type Props = {
@@ -17,6 +18,20 @@ declare global {
 }
 
 const STORAGE_KEY = "reza_analytics_consent";
+const CONSENT_EVENT = "reza-analytics-consent";
+
+function subscribeToConsent(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(CONSENT_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(CONSENT_EVENT, callback);
+  };
+}
+
+function getConsentSnapshot(): ConsentValue | null {
+  return window.localStorage.getItem(STORAGE_KEY) as ConsentValue | null;
+}
 
 function loadAnalytics(measurementId: string) {
   if (document.querySelector(`script[data-reza-ga="${measurementId}"]`)) return;
@@ -50,15 +65,13 @@ function trackMeaningfulAction(event: MouseEvent) {
 }
 
 export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
-  const [choice, setChoice] = useState<ConsentValue | null>(null);
-  const [isEnglish, setIsEnglish] = useState(false);
+  const pathname = usePathname();
+  const isEnglish = pathname.startsWith("/en");
+  const choice = useSyncExternalStore(subscribeToConsent, getConsentSnapshot, () => null);
 
   useEffect(() => {
-    setIsEnglish(window.location.pathname.startsWith("/en"));
-    const stored = window.localStorage.getItem(STORAGE_KEY) as ConsentValue | null;
-    setChoice(stored);
-    if (stored === "granted") loadAnalytics(measurementId);
-  }, [measurementId]);
+    if (choice === "granted") loadAnalytics(measurementId);
+  }, [choice, measurementId]);
 
   useEffect(() => {
     if (choice !== "granted") return;
@@ -73,7 +86,7 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
 
   function decide(value: ConsentValue) {
     window.localStorage.setItem(STORAGE_KEY, value);
-    setChoice(value);
+    window.dispatchEvent(new Event(CONSENT_EVENT));
     if (value === "granted") loadAnalytics(measurementId);
   }
 

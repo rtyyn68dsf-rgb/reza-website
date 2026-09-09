@@ -119,7 +119,7 @@ Alle nieuwe copy in de bestanden 03, 04 en 05 is na het schrijven nagelopen tege
 | Medische claims | Geen. Bij voeding en mentale coaching staat een expliciete grens met doorverwijzing. |
 | Diëtetiek | Term wordt nergens gebruikt. |
 | Wetenschappelijke voorzichtigheid | Observationeel onderzoek is als zodanig gemarkeerd (nrs. 51, 52, 53). Beperkingen staan bij de studie, niet in een voetnoot. |
-| Positionering t.o.v. Open Air Baarn | Nergens groepslessen, community of outdoor. Het verbod op groepstraining staat expliciet in de copy. |
+| Merkgrens | De website beschrijft uitsluitend REZA Health & Performance; externe ondernemingen en leadbronnen blijven buiten de publieke copy. |
 | U-vorm | Consistent doorgevoerd. |
 | Vijf pijlers | Overal vijf. De 1-op-1/1-op-2-vorm staat apart. |
 | Herhaling tussen pagina's | De naamverklaring stond twee keer op de site en staat nu één keer. De werkwijze is gesplitst in een korte en een volledige versie. |

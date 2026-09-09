@@ -34,7 +34,6 @@ export const nl = {
     contact: "Contact",
     privacy: "Privacyverklaring",
     cta: "Plan een kennismaking",
-    solutionsFlows: "Solutions Flows (Demo)",
   },
   footer: {
     tagline: "Persoonlijke, wetenschappelijk onderbouwde begeleiding voor kracht, gezondheid en prestatie.",

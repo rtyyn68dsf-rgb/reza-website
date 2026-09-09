@@ -10,7 +10,7 @@
 - **Locatie**: `src/lib/mailer.ts`, `.env.example`, `src/app/[locale]/contact/actions.ts`
 - **Impact**: Hoog
 - **Analyse**: Het contactformulier valideert, rate-limt en logt alle aanvragen correct via `console.warn` in Vercel-functielogs. MAEVERZIEKEN: bij productielevering ontvangt de bezoeker een " succes"-melding (`status: "success"`) terwijl geen e-mail verzonden wordt. Dit is een **stille falen** — geen fout zichtbaar voor de gebruiker, geen e-mail bij de ontvanger. De `MailerNotConfiguredError` wordt stilgelogd maar niet als fout getoond. Een bezoeker denkt dat zijn bericht verzonden is terwijtniet één aankomt.
-- **Aanbevolen oplossing**: Voeg een duidelijke productie-check toe: wanneer `isMailerConfigured()` `false` is in Vercel productie (`process.env.VERCEL_ENV === 'production'`), geef dan een expliciete foutmelding aan de gebruiker zoals "E-mailverzending is tijdelijk niet beschikbaar. Neem contact op via info@openairbaarn.nl" — niet een succesmelding. Deze check moet als **blokkerende runtime-warning** zichtbaar zijn bij elke deployment zonder Zoho-config.
+- **Aanbevolen oplossing**: Voeg een duidelijke productie-check toe: wanneer `isMailerConfigured()` `false` is in Vercel productie (`process.env.VERCEL_ENV === 'production'`), geef dan een expliciete foutmelding en verwijs naar de actuele REZA Health-contactpagina — niet een succesmelding. Deze check moet als **blokkerende runtime-warning** zichtbaar zijn bij elke deployment zonder Zoho-config.
 - **Agent**: Claude (implementatie), Roberto (Zoho credentials invullen in Vercel)
 
 ### Bevinding 1.2 — In-memory rate-limiter onbruikbaar bij multi-region Vercel (security/consistency)
