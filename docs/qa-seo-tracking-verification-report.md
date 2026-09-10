@@ -1,9 +1,19 @@
 # REZA Websites — Verificatiematrix & SEO/Tracking-Releasebewijs
 
-> **Datum:** 2026-09-09
-> **Branch:** `docs/qa-seo-tracking-verification` (vanaf `origin/main` van `reza-website`)
+> **Datum:** 2026-09-10 (bijgewerkt)
+> **Branch:** `docs/qa-seo-tracking-verification` (gepusht naar origin)
+> **Commit:** `310f8ca` → gepusht als `origin/docs/qa-seo-tracking-verification`
 > **Scope:** `reza-website` (Health & Performance) + `reza-legal` (Legal)
 > **Bronnen:** Gemini Legal-rapport, Gemini Health-rapport, actuele repository-inspectie, live-site verificatie
+
+---
+
+## 0. Samenvatting
+
+- **Push:** Commit `310f8ca` is succesvol gepusht naar `origin/docs/qa-seo-tracking-verification`.
+- **Live sitemap:** De bevinding dat `sitemap.xml` de vier blogartikelen niet zou tonen, is **onjuist**. De live sitemap bevat alle 4 gepubliceerde artikelen (NL + EN = 8 URLs). Geen codebug, geen cache-probleem.
+- **SEO-meetwinst:** Huidige sitemap wegt conversiepagina's zwaarder dan studiepagina's, `lastmod` is statisch (geen build-datum), hreflang is correct. Geen UTM-vervuiling.
+- **Echte blockers:** 2 (consent-banner + event-tracking). Beide zijn geen coderegel, maar configuratie.
 
 ---
 
@@ -120,9 +130,22 @@ Elk concreet gegeven uit de Gemini-rapporten gelabeld als:
 |----------|--------|-------|--------|
 | Canonical per pagina | ✅ `buildAlternates(locale, path)` in elke `generateMetadata` | ✅ `alternates: { canonical: "/pad" }` in elke page | ✅ Correct |
 | Hreflang (NL/EN) | ✅ `alternates.languages` via `buildAlternates` | ❌ Niet van toepassing (één taal: NL) | ✅ Correct |
-| Sitemap | ✅ `src/app/sitemap.ts` — 334+ URLs met alternates | ✅ `src/app/sitemap.ts` — statische + dynamische routes | ✅ Correct |
+| Sitemap | ✅ `src/app/sitemap.ts` — 356 URLs met alternates, inclusief alle 4 blogartikelen | ✅ `src/app/sitemap.ts` — statische + dynamische routes | ✅ Correct |
 | Robots.txt | ✅ Disallow `/api/`, verwijst naar sitemap | ✅ Disallow `/auth/` + `/portaal/*`, verwijst naar sitemap | ✅ Correct |
 | noindex | Niet van toepassing (site is indexeerbaar) | `src/app/layout.tsx`: `robots: { index: false, follow: false }` — **Legal App is NIET indexeerbaar** | ✅ Correct (bewust) |
+
+**Sitemap-verificatie (live):**
+- `https://rezahealthandperformance.nl/sitemap.xml` retourneert HTTP 200, `x-vercel-cache: HIT`, `age: 63s`.
+- Bevat alle 4 gepubliceerde artikelen (NL + EN = 8 URLs):
+  - `/nl/blog/trainen-tot-falen-of-niet`
+  - `/nl/blog/eiwitinname-hoeveelheid-timing`
+  - `/nl/blog/slaaptekort-en-prestatie`
+  - `/nl/blog/gewoontes-vormen-voor-consistentie`
+  - + Engelse varianten
+- `lastmod` is statisch (`2026-08-21`), geen build-datum — correct volgens ontwerp.
+- `changeFrequency` en `priority` zijn expliciet gezet (homepage 1.0, conversiepagina's 0.8-0.9, studies 0.5).
+
+**Conclusie:** De bevinding dat `sitemap.xml` de blogartikelen niet zou tonen, is **onjuist**. De live deployment serveert de correcte sitemap. Geen codebug, geen cache-probleem.
 
 ### 3.2 Open Graph & Social Cards
 
@@ -195,7 +218,7 @@ Voor meetbare conversie zonder persoonsgegevens:
 |---|-----------|--------|-------|
 | 1 | Canonicals correct (geen UTM-vervuiling) | ✅ GO | Geen actie |
 | 2 | Hreflang correct (Health: NL/EN) | ✅ GO | Geen actie |
-| 3 | Sitemap correct (alle routes, geen 404s) | ✅ GO | Geen actie |
+| 3 | Sitemap correct (alle routes, geen 404s, blogartikelen aanwezig) | ✅ GO | Geen actie — live verificatie bevestigt 356 URLs incl. 4 blogartikelen |
 | 4 | Robots.txt correct (disallow auth/api) | ✅ GO | Geen actie |
 | 5 | Open Graph correct (title, desc, image, url) | ✅ GO | Geen actie |
 | 6 | Twitter cards correct | ✅ GO | Geen actie |
@@ -223,29 +246,49 @@ Voor meetbare conversie zonder persoonsgegevens:
 
 ---
 
-## 6. Aanbevelingen
+## 6. Herclassificatie van NO-GO-punten
 
-### 6.1 Prioriteit 1 — Vóór productie
+De volgende NO-GO's (14-16) betreffen **optionele, onbewezen gegevens** die bewust afwezig zijn. Dit zijn geen blockers:
+
+| # | Criterium | Herclassificatie | Toelichting |
+|---|-----------|------------------|-------------|
+| 14 | LegalService / HealthClub JSON-LD | **OPTIONEEL** | Ontbrekend omdat adres/telefoon/openingstijden niet zijn aangeleverd. Geen blocker — implementeer na aanlevering. |
+| 15 | Telefoonnummer / adres / openingstijden | **OPTIONEEL** | Bewust afwezig — geen verzonnen gegevens. Geen blocker. |
+| 16 | WhatsApp CTA | **OPTIONEEL** | Ontbrekend omdat telefoonnummer niet is aangeleverd. Geen blocker. |
+
+**Echte blockers (2):**
+1. **Consent-banner** (#12) — vereist voor AVG-compliance, zelfs met privacy-friendly analytics.
+2. **CTA-event tracking** (#13) — vereist voor meetbare conversie, geen PII.
+
+Beide zijn geen coderegel, maar configuratie.
+
+---
+
+## 7. Aanbevelingen
+
+### 7.1 Prioriteit 1 — Vóór productie
 1. **Consent-banner** toevoegen voor analytics (zelfs Vercel Analytics is privacy-friendly, AVG-compliance vereist wettelijke grondslag).
 2. **Event-taxonomie** implementeren (§4) — custom events via `@vercel/analytics/events`.
-3. **Telefoonnummer / adres / openingstijden** aanleveren → implementeren in contactpagina, footer, JSON-LD.
 
-### 6.2 Prioriteit 2 — Na productie
+### 7.2 Prioriteit 2 — Na productie
+3. **Telefoonnummer / adres / openingstijden** aanleveren → implementeren in contactpagina, footer, JSON-LD.
 4. **LegalService / HealthClub JSON-LD** implementeren zodra contactgegevens beschikbaar.
 5. **WhatsApp CTA** toevoegen (vereist telefoonnummer).
 6. **FAQPage JSON-LD** bij FAQ-sectie.
 7. **SearchAction JSON-LD** bij on-site zoekfunctie.
 
-### 6.3 Prioriteit 3 — Optimalisatie
+### 7.3 Prioriteit 3 — Optimalisatie
 8. **Review-widget** (Google Reviews) — alleen als echte reviews bestaan.
-9. **Prijsinformatie** — alleon als Roberto productized services wil aanbieden.
+9. **Prijsinformatie** — alleen als Roberto productized services wil aanbieden.
 10. **Vestigingsplaats** (Amersfoort/Baarn) — alleen als bezoekadres bestaat.
 
 ---
 
-## 7. Branch & Commit Informatie
+## 8. Branch & Commit Informatie
 
 - **Repository:** `reza-website`
 - **Branch:** `docs/qa-seo-tracking-verification`
-- **Base:** `origin/main` (commit `ba3a826`)
-- **Status:** Lokaal aangemaakt, nog niet gepusht
+- **Commit:** `310f8ca`
+- **Push-status:** ✅ Gepusht naar `origin/docs/qa-seo-tracking-verification`
+- **Base:** `origin/main` (commit `97ddb43`)
+- **Ongepushed lokaal:** `scripts/knowledge-hub/` (ongerelateerd, ongemoeid gelaten)
