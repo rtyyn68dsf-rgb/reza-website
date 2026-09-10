@@ -5,7 +5,7 @@
  * Draait `vitest list` met de ónze config (zelfde discovery als `npm test`)
  * en verifieert dat precies het bedoelde stelsel testbestanden én het
  * verwachte aantal tests wordt ontdekt. Dit is de enige plek waar het
- * "officiële" testtotaal vastligt (20 bestanden / 143 tests).
+ * officiële testtotaal vastligt (27 bestanden / 188 tests).
  *
  * Doel:
  * - Voorkomt dat een testbestand stilzwijgend buiten de discovery valt
@@ -29,18 +29,18 @@ const EXPECTED_FILES = [
   "src/app/__tests__/sitemap.test.ts",
   "src/app/api/evidence/route.test.ts",
   "src/app/api/jarvis/route.test.ts",
-  "src/components/flows/__tests__/ClientFlowDemo.test.tsx",
-  "src/components/flows/__tests__/FlowsPortal.test.tsx",
-  "src/components/flows/__tests__/ServiceFlowDemo.test.tsx",
+  "src/components/layout/__tests__/Header.test.tsx",
   "src/components/research/__tests__/ResearchLibrary.test.tsx",
   "src/components/research/__tests__/ResearchLibrarySkeleton.test.tsx",
   "src/components/ui/__tests__/Reveal.test.tsx",
   "src/data/__tests__/bibliotheek-navigatie.test.ts",
+  "src/data/__tests__/blog-publication-gate.test.ts",
   "src/data/__tests__/integriteit.test.ts",
   "src/data/__tests__/reza-pr2.test.ts",
   "src/data/company.test.ts",
   "src/i18n/__tests__/dictionaries.test.ts",
   "src/lib/contact-action-readiness.test.ts",
+  "src/lib/brand-boundary.test.ts",
   "src/lib/contact-inbox.test.ts",
   "src/lib/contact-validation.test.ts",
   "src/lib/format-date.test.ts",
@@ -56,7 +56,7 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 177;
+const EXPECTED_TEST_COUNT = 188;
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,

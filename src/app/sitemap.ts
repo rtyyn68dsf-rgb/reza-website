@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { studies, LIBRARY_LAST_UPDATED } from "@/data/studies";
-import { blogPosts } from "@/data/blog";
+import { publishedBlogPosts } from "@/data/blog";
 
 const BASE_URL = "https://rezahealthandperformance.nl";
 
@@ -54,9 +54,8 @@ function alternates(route: string) {
   };
 }
 
-// Leeg zolang blogPosts leeg is (zie src/data/blog.ts) — geen verzonnen
-// artikel-URL's in de sitemap.
-const BLOG_ROUTES = blogPosts.map((post) => `/blog/${post.slug}`);
+// Alleen expliciet gepubliceerde artikelen. Drafts passeren deze poort niet.
+const BLOG_ROUTES = publishedBlogPosts.map((post) => `/blog/${post.slug}`);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return locales.flatMap((locale) => [

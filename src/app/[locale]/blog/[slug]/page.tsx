@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { blogPosts, getBlogPost } from "@/data/blog";
+import { getPublishedBlogPost, publishedBlogPosts } from "@/data/blog";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates } from "@/lib/seo";
@@ -18,7 +18,7 @@ import { buildAlternates } from "@/lib/seo";
  * dus elke /blog/:slug geeft nu terecht een 404, in beide talen).
  */
 export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
+  return publishedBlogPosts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({
@@ -27,7 +27,7 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const post = getBlogPost(slug);
+  const post = getPublishedBlogPost(slug);
   if (!post) return {};
 
   return {
@@ -52,13 +52,13 @@ export default async function BlogArtikel({
   params: Promise<{ locale: Locale; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const post = getBlogPost(slug);
+  const post = getPublishedBlogPost(slug);
   if (!post) notFound();
 
   const dictionary = getDictionary(locale);
   const { blog } = dictionary;
   const gerelateerd = post.gerelateerdeSlugs
-    .map((s) => getBlogPost(s))
+    .map((s) => getPublishedBlogPost(s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const dateLocale = locale === "nl" ? "nl-NL" : "en-GB";
 

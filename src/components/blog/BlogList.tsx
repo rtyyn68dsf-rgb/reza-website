@@ -4,12 +4,12 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import type { BlogPost } from "@/data/blog";
+import type { BlogPostPublished } from "@/data/blog";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 
 type BlogListProps = {
-  posts: BlogPost[];
+  posts: BlogPostPublished[];
   locale: Locale;
   labels: Dictionary["blog"];
 };
