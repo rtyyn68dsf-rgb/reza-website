@@ -4,6 +4,7 @@ import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
 import { AnalyticsConsent } from "@/components/analytics/AnalyticsConsent";
 import { buildAlternates, buildOrganizationJsonLd } from "@/lib/seo";
 import { playfairDisplay, plusJakarta } from "@/fonts";
@@ -75,11 +76,12 @@ export default async function LocaleLayout({
         </a>
         <Header locale={typedLocale} dictionary={dictionary} />
         {/* pt-[92px] compenseert de zwevende glasbalk-header (mt-3 + h-16 + ademruimte; richtlijn: navbar is fixed
-            i.p.v. sticky, dus neemt geen ruimte meer in de document flow in). */}
-        <main id="main-content" className="flex flex-1 flex-col pt-[92px]">
+            i.p.v. sticky, dus neemt geen ruimte meer in de document flow in). pb-16 op mobiel voor de zwevende sticky bar. */}
+        <main id="main-content" className="flex flex-1 flex-col pt-[92px] pb-16 lg:pb-0">
           {children}
         </main>
         <Footer locale={typedLocale} dictionary={dictionary} />
+        <MobileStickyBar locale={typedLocale} dictionary={dictionary} />
         <AnalyticsConsent
           measurementId="G-WK1556JN37"
           privacyHref={`/${typedLocale}/privacy`}

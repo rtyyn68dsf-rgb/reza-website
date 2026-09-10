@@ -19,6 +19,7 @@ export function ForWho({ dictionary }: { dictionary: Dictionary }) {
           {forWho.points.map((point, i) => (
             <Reveal key={point.title} delayMs={i * 60}>
               <div className="hairline pt-6">
+                <span className="text-gold text-eyebrow !text-[0.7rem] block mb-2">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="!text-base !tracking-[0.08em]">{point.title}</h3>
                 <p className="mt-2 text-muted-foreground">{point.description}</p>
               </div>

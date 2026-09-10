@@ -18,15 +18,20 @@ type CardProps = HTMLAttributes<HTMLDivElement> & {
  * `motion-safe:` respecteert prefers-reduced-motion (hier toch al geen
  * transform meer aanwezig, dus vooral toekomstbestendig).
  */
-export function Card({ interactive = false, className, ...props }: CardProps) {
+export function Card({ interactive = false, className, style, ...props }: CardProps) {
   return (
     <div
       className={cn(
         "interactive-motion border border-border bg-surface p-6 sm:p-8",
         "rounded-[var(--radius-surface)]",
-        interactive && "hover:border-gold-hairline",
+        interactive && "hover:border-gold-hairline hover:border-gold/30",
         className,
       )}
+      style={{
+        backgroundImage: "linear-gradient(var(--surface-tint), var(--surface-tint))",
+        backgroundColor: "var(--surface)",
+        ...style,
+      }}
       {...props}
     />
   );

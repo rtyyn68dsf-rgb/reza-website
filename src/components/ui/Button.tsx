@@ -24,9 +24,9 @@ type Size = "md" | "lg";
  */
 const base =
   "interactive-motion inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] " +
-  "font-medium uppercase tracking-[0.08em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold " +
+  "font-medium uppercase tracking-[0.08em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold " +
   "focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none " +
-  "disabled:opacity-50 motion-safe:active:scale-[0.99]";
+  "disabled:opacity-50 motion-safe:active:scale-[0.98]";
 
 /*
  * Primary: de hero-/pagina-CTA uit richtlijn sectie 3 — transparante
@@ -57,8 +57,8 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: "px-6 py-3 text-[0.8125rem]",
-  lg: "px-9 py-4 text-[0.875rem]",
+  md: "px-6 py-3 min-h-[44px] text-[0.8125rem]",
+  lg: "px-9 py-4 min-h-[48px] text-[0.875rem]",
 };
 
 type CommonProps = {
