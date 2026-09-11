@@ -366,6 +366,8 @@ export function getBlogCategorieen(locale: "nl" | "en"): string[] {
  * Voorbeeld van de vorm van één gepubliceerd record (ter documentatie):
  *
  * {
+ *   brand: "health",
+ *   contentDomain: "voeding",
  *   slug: "eiwitinname-na-je-vijftigste",
  *   categorie: { nl: "Voeding", en: "Nutrition" },
  *   titel: { nl: "Eiwitinname na je vijftigste", en: "Protein intake after fifty" },

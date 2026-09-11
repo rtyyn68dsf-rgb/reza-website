@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Card } from "@/components/ui/Card";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { ResearchLibrary } from "@/components/research/ResearchLibrary";
@@ -76,7 +77,21 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="article">
-          <h2 className="!text-base">{onderzoeken.method.title}</h2>
+          <h2 className="!text-base">{onderzoeken.twoEntries.title}</h2>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
+            <Card>
+              <p className="font-medium text-foreground">{onderzoeken.twoEntries.practical.label}</p>
+              <p className="mt-2 text-muted-foreground">{onderzoeken.twoEntries.practical.description}</p>
+            </Card>
+            <Card>
+              <p className="font-medium text-foreground">{onderzoeken.twoEntries.deep.label}</p>
+              <p className="mt-2 text-muted-foreground">{onderzoeken.twoEntries.deep.description}</p>
+            </Card>
+          </div>
+
+          <div className="hairline-fade mt-10" />
+
+          <h2 className="mt-10 !text-base">{onderzoeken.method.title}</h2>
           {onderzoeken.method.body.map((paragraph) => (
             <p key={paragraph} className="mt-4 text-muted-foreground">
               {paragraph}

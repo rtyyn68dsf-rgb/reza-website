@@ -117,6 +117,42 @@ export function buildOrganizationJsonLd() {
   };
 }
 
+export function buildBlogArticleJsonLd(params: {
+  locale: Locale;
+  slug: string;
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+  authorName: string;
+  authorRole: string;
+  image?: string;
+}) {
+  const url = `${BASE_URL}/${params.locale}/blog/${params.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: params.headline,
+    description: params.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: params.locale,
+    datePublished: params.datePublished,
+    dateModified: params.dateModified,
+    author: {
+      "@type": "Person",
+      name: params.authorName,
+      jobTitle: params.authorRole,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "REZA Health & Performance",
+      url: BASE_URL,
+    },
+    image: params.image ? new URL(params.image, BASE_URL).toString() : undefined,
+  };
+}
+
 /**
  * Deelkaart (Open Graph + Twitter/X) per pagina.
  *

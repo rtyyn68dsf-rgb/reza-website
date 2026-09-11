@@ -6,7 +6,7 @@ import { BlogList } from "@/components/blog/BlogList";
 import { publishedBlogPosts } from "@/data/blog";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, buildSocialCard } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -19,6 +19,13 @@ export async function generateMetadata({
     title: d.blog.meta.title,
     description: d.blog.meta.description,
     alternates: buildAlternates(locale, "/blog"),
+    ...buildSocialCard({
+      locale,
+      path: "/blog",
+      title: d.blog.meta.title,
+      description: d.blog.meta.description,
+      siteName: d.meta.siteName,
+    }),
   };
 }
 

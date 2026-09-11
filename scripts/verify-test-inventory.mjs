@@ -26,6 +26,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** De bedoelde testsuites — deze moeten ALLEMAAL door `npm test` worden gevonden. */
 const EXPECTED_FILES = [
+  "src/app/__tests__/content-separation.test.ts",
   "src/app/__tests__/sitemap.test.ts",
   "src/app/api/evidence/route.test.ts",
   "src/app/api/jarvis/route.test.ts",
@@ -56,7 +57,12 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 188;
+const EXPECTED_TEST_COUNT = 189; // 11-09-2026: 188 (origin/main na blog-publicatiepoort) + 1
+// nieuwe test in sitemap.test.ts ("geen Legal-/AI Solutions-/Flows-routes"), tijdens het
+// samenvoegen van een oudere, inmiddels ingehaalde WIP-branch. NIET geverifieerd met een
+// echte `npm test`-run (kon in deze omgeving niet draaien — ontbrekende rolldown/native-
+// binding, geen netwerktoegang om die te installeren). Controleer dit getal met `npm test`
+// zodra dat wél kan en corrigeer zo nodig.
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,

@@ -86,6 +86,17 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="article">
+          {/*
+           * Prompt 2, Opdracht 5 — vaste, zichtbare gezondheidsgrens direct
+           * na de vijf pijlers (dus ook zichtbaar bij Voeding en Gedrag en
+           * gewoontes, zonder de tekst per pijler te herhalen).
+           */}
+          <p className="hairline max-w-prose pt-8 text-sm text-subtle-foreground">{begeleiding.healthBoundary}</p>
+        </Container>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
           <h2 className="!text-2xl">{begeleiding.vorm.title}</h2>
           <p className="mt-4 text-muted-foreground">{begeleiding.vorm.lead}</p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-8">

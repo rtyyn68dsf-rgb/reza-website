@@ -10,7 +10,11 @@ import { Section } from "@/components/ui/Section";
 import { getPublishedBlogPost, publishedBlogPosts } from "@/data/blog";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates } from "@/lib/seo";
+import {
+  buildAlternates,
+  buildBlogArticleJsonLd,
+  buildBreadcrumbJsonLd,
+} from "@/lib/seo";
 
 /*
  * Artikeltemplate — werkt zodra src/data/blog.ts echte, tweetalige
@@ -41,7 +45,16 @@ export async function generateMetadata({
       publishedTime: post.gepubliceerdOp,
       modifiedTime: post.laatstBijgewerktOp,
       authors: [post.auteur.naam],
-      images: post.ogImage ? [{ url: post.ogImage }] : undefined,
+      url: `/${locale}/blog/${slug}`,
+      siteName: "REZA Health & Performance",
+      locale: locale === "nl" ? "nl_NL" : "en_US",
+      images: [post.ogImage ?? `/og/reza-og-${locale}.png`],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.seoTitle[locale],
+      description: post.seoDescription[locale],
+      images: [post.ogImage ?? `/og/reza-og-${locale}.png`],
     },
   };
 }
@@ -61,9 +74,33 @@ export default async function BlogArtikel({
     .map((s) => getPublishedBlogPost(s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const dateLocale = locale === "nl" ? "nl-NL" : "en-GB";
+  const articleJsonLd = buildBlogArticleJsonLd({
+    locale,
+    slug,
+    headline: post.titel[locale],
+    description: post.seoDescription[locale],
+    datePublished: post.gepubliceerdOp,
+    dateModified: post.laatstBijgewerktOp,
+    authorName: post.auteur.naam,
+    authorRole: post.auteur.rol[locale],
+    image: post.ogImage,
+  });
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: blog.hero.eyebrow, path: "/blog" },
+    { name: post.titel[locale], path: `/blog/${slug}` },
+  ]);
 
   return (
     <>
+      {[articleJsonLd, breadcrumbJsonLd].map((block) => (
+        <script
+          key={block["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(block).replace(/</g, "\\u003c"),
+          }}
+        />
+      ))}
       <Section rhythm="tight">
         <Container width="article">
           <Eyebrow>{`${blog.hero.eyebrow} // ${post.categorie[locale]}`}</Eyebrow>

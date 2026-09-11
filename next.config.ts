@@ -3,6 +3,23 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
 
+  async redirects() {
+    const legalCampaign =
+      "https://rezalegal.nl/ai-solutions?utm_source=reza_health&utm_medium=referral&utm_campaign=brand_separation";
+    return [
+      { source: "/flows", destination: legalCampaign, permanent: true },
+      { source: "/:locale(nl|en)/flows", destination: legalCampaign, permanent: true },
+      { source: "/ai-solutions", destination: legalCampaign, permanent: true },
+      { source: "/:locale(nl|en)/ai-solutions", destination: legalCampaign, permanent: true },
+      {
+        source: "/:locale(nl|en)/flows/:slug",
+        destination:
+          "https://rezalegal.nl/ai-solutions/:slug?utm_source=reza_health&utm_medium=referral&utm_campaign=brand_separation",
+        permanent: true,
+      },
+    ];
+  },
+
   /**
    * Basale security headers (REZA-regel "security en privacy by design",
    * Foutenpreventie-sectie 8 "Techniek"). Vercel zet zelf al

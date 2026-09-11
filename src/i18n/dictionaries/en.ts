@@ -181,6 +181,11 @@ export const en: Dictionary = {
     },
   },
   contact: {
+    meta: {
+      title: "Book an introduction | REZA Health & Performance",
+      description:
+        "A short, no-obligation conversation about your situation and goal. We will also tell you honestly if REZA is not the right choice for you.",
+    },
     hero: {
       eyebrow: "Contact",
       title: "An introduction starts with a conversation",
@@ -240,6 +245,11 @@ export const en: Dictionary = {
     },
   },
   overReza: {
+    meta: {
+      title: "About REZA: from legal work to the gym",
+      description:
+        "Why REZA deliberately coaches fewer people than it could, and what that means for your coaching.",
+    },
     eyebrow: "About REZA",
     title: "Why REZA exists",
     heroIntro:
@@ -280,6 +290,11 @@ export const en: Dictionary = {
     },
   },
   begeleiding: {
+    meta: {
+      title: "Training, nutrition and recovery, tailored | REZA Health & Performance",
+      description:
+        "Personal coaching with attention to technique, load, nutrition and habits. No standard programme, but a plan you actually stick with.",
+    },
     eyebrow: "Coaching & services",
     title: "Five pillars, one plan",
     lead: "You come in with one question. Getting stronger, losing weight, resolving a recurring complaint, being able to do again what you once could. That becomes the starting point, but it rarely stays there: anyone who wants to train better runs into recovery within a few weeks, and anyone who wants to eat better finds it's mostly a matter of planning. That's why these five areas are considered together.",
@@ -326,6 +341,8 @@ export const en: Dictionary = {
       },
     ],
     servicesTitle: "Our services",
+    healthBoundary:
+      "REZA provides coaching in sport, training and general health. We do not make medical diagnoses and do not treat psychological or medical conditions. If in doubt, we refer you to a doctor, physiotherapist, dietitian or psychologist.",
     vorm: {
       title: "One-on-one or one-on-two",
       lead: "REZA works exclusively with one or two people at a time. No group classes, no small-group training. The reason is practical: with more people you can no longer watch every single rep, and correcting turns into noticing something after the fact.",
@@ -347,6 +364,11 @@ export const en: Dictionary = {
     microcopy: "We discuss rates in the conversation itself, once it's clear which coaching fits you.",
   },
   werkwijze: {
+    meta: {
+      title: "How a programme at REZA unfolds | Approach",
+      description:
+        "Six steps: you go through the first four once, the last two keep repeating for as long as you train. The difference between a schedule and coaching.",
+    },
     eyebrow: "Approach",
     title: "How a programme at REZA unfolds",
     lead: "Six steps. You go through the first four once, at the start. The last two keep repeating for as long as you train, and that's exactly the difference between a programme and coaching.",
@@ -406,6 +428,11 @@ export const en: Dictionary = {
     ctaSecondary: "See the research",
   },
   onderzoeken: {
+    meta: {
+      title: "The research behind training, nutrition and recovery | REZA Health & Performance",
+      description:
+        "164 selected publications, translated into what you can do with them in practice. Not a scientific paper, but a clear rationale.",
+    },
     eyebrow: "Evidence library",
     title: "What our choices are based on",
     heroIntro: [
@@ -413,6 +440,19 @@ export const en: Dictionary = {
       "It also includes studies that show something other than expected. A library where everything confirms its own story isn't a library, it's a sales pitch.",
     ],
     lastUpdated: "Structure last updated: 25 August 2026",
+    twoEntries: {
+      title: "Two ways to use this library",
+      practical: {
+        label: "\u201cI mainly want to know what to do.\u201d",
+        description:
+          "Practice-focused summaries: the conclusion, what it means for your training or nutrition, little methodology.",
+      },
+      deep: {
+        label: "\u201cI want to look at the underlying studies.\u201d",
+        description:
+          "For anyone who wants the methodology, limitations, evidence rating and direct source link \u2014 via each study's detail page.",
+      },
+    },
     method: {
       title: "How we appraise research",
       body: [

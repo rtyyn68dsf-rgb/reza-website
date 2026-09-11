@@ -204,6 +204,17 @@ export const nl = {
     },
   },
   contact: {
+    /**
+     * Eigen meta-titel/-beschrijving (Prompt 2, Opdracht 6), losgekoppeld
+     * van de zichtbare paginatekst — voorheen hergebruikte generateMetadata
+     * simpelweg de navigatielabel/lead als SEO-titel/-omschrijving.
+     * Toegevoegd 6 september 2026.
+     */
+    meta: {
+      title: "Plan een kennismaking | REZA Health & Performance",
+      description:
+        "Een kort, vrijblijvend gesprek over uw situatie en doel. U hoort ook eerlijk als REZA niet de juiste keuze voor u is.",
+    },
     hero: {
       eyebrow: "Contact",
       title: "Een kennismaking begint met een gesprek",
@@ -263,6 +274,17 @@ export const nl = {
     },
   },
   overReza: {
+    /**
+     * Eigen meta-titel/-beschrijving (Prompt 2, Opdracht 6), losgekoppeld
+     * van de zichtbare paginatekst — voorheen hergebruikte generateMetadata
+     * simpelweg de navigatielabel/lead als SEO-titel/-omschrijving.
+     * Toegevoegd 6 september 2026.
+     */
+    meta: {
+      title: "Over REZA: van juridisch werk naar de gym",
+      description:
+        "Waarom REZA bewust minder mensen begeleidt dan mogelijk zou zijn, en wat dat voor uw begeleiding betekent.",
+    },
     eyebrow: "Over REZA",
     title: "Waarom REZA bestaat",
     heroIntro:
@@ -303,6 +325,17 @@ export const nl = {
     },
   },
   begeleiding: {
+    /**
+     * Eigen meta-titel/-beschrijving (Prompt 2, Opdracht 6), losgekoppeld
+     * van de zichtbare paginatekst — voorheen hergebruikte generateMetadata
+     * simpelweg de navigatielabel/lead als SEO-titel/-omschrijving.
+     * Toegevoegd 6 september 2026.
+     */
+    meta: {
+      title: "Training, voeding en herstel op maat | REZA Health & Performance",
+      description:
+        "Persoonlijke begeleiding met aandacht voor techniek, belasting, voeding en gewoontes. Geen standaardprogramma, maar een plan dat u volhoudt.",
+    },
     eyebrow: "Begeleiding & diensten",
     title: "Vijf pijlers, één plan",
     lead: "U komt binnen met één vraag. Sterker worden, afvallen, van een terugkerende klacht af, weer kunnen wat u vroeger kon. Dat wordt het uitgangspunt, maar het blijft er zelden bij: wie beter wil trainen loopt binnen een paar weken tegen herstel aan, en wie beter wil eten merkt dat dit vooral een kwestie van planning is. Daarom worden deze vijf gebieden samen bekeken.",
@@ -350,6 +383,17 @@ export const nl = {
     ],
     /** Alleen voor een visueel-verborgen (sr-only) sectiekop; geen nieuwe zichtbare tekst. */
     servicesTitle: "Onze diensten",
+    /**
+     * Prompt 2, Opdracht 5 — "Gezondheidsgrenzen zichtbaar maken". Deze
+     * grens bestond inhoudelijk al deels verspreid (bijvoorbeeld bij
+     * Voeding: "Bij medische aandoeningen... verwijst REZA door naar een
+     * arts of diëtist"), maar stond nergens als één duidelijk zichtbaar,
+     * herhaald blok. Toegevoegd op 6 september 2026 als vast blok direct
+     * na de vijf pijlers (dus zichtbaar bij zowel Voeding als Gedrag en
+     * gewoontes, zonder de tekst per pijler te dupliceren).
+     */
+    healthBoundary:
+      "REZA biedt begeleiding binnen sport, training en algemene gezondheid. We stellen geen medische diagnoses en behandelen geen psychische of medische aandoeningen. Bij twijfel verwijzen we door naar een arts, fysiotherapeut, diëtist of psycholoog.",
     vorm: {
       title: "1-op-1 of 1-op-2",
       lead: "REZA werkt uitsluitend met één of twee mensen tegelijk. Geen groepslessen, geen training in kleine groepen. De reden is praktisch: bij meer mensen kunt u niet meer iedere herhaling zien, en dan verandert corrigeren in achteraf iets opmerken.",
@@ -371,6 +415,17 @@ export const nl = {
     microcopy: "Tarieven bespreken we in het gesprek, zodra duidelijk is welke begeleiding bij u past.",
   },
   werkwijze: {
+    /**
+     * Eigen meta-titel/-beschrijving (Prompt 2, Opdracht 6), losgekoppeld
+     * van de zichtbare paginatekst — voorheen hergebruikte generateMetadata
+     * simpelweg de navigatielabel/lead als SEO-titel/-omschrijving.
+     * Toegevoegd 6 september 2026.
+     */
+    meta: {
+      title: "Hoe een traject bij REZA verloopt | Werkwijze",
+      description:
+        "Zes stappen: de eerste vier doorloopt u eenmalig, de laatste twee blijven doorlopen zolang u traint. Het verschil tussen een schema en begeleiding.",
+    },
     eyebrow: "Werkwijze",
     title: "Hoe een traject bij REZA verloopt",
     lead: "Zes stappen. De eerste vier doorloopt u één keer, aan het begin. De laatste twee blijven doorlopen zolang u traint, en dat is precies het verschil tussen een programma en begeleiding.",
@@ -437,6 +492,17 @@ export const nl = {
     ctaSecondary: "Bekijk de onderzoeken",
   },
   onderzoeken: {
+    /**
+     * Eigen meta-titel/-beschrijving (Prompt 2, Opdracht 6), losgekoppeld
+     * van de zichtbare paginatekst — voorheen hergebruikte generateMetadata
+     * simpelweg de navigatielabel/lead als SEO-titel/-omschrijving.
+     * Toegevoegd 6 september 2026.
+     */
+    meta: {
+      title: "Onderzoek achter training, voeding en herstel | REZA Health & Performance",
+      description:
+        "164 geselecteerde publicaties, vertaald naar wat u ermee kunt in de praktijk. Geen wetenschappelijk artikel, wel een heldere onderbouwing.",
+    },
     eyebrow: "Evidence library",
     title: "Waar onze keuzes op gebaseerd zijn",
     heroIntro: [
@@ -445,6 +511,27 @@ export const nl = {
     ],
     /** Over de structuur van deze pagina, niet over elk individueel record — de datum per studie staat al in de bibliografische gegevens zelf. */
     lastUpdated: "Structuur laatst bijgewerkt: 25 augustus 2026",
+    /**
+     * "Twee ingangen" (Prompt 2, Opdracht 4): expliciete uitleg dat de
+     * bibliotheek op twee manieren te gebruiken is. Toegevoegd op
+     * 6 september 2026 als aparte, korte sectie — de bestaande
+     * ResearchCard/detailpagina bood dit onderscheid al functioneel
+     * (samenvatting op de kaart, volledige methodologie op de
+     * detailpagina), maar noemde het nergens expliciet voor de lezer.
+     */
+    twoEntries: {
+      title: "Twee manieren om deze bibliotheek te gebruiken",
+      practical: {
+        label: "“Ik wil vooral weten wat ik moet doen.”",
+        description:
+          "Praktijkgerichte samenvattingen: de conclusie, wat het voor uw training of voeding betekent, weinig methodologie.",
+      },
+      deep: {
+        label: "“Ik wil de onderliggende studies bekijken.”",
+        description:
+          "Voor wie de methodologie, beperkingen, bewijskrachtrating en directe bronlink wil zien — via de detailpagina van elk onderzoek.",
+      },
+    },
     method: {
       title: "Hoe wij onderzoek beoordelen",
       body: [

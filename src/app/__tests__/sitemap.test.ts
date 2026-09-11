@@ -14,6 +14,12 @@ describe("sitemap", () => {
     expect(entries).toHaveLength((PAGE_ROUTES + studies.length + publishedBlogPosts.length) * locales.length);
   });
 
+  it("bevat geen Legal-, AI Solutions- of oude Flows-routes", () => {
+    const paths = entries.map((entry) => new URL(entry.url).pathname);
+    expect(paths.some((path) => path.includes("/ai-solutions"))).toBe(false);
+    expect(paths.some((path) => path.endsWith("/flows"))).toBe(false);
+  });
+
   it("bevat geen dubbele URL's", () => {
     const urls = entries.map((entry) => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
