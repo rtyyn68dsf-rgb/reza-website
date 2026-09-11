@@ -1055,6 +1055,10 @@ const studies60: Study[] = [
       nl: "De onderzochte groep is aanzienlijk jonger dan de REZA-doelgroep. Vertaling naar veertigers en ouder is niet vanzelfsprekend.",
       en: "The population studied is considerably younger than REZA's target group. Translating the findings to people in their forties and older isn't straightforward.",
     },
+    practice: {
+      nl: "Relevant voor coachingsgesprekken over gedragsverandering, maar de onderzochte groep is jonger dan onze cliënten — we vertalen dit voorzichtig, niet één-op-één.",
+      en: "Useful for coaching conversations about behaviour change, but the population studied is younger than REZA's clients — we translate this cautiously, not directly.",
+    },
   },
   {
     slug: "gedragsveranderingstechnieken-voedingsinname",
@@ -1075,6 +1079,10 @@ const studies60: Study[] = [
     limitation: {
       nl: "Dezelfde leeftijdsbeperking als de vorige studie.",
       en: "The same age limitation as the previous study.",
+    },
+    practice: {
+      nl: "Dezelfde voorzichtigheid als bij de vorige studie: bruikbare aanknopingspunten voor voedingsgedrag, maar niet zomaar te vertalen naar onze doorgaans oudere cliënten.",
+      en: "Same caveat as the companion study: useful cues for nutrition behaviour change, but not directly transferable to REZA's typically older clients.",
     },
   },
 
@@ -1186,6 +1194,10 @@ const studies60: Study[] = [
     limitation: {
       nl: "Observationeel. Wordt door REZA nooit gebruikt in communicatie richting individuele cliënten, omdat de stap van bevolkingsverband naar persoonlijk risico niet te maken is.",
       en: "Observational. Never used by REZA in communication toward individual clients, because the step from population association to personal risk can't be made.",
+    },
+    practice: {
+      nl: "Wordt door REZA niet gebruikt in gesprekken met individuele cliënten — observationeel bewijs op bevolkingsniveau vertaalt zich niet naar een persoonlijk risicoadvies.",
+      en: "Not used by REZA in individual client conversations — population-level observational evidence doesn't translate into personal risk advice.",
     },
   },
   {
