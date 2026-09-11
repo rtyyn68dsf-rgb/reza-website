@@ -522,6 +522,7 @@ export const nl = {
     detail: {
       back: "Terug naar de evidence library",
       methodology: "Methodologie",
+      essence: "Kernconclusie",
       findings: "Bevindingen",
       limitations: "Beperkingen",
       conflict: "Belangenverstrengeling",

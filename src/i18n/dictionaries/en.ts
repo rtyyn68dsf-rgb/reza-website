@@ -484,6 +484,7 @@ export const en: Dictionary = {
     detail: {
       back: "Back to the evidence library",
       methodology: "Methodology",
+      essence: "Key conclusion",
       findings: "Findings",
       limitations: "Limitations",
       conflict: "Conflict of interest",

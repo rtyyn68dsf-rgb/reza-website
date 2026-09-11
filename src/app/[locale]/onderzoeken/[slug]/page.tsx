@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
@@ -162,6 +163,21 @@ export default async function StudyDetail({
               <p className="mt-2 max-w-prose text-muted-foreground">{rating.description}</p>
             </details>
           ) : null}
+
+          {/* Kernconclusie-callout (11-09-2026): direct onder de titel, voor
+              alle 164 studies, zodat de essentie zichtbaar is zonder te
+              scrollen — ook voor de ~95 studies zonder eigen `practice`-veld
+              (13-08-2026-uitbreiding). Toont `practice` wanneer aanwezig
+              (REZA's eigen praktijkvertaling), anders de vetted `summary`
+              (kernbevinding uit de brontekst) — nooit nieuwe tekst, dus geen
+              verzonnen claim. Bij aanwezig `practice` staat die tekst
+              hieronder én verderop in de aparte "Praktische conclusie
+              voor REZA"-sectie; bewust behouden (TL;DR-boven, detail
+              -onder), niet verwijderd. */}
+          <Card className="mt-6">
+            <p className="text-eyebrow text-subtle-foreground">{onderzoeken.detail.essence}</p>
+            <p className="mt-2 text-foreground">{study.practice ? study.practice[locale] : study.summary[locale]}</p>
+          </Card>
         </Container>
       </Section>
 
