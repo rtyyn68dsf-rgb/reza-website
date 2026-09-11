@@ -39,6 +39,7 @@ export const studies100: Study[] = [
     intervention: { nl: "N.v.t. (overkoepelende review van meta-analyses)", en: "N/A (umbrella review of meta-analyses)" },
     outcomes: { nl: "Spierhypertrofie", en: "Muscle hypertrophy" },
     limitation: { nl: "Neemt de beperkingen over van de opgenomen meta-analyses; overlap tussen primaire studies; meeste data van ongetrainde personen.", en: "Inherits the limitations of included meta-analyses; overlap between primary studies; most data from untrained populations." },
+    practice: { nl: "Bevestigt onze programmeerprioriteit: eerst voldoende volume regelen, daarna pas sleutelen aan belasting, frequentie of rustintervallen.", en: "Confirms REZA's programming priority: get volume right first, then fine-tune load, frequency or rest intervals." },
   },
   {
     slug: "timing-type-eiwitsuppletie-netwerk-meta-analyse",
@@ -57,6 +58,7 @@ export const studies100: Study[] = [
     intervention: { nl: "11 timingstrategieën en 14 typen eiwitsuppletie gecombineerd met krachttraining", en: "11 timing strategies and 14 types of protein supplementation combined with RT" },
     outcomes: { nl: "Spiermassa, spierkracht, fysieke prestatie", en: "Muscle mass, muscle strength, physical performance" },
     limitation: { nl: "Netwerkaannames; heterogeniteit; wisselende controlecondities; sommige vergelijkingen met beperkte data.", en: "Network assumptions; heterogeneity; varying control conditions; some comparisons limited." },
+    practice: { nl: "Reden om cliënten gerust te stellen: het gaat om de totale dagelijkse eiwitinname, niet om een strak tijdstip of het 'juiste' eiwitpoeder.", en: "Reason to reassure clients: total daily protein intake is what matters, not precise timing or the 'right' protein powder." },
   },
   {
     slug: "who-richtlijnen-fysieke-activiteit-2020",
@@ -75,6 +77,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Aerobe fysieke activiteit (matig en intensief), spierversterkende activiteit, multicomponent (balans/kracht) training, minder zitten", en: "Aerobic physical activity (moderate and vigorous), muscle-strengthening activity, multicomponent (balance/strength) training, reduction of sedentary time" },
     outcomes: { nl: "Totale en oorzaakspecifieke sterfte, cardiometabole gezondheid, kankerincidentie, mentale gezondheid, cognitieve gezondheid, slaap, vallen en valgerelateerd letsel, fysiek functioneren", en: "All-cause and cause-specific mortality, cardiometabolic health, cancer incidence, mental health, cognitive health, sleep, falls and fall-related injuries, physical function" },
     limitation: { nl: "Richtlijn grotendeels gebaseerd op observationeel bewijs voor veel uitkomsten; meeste aanbevelingen met lage tot matige bewijszekerheid (GRADE); beperkte precisie in dosis-respons; geen specifieke kwantitatieve drempel voor zitgedrag.", en: "Guideline derived largely from observational evidence for many outcomes; most recommendations graded on low-to-moderate certainty evidence under GRADE; dose-response precision limited; no specific quantitative recommendations for sedentary time thresholds." },
+    practice: { nl: "Onze basisnorm: 150-300 minuten matige of 75-150 minuten intensieve cardio per week, plus krachttraining ≥2x/week, en bij oudere cliënten extra balans- en krachtwerk tegen vallen.", en: "REZA's baseline standard: 150-300 min/week moderate or 75-150 min/week vigorous cardio, plus resistance training ≥2x/week, with added balance/strength work for older clients to reduce fall risk." },
   },
   {
     slug: "sekseverschillen-krachttraining-meta-analyse-2020",
@@ -93,6 +96,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining bij mannen vs. vrouwen; vergelijking van relatieve veranderingen tussen seksen", en: "Resistance training in men vs. women; between-sex comparison of relative changes" },
     outcomes: { nl: "Relatieve spierhypertrofie, relatieve bovenlichaamkracht, relatieve onderlichaamkracht", en: "Relative muscle hypertrophy, relative upper-body strength gain, relative lower-body strength gain" },
     limitation: { nl: "Merendeel ongetrainde deelnemers van 18-50 jaar, dus resultaten vertalen mogelijk niet naar getrainde of peri-/postmenopauzale vrouwen; relatieve in plaats van absolute veranderingen geanalyseerd; menstruatiecyclusfase en anticonceptiegebruik meestal niet gecontroleerd.", en: "Mostly untrained participants aged 18-50, so results may not transfer to trained women or to peri/postmenopausal women; relative (percentage) rather than absolute changes analysed; menstrual-cycle phase and contraceptive use not controlled in most primary studies." },
+    practice: { nl: "Onderbouwt dat we mannen en vrouwen dezelfde krachttrainingsprincipes aanbieden — er is geen reden om vrouwen fundamenteel anders te programmeren.", en: "Supports offering men and women the same resistance-training principles — no reason to programme women fundamentally differently." },
   },
   {
     slug: "training-rustbloeddruk-netwerk-meta-analyse-2023",
@@ -111,6 +115,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Cardiotraining, dynamische krachttraining, gecombineerde training, HIIT en isometrische training vs. controle, vergeleken in een netwerk-meta-analyse", en: "Aerobic exercise training (AET), dynamic resistance training (RT), combined training (CT), high-intensity interval training (HIIT) and isometric exercise training (IET) vs. control, compared in a network meta-analysis" },
     outcomes: { nl: "Systolische en diastolische rustbloeddruk", en: "Resting systolic blood pressure (SBP) and diastolic blood pressure (DBP)" },
     limitation: { nl: "Netwerk-meta-analyse leunt op indirecte vergelijkingen waar weinig directe trials bestaan; de isometrische-evidence is kleiner en dus minder robuust dan de topranking suggereert; gepoolde populaties mengen normotensieve en hypertensieve deelnemers; lange-termijn-therapietrouw en harde cardiovasculaire uitkomsten niet gemeten.", en: "Network meta-analysis relies on indirect comparisons where few head-to-head trials exist; the isometric-exercise evidence base is smaller and less robust than the top ranking suggests; pooled populations mix normotensive and hypertensive participants; long-term adherence and hard cardiovascular outcomes not assessed." },
+    practice: { nl: "Krachttraining is een volwaardig middel tegen hoge bloeddruk; bij cliënten met hypertensie kan laagdrempelige isometrische training (bijv. wall squats) een waardevolle aanvulling zijn.", en: "Resistance training is a fully legitimate tool against high blood pressure; for hypertensive clients, low-cost isometric work (e.g. wall squats) can be a valuable addition." },
   },
   {
     slug: "krachttraining-lichaamssamenstelling-overgewicht-levensloop",
@@ -129,6 +134,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining alleen, krachttraining + caloriebeperking, krachttraining + cardiotraining vs. controlecondities", en: "Resistance training alone, RT plus caloric restriction, and RT plus aerobic exercise vs. control conditions" },
     outcomes: { nl: "Vetpercentage, vetmassa, vetvrije massa, lichaamsgewicht, BMI", en: "Body fat percentage, fat mass, lean/fat-free mass, body weight, BMI" },
     limitation: { nl: "Zeer heterogene populatie van kinderen tot ouderen en sterk uiteenlopende protocollen; wisselende meetmethoden voor lichaamssamenstelling; caloriebeperking en therapietrouw slecht gecontroleerd of gerapporteerd in veel trials; bescheiden absolute effecten voor vetverlies.", en: "Very heterogeneous population spanning children to older adults and widely varying RT protocols; body-composition measurement methods differed across trials; caloric-restriction and dietary adherence poorly controlled or reported in many trials; modest absolute effect sizes for fat loss." },
+    practice: { nl: "Onderbouwt waarom we bij vetverlies altijd krachttraining combineren met caloriebeperking in plaats van dieet alleen — dat geeft zowel meer vetverlies als behoud van spiermassa.", en: "Supports why REZA always pairs resistance training with caloric restriction rather than diet alone for fat loss — it gives both greater fat loss and preserved muscle mass." },
   },
   {
     slug: "umbrella-review-concurrent-training-adaptaties",
@@ -147,6 +153,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Concurrent training (kracht + cardio) vs. cardiotraining alleen, krachttraining alleen, en verschillende volgordes binnen de sessie", en: "Concurrent training (resistance + endurance) vs endurance training alone, resistance training alone, and different intra-session sequences" },
     outcomes: { nl: "Aerobe capaciteit, maximale kracht, vermogen, spierhypertrofie", en: "Aerobic capacity, maximal strength, power, muscle hypertrophy" },
     limitation: { nl: "Overkoepelende synthese neemt heterogeniteit en overlap van primaire studies over; weinig data over zeer getrainde/elitesporters; conclusies gelden vooral voor recreatief getrainde volwassenen.", en: "Umbrella-level synthesis inherits heterogeneity and overlap of primary studies; data on highly trained/elite athletes scarce; conclusions apply mainly to recreationally trained adults." },
+    practice: { nl: "Cliënten die zowel kracht als conditie willen trainen kunnen dat gewoon combineren, zonder in te leveren op kracht of hypertrofie — en de volgorde binnen een sessie maakt weinig uit.", en: "Clients who want both strength and cardio can simply combine them without sacrificing strength or hypertrophy gains — and session order barely matters." },
   },
   {
     slug: "concurrent-training-sekseverschillen-trainingsstatus",
@@ -165,6 +172,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Concurrent kracht- en duurtraining (≥4 weken) vs. training in één modaliteit", en: "Concurrent strength + endurance training (≥4 weeks) vs single-mode training" },
     outcomes: { nl: "Boven- en onderlichaamkracht, vermogen, hypertrofie, VO2max", en: "Upper- and lower-body strength, power, hypertrophy, VO2max" },
     limitation: { nl: "Weinig vrouwelijke cohorten; onvoldoende hypertrofiedata; heterogeniteit in cardio-dosering; het gevonden sekseverschil kan deels op studieniveau vertekend zijn.", en: "Few female cohorts; insufficient hypertrophy data; heterogeneity in endurance dose and training equating; observed sex difference may partly reflect study-level confounding." },
+    practice: { nl: "Iets om in de gaten te houden bij mannelijke cliënten die kracht en cardio combineren: onderlichaamkracht kan iets achterblijven — bij vrouwen zagen de onderzoekers dat effect niet.", en: "Worth watching in male clients combining strength and cardio: lower-body strength gains can lag slightly — the researchers did not see that effect in women." },
   },
   {
     slug: "concurrent-kracht-cardio-vetverlies-vergelijking",
@@ -183,6 +191,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Concurrent training vs. krachttraining vs. cardiotraining; subanalyses naar duur, wel/niet op dezelfde dag, en gelijke trainingsbelasting", en: "Concurrent training vs resistance training vs aerobic training; subanalyses by duration, same-day vs different-day sessions, and workload matching" },
     outcomes: { nl: "Vetmassa en vetpercentage (primair); lichaamsgewicht en vetvrije massa (secundair)", en: "Fat mass and body fat percentage (primary); body mass and fat-free mass (secondary)" },
     limitation: { nl: "Voeding niet gestandaardiseerd tussen trials; gelijke trainingsbelasting slechts in een subset mogelijk; wisselende meetmethoden voor lichaamssamenstelling; alleen metabool gezonde populaties.", en: "Diet not standardised across trials; workload matching only possible in a subset; body composition methods heterogeneous; 'metabolically healthy' populations only." },
+    practice: { nl: "Voor cliënten die primair op vetverlies sturen kan cardio of een combinatie iets sneller resultaat geven dan kracht alleen — maar dat gaat wel ten koste van hoeveel vetvrije massa behouden blijft.", en: "For clients whose main goal is fat loss, cardio or a combined approach can move faster than resistance training alone — but at some cost to lean-mass retention." },
   },
   {
     slug: "fysieke-activiteit-hart-vaatziekten-kanker-mortaliteit-dosis-respons",
@@ -201,6 +210,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Blootstelling: niet-werkgerelateerde fysieke activiteit, uitgedrukt in marginale MET-uren per week", en: "Non-occupational physical activity (exposure), analysed in marginal MET-hours/week" },
     outcomes: { nl: "Totale sterfte; hart- en vaatziekten, coronaire hartziekte, beroerte, hartfalen; totale en site-specifieke kanker", en: "All-cause mortality; incident total CVD, coronary heart disease, stroke, heart failure; total and site-specific cancers" },
     limitation: { nl: "Observationele data: mogelijke resterende confounding, omgekeerde causaliteit, zelfgerapporteerde activiteit in de meeste cohorten; heterogeniteit in blootstellingsmeting.", en: "Observational data: residual confounding, reverse causation, self-reported activity in most cohorts; heterogeneity in exposure assessment." },
+    practice: { nl: "Sterke onderbouwing voor onze basisboodschap: al bij ongeveer 150 minuten matige activiteit per week is de sterftewinst groot — cliënten hoeven niet naar extreme volumes voor het grootste deel van het gezondheidsvoordeel.", en: "Strong support for REZA's core message: mortality benefit is already large at roughly 150 min/week of moderate activity — clients don't need extreme volumes to capture most of the health benefit." },
   },
   {
     slug: "cardiorespiratoire-fitheid-totale-sterfte-2022",
@@ -219,6 +229,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Blootstelling: objectief gemeten cardiorespiratoire fitheid (inspanningstest), hoogste vs. laagste tertiel en per 1-MET-toename", en: "Exposure: objectively assessed cardiorespiratory fitness (exercise testing), top vs bottom tertile and per 1-MET increment" },
     outcomes: { nl: "Totale sterfte", en: "All-cause mortality" },
     limitation: { nl: "Observationeel ontwerp; fitheid slechts eenmalig bij aanvang gemeten; mogelijke resterende confounding en omgekeerde causaliteit.", en: "Observational design; CRF measured once at baseline; residual confounding by health status and reverse causation possible." },
+    practice: { nl: "Onderstreept waarom we naast kracht ook conditie serieus nemen: elke stap fitter hangt samen met een meetbaar lager sterfterisico.", en: "Underlines why REZA takes cardiorespiratory fitness as seriously as strength: every step fitter is linked to a measurably lower mortality risk." },
   },
   {
     slug: "gecombineerde-training-bloeddrukverlaging-2023",
@@ -237,6 +248,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Gecombineerde cardio- en krachttraining vs. geen training", en: "Combined aerobic + resistance (strength) training vs non-exercise control" },
     outcomes: { nl: "Verandering in systolische en diastolische bloeddruk t.o.v. uitgangswaarde", en: "Systolic and diastolic blood pressure change from baseline" },
     limitation: { nl: "Heterogene protocollen en bloeddrukmeetmethoden; merendeel kleine trials; medicatiegebruik varieert; de meta-regressie is observationeel/verkennend.", en: "Heterogeneous protocols and BP measurement methods; mostly small trials; medication use varies; meta-regression is observational and exploratory." },
+    practice: { nl: "Concrete cijfers om cliënten met hypertensie mee te motiveren: gecombineerde cardio- en krachttraining verlaagt de bloeddruk met een klinisch relevante marge.", en: "Concrete numbers to motivate hypertensive clients: combined aerobic and resistance training lowers blood pressure by a clinically meaningful margin." },
   },
   {
     slug: "krachttraining-vetpercentage-vetmassa-vetvrije-massa",
@@ -255,6 +267,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining vs. controle (geen training)", en: "Resistance training vs control (no exercise)" },
     outcomes: { nl: "Vetpercentage, vetmassa, vetvrije massa", en: "Body fat percentage, fat mass, lean body mass" },
     limitation: { nl: "Heterogeniteit; wisselende krachttrainingsprotocollen; voeding niet altijd gecontroleerd; merendeel ongetraind.", en: "Heterogeneity; varying RT protocols; dietary intake not always controlled; mostly untrained." },
+    practice: { nl: "Laat zien dat krachttraining zonder dieet al een meetbaar effect op lichaamssamenstelling heeft — vooral bij cliënten die net beginnen of met overgewicht, is trainen alleen al de moeite waard.", en: "Shows resistance training alone, without dieting, already measurably changes body composition — especially for clients new to training or carrying more body fat, training alone is already worthwhile." },
   },
   {
     slug: "krachttraining-kwalitatief-gewichtsverlies",
@@ -273,6 +286,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining vs. cardiotraining vs. geen training tijdens caloriebeperking", en: "RT vs aerobic training vs no exercise during caloric restriction" },
     outcomes: { nl: "Vetmassa, vetvrije massa, lichaamsgewicht", en: "Fat mass, fat-free mass, body weight" },
     limitation: { nl: "Heterogeniteit; wisselende krachttrainingsprotocollen; voedingscontrole varieert.", en: "Heterogeneity; varying RT protocols; dietary control varies." },
+    practice: { nl: "Sterk argument om bij gewichtsverlies altijd krachttraining centraal te zetten: het gaf niet alleen het meeste vetverlies, maar was ook de enige vorm die vetvrije massa liet toenemen.", en: "A strong argument for always centering resistance training in weight-loss programming: it produced the greatest fat loss and was the only modality that increased lean mass." },
   },
   {
     slug: "training-gewichtsverlies-lichaamssamenstelling-overzicht-2021",
@@ -290,6 +304,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Verschillende trainingsvormen (cardio, krachttraining, concurrent, HIIT)", en: "Various exercise modalities (aerobic, RT, concurrent, HIIT)" },
     outcomes: { nl: "Gewichtsverlies, vetverlies, visceraal vet, gewichtsbehoud", en: "Weight loss, fat loss, visceral fat, weight maintenance" },
     limitation: { nl: "Overzicht van reviews; heterogeniteit tussen de onderliggende systematische reviews; wisselende trainingsprotocollen.", en: "Overview of reviews; heterogeneity across included SRs; varying exercise protocols." },
+    practice: { nl: "Onderbouwt waarom we trainen niet stoppen zodra het gewicht eraf is: training blijkt cruciaal voor het vasthouden van het resultaat op de lange termijn.", en: "Supports why REZA doesn't stop training once weight is off: exercise proves crucial for maintaining the result long-term." },
   },
   {
     slug: "issn-position-stand-diëten-lichaamssamenstelling",
@@ -307,6 +322,7 @@ export const studies100: Study[] = [
     intervention: { nl: "N.v.t. (position stand)", en: "N/A (position stand)" },
     outcomes: { nl: "Lichaamssamenstelling, gewichtsverlies, vetvrije massa", en: "Body composition, weight loss, lean mass" },
     limitation: { nl: "Position stand gebaseerd op het bewijs dat destijds beschikbaar was; sommige onderdelen zijn inmiddels bijgewerkt door nieuwer onderzoek.", en: "Position stand based on evidence available at time; some areas updated by newer research." },
+    practice: { nl: "Bevestigt onze voedingslijn: geen enkel dieet is universeel beter, maar een gematigd tekort, voldoende eiwit en doorlopende krachttraining behouden spiermassa het best.", en: "Confirms REZA's nutrition line: no single diet is universally superior, but a moderate deficit, adequate protein and continued resistance training best preserve muscle mass." },
   },
   {
     slug: "caloriebeperking-training-vetvrije-skeletspiermassa",
@@ -325,6 +341,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Caloriebeperking alleen vs. + krachttraining vs. + cardiotraining vs. + gemengde training", en: "Calorie restriction alone vs CR + strength training vs CR + endurance vs CR + mixed training" },
     outcomes: { nl: "Vetvrije massa, skeletspiermassa", en: "Fat-free mass, skeletal muscle mass" },
     limitation: { nl: "Heterogeniteit; wisselende caloriebeperkings- en trainingsprotocollen.", en: "Heterogeneity; varying CR protocols; varying exercise protocols." },
+    practice: { nl: "Nog een reden om krachttraining nooit te laten vallen tijdens een dieet: het beschermt spiermassa beter dan caloriebeperking met alleen cardio of zonder training.", en: "Another reason to never drop resistance training during a diet: it protects muscle mass better than calorie restriction with only cardio or no training at all." },
   },
   {
     slug: "fysieke-activiteit-sterfte-hart-vaatziekten-overzicht",
@@ -343,6 +360,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Verschillende niveaus van fysieke activiteit", en: "Different levels of physical activity" },
     outcomes: { nl: "Totale sterfte, hart-/vaatsterfte, hart- en vaatziekte-incidentie", en: "All-cause mortality, CVD mortality, CVD incidence" },
     limitation: { nl: "Overzicht van reviews; observationele data; wisselende definities van fysieke activiteit.", en: "Overview of reviews; observational data; varying PA definitions." },
+    practice: { nl: "Bevestigt dat we cliënten niet hoeven te laten kiezen tussen cardio en kracht voor gezondheidswinst — beide dragen bij aan minder sterfterisico.", en: "Confirms clients don't need to choose between cardio and strength for health benefit — both contribute to lower mortality risk." },
   },
   {
     slug: "bayesian-network-meta-analyse-kracht-hypertrofie",
@@ -360,6 +378,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Verschillende combinaties van belasting (laag/matig/hoog), sets (enkel/meervoudig) en frequentie (1/2/3+ dagen per week) vs. controle", en: "Different combinations of load (low/moderate/high), sets (single/multi), and frequency (1/2/3+ days/week) resistance training vs control" },
     outcomes: { nl: "Maximale kracht (1RM), spierhypertrofie (doorsnede en dikte)", en: "Maximal strength (1RM), muscle hypertrophy (muscle cross-sectional area, thickness)" },
     limitation: { nl: "Merendeel van de studies met ongetrainde deelnemers; beperkte data over getrainde populaties; netwerkaannames kunnen worden geschonden door heterogeniteit in protocollen.", en: "Most included studies involved untrained participants; limited data on trained populations; network assumptions (transitivity) may be violated by heterogeneity in training protocols." },
+    practice: { nl: "Onderbouwt onze programmeerkeuzes: voor kracht tellen belasting, sets én frequentie samen, maar voor spiergroei is vooral het aantal sets bepalend.", en: "Supports REZA's programming choices: for strength, load, sets and frequency all matter together, but for hypertrophy the number of sets is what mainly drives results." },
   },
   {
     slug: "belasting-effecten-hypertrofie-krachttoename-netwerk-meta-analyse",
@@ -378,6 +397,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Lage belasting (>15RM), matige belasting (9-15RM), hoge belasting (≤8RM) krachttraining tot falen", en: "Low-load (>15 RM), moderate-load (9-15 RM), high-load (≤8 RM) RT to failure" },
     outcomes: { nl: "Spierhypertrofie (doorsnede, dikte), maximale kracht (1RM)", en: "Muscle hypertrophy (CSA, thickness), maximal strength (1RM)" },
     limitation: { nl: "Alleen studies tot falen opgenomen; 75% ongetraind, geen zeer getrainde personen; gemiddelde leeftijd 23 jaar beperkt de generaliseerbaarheid naar oudere volwassenen.", en: "Only studies to failure included; 75% untrained, no highly trained individuals; mean age 23 limits generalizability to older adults." },
+    practice: { nl: "Reden om cliënten met blessures of voorkeur voor lichter werk gerust te stellen: voor spiergroei maakt de belasting weinig uit zolang er dicht bij falen wordt getraind — voor pure kracht blijft zwaar wel de beste keuze.", en: "Reason to reassure clients with injuries or a preference for lighter work: for hypertrophy, load matters little as long as sets are taken near failure — for pure strength, heavy remains the best choice." },
   },
   {
     slug: "lage-versus-hoge-belasting-kracht-hypertrofie-2017",
@@ -395,6 +415,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Lage belasting (≤60% 1RM, >15 reps) vs. hoge belasting (≥60% 1RM, ≤15 reps)", en: "Low-load (≤60% 1RM, >15 reps) vs high-load (≥60% 1RM, ≤15 reps) RT" },
     outcomes: { nl: "Maximale kracht, spierhypertrofie", en: "Maximal strength, muscle hypertrophy" },
     limitation: { nl: "Studies moesten tot falen trainen om mee te tellen; heterogeniteit in protocollen; merendeel ongetraind.", en: "Studies needed to be to failure for inclusion; heterogeneity in training protocols; mostly untrained." },
+    practice: { nl: "Bevestigt hetzelfde principe nogmaals: lichte gewichten tot falen bouwen net zoveel spier op als zware gewichten — praktisch voor cliënten met beperkte toegang tot zware apparatuur.", en: "Confirms the same principle again: light weights to failure build just as much muscle as heavy weights — practical for clients with limited access to heavy equipment." },
   },
   {
     slug: "rustinterval-duur-spierhypertrofie-bayesiaans",
@@ -412,6 +433,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Korte (<60s) vs. lange (>60s) rustintervallen tussen sets tijdens krachttraining", en: "Short (<60s) vs long (>60s) inter-set rest intervals during resistance training" },
     outcomes: { nl: "Spierhypertrofie (verandering in vetvrije/spiermassa)", en: "Muscle hypertrophy (lean/muscle mass changes)" },
     limitation: { nl: "Beperkt aantal studies; wisselende definities van rustinterval; meeste studies kortdurend.", en: "Limited number of studies; heterogeneity in rest interval definitions; most studies short-term." },
+    practice: { nl: "Geeft ruimte in de programmering: de duur van rustpauzes hoeft niet strikt te worden voorgeschreven en kan worden afgestemd op hoe de cliënt zich voelt.", en: "Gives room in programming: rest-interval duration doesn't need to be strictly prescribed and can be tailored to how the client feels." },
   },
   {
     slug: "partiele-versus-volledige-bewegingsuitslag",
@@ -429,6 +451,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Partiële bewegingsuitslag vs. volledige bewegingsuitslag bij krachttraining", en: "Partial ROM vs full ROM resistance training" },
     outcomes: { nl: "Spierhypertrofie, spierkracht, sportgerelateerde uitkomsten, vermogen, lichaamsvet", en: "Muscle hypertrophy, muscular strength, sport-related outcomes, power, body fat" },
     limitation: { nl: "Beperkt aantal studies per subgroep; wisselende definities van partiële bewegingsuitslag; weinig studies specifiek over verlengde partials.", en: "Limited studies per subgroup; heterogeneity in partial ROM definitions; few studies on lengthened partials specifically." },
+    practice: { nl: "Lichte voorkeur voor een volledige bewegingsuitslag in onze oefenkeuze, al is het verschil met partiële reps klein.", en: "A slight preference for full range of motion in exercise selection, though the difference versus partial reps is small." },
   },
   {
     slug: "trainen-tot-falen-acute-vermoeidheid",
@@ -446,6 +469,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining tot falen vs. niet tot falen", en: "RT to failure vs RT not to failure" },
     outcomes: { nl: "Acute vermoeidheidsmarkers (herhalingsprestatie, snelheidsverlies, ervaren inspanning)", en: "Acute fatigue markers (repetition performance, velocity loss, perceived exertion)" },
     limitation: { nl: "Alleen acute studies; chronische adaptatie niet direct gemeten; wisselende definities van falen.", en: "Acute studies only; chronic adaptations not directly assessed; heterogeneity in failure definitions." },
+    practice: { nl: "Onderbouwt waarom we falen strategisch inzetten in plaats van bij elke set: het geeft meer acute vermoeidheid, wat het herstel en de rest van de sessie kan belasten.", en: "Supports why REZA uses training to failure strategically rather than on every set: it produces more acute fatigue, which can affect recovery and the rest of the session." },
   },
   {
     slug: "hiit-krachttraining-compatibiliteit-2018",
@@ -463,6 +487,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Concurrent HIIT + krachttraining vs. krachttraining alleen", en: "Concurrent HIIT + RT vs RT alone" },
     outcomes: { nl: "Spierkracht, spierhypertrofie", en: "Muscular strength, muscle hypertrophy" },
     limitation: { nl: "Beperkt aantal studies; heterogeniteit in HIIT-protocollen; merendeel ongetrainde populaties.", en: "Limited number of studies; heterogeneity in HIIT protocols; mostly untrained populations." },
+    practice: { nl: "Cliënten die HIIT en krachttraining combineren, hoeven zich geen zorgen te maken over verlies aan kracht of spiermassa — fietsen als cardiovorm geeft daarbij nog iets minder interferentie dan hardlopen.", en: "Clients combining HIIT and resistance training don't need to worry about losing strength or muscle — cycling as the cardio mode shows slightly less interference than running." },
   },
   {
     slug: "dosis-respons-krachttraining-gezonde-oudere-volwassenen",
@@ -481,6 +506,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining vs. passieve/actieve controle; programma's van ≥1 week met gerapporteerde trainingsvariabelen", en: "Resistance training vs. passive/active control; RT programmes ≥1 wk with reported training variables" },
     outcomes: { nl: "Maximale spierkracht (1RM, isometrisch/isokinetisch koppel); spiermorfologie (doorsnede, dikte, vetvrije massa)", en: "Maximal muscle strength (1RM, isometric/isokinetic torque); muscle morphology (CSA, muscle thickness, lean mass)" },
     limitation: { nl: "Hoge heterogeniteit voor krachtuitkomsten (I²=80%); dosis-responsverbanden per variabele apart berekend, interacties tussen variabelen onbekend; weinig studies aan de uitersten van elke dosiscategorie; alleen gezonde ouderen (niet sarcopenisch/kwetsbaar).", en: "High heterogeneity for strength outcomes (I2=80%); dose-response relationships computed independently per variable, so interactions between variables cannot be resolved; few studies at the extremes of each dose category; healthy old adults only, limiting transfer to clinical populations." },
+    practice: { nl: "Geeft concrete richtwaarden voor onze oudere cliënten: 2-3 sets per oefening op 70-79% 1RM, over een langere trainingsperiode, gaf de beste krachtwinst.", en: "Provides concrete benchmarks for REZA's older clients: 2-3 sets per exercise at 70-79% 1RM, sustained over a longer training period, produced the best strength gains." },
   },
   {
     slug: "nsca-position-statement-jeugdkrachttraining",
@@ -499,6 +525,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Begeleide, leeftijdsgeschikte krachttraining (lichaamsgewicht, toestellen, vrije gewichten, medicijnballen, elastieken) met gekwalificeerde instructie", en: "Supervised, age-appropriate resistance training (bodyweight, machines, free weights, medicine balls, elastic bands) with qualified instruction" },
     outcomes: { nl: "Spierkracht en -vermogen, motorische vaardigheden, lichaamssamenstelling, botgezondheid, blessurerisico/-preventie, psychosociaal welzijn, veiligheid", en: "Muscular strength and power, motor skill performance, body composition, bone health, injury risk/injury prevention, psychosocial wellbeing, safety/injury incidence" },
     limitation: { nl: "Expertconsensus, geen systematische review; geen formele bewijsgradering; gepubliceerd in 2009, dus zonder de laatste 15 jaar aan onderzoek naar jeugdkrachttraining; deels ingehaald door het NSCA-standpunt van 2016 over langetermijn-atletiekontwikkeling.", en: "Expert consensus rather than systematic review; no formal grading of evidence strength; published 2009 so does not incorporate the last 15 years of youth RT trials; partly superseded by the 2016 NSCA long-term athletic development position statement." },
+    practice: { nl: "Onderbouwt dat krachttraining voor kinderen en tieners veilig en zinvol is onder begeleiding — techniek gaat altijd voor belasting, en maximale liften worden bij onervaren jeugd vermeden.", en: "Supports that supervised resistance training is safe and beneficial for children and teenagers — technique always comes before load, and maximal lifts are avoided in inexperienced youth." },
   },
   {
     slug: "dosis-respons-krachttraining-jeugdsporters",
@@ -517,6 +544,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining (verschillende vormen en doseringen) vs. actieve controle bij jeugdsporters", en: "Resistance training (various modalities and dosages) vs. active control in youth athletes" },
     outcomes: { nl: "Maximale spierkracht, verticale sprong, lineaire sprint, behendigheid/richtingsverandering, sportspecifieke prestatie", en: "Maximal muscle strength, vertical jump performance, linear sprint, agility/change of direction, sport-specific performance" },
     limitation: { nl: "Slechts 4 van de 43 studies met laag risico op bias; dosis-responsverbanden per variabele apart berekend; alleen jeugdsporters, beperkte generaliseerbaarheid naar ongetrainde/niet-sportende jeugd; brede leeftijdsband (6-18 jaar) mengt zeer verschillende ontwikkelingsstadia.", en: "Only 4 of 43 included studies were rated low risk of bias; dose-response relationships computed independently per training variable; youth athletes only, limiting generalisation to untrained or non-sporting youth; wide age band pools very different maturational stages." },
+    practice: { nl: "Geeft richting voor jeugdige sporters die serieus trainen: langere trainingsperiodes met hogere intensiteit (80-89% 1RM) gaven de beste krachtwinst, met extra baat voor meisjes op sportspecifieke prestatie.", en: "Provides direction for youth athletes training seriously: longer training periods at higher intensity (80-89% 1RM) produced the best strength gains, with extra sport-specific benefit for girls." },
   },
   {
     slug: "sekseverschillen-kracht-omvang-ouderen",
@@ -535,6 +563,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining bij oudere mannen vs. oudere vrouwen; vergelijking van relatieve en absolute veranderingen", en: "Resistance training in older men vs. older women; between-sex comparison of relative and absolute changes" },
     outcomes: { nl: "Relatieve en absolute boven- en onderlichaamkracht; relatieve en absolute spieromvang", en: "Relative and absolute upper- and lower-body muscle strength; relative and absolute muscle size" },
     limitation: { nl: "Matige gemiddelde methodologische kwaliteit van de opgenomen studies; meestal vergelijkingen tussen studies in plaats van binnen studies; heterogene protocollen en meetmethoden; hormoontherapiestatus van postmenopauzale vrouwen zelden gerapporteerd.", en: "Mean methodological quality of included studies was modest; between-study rather than within-study sex comparisons in most cases; heterogeneous RT protocols and measurement methods; hormone-therapy status of postmenopausal women rarely reported." },
+    practice: { nl: "Belangrijk voor hoe we voortgang communiceren bij oudere cliënten: of er een sekseverschil lijkt te zijn, hangt volledig af van relatieve of absolute cijfers — dat nuanceren we in de coaching.", en: "Important for how progress is communicated with older clients: whether a sex difference appears depends entirely on relative versus absolute numbers — REZA nuances this in coaching." },
   },
   {
     slug: "menstruatiecyclusfase-sportprestatie-meta-analyse",
@@ -553,6 +582,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Vergelijking van sportprestatie over verschillende menstruatiecyclusfasen", en: "Comparison of exercise performance across menstrual cycle phases (early follicular, late follicular, ovulatory, mid-luteal, late luteal)" },
     outcomes: { nl: "Sportprestatie-uitkomsten waaronder kracht, vermogen, uithoudingsvermogen en sportspecifieke prestatie", en: "Exercise performance outcomes including strength, power, endurance and sport-specific performance" },
     limitation: { nl: "Algehele bewijskwaliteit laag beoordeeld (42% van de studies van lage kwaliteit); grote variatie in verificatiemethoden van de cyclusfase (vaak kalendertelling in plaats van hormonale bevestiging); heterogene prestatiematen samengevoegd.", en: "Overall evidence quality rated low (42% of studies low quality); wide variability in cycle-phase verification methods; heterogeneous performance outcomes pooled together; most studies underpowered for within-subject cycle comparisons." },
+    practice: { nl: "Reden om trainingsschema's niet standaard aan te passen op de menstruatiecyclus — het effect is te klein en onbetrouwbaar om algemene regels op te baseren; individueel afstemmen blijft het uitgangspunt.", en: "Reason not to routinely adjust training schedules to the menstrual cycle — the effect is too small and unreliable to base general rules on; individual tailoring remains the starting point." },
   },
   {
     slug: "menstruatiecyclusfase-hypertrofie-kracht-rct",
@@ -571,6 +601,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Within-participant unilateraal ontwerp met 4 condities: ongetraind controlebeen, standaard gelijk volume, hoger volume in de folliculaire fase, hoger volume in de luteale fase", en: "Within-participant unilateral design with 4 leg conditions: non-trained control (CON), standard even-volume training (EX), higher-volume in the follicular phase (HV-FOL), and higher-volume in the luteal phase (HV-LUT)" },
     outcomes: { nl: "Spierhypertrofie (spieromvang) en spierkracht", en: "Muscle hypertrophy (muscle size) and muscle strength" },
     limitation: { nl: "Kleine steekproef (n=24), al versterkt door het within-participant unilaterale ontwerp; overwegend jonge, eumenorroeïsche vrouwen (niet perimenopauzaal of gebruikers van orale anticonceptie); circa 12 weken mogelijk te kort voor kleine langetermijnverschillen.", en: "Small sample (n=24) though strengthened by a within-participant unilateral design; eumenorrheic, mostly young women only; ~12-week duration may be too short to detect small long-term divergences; unilateral leg training limits generalisation to whole-body programmes." },
+    practice: { nl: "Directe experimentele bevestiging van hetzelfde punt: meer trainingsvolume plannen rond een specifieke cyclusfase gaf geen extra voordeel — gelijkmatig verdeeld volume werkt net zo goed.", en: "Direct experimental confirmation of the same point: concentrating training volume around a specific cycle phase gave no extra benefit — evenly distributed volume works just as well." },
   },
   {
     slug: "acsm-progressiemodellen-krachttraining-2009",
@@ -589,6 +620,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttrainingsvoorschriften gedifferentieerd naar trainingsstatus (belasting, volume, frequentie, oefenkeuze, rust, snelheid, periodisering)", en: "Resistance training prescriptions differentiated by training status (load, volume, frequency, exercise selection, rest, velocity, periodisation)" },
     outcomes: { nl: "Maximale kracht, spierhypertrofie, spierkracht (vermogen), lokaal spieruithoudingsvermogen", en: "Maximal strength, muscle hypertrophy, muscular power, local muscular endurance" },
     limitation: { nl: "Gepubliceerd in 2009 en op meerdere punten ingehaald door het ACSM-overzicht van 2026, dat vond dat minder variabelen ertoe doen dan destijds aangenomen; expertconsensus in plaats van systematische review; trainingsstatuscategorieën pragmatisch gedefinieerd.", en: "Published 2009 and superseded in several respects by the ACSM 2026 overview of reviews, which found fewer prescription variables matter than previously assumed; expert consensus rather than systematic review; training-status categories defined pragmatically." },
+    practice: { nl: "De basis achter waarom we beginners anders programmeren dan gevorderden — al is dit position stand op onderdelen ingehaald door recenter onderzoek (zie de ACSM-review uit 2026) dat minder variabelen belangrijk vindt dan hier verondersteld.", en: "The basis for why REZA programmes novices differently from advanced trainees — though this position stand has been partly superseded by more recent evidence (the 2026 ACSM review) suggesting fewer variables matter than once assumed." },
   },
   {
     slug: "acsm-consensus-beweging-type-2-diabetes",
@@ -607,6 +639,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Cardiotraining, krachttraining, gecombineerde training, HIIT, flexibiliteit, balans, yoga, tai chi, qigong en Pilates; ook minder zitten en beweegpauzes", en: "Aerobic training, resistance training, combined training, high-intensity interval exercise, flexibility, balance, yoga, tai chi, qigong and Pilates; also reduction of sedentary time, activity breaks during prolonged sitting, and exercise timing" },
     outcomes: { nl: "Glykemische controle (HbA1c, glucoseschommelingen), insulinegevoeligheid, cardiometabole risicofactoren, lichaamssamenstelling, fysiek functioneren, veiligheid bij complicaties", en: "Glycaemic control (HbA1c, glucose excursions), insulin sensitivity, cardiometabolic risk factors, body composition, physical function, safety in the presence of diabetes complications" },
     limitation: { nl: "Consensusaanpak in plaats van systematische review, zonder formele bewijsgradering; geen risk-of-bias-beoordeling; aanbevelingen deels geëxtrapoleerd naar subgroepen met dun bewijs (bijv. jeugd, zwangerschap).", en: "Consensus approach rather than systematic review; no risk-of-bias assessment; recommendations partly extrapolated across sub-populations with thin evidence (e.g. youth, pregnancy)." },
+    practice: { nl: "Praktisch voor cliënten met type 2 diabetes: naast trainen zelf tellen ook minder zitten, actieve pauzes en de timing van training rond maaltijden mee voor een beter glucose-effect.", en: "Practical for clients with type 2 diabetes: alongside structured training, reducing sitting time, taking activity breaks and timing sessions around meals all contribute to a better glucose effect." },
   },
   {
     slug: "krachttraining-hba1c-type-2-diabetes-modererend-effect",
@@ -625,6 +658,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining alleen vs. controle, wachtlijstcontrole of scheinbehandeling; secundaire vergelijking met cardiotraining", en: "Resistance training only (RT combined with aerobic exercise or diet was excluded) vs. control, wait-list control or sham exercise; secondary comparison vs. aerobic training" },
     outcomes: { nl: "HbA1c (primair); modererende factoren: krachttoename, risico op bias, interventieduur", en: "HbA1c (primary); moderators: change in muscular strength/fitness, risk of bias, intervention duration" },
     limitation: { nl: "Matige tot hoge heterogeniteit (I²=69,2%); geen enkele opgenomen studie had een laag risico op bias; interne inconsistentie in gerapporteerde studie-/deelnemersaantallen; slechts 12 van de 20 studies maten spierkracht.", en: "Moderate-to-high heterogeneity (I2=69.2%); no included study achieved overall low risk of bias; internal inconsistency in reported study/participant counts; only 12 of 20 primary-analysis studies measured muscular strength." },
+    practice: { nl: "Sterk argument om bij cliënten met type 2 diabetes serieus op krachttoename te sturen: hoe meer kracht iemand wint, hoe groter de verbetering in bloedsuikerregulatie.", en: "A strong argument for prioritising real strength gains with type 2 diabetes clients: the more strength someone gains, the greater the improvement in blood sugar control." },
   },
   {
     slug: "concurrent-training-fitheid-kracht-middelbare-oudere-leeftijd",
@@ -643,6 +677,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Concurrent training vs. cardiotraining en/of krachttraining", en: "Concurrent training vs aerobic training and/or resistance training" },
     outcomes: { nl: "VO2max/piek; onder- en bovenlichaamkracht (1-10RM, isometrisch/isokinetisch piekkoppel)", en: "VO2max/peak; lower- and upper-body muscular strength (1-10RM, isometric/isokinetic peak torque)" },
     limitation: { nl: "Heterogene protocollen en populaties; wisselende krachttestmethoden; focus op oudere volwassenen beperkt de vertaling naar jonge, getrainde sporters.", en: "Heterogeneous protocols and populations; strength testing methods vary; older-adult focus limits transfer to young trained lifters." },
+    practice: { nl: "Voor cliënten van middelbare en oudere leeftijd die zowel conditie als kracht willen verbeteren, is de combinatie geen compromis — concurrent training presteerde op beide vlakken vergelijkbaar met de losse trainingsvormen.", en: "For middle-aged and older clients wanting both fitness and strength, combining them isn't a compromise — concurrent training performed comparably to single-mode training on both fronts." },
   },
   {
     slug: "dagelijkse-stappen-totale-sterfte-2022",
@@ -661,6 +696,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Blootstelling: stappen per dag (kwartielmedianen 3.553, 5.801, 7.842, 10.901) en steptempo", en: "Exposure: steps per day (quartile medians 3553, 5801, 7842, 10,901) and stepping rate" },
     outcomes: { nl: "Totale sterfte", en: "All-cause mortality" },
     limitation: { nl: "Observationeel (geen causaal bewijs); eenmalige accelerometermeting bij aanvang; mogelijke omgekeerde causaliteit bij oudere/kwetsbaardere deelnemers; wisselende apparaten en stapalgoritmes.", en: "Observational (no causal inference); baseline single accelerometer measurement; reverse causation possible in older/frailer participants; heterogeneous devices and step algorithms." },
+    practice: { nl: "Geeft een concreet, laagdrempelig streefgetal naast krachttraining: rond de 6.000-8.000 stappen per dag bij 60-plussers en 8.000-10.000 daaronder geeft al het grootste deel van de sterftewinst.", en: "Provides a concrete, low-barrier target alongside resistance training: roughly 6,000-8,000 daily steps for clients 60+ and 8,000-10,000 below that captures most of the mortality benefit." },
   },
   {
     slug: "interval-training-versus-matig-intensief-duurtraining-ouderen",
@@ -679,6 +715,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Intervaltraining (HIIT of SIT, ≥2 weken) vs. matig-intensieve continue training", en: "Interval training (HIIT or SIT, ≥2 weeks) vs moderate-intensity continuous training" },
     outcomes: { nl: "VO2max (mL/kg/min)", en: "VO2max (mL/kg/min)" },
     limitation: { nl: "Kleine totale steekproef (429), korte interventies, gecontroleerde labsettings, therapietrouw en veiligheid bij ouderen niet volledig onderzocht; het absolute verschil is bescheiden (~1 mL/kg/min).", en: "Small total sample (429), short interventions, supervised laboratory settings, adherence and safety in older adults not fully addressed, absolute difference is modest (~1 mL/kg/min)." },
+    practice: { nl: "Voor oudere cliënten die conditie willen opbouwen kan intervaltraining net iets meer opleveren dan rustig doortrainen — al is het verschil in de praktijk bescheiden.", en: "For older clients building fitness, interval training can edge out steady continuous training slightly — though the practical difference is modest." },
   },
   {
     slug: "trainingsfrequentie-krachttoename-2018",
@@ -697,6 +734,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Verschillende trainingsfrequenties (1, 2, 3+ dagen/week) vs. lagere frequenties", en: "Different training frequencies (1, 2, 3+ days/week) vs lower frequencies" },
     outcomes: { nl: "Maximale kracht (1RM)", en: "Maximal strength (1RM)" },
     limitation: { nl: "Meeste studies ongetraind; weinig volume-gematchte studies; heterogeniteit in oefenkeuze.", en: "Most studies untrained; few volume-equated studies; heterogeneity in exercise selection." },
+    practice: { nl: "Onderbouwt dat frequentie er wel toe doet, maar minder dan volume — bij gelijk totaalvolume is vaker trainen geen must.", en: "Supports that frequency does matter, but less than volume — at matched total volume, training more often isn't a must." },
   },
   {
     slug: "trainen-tot-falen-versus-niet-falen-kracht-hypertrofie",
@@ -714,6 +752,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining tot bewust falen vs. niet tot falen (stoppen met herhalingen in reserve)", en: "RT to volitional failure vs RT not to failure (stopping with repetitions in reserve)" },
     outcomes: { nl: "Spierkracht, spierhypertrofie", en: "Muscular strength, muscle hypertrophy" },
     limitation: { nl: "Beperkt aantal studies die falen vs. niet-falen direct vergelijken bij gelijk volume; wisselende definities van falen.", en: "Limited number of studies directly comparing failure vs non-failure with equated volume; heterogeneity in failure definitions." },
+    practice: { nl: "Nog een bevestiging dat altijd tot falen trainen niet nodig is en voor kracht zelfs nadelig kan uitpakken — hoe dicht je bij falen komt, telt meer dan falen zelf.", en: "Further confirms that training to failure every set isn't necessary and can even be detrimental for strength — proximity to failure matters more than failure itself." },
   },
   {
     slug: "volgorde-binnen-sessie-interferentie-effect",
@@ -732,6 +771,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Volgorde kracht-vóór-cardio vs. cardio-vóór-kracht binnen dezelfde sessie", en: "Resistance-then-endurance sequence vs endurance-then-resistance sequence" },
     outcomes: { nl: "Dynamische en statische onderlichaamkracht, onderlichaamhypertrofie, maximale aerobe capaciteit, vetpercentage", en: "Lower-body dynamic and static strength, lower-body hypertrophy, maximal aerobic capacity, body fat percentage" },
     limitation: { nl: "Slechts 10 studies, kleine steekproeven, heterogene cardiovormen en rustintervallen; uitkomsten beperkt tot het onderlichaam.", en: "Only 10 studies, small samples, heterogeneous endurance modalities and intra-session rest intervals; outcomes limited to lower body." },
+    practice: { nl: "Praktisch voor de sessie-opbouw: bij cliënten die kracht en cardio in één sessie combineren, programmeren we kracht het liefst eerst voor het beste onderlichaam-krachtresultaat.", en: "Practical for session structure: for clients combining strength and cardio in one session, REZA prefers programming strength first for the best lower-body strength outcome." },
   },
   {
     slug: "wekelijks-setvolume-per-spiergroep-2025",
@@ -749,6 +789,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Verschillende wekelijkse setvolumes per spiergroep", en: "Different weekly set volumes per muscle group" },
     outcomes: { nl: "Spierhypertrofie", en: "Muscle hypertrophy" },
     limitation: { nl: "Heterogeniteit; beperkte data bij zeer hoge volumes; merendeel ongetraind.", en: "Heterogeneity; limited data at very high volumes; mostly untrained." },
+    practice: { nl: "Actuele richtwaarde voor onze volumeplanning: minimaal circa 5 sets per spiergroep per week, met progressief meer voordeel tot ongeveer 12-20 sets.", en: "An up-to-date benchmark for REZA's volume planning: a minimum of roughly 5 sets per muscle group per week, with progressive benefit up to about 12-20 sets." },
   },
   {
     slug: "eiwitbehoefte-sporters-optimale-adaptatie",
@@ -767,6 +808,7 @@ export const studies100: Study[] = [
     intervention: { nl: "N.v.t. (narratieve review)", en: "N/A (narrative review)" },
     outcomes: { nl: "Spiereiwitsynthese, adaptatie, behoud van vetvrije massa", en: "Muscle protein synthesis, adaptation, lean mass preservation" },
     limitation: { nl: "Oudere review (2011); narratief, geen systematische review; sommige conclusies inmiddels bijgewerkt door nieuwere meta-analyses.", en: "Older review (2011); narrative, not systematic; some conclusions updated by newer meta-analyses." },
+    practice: { nl: "Basis voor onze eiwitadviezen aan sporters: 1,2-2,0 g/kg/dag, verdeeld over 3-4 maaltijden — al is dit een oudere review en zijn sommige cijfers inmiddels verfijnd door nieuwer onderzoek.", en: "Basis for REZA's protein advice to athletes: 1.2-2.0 g/kg/day spread across 3-4 meals — though this is an older review and some figures have since been refined by newer research." },
   },
   {
     slug: "slaap-sporters-beperking-oorzaken-gevolgen",
@@ -784,6 +826,7 @@ export const studies100: Study[] = [
     intervention: { nl: "N.v.t. (narratieve review)", en: "N/A (narrative review)" },
     outcomes: { nl: "Prestatie, herstel, blessurerisico, cognitief functioneren", en: "Performance, recovery, injury risk, cognitive function" },
     limitation: { nl: "Narratieve, geen systematische review; geen formele kwaliteitsbeoordeling.", en: "Narrative review, not systematic; no formal quality assessment." },
+    practice: { nl: "Onderbouwt waarom we slaap standaard bespreken bij cliënten die presteren en herstellen willen verbeteren: slaap verlengen is de meest effectieve, laagdrempelige interventie die er is.", en: "Supports why REZA routinely discusses sleep with clients focused on performance and recovery: sleep extension is the single most effective, low-barrier intervention available." },
   },
   {
     slug: "krachttrainingsvoorschrift-sarcopenie-ouderen",
@@ -802,6 +845,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining vs. gebruikelijke zorg of geen interventie; Bayesiaanse dosis-responsmodellering", en: "Resistance training vs. usual care or no intervention; Bayesian dose-response modelling of RT dose" },
     outcomes: { nl: "Handknijpkracht, kniestrekkracht, loopsnelheid, Timed Up and Go, vijfmaal opstaan-gaan zitten, Short Physical Performance Battery, skeletspiermassa", en: "Handgrip strength, knee extension strength, gait speed, Timed Up and Go, five-times sit-to-stand, Short Physical Performance Battery (SPPB), appendicular skeletal muscle mass and ASM index" },
     limitation: { nl: "Spiermassa verbeterde niet significant, wat wijst op een functioneel in plaats van morfologisch voordeel; geen significante bronnen van heterogeniteit gevonden ondanks subgroepverschillen; MET-min/week is een grove proxy voor krachttrainingsdosis.", en: "Muscle mass outcomes did not improve significantly, suggesting functional rather than morphological benefit; meta-regression identified no significant sources of heterogeneity despite subgroup differences; MET-min/week dose metric is a crude proxy for resistance-training dose." },
+    practice: { nl: "Belangrijke nuance voor cliënten met sarcopenie: krachttraining verbetert grip, loopsnelheid en functionele testen duidelijk, maar spiermassa zelf verandert niet altijd meetbaar — het gaat om functie, niet alleen om de spiegel.", en: "An important nuance for clients with sarcopenia: resistance training clearly improves grip strength, gait speed and functional tests, but measured muscle mass doesn't always change — the win is functional, not just what shows on a scan." },
   },
   {
     slug: "krachttraining-fysieke-fitheid-kinderen-adolescenten-umbrella",
@@ -820,6 +864,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttrainingsprogramma's (in sommige reviews inclusief plyometrie en combinatievormen) vs. controle", en: "Resistance training programmes (including plyometric and combined modalities in some included reviews) vs. control" },
     outcomes: { nl: "Spierkracht, vermogen/verticale sprong, lineaire sprintsnelheid, behendigheid, spieruithoudingsvermogen, lichaamssamenstelling, sportspecifieke prestatie", en: "Muscle strength, muscle power/vertical jump, linear sprint speed, agility, muscular endurance, body composition, sport-specific performance" },
     limitation: { nl: "Aanzienlijke overlap van primaire studies tussen de 14 meta-analyses; kwaliteit van de onderliggende trials over het algemeen laag tot matig; heterogeniteit in definities van krachttraining; alleen gezonde jeugd.", en: "Substantial overlap of primary studies across the 14 included meta-analyses inflates apparent evidence volume; quality of the underlying primary trials is generally low-to-moderate; heterogeneity in RT definitions across reviews; healthy youth only." },
+    practice: { nl: "Overkoepelende bevestiging dat krachttraining bij jeugd consistent kracht opbouwt, met kleinere maar reële voordelen voor vermogen en andere fitheidscomponenten.", en: "Umbrella-level confirmation that resistance training consistently builds strength in youth, with smaller but real benefits for power and other fitness components." },
   },
   {
     slug: "menstruatiecyclus-geen-invloed-krachtprestatie-umbrella",
@@ -838,6 +883,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining uitgevoerd in verschillende menstruatiecyclusfasen; cyclusfase-gebaseerde periodisering", en: "Resistance exercise performed in different menstrual cycle phases; cycle-phase-based ('phase-based') training periodisation" },
     outcomes: { nl: "Acute kracht-/krachtprestatie en langetermijn-krachttrainingsadaptaties (kracht, hypertrofie)", en: "Acute strength/force performance and longer-term resistance-training adaptations (strength, hypertrophy)" },
     limitation: { nl: "Overkoepelende/narratieve synthese in plaats van nieuwe meta-analyse; beperkt door lage methodologische kwaliteit en kleine steekproeven van de onderliggende literatuur; de meeste primaire studies verifieerden de cyclusfase niet hormonaal.", en: "Umbrella review/narrative synthesis rather than a new meta-analysis; constrained by the low methodological quality and small samples of the underlying primary literature; most primary studies did not hormonally verify cycle phase." },
+    practice: { nl: "Overkoepelende bevestiging van hetzelfde punt over meerdere reviews heen: cyclusfase-gebaseerde periodisering heeft geen stevige wetenschappelijke basis.", en: "Umbrella-level confirmation of the same point across multiple reviews: cycle-phase-based periodisation has no solid scientific basis." },
   },
   {
     slug: "dosis-respons-krachttraining-type-2-diabetes-2023",
@@ -856,6 +902,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining (8-52 weken, 1-7 sessies/week, 1-5 sets, 8-20 herhalingen, 30-600s rust, 30-80% 1RM) vs. controlegroepen zonder fysieke interventie", en: "Resistance training (8-52 weeks, 1-7 sessions/week, 1-5 sets, 8-20 repetitions, 30-600 s rest, 30-80% 1RM; machines, body weight, elastic bands) vs. control groups without physical intervention" },
     outcomes: { nl: "HbA1c en nuchtere bloedglucose; moderatoren: trainingsperiode, intensiteit, frequentie, sets, herhalingen en rustinterval", en: "HbA1c and fasting blood glucose; meta-regression and subgroup analyses of training period, intensity, frequency, sets, repetitions and rest interval" },
     limitation: { nl: "Zeer hoge heterogeniteit (I²=87,0% voor HbA1c, 88,5% voor nuchtere glucose); meerdere subgroepschattingen op minder dan drie studies gebaseerd; groot aandeel Chinese studies verhoogt taal-/regiobias; slechts één significante voorspeller in de meta-regressie.", en: "Very high heterogeneity (I2=87.0% for HbA1c, 88.5% for FBG); several subgroup estimates are based on fewer than three studies; large share of Chinese-database studies raises language/region bias; only one meta-regression predictor reached significance." },
+    practice: { nl: "Geeft een concreet uitgangsschema voor cliënten met type 2 diabetes: 12-16 weken op 70-80% 1RM, 2-3 sessies per week, korte rustpauzes, gaf de grootste verbetering in bloedsuiker.", en: "Provides a concrete starting template for type 2 diabetes clients: 12-16 weeks at 70-80% 1RM, 2-3 sessions/week with short rest periods produced the largest blood-sugar improvement." },
   },
   {
     slug: "sprint-interval-training-interferentie-concurrent",
@@ -874,6 +921,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Concurrent training met sprint-intervaltraining vs. krachttraining alleen (≥6 begeleide sessies over ≥2 weken)", en: "Sprint interval training-based concurrent training vs resistance training alone (≥6 supervised sessions over ≥2 weeks)" },
     outcomes: { nl: "Boven- en onderlichaamkracht, hypertrofie, VO2max, sprong- en sprintprestatie", en: "Lower- and upper-body strength, hypertrophy, VO2max, jump and sprint performance" },
     limitation: { nl: "Kleine evidencebasis (9 trials, 177 deelnemers); korte interventies; merendeel jonge, gezonde deelnemers.", en: "Small evidence base (9 trials, 177 participants); short interventions; mostly young healthy participants." },
+    practice: { nl: "Voor cliënten die kracht willen combineren met korte, intensieve sprintintervallen: geen reden tot zorg over interferentie, en de conditie profiteert er zelfs extra van.", en: "For clients combining strength training with short, intense sprint intervals: no reason for concern about interference, and cardiovascular fitness benefits further." },
   },
   {
     slug: "neuromusculaire-adaptaties-zelfde-versus-aparte-spiergroep-concurrent",
@@ -892,6 +940,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Onderlichaam-HIIT + onderlichaam-krachttraining; onderlichaam-HIIT + bovenlichaam-krachttraining; alleen boven- en onderlichaam-krachttraining", en: "Lower-body HIIT + lower-body strength training (LHLS); lower-body HIIT + upper-body strength training (LHUS); lower- and upper-body strength training only (LSUS)" },
     outcomes: { nl: "1RM squat en bench press, propulsieve snelheid bij 30-90% 1RM, spierdoorsnede quadriceps en borstspier", en: "1RM squat and bench press, mean propulsive velocity at 30-90% 1RM, vastus lateralis and pectoralis major cross-sectional area" },
     limitation: { nl: "Effectgroottes en betrouwbaarheidsintervallen niet gerapporteerd in het abstract; 12 weken duur; alleen recreatief actieve deelnemers; geen niet-trainende controlegroep.", en: "Effect sizes and CIs not reported in abstract; 12-week duration; recreationally active participants only; no non-training control." },
+    practice: { nl: "Geeft flexibiliteit in de programmering: het maakt weinig uit of cardio en krachttraining dezelfde of andere spiergroepen belasten binnen een programma.", en: "Gives flexibility in programming: it matters little whether cardio and resistance sessions target the same or different muscle groups within a programme." },
   },
   {
     slug: "cardiorespiratoire-fitheid-mortaliteit-voorspeller-2009",
@@ -910,6 +959,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Blootstelling: maximale aerobe capaciteit in METs (laag <7,9, gemiddeld 7,9-10,8, hoog ≥10,9)", en: "Exposure: maximal aerobic capacity in METs (low <7.9, intermediate 7.9-10.8, high ≥10.9)" },
     outcomes: { nl: "Totale sterfte; gecombineerde coronaire hartziekte/hart- en vaatziekte-events", en: "All-cause mortality; combined coronary heart disease/cardiovascular disease events" },
     limitation: { nl: "Observationeel; zoekopdrachten alleen tot 2008; heterogeniteit in fitheidsmeting en correctie; beperking tot gezonde cohorten beperkt generaliseerbaarheid naar klinische populaties.", en: "Observational; searches only to 2008; heterogeneity in fitness testing and adjustment; healthy-cohort restriction limits generalisability to clinical populations." },
+    practice: { nl: "Een van de klassieke, sterkste bewijsstukken achter onze focus op conditie: fitheid is een van de krachtigste, meetbare voorspellers van hoe lang iemand leeft.", en: "One of the classic, strongest pieces of evidence behind REZA's focus on cardiorespiratory fitness: fitness is one of the most powerful, measurable predictors of how long someone lives." },
   },
   {
     slug: "cardiorespiratoire-fitheid-sterfte-dosis-respons-2022",
@@ -928,6 +978,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Blootstelling: cardiorespiratoire fitheid via inspanningstest, per categorie en per 1-MET-toename", en: "Exposure: CRF from exercise stress testing, categorical levels and per 1-MET increment" },
     outcomes: { nl: "Totale sterfte, hart- en vaatsterfte, kankersterfte", en: "All-cause, cardiovascular and cancer mortality" },
     limitation: { nl: "Observationeel; totaal aantal deelnemers niet vermeld in het brondocument; eenmalige fitheidsmeting; mogelijke publicatiebias en resterende confounding.", en: "Observational; participant totals not stated in the record; single baseline fitness measurement; possible publication bias and residual confounding." },
+    practice: { nl: "Motiverend voor cliënten die nog niet fit zijn: je hoeft niet naar topfitheid te klimmen — al bij een gemiddeld fitheidsniveau is de sterftewinst fors.", en: "Motivating for clients who aren't yet fit: you don't need to reach elite fitness — even an intermediate fitness level already shows a large mortality benefit." },
   },
   {
     slug: "krachttraining-duurprestatie-determinanten-umbrella-review",
@@ -946,6 +997,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Maximale kracht- (>80% 1RM), explosieve kracht- (<80% 1RM) en reactieve krachttraining (plyometrie) toegevoegd aan duurtraining", en: "Maximal-strength (>80% 1RM), explosive-strength (<80% 1RM) and reactive-strength (plyometric) training added to endurance training" },
     outcomes: { nl: "VO2max, loop-/werkeconomie, maximale aerobe snelheid/vermogen, lactaatdrempels, duurprestatie", en: "VO2max, running/work economy, maximal aerobic speed or power, lactate thresholds, endurance performance" },
     limitation: { nl: "Merendeel van de onderliggende reviews met lage of zeer lage betrouwbaarheid; geen gepoolde cijfers in het abstract; alleen sporterpopulaties.", en: "Most included reviews rated low or critically low confidence; no pooled numeric estimates in the abstract; athlete-only populations." },
+    practice: { nl: "Voor cliënten die vooral duursporten: krachttraining erbij verbetert de loop-/werkeconomie, ook al verandert VO2max zelf niet — nuttig om uit te leggen waarom kracht ook voor duursporters de moeite waard is.", en: "For clients who are primarily endurance athletes: adding resistance training improves running/work economy, even though VO2max itself doesn't change — useful for explaining why strength work is worthwhile even for endurance-focused clients." },
   },
   {
     slug: "trainingsintensiteitsverdeling-vo2max-duurprestatie",
@@ -964,6 +1016,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Gepolariseerde trainingsintensiteitsverdeling vs. piramidale en andere verdelingsmodellen", en: "Polarized training intensity distribution vs pyramidal and other TID models" },
     outcomes: { nl: "VO2max en tijdrit-prestatie", en: "VO2max and time-trial performance" },
     limitation: { nl: "Slechts 13 studies en 348 sporters; weinig vrouwen; wisselende manieren om trainingsintensiteitsverdeling te kwantificeren; korte interventies.", en: "Only 13 studies and 348 athletes; few females; TID quantification methods differ; short interventions." },
+    practice: { nl: "Geen dwingende reden om voor duurcliënten een specifiek trainingsintensiteitsmodel voor te schrijven — voor recreatieve sporters lijkt een piramidale opbouw net zo goed te werken als gepolariseerd trainen.", en: "No compelling reason to prescribe one specific training-intensity model for endurance clients — for recreational athletes, a pyramidal build-up appears to work just as well as polarised training." },
   },
   {
     slug: "behoud-vetvrije-massa-caloriebeperking-trainingsvolume",
@@ -982,6 +1035,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Caloriebeperking met krachttraining bij getrainde sporters", en: "Caloric restriction with RT in trained athletes" },
     outcomes: { nl: "Behoud van vetvrije massa, vetverlies", en: "Lean mass preservation, fat loss" },
     limitation: { nl: "Beperkt aantal studies bij getrainde sporters; onvolledige rapportage van krachttrainingsvariabelen; heterogeniteit.", en: "Limited studies in trained athletes; incomplete RT variable reporting; heterogeneity." },
+    practice: { nl: "Bevestigt onze aanpak bij getrainde sporters in een dieetfase: hogere eiwitinname en een gematigd (niet extreem) tekort beschermen spiermassa het best — een hoger trainingsvolume is daarbij geen vereiste extra.", en: "Confirms REZA's approach for trained athletes in a diet phase: higher protein and a moderate (not extreme) deficit best protect muscle mass — adding more training volume isn't a required extra." },
   },
   {
     slug: "acute-koolhydraatinname-duurprestatie",
@@ -1000,6 +1054,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Koolhydraatinname vóór/tijdens duurinspanning vs. placebo", en: "Carbohydrate ingestion before/during endurance exercise vs placebo" },
     outcomes: { nl: "Duurprestatie (tijd tot uitputting, tijdrit)", en: "Endurance performance (time to exhaustion, time trial)" },
     limitation: { nl: "Heterogeniteit; wisselende koolhydraatdoseringen/-types/timing; wisselende inspanningsvormen.", en: "Heterogeneity; varying CHO doses/types/timing; varying exercise modes." },
+    practice: { nl: "Praktisch voor duursporters die langer dan een uur trainen of wedstrijden lopen: koolhydraten tijdens de inspanning geven een aantoonbaar prestatievoordeel, met meer voordeel naarmate de duur toeneemt.", en: "Practical for endurance clients training or racing over an hour: carbohydrate intake during exercise gives a demonstrable performance benefit, growing with event duration." },
   },
   {
     slug: "optimale-vetverliesfase-krachtgetrainde-sporters",
@@ -1018,6 +1073,7 @@ export const studies100: Study[] = [
     intervention: { nl: "N.v.t. (narratieve review)", en: "N/A (narrative review)" },
     outcomes: { nl: "Vetverlies, behoud vetvrije massa, prestatie", en: "Fat loss, lean mass preservation, performance" },
     limitation: { nl: "Narratieve review; beperkte systematische kwaliteitsbeoordeling; sommige aanbevelingen gebaseerd op expertopinie.", en: "Narrative review; limited systematic quality assessment; some recommendations based on expert opinion." },
+    practice: { nl: "Bevestigt onze standaardaanpak voor een vetverliesfase bij getrainde cliënten: een gematigd tekort van 300-500 kcal, hoge eiwitinname, doorlopende krachttraining en strategisch ingezette cardio.", en: "Confirms REZA's standard approach to a fat-loss phase for trained clients: a moderate 300-500 kcal deficit, higher protein intake, continued resistance training and strategically added cardio." },
   },
   {
     slug: "belastingsadvies-herhalingscontinuum-herbeoordeling",
@@ -1036,6 +1092,7 @@ export const studies100: Study[] = [
     intervention: { nl: "N.v.t. (narratieve review van bestaand bewijs)", en: "N/A (narrative review of evidence)" },
     outcomes: { nl: "Spierkracht, hypertrofie, lokaal spieruithoudingsvermogen", en: "Muscle strength, hypertrophy, local muscular endurance" },
     limitation: { nl: "Narratieve, geen systematische review; geen nieuwe data geanalyseerd; leunt op interpretatie van bestaande literatuur.", en: "Narrative review, not systematic; no new data analyzed; relies on interpretation of existing literature." },
+    practice: { nl: "Onderbouwt waarom we niet star vasthouden aan een vaste 'hypertrofiezone' van 8-12 herhalingen — een breed scala aan belastingen werkt, zolang de inspanning voldoende is.", en: "Supports why REZA doesn't rigidly stick to a fixed 8-12 rep 'hypertrophy zone' — a wide range of loads works, as long as effort is sufficient." },
   },
   {
     slug: "slaapinterventies-sportprestatie-2023",
@@ -1053,6 +1110,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Verschillende slaapinterventies (slaapverlenging, dutjes, slaaphygiëne, chronotherapie)", en: "Various sleep interventions (sleep extension, napping, sleep hygiene, chronotherapy)" },
     outcomes: { nl: "Sportprestatie, cognitief functioneren, herstelmarkers", en: "Athletic performance, cognitive function, recovery markers" },
     limitation: { nl: "Heterogeniteit in interventietypen; wisselende studieopzetten; beperkt aantal RCT's; veel studies met kleine steekproeven.", en: "Heterogeneity in intervention types; varying study designs; limited RCTs; small samples in many studies." },
+    practice: { nl: "Onderbouwt waarom we bij cliënten verder gaan dan alleen uitleg over slaaphygiëne: actief slaap verlengen of een dutje inplannen werkt aantoonbaar beter dan educatie alleen.", en: "Supports why REZA goes beyond just explaining sleep hygiene to clients: actively extending sleep or scheduling a nap works demonstrably better than education alone." },
   },
   {
     slug: "eiwitinname-caloriebeperking-magere-sporters-2014",
@@ -1071,6 +1129,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Verschillende eiwitinnames tijdens caloriebeperking met krachttraining", en: "Various protein intakes during caloric restriction with RT" },
     outcomes: { nl: "Behoud van vetvrije massa", en: "Lean mass preservation" },
     limitation: { nl: "Beperkt aantal studies bij getrainde sporters; heterogeniteit; wisselende omvang van het tekort.", en: "Limited studies in trained athletes; heterogeneity; varying deficit magnitudes." },
+    practice: { nl: "Voor onze magere, al goed getrainde cliënten in een dieetfase geldt een hogere eiwitnorm dan de algemene richtlijn — 2,3-3,1 g/kg vetvrije massa per dag.", en: "For REZA's lean, already well-trained clients in a diet phase, a higher protein target applies than the general guideline — 2.3-3.1 g/kg lean mass per day." },
   },
   {
     slug: "lichaamsrecompositie-spier-opbouwen-vet-verliezen",
@@ -1088,6 +1147,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining met verschillende voedingsstrategieën", en: "RT with various nutritional strategies" },
     outcomes: { nl: "Gelijktijdige verandering in vetmassa en vetvrije massa", en: "Simultaneous changes in fat mass and lean mass" },
     limitation: { nl: "Heterogeniteit; wisselende definities van recompositie; beperkt aantal RCT's.", en: "Heterogeneity; varying definitions of recomposition; limited RCTs." },
+    practice: { nl: "Reden om 'tegelijk spier opbouwen en vet verliezen' niet als mythe af te doen bij beginnende of terugkerende cliënten — bij goed getrainden kan het ook, maar dan in kleinere mate.", en: "Reason not to dismiss 'building muscle while losing fat' as a myth for beginner or returning clients — well-trained clients can achieve it too, just to a smaller degree." },
   },
   {
     slug: "excentrische-versus-traditionele-krachttraining-ouderen",
@@ -1106,6 +1166,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Excentrische krachttraining vs. traditionele concentrisch/excentrische krachttraining", en: "Eccentric RT vs traditional concentric/eccentric RT" },
     outcomes: { nl: "Spierkracht, vermogen, hypertrofie, functioneel presteren", en: "Muscle strength, power, hypertrophy, functional performance" },
     limitation: { nl: "Heterogeniteit in excentrische protocollen; beperkt aantal studies; wisselende leeftijdsranges.", en: "Heterogeneity in eccentric protocols; limited studies; varying age ranges." },
+    practice: { nl: "Voor oudere cliënten die net iets meer uit hun programma willen halen: excentrisch benadrukte training gaf grotere kracht-, vermogens- en functionele winst dan traditionele training.", en: "For older clients wanting an extra edge from their programme: eccentric-emphasis training produced greater strength, power and functional gains than traditional resistance training." },
   },
   {
     slug: "dosis-structuur-populatie-eiwitsuppletie-bayesiaans",
@@ -1123,6 +1184,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Verschillende eiwitdoseringen, -typen en populaties bij krachttraining", en: "Different protein doses, types, and populations with RT" },
     outcomes: { nl: "Lichaamssamenstelling (vetvrije massa, vetmassa)", en: "Body composition (lean mass, fat mass)" },
     limitation: { nl: "Netwerkaannames; heterogeniteit; complexe interacties lastig volledig te ontrafelen.", en: "Network assumptions; heterogeneity; complex interactions difficult to fully resolve." },
+    practice: { nl: "Bevestigt dat we eiwitadvies afstemmen op de cliënt: de optimale dosis verschilt per leeftijd en trainingsstatus, terwijl het type eiwit nauwelijks uitmaakt zolang de dosis klopt.", en: "Confirms REZA tailors protein advice per client: the optimal dose varies by age and training status, while protein type barely matters once the dose is right." },
   },
   {
     slug: "koudwaterdompeling-versus-passief-herstel-prestatie",
@@ -1141,6 +1203,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Koudwaterdompeling vs. passief herstel na zware inspanning", en: "CWI vs passive recovery after strenuous exercise" },
     outcomes: { nl: "Herstel van sportprestatie, ervaren herstel, creatinekinase", en: "Athletic performance recovery, perceived recovery, creatine kinase" },
     limitation: { nl: "Heterogeniteit in protocollen voor koudwaterdompeling; wisselende inspanningsvormen; beperkte langetermijndata.", en: "Heterogeneity in CWI protocols; varying exercise types; limited long-term data." },
+    practice: { nl: "Nuance bij het koudwaterdompeling-advies: het verbetert hoe cliënten zich voelen en verlaagt spierschademarkers, maar het effect op daadwerkelijk prestatieherstel blijft klein — het is geen wondermiddel.", en: "A nuance for cold-water immersion advice: it improves how clients feel and lowers muscle-damage markers, but the effect on actual performance recovery stays small — it's not a miracle fix." },
   },
   {
     slug: "koudwaterdompeling-herstel-fysieke-prestatie-herzien",
@@ -1159,6 +1222,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Koudwaterdompeling vs. controle na zware inspanning", en: "CWI vs control after strenuous exercise" },
     outcomes: { nl: "Herstel van fysieke prestatie (kracht, vermogen, sprint)", en: "Physical performance recovery (strength, power, sprint)" },
     limitation: { nl: "Grote heterogeniteit; wisselende protocollen voor koudwaterdompeling; mogelijke publicatiebias.", en: "Large heterogeneity; varying CWI protocols; publication bias possible." },
+    practice: { nl: "Relativeert het wijdverbreide gebruik van koudwaterdompeling verder: het effect op functioneel herstel is triviaal, al kan het spierpijn wat verminderen.", en: "Further tempers the widespread use of cold-water immersion: the effect on functional recovery is trivial, though it may somewhat reduce muscle soreness." },
   },
   {
     slug: "acute-effecten-rekmethoden-bewegingsuitslag",
@@ -1176,6 +1240,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Eenmalig statisch, dynamisch, ballistisch of PNF-rekken vs. controle", en: "Acute bout of static, dynamic, ballistic, or PNF stretching vs control" },
     outcomes: { nl: "Gewrichtsbewegingsuitslag", en: "Joint range of motion" },
     limitation: { nl: "Alleen acute effecten; chronische adaptatie niet gemeten; heterogeniteit in rekprotocollen.", en: "Acute effects only; chronic adaptations not assessed; heterogeneity in stretching protocols." },
+    practice: { nl: "Praktisch voor de warming-up: elke vorm van rekken vergroot de bewegingsuitslag acuut, dus we kiezen de methode vooral op basis van wat praktisch is — dynamisch als warming-up, PNF als er een partner beschikbaar is.", en: "Practical for the warm-up: every stretching method acutely increases range of motion, so the method chosen is mainly about practicality — dynamic for warm-ups, PNF when a partner is available." },
   },
   {
     slug: "koudwaterdompeling-vergelijking-herstelmethoden",
@@ -1194,6 +1259,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Koudwaterdompeling vs. actief herstel, massage, compressie, contrast-waterbad", en: "CWI vs active recovery, massage, compression, contrast water therapy" },
     outcomes: { nl: "Herstel van sportprestatie, ervaren herstel, spierschademarkers", en: "Athletic performance recovery, perceived recovery, muscle damage markers" },
     limitation: { nl: "Heterogeniteit; wisselende protocollen; beperkt aantal directe vergelijkingen.", en: "Heterogeneity; varying protocols; limited head-to-head comparisons." },
+    practice: { nl: "Geen enkele herstelmethode is universeel het beste; de keuze tussen koudwaterdompeling, actief herstel, massage, compressie of contrastbaden stemmen we af op de individuele cliënt.", en: "No single recovery method is universally best; REZA tailors the choice between cold-water immersion, active recovery, massage, compression or contrast baths to the individual client." },
   },
   {
     slug: "acsm-position-stand-kwantiteit-kwaliteit-beweging-2011",
@@ -1212,6 +1278,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Voorschriften voor cardiotraining, krachttraining, flexibiliteitstraining en neuromotorische training (balans, behendigheid, coördinatie, propriocepsis)", en: "Aerobic exercise, resistance exercise, flexibility exercise and neuromotor (balance, agility, coordination, proprioceptive) exercise prescriptions" },
     outcomes: { nl: "Cardiorespiratoire fitheid, spierkracht en -uithoudingsvermogen, flexibiliteit, neuromotorische fitheid/functionele balans, gezondheidsuitkomsten", en: "Cardiorespiratory fitness, muscular strength and endurance, flexibility, neuromotor fitness/functional balance, health outcomes" },
     limitation: { nl: "Position stand, geen systematische review; aanbevelingen gebaseerd op expertinterpretatie van heterogene literatuur; gepubliceerd in 2011 en deels ingehaald door het ACSM-standpunt van 2026 voor krachttraining.", en: "Position stand rather than systematic review; recommendations based on expert interpretation of heterogeneous literature; published 2011 and partly superseded for resistance training by the 2026 ACSM position stand." },
+    practice: { nl: "Nog altijd de basis achter ons trainingsadvies voor cardio, kracht, flexibiliteit en balans — al is het onderdeel krachttraining inmiddels deels vervangen door het recentere ACSM-standpunt van 2026.", en: "Still the basis behind REZA's prescription for cardio, strength, flexibility and balance training — though its resistance-training component has since been partly superseded by the more recent 2026 ACSM position stand." },
   },
   {
     slug: "orale-anticonceptie-sportprestatie-meta-analyse",
@@ -1230,6 +1297,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Gebruik van orale anticonceptie vs. geen gebruik (en vergelijking tussen inname- en stopfase)", en: "Oral contraceptive use vs. non-use (and comparisons across OC pill-taking vs. withdrawal phases)" },
     outcomes: { nl: "Sportprestatie-uitkomsten waaronder kracht, vermogen en uithoudingsvermogen", en: "Exercise performance outcomes including strength, power and endurance measures" },
     limitation: { nl: "83% van de opgenomen studies had matige, lage of zeer lage kwaliteit; grote variatie in anticonceptietypen, doseringen en generaties samengevoegd; kleine steekproeven; weinig studies bij getrainde sporters.", en: "83% of included studies were of moderate, low or very low quality; wide variety of OC formulations, doses and generations pooled together; small sample sizes; few studies in trained athletes." },
+    practice: { nl: "Reden om cliënten die de pil gebruiken gerust te stellen: er is geen wetenschappelijke basis om een merkbare terugval in sportprestatie te verwachten.", en: "Reason to reassure clients on the contraceptive pill: there's no evidence-based reason to expect a noticeable drop in exercise performance." },
   },
   {
     slug: "training-versus-bloeddrukmedicatie-netwerk-meta-analyse",
@@ -1248,6 +1316,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Cardio-, dynamische kracht-, isometrische kracht- en gecombineerde training vergeleken met ACE-remmers, ARB's, bètablokkers, calciumantagonisten en diuretica via netwerk-meta-analyse", en: "Endurance, dynamic resistance, isometric resistance and combined endurance-plus-resistance exercise interventions compared with ACE inhibitors, ARBs, beta-blockers, calcium channel blockers and diuretics via random-effects network meta-analysis" },
     outcomes: { nl: "Verschil in gemiddelde verandering van systolische bloeddruk (mmHg) t.o.v. uitgangswaarde", en: "Difference in mean change from baseline systolic blood pressure (mmHg) with 95% credible intervals" },
     limitation: { nl: "Geen directe training-vs-medicatie-trials, dus de hele vergelijking is indirect; groot populatieverschil (bijna alle medicatietrials bij hypertensieve patiënten, maar slechts 56 van 197 trainingstrials); hoger risico op bias in trainingstrials door gebrek aan blindering.", en: "No direct head-to-head exercise-vs-medication trials exist, so the entire comparison is indirect; a major population mismatch systematically disadvantaging exercise; risk of bias was higher in exercise RCTs than in medication RCTs, primarily due to lack of blinding." },
+    practice: { nl: "Belangrijk voor cliënten met hoge bloeddruk die aan medicatie denken te ontsnappen: training verlaagt de bloeddruk aantoonbaar, maar positioneren we als aanvulling op medicatie, niet als vervanging.", en: "Important for clients hoping to avoid medication for high blood pressure: exercise demonstrably lowers blood pressure, but REZA positions it as complementary to medication, not a replacement." },
   },
   {
     slug: "volgorde-hiit-krachttraining-vermogen-9-weken",
@@ -1266,6 +1335,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Concurrent training op dezelfde dag met HIIT vóór of na krachttraining, vs. alleen krachttraining; 3x/week gedurende 9 weken", en: "Same-day concurrent training with HIIT before or after resistance training, vs resistance training only; 3 d/wk for 9 weeks" },
     outcomes: { nl: "Leg press 1RM, sprongvariabelen, lichaamssamenstelling, VO2piek, aerobe vermogen, lactaatdrempel", en: "Leg press 1RM, countermovement jump variables, body composition, VO2peak, aerobic power, lactate threshold" },
     limitation: { nl: "Kleine steekproef per groep (n=9-10), alleen mannen, matig actieve deelnemers, 9 weken duur, geen vrouwelijke data.", en: "Small sample per arm (n=9-10), men only, moderately active participants, 9-week duration, no female data." },
+    practice: { nl: "Kleine, praktische programmeertip: als HIIT en krachttraining op dezelfde dag worden gedaan, geeft HIIT ná de kracht een klein nadeel voor sprongvermogen — bij voorkeur dus eerst kracht.", en: "A small, practical programming tip: when HIIT and resistance training are done the same day, doing HIIT after strength work slightly hurts jump power — so strength first is preferred." },
   },
   {
     slug: "acute-koolhydraatinname-krachttrainingsprestatie",
@@ -1284,6 +1354,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Koolhydraatinname vóór/tijdens krachttraining vs. placebo", en: "Carbohydrate ingestion before/during resistance exercise vs placebo" },
     outcomes: { nl: "Krachttrainingsprestatie (volume, herhalingen, belasting)", en: "Resistance exercise performance (volume, reps, load)" },
     limitation: { nl: "Heterogeniteit; wisselende koolhydraatdoseringen/timing; wisselende trainingsprotocollen; merendeel getrainde deelnemers.", en: "Heterogeneity; varying CHO doses/timing; varying exercise protocols; mostly trained individuals." },
+    practice: { nl: "Voor lange, hoogvolume krachtsessies kan koolhydraatinname vooraf een klein prestatievoordeel geven — bij korte sessies is het niet nodig.", en: "For long, high-volume strength sessions, carbohydrate intake beforehand can give a small performance edge — not necessary for short sessions." },
   },
   {
     slug: "krachttraining-lichaamsbrede-spiergroei-mannen",
@@ -1302,6 +1373,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttrainingsinterventies van ≥2 weken tot 1 jaar", en: "Resistance training interventions ≥2 weeks to 1 year" },
     outcomes: { nl: "Vetvrije massa, magere spiermassa, skeletspiermassa", en: "Fat-free mass (FFM), lean muscle mass (LMM), skeletal muscle mass (SMM)" },
     limitation: { nl: "Alleen mannen; alleen 18-40 jaar; hoge heterogeniteit (I² tot 80%); mogelijke publicatiebias; wisselende meetmethoden.", en: "Males only; ages 18-40 only; heterogeneity high (I² up to 80%); publication bias possible; measurement methods varied." },
+    practice: { nl: "Bevestigt dat volume een belangrijke voorspeller van spiergroei is — en dat we bij ervaren mannelijke cliënten realistische verwachtingen managen, want de winst neemt af naarmate iemand langer traint.", en: "Confirms volume is an important predictor of muscle growth — and that REZA manages realistic expectations with experienced male clients, since gains shrink the longer someone has trained." },
   },
   {
     slug: "wekelijkse-trainingsfrequentie-krachttoename-2018",
@@ -1319,6 +1391,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Hogere vs. lagere wekelijkse trainingsfrequentie", en: "Higher vs lower weekly training frequency" },
     outcomes: { nl: "Maximale kracht (1RM)", en: "Maximal strength (1RM)" },
     limitation: { nl: "Heterogeniteit; weinig volume-gematchte studies; merendeel ongetraind.", en: "Heterogeneity; few volume-equated studies; mostly untrained." },
+    practice: { nl: "Nog een bevestiging dat volume zwaarder weegt dan frequentie — hoe vaak iemand traint is minder belangrijk dan hoeveel er in totaal wordt gedaan.", en: "Further confirmation that volume outweighs frequency — how often someone trains matters less than the total amount of work done." },
   },
   {
     slug: "trainingsfrequentie-kracht-goed-getrainde-populaties",
@@ -1337,6 +1410,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Verschillende trainingsfrequenties bij getrainde populaties", en: "Different training frequencies in trained populations" },
     outcomes: { nl: "Maximale kracht (1RM)", en: "Maximal strength (1RM)" },
     limitation: { nl: "Beperkt aantal studies bij goed getrainden; heterogeniteit; kleine steekproeven.", en: "Limited studies in well-trained; heterogeneity; small samples." },
+    practice: { nl: "Voor onze meer gevorderde cliënten: bij gelijk volume hoeft de trainingsfrequentie niet omhoog voor extra kracht — volume en intensiteit blijven de belangrijkste knoppen.", en: "For REZA's more advanced clients: at matched volume, training frequency doesn't need to go up for extra strength — volume and intensity remain the main levers." },
   },
   {
     slug: "creatine-vetvrije-massa-kracht-botdichtheid-postmenopauzaal",
@@ -1354,6 +1428,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Creatine monohydraat vs. placebo bij postmenopauzale vrouwen", en: "Creatine monohydrate vs placebo in postmenopausal women" },
     outcomes: { nl: "Vetvrije massa, spierkracht, botdichtheid", en: "Lean mass, muscle strength, bone density" },
     limitation: { nl: "Beperkt aantal studies in deze specifieke populatie; heterogeniteit; kleine steekproeven.", en: "Limited studies in this specific population; heterogeneity; small samples." },
+    practice: { nl: "Onderbouwt creatine als veilige, zinvolle aanvulling bij postmenopauzale cliënten voor spiermassa en kracht — voor botdichtheid is het bewijs nog minder eenduidig.", en: "Supports creatine as a safe, worthwhile addition for postmenopausal clients targeting lean mass and strength — the evidence for bone density remains less clear." },
   },
   {
     slug: "wei-versus-soja-eiwit-krachttraining-jongvolwassenen",
@@ -1372,6 +1447,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Wei-eiwit + krachttraining vs. soja-eiwit + krachttraining vs. placebo + krachttraining", en: "Whey protein + RT vs soy protein + RT vs placebo + RT" },
     outcomes: { nl: "Vetvrije massa, spierkracht", en: "Lean body mass, muscle strength" },
     limitation: { nl: "Beperkt aantal directe vergelijkingsstudies; heterogeniteit; wisselende doseringen.", en: "Limited head-to-head studies; heterogeneity; varying doses." },
+    practice: { nl: "Voor vegetarische of veganistische cliënten: soja-eiwit werkt net zo goed als wei voor spiermassa en kracht, zolang de totale eiwitinname op orde is.", en: "For vegetarian or vegan clients: soy protein works just as well as whey for muscle and strength, as long as total protein intake is adequate." },
   },
   {
     slug: "powertraining-valrisico-functionele-capaciteit-ouderen",
@@ -1390,6 +1466,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Power- (hoge snelheid) krachttraining vs. controle of conventionele training", en: "Power (high-velocity) resistance training vs. control or conventional training" },
     outcomes: { nl: "Timed Up and Go, 30-seconden-sta-op-test, overige valrisico-gerelateerde functionele testen", en: "Timed Up and Go (TUG), 30-second sit-to-stand, other fall-risk-related functional tests" },
     limitation: { nl: "Kleine gepoolde steekproef; heterogene powertrainings- en controleprotocollen; beperkt aantal trials per uitkomst; vallen zelf niet gemeten, alleen surrogaat functionele testen.", en: "Small pooled sample; heterogeneous power-training protocols and control conditions; limited number of trials per outcome; falls themselves not measured as an outcome (only surrogate functional tests)." },
+    practice: { nl: "Nuance bij een populaire claim: powertraining (snelle bewegingen) verbetert valrisico-gerelateerde testen bij ouderen maar marginaal — het is geen vervanging voor een breed opgebouwd krachtprogramma.", en: "A nuance on a popular claim: power (high-velocity) training only marginally improves fall-risk-related tests in older adults — it's no substitute for a well-rounded strength programme." },
   },
   {
     slug: "nsca-langetermijn-atletiekontwikkeling",
@@ -1408,6 +1485,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Langetermijn-atletiekontwikkeling: op maat gemaakte, holistische, kindgerichte trainingsprogramma's inclusief krachttraining, motorische en fysieke-geletterdheidontwikkeling", en: "Long-term athletic development (LTAD) pathways: appropriately prescribed, individualised, holistic and child-centred exercise programmes including resistance training, motor skill and physical literacy development" },
     outcomes: { nl: "Fysieke ontwikkeling, atletisch vermogen, fysieke geletterdheid, blessurepreventie, blijvend actief beweeggedrag", en: "Physical development, athleticism, physical literacy, injury prevention, lifelong physical activity behaviours" },
     limitation: { nl: "Consensus-standpunt zonder systematische reviewmethode of formele bewijsgradering; aanbevelingen principegericht in plaats van dosisspecifiek; geen risk-of-bias-beoordeling.", en: "Consensus position statement without systematic review methodology or formal evidence grading; recommendations are principle-based rather than dose-specific; no risk-of-bias assessment." },
+    practice: { nl: "Onderbouwt onze visie op jeugdtraining: breed en kindgericht ontwikkelen in plaats van jong al op één sport specialiseren.", en: "Supports REZA's philosophy on youth training: broad, child-centred development rather than early specialisation in a single sport." },
   },
   {
     slug: "krachttraining-kinderen-adolescenten-meta-analyse-2010",
@@ -1426,6 +1504,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining vs. controle bij jeugd; gerandomiseerde en niet-gerandomiseerde gecontroleerde trials", en: "Resistance training vs. control in youth; randomized and non-randomized controlled trials" },
     outcomes: { nl: "Spierkracht (uithoudingsvermogen en motorische testen zoals verticaal springen bewust uitgesloten)", en: "Muscle strength (muscle endurance and motor performance tests such as vertical jump were deliberately excluded)" },
     limitation: { nl: "Niet-gerandomiseerde trials samen met RCT's opgenomen, wat het risico op bias verhoogt; aantal opgenomen studies/deelnemers niet vermeld; alleen krachtuitkomsten; gepubliceerd in 2010, dus veel later onderzoek ontbreekt.", en: "Included non-randomized controlled trials alongside RCTs, increasing bias risk; number of included studies/participants not stated in the retrievable record; strength outcomes only; published 2010, so a large body of subsequent youth RT trials is not represented." },
+    practice: { nl: "Weerlegt het idee van een puberaal 'gouden venster' voor krachttraining — jeugd wint op elke leeftijd kracht, met de grootste winst bij langere en frequentere programma's.", en: "Refutes the idea of a pubertal 'golden window' for resistance training — youth gain strength at any age, with the largest gains from longer, more frequent programmes." },
   },
   {
     slug: "dosis-respons-modellering-krachttraining-uitkomstdomeinen",
@@ -1444,6 +1523,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttrainingsinterventies met wisselende belasting, volume (sets) en andere dosisvariabelen, continu gemodelleerd", en: "Resistance exercise interventions with varying load, volume (sets) and other dose variables, modelled continuously" },
     outcomes: { nl: "Maximale kracht, spierhypertrofie, sprongprestatie en andere kracht- en conditioneringsuitkomsten", en: "Maximal strength, muscle hypertrophy, jump performance and other strength and conditioning outcome domains" },
     limitation: { nl: "Geen risk-of-bias-beoordeling van de opgenomen studies uitgevoerd — een belangrijke beperking voor een synthese van 295 studies; slechts 5% zeer getraind, dus curves worden gedomineerd door ongetrainde/recreatieve respons; continue modellering veronderstelt vergelijkbaarheid van sterk uiteenlopende protocollen.", en: "No risk-of-bias assessment of included studies was performed — a significant limitation for a 295-study synthesis; only 5% of participants were highly trained, so curves are dominated by untrained/recreational response; continuous modelling assumes comparability of very heterogeneous protocols." },
+    practice: { nl: "Belangrijk voor hoe we belasting kiezen per doel: rond 70% 1RM is het omslagpunt voor kracht, maar sprongvermogen verbetert het best met veel lichtere belasting rond 30% 1RM — de meeste data komt wel van minder ervaren sporters.", en: "Important for how REZA selects load per goal: around 70% 1RM is the inflection point for strength, but jump performance improves best with much lighter loads around 30% 1RM — though most underlying data comes from less experienced trainees." },
   },
   {
     slug: "bloedstroombeperking-klinische-revalidatie",
@@ -1462,6 +1542,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Bloedstroombeperking bij lage belasting vs. conventionele training bij lage belasting, en vs. krachttraining bij zware belasting", en: "Low-load blood flow restriction (LL-BFR) training vs. conventional low-load (LL) training, and vs. heavy-load resistance training" },
     outcomes: { nl: "Spierkracht, spierhypertrofie, fysiek functioneren, pijn en verdraagbaarheid in musculoskeletale revalidatie", en: "Muscle strength, muscle hypertrophy, physical function, pain and tolerability in musculoskeletal rehabilitation" },
     limitation: { nl: "Slechts 13 studies in de meta-analyse met bescheiden steekproeven; methodologische kwaliteit laag tot matig; heterogene bloedstroombeperkingsprotocollen; gepubliceerd in 2017, nieuwere trials ontbreken.", en: "Only 13 studies in the meta-analysis with modest sample sizes; methodological quality was low-to-moderate; heterogeneous BFR protocols prevent a clear dose recommendation; published 2017 so newer trials are not included." },
+    practice: { nl: "Waardevol voor cliënten die net van een blessure of operatie herstellen: bloedstroombeperking bij lichte belasting geeft meer krachtwinst dan licht trainen zonder — een goede brug totdat zwaar trainen weer kan.", en: "Valuable for clients recovering from injury or surgery: low-load blood-flow-restriction training produces greater strength gains than light training without it — a good bridge until heavy training is possible again." },
   },
   {
     slug: "tijd-gelijkgestelde-concurrent-training-getrainde-mannen",
@@ -1480,6 +1561,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Tijd-gelijkgestelde concurrent-trainingsvarianten vs. alleen krachttraining", en: "Time-equated concurrent training modalities vs resistance training only" },
     outcomes: { nl: "Back squat- en bench press-kracht, spierdikte quadriceps en borstspier, VO2piek, Wmax", en: "Back squat and bench press strength, quadriceps and pectoralis muscle thickness, VO2peak, Wmax" },
     limitation: { nl: "Zeer kleine groepen (n=5-6), alleen mannen, slechts 1 uur/week cardiodosis, korte duur, geen niet-trainende controlegroep.", en: "Very small groups (n=5-6), men only, 1 h/week aerobic dose only, short duration, no non-training control." },
+    practice: { nl: "Kleinschalige aanwijzing dat getrainde mannelijke cliënten cardio en kracht prima kunnen combineren zonder kracht- of spiergroei in te leveren — wel met een kanttekening vanwege de zeer kleine steekproef.", en: "Small-scale evidence that trained male clients can combine cardio and strength without sacrificing strength or muscle gains — flagged with a caveat given the very small sample." },
   },
   {
     slug: "dosis-respons-fysieke-activiteit-sterfte-ouderen",
@@ -1498,6 +1580,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Verschillende niveaus van fysieke activiteit", en: "Different levels of physical activity" },
     outcomes: { nl: "Totale sterfte, hart-/vaatsterfte", en: "All-cause mortality, cardiovascular mortality" },
     limitation: { nl: "Observationele data; mogelijke omgekeerde causaliteit; wisselende meetmethoden voor fysieke activiteit.", en: "Observational data; reverse causation possible; varying PA measurement methods." },
+    practice: { nl: "Motiverend voor inactieve oudere cliënten: de grootste sterftewinst zit 'm al in de stap van niets doen naar een beetje bewegen.", en: "Motivating for inactive older clients: the biggest mortality benefit comes simply from moving from doing nothing to doing something." },
   },
   {
     slug: "intermitterend-vasten-krachttraining-lichaamssamenstelling",
@@ -1516,6 +1599,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Intermitterend vasten + krachttraining vs. niet-vasten dieet + krachttraining", en: "IF + RT vs non-IF diet + RT" },
     outcomes: { nl: "Lichaamssamenstelling (vetmassa, vetvrije massa)", en: "Body composition (fat mass, lean mass)" },
     limitation: { nl: "Beperkt aantal studies; heterogeniteit in vastenprotocollen; wisselende krachttrainingsprotocollen.", en: "Limited studies; heterogeneity in IF protocols; varying RT protocols." },
+    practice: { nl: "Voor cliënten die vasten overwegen: het is een geldige aanpak, maar niet superieur aan continue caloriebeperking — we laten het gewoon aan hun voorkeur en therapietrouw over.", en: "For clients considering fasting: it's a valid approach but not superior to continuous calorie restriction — REZA leaves the choice to whichever the client will actually stick to." },
   },
   {
     slug: "wekelijks-setvolume-krachttoename-2017",
@@ -1533,6 +1617,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Laag wekelijks setvolume, gemiddeld wekelijks setvolume, hoog wekelijks setvolume", en: "Low weekly sets (LWS), medium weekly sets (MWS), high weekly sets (HWS)" },
     outcomes: { nl: "Maximale kracht (1RM)", en: "Maximal strength (1RM)" },
     limitation: { nl: "Heterogeniteit in oefenkeuze; volumecategorieën niet gestandaardiseerd; beperkte data bij zeer hoge volumes.", en: "Heterogeneity in exercise selection; volume categories not standardized; limited data at very high volumes." },
+    practice: { nl: "Vroege maar nog steeds relevante onderbouwing van ons volumeadvies: gemiddeld tot hoog wekelijks setvolume geeft meer kracht dan laag volume, met afnemende meeropbrengst.", en: "Early but still relevant support for REZA's volume guidance: medium-to-high weekly set volume produces more strength than low volume, with diminishing returns." },
   },
   {
     slug: "dutjes-sportprestatie-sporters",
@@ -1550,6 +1635,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Dutjes (verschillende duur en tijdstip)", en: "Napping (various durations and timing)" },
     outcomes: { nl: "Sportprestatiematen, alertheid, cognitief functioneren", en: "Athletic performance measures, alertness, cognitive function" },
     limitation: { nl: "Heterogeniteit in dutjesprotocollen; beperkt aantal RCT's; wisselende prestatiematen; observationele data.", en: "Heterogeneity in nap protocols; limited RCTs; varying performance measures; observational data." },
+    practice: { nl: "Concreet advies voor cliënten die 's middags een dip voelen: een dutje van 20-30 minuten geeft de beste alertheidsboost zonder suf wakker te worden — langer dan 90 minuten werkt averechts.", en: "Concrete advice for clients feeling an afternoon slump: a 20-30 minute nap gives the best alertness boost without grogginess — anything over 90 minutes can backfire." },
   },
   {
     slug: "belang-slaap-sportprestatie-2025",
@@ -1567,6 +1653,7 @@ export const studies100: Study[] = [
     intervention: { nl: "N.v.t. (systematische review van observationele en interventiestudies)", en: "N/A (systematic review of observational and intervention studies)" },
     outcomes: { nl: "Fysieke prestatie, cognitieve prestatie, herstel", en: "Physical performance, cognitive performance, recovery" },
     limitation: { nl: "Heterogeniteit in studieopzetten; merendeel observationeel; beperkt causaal bewijs.", en: "Heterogeneity in study designs; mostly observational; limited causal evidence." },
+    practice: { nl: "De optimale slaapduur voor onze sportende cliënten ligt op 7-9 uur, met ruimte voor individuele verschillen — slaap is een factor die we net zo serieus programmeren als training.", en: "The optimal sleep duration for REZA's active clients is 7-9 hours, with room for individual variation — sleep is a factor REZA programmes just as seriously as training." },
   },
   {
     slug: "geavanceerde-krachttrainingstechnieken-hypertrofie",
@@ -1585,6 +1672,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Geavanceerde technieken (drop sets, supersets, cluster sets, bloedstroombeperking, voor-uitputting, versterkte excentrische belasting) vs. traditionele training", en: "Advanced RT techniques (drop sets, supersets, cluster sets, blood flow restriction, pre-exhaustion, accentuated eccentric loading) vs traditional RT" },
     outcomes: { nl: "Spierhypertrofie, trainingsvariabelen (volume, tijdsefficiëntie)", en: "Muscle hypertrophy, training variables (volume, time efficiency)" },
     limitation: { nl: "Heterogene methoden; beperkt aantal studies per techniek; geen meta-analyse; wisselende kwaliteit van opgenomen studies.", en: "Heterogeneous methods; limited studies per technique; no meta-analysis; quality varies across included studies." },
+    practice: { nl: "Handig overzicht voor wanneer we geavanceerde technieken inzetten: supersets voor tijdsefficiëntie, cluster sets om zwaarder te kunnen tillen, bloedstroombeperking als lichte-belasting-optie — allemaal situationele hulpmiddelen, geen basis van het programma.", en: "A useful reference for when to use advanced techniques: supersets for time efficiency, cluster sets to lift heavier, blood-flow restriction as a light-load option — all situational tools, not the backbone of a programme." },
   },
   {
     slug: "eiwitsuppletie-oudere-volwassenen-krachttraining",
@@ -1603,6 +1691,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Krachttraining + eiwitsuppletie vs. krachttraining + placebo/geen suppletie", en: "RT + protein supplementation vs RT + placebo/no supplement" },
     outcomes: { nl: "Vetvrije massa, spiermassa, spierkracht", en: "Fat-free mass, muscle mass, muscle strength" },
     limitation: { nl: "Slechts 9 RCT's; lage methodologische kwaliteit van de opgenomen studies; heterogene suppletietypen/doseringen; gebruikelijke eiwitinname vaak niet gecontroleerd.", en: "Only 9 RCTs; low methodological quality of included studies; heterogeneous supplement types/doses; habitual protein intake often uncontrolled." },
+    practice: { nl: "Reden om bij oudere cliënten niet standaard een eiwitsupplement voor te schrijven: de training zelf is de belangrijkste driver, een supplement voegt weinig toe zolang de voeding op orde is.", en: "Reason not to routinely prescribe a protein supplement to older clients: training itself is the main driver, and a supplement adds little once diet is already adequate." },
   },
   {
     slug: "foam-rolling-rekken-warming-up-flexibiliteit",
@@ -1621,6 +1710,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Foam rolling en/of rekken vs. andere warming-up-interventies", en: "Foam rolling and/or stretching vs other warm-up interventions" },
     outcomes: { nl: "Acute flexibiliteit, spierstijfheid", en: "Acute flexibility, muscle stiffness" },
     limitation: { nl: "Heterogeniteit in controlecondities; wisselende foam-rolling-protocollen; alleen acute effecten.", en: "Heterogeneity in control conditions; varying foam rolling protocols; acute effects only." },
+    practice: { nl: "Relativeert de aparte status van foam rolling in de warming-up: elke vorm van opwarmen geeft een vergelijkbare toename in bewegingsuitslag, dus we kiezen vooral op wat de cliënt prettig vindt.", en: "Tempers foam rolling's special status in the warm-up: every warm-up method produces a similar increase in range of motion, so REZA mainly chooses based on what the client finds comfortable." },
   },
   {
     slug: "krachttraining-dieet-vetverlies-rustmetabolisme",
@@ -1639,6 +1729,7 @@ export const studies100: Study[] = [
     intervention: { nl: "Dieet + krachttraining vs. dieet alleen", en: "Diet + RT vs diet alone" },
     outcomes: { nl: "Lichaamsvet, vetvrije massa, rustmetabolisme", en: "Body fat, lean mass, resting metabolic rate" },
     limitation: { nl: "Eén enkele RCT; specifieke populatie; beperkte duur.", en: "Single RCT; specific population; limited duration." },
+    practice: { nl: "Extra onderbouwing om krachttraining tijdens een dieet nooit te laten vallen: het beschermt niet alleen spiermassa, maar ook het rustmetabolisme — bij gelijk vetverlies.", en: "Further support for never dropping resistance training during a diet: it protects not just muscle mass but also resting metabolic rate — at equal fat loss." },
   },
   {
     slug: "lage-versus-hoge-belasting-musculaire-adaptaties-2016",
@@ -1657,5 +1748,6 @@ export const studies100: Study[] = [
     intervention: { nl: "Lage belasting krachttraining vs. hoge belasting krachttraining", en: "Low-load RT vs high-load RT" },
     outcomes: { nl: "Spierkracht (1RM), spierhypertrofie (spierdikte, vetvrije massa)", en: "Muscle strength (1RM), muscle hypertrophy (muscle thickness, lean body mass)" },
     limitation: { nl: "Beperkt aantal studies; heterogeniteit in protocollen; het onderscheid tussen wel/niet tot falen trainen is belangrijk.", en: "Limited number of studies; heterogeneity in protocols; failure vs non-failure distinction important." },
+    practice: { nl: "Sluit aan bij onze eerdere belasting-conclusies: zwaar blijft de beste keuze voor pure kracht, maar voor spiergroei is licht-tot-falen een prima alternatief.", en: "Consistent with REZA's other load-related findings: heavy remains the best choice for pure strength, but light-to-failure is a perfectly good alternative for hypertrophy." },
   },
 ];
