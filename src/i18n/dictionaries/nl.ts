@@ -72,7 +72,7 @@ export const nl = {
       eyebrow: "REZA Health & Performance",
       title: "Sterker worden op een manier",
       titleAccent: "die in uw leven past.",
-      lead: "Persoonlijke begeleiding in kracht, voeding en herstel. Geen standaardprogramma, maar een plan dat begint bij uw lichaam, uw agenda en wat u daadwerkelijk wilt kunnen.",
+      lead: "Persoonlijke begeleiding in kracht, voeding en herstel. Uw programma volgt uw lichaam, uw agenda en wat u in het dagelijks leven wilt kunnen.",
       ctaPrimary: "Plan een kennismaking",
       ctaSecondary: "Bekijk hoe het werkt",
     },

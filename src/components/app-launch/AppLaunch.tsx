@@ -50,7 +50,7 @@ export function AppLaunchBand({ t, locale }: Props) {
       <Container width="wide">
         <Link
           href={`/${locale}/strength-log#app`}
-          className="interactive-motion group flex flex-col gap-2 rounded-sm border border-gold-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+          className="interactive-motion group flex flex-col gap-2 border-y border-divider py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
         >
           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-3">
             <span className="text-eyebrow">{t.badge}</span>

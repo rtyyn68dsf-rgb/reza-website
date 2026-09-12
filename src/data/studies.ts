@@ -29,6 +29,7 @@
  */
 import { studies100 } from "@/data/studies100";
 import { studiesRezaPr2 } from "@/data/studies-reza-pr2";
+import { metLeeslaag } from "@/data/leeslaag";
 import type { Locale } from "@/i18n/config";
 
 export type Pillar = "training" | "voeding" | "mentaal" | "prestatie" | "herstel";
@@ -1414,7 +1415,13 @@ const studies60: Study[] = [
  * 152 + 12 = 164 studies. Zie studies100.ts en studies-reza-pr2.ts voor de
  * herkomst van de uitbreidingen.
  */
-export const studies: Study[] = [...studies60, ...studies100, ...studiesRezaPr2];
+/*
+ * De leeslaag (plainTitle/verdict/forWhom/scale/caveat) wordt per pijler
+ * in src/data/leeslaag/ bijgehouden en hier over de bibliografische data
+ * heen gelegd. Zo blijft de brondata onaangeroerd en schrijven meerdere
+ * agenten nooit in hetzelfde bestand. Zie docs/opdracht-evidence-leeslaag.md.
+ */
+export const studies: Study[] = [...studies60, ...studies100, ...studiesRezaPr2].map(metLeeslaag);
 
 /** Datum van de laatste inhoudelijke wijziging aan de evidence library. */
 export const LIBRARY_LAST_UPDATED = "2026-08-28T00:00:00.000Z";

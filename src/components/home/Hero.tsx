@@ -60,7 +60,8 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-[20rem] overflow-hidden rounded-[var(--radius-surface)] border border-border lg:max-w-none">
+        {/* Logo zonder kader (11-09-2026): het merkteken staat direct op de achtergrond. */}
+        <div className="mx-auto w-full max-w-[18rem] lg:max-w-none">
           <HeroLogo />
         </div>
       </Container>
