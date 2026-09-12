@@ -22,10 +22,10 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
   const { hero } = dictionary.home;
 
   return (
-    <section className="gold-glow relative flex min-h-[90vh] items-center overflow-hidden">
+    <section className="relative flex items-center overflow-hidden">
       <Container
         width="wide"
-        className="grid w-full gap-16 py-24 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-12 lg:py-32"
+        className="grid w-full gap-14 py-16 sm:py-20 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-16 lg:py-24"
       >
         <div>
           <Eyebrow>{hero.eyebrow}</Eyebrow>

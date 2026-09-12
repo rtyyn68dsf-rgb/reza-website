@@ -3,7 +3,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "secondary" | "ghost";
-type Size = "md" | "lg";
+type Size = "sm" | "md" | "lg";
 
 /*
  * REZA-knop — Concept 1: The Private Atelier (14-08-2026-pivot, zie
@@ -22,11 +22,17 @@ type Size = "md" | "lg";
  * uitbundige tactiele terugkoppeling. `motion-safe:` respecteert
  * prefers-reduced-motion (transform valt weg, kleurfeedback blijft staan).
  */
+/*
+ * Design foundation (11 september 2026): knoppen in gewone schrijfwijze,
+ * rechthoekig, nooit afbrekend. Primair is massief mat goud met donkere
+ * tekst — de enige plek waar goud een vlak vult; secundair is een
+ * neutrale hairline zodat goud zijn signaalwaarde houdt.
+ */
 const base =
-  "interactive-motion inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] " +
-  "font-medium uppercase tracking-[0.08em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold " +
+  "interactive-motion inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] " +
+  "font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold " +
   "focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none " +
-  "disabled:opacity-50 motion-safe:active:scale-[0.99]";
+  "disabled:opacity-50";
 
 /*
  * Primary: de hero-/pagina-CTA uit richtlijn sectie 3 — transparante
@@ -46,10 +52,10 @@ const base =
  * schalen (transition-all duration-300, exact zoals de richtlijn vraagt).
  */
 const variants: Record<Variant, string> = {
-  primary: "border border-gold bg-transparent text-foreground hover:bg-gold/[0.08] focus-visible:bg-gold/[0.08]",
+  primary:
+    "border border-gold bg-gold text-background hover:border-[#e0c15c] hover:bg-[#e0c15c] focus-visible:bg-[#e0c15c]",
   secondary:
-    "border border-gold-hairline bg-transparent text-gold hover:border-gold hover:bg-gold/[0.04] " +
-    "focus-visible:border-gold",
+    "border border-white/25 bg-transparent text-foreground hover:border-white/60 focus-visible:border-white/60",
   ghost:
     "relative border-0 bg-transparent px-0 text-gold after:absolute after:inset-x-0 after:-bottom-0.5 " +
     "after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 " +
@@ -57,8 +63,9 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: "px-6 py-3 text-[0.8125rem]",
-  lg: "px-9 py-4 text-[0.875rem]",
+  sm: "h-10 px-4 text-[0.9375rem]",
+  md: "h-12 px-6 text-[0.9375rem]",
+  lg: "h-[3.25rem] px-8 text-base",
 };
 
 type CommonProps = {

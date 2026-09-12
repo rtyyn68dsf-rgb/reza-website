@@ -525,6 +525,13 @@ export const en: Dictionary = {
       back: "Back to the evidence library",
       methodology: "Methodology",
       essence: "Key conclusion",
+      /* Layered study page (11-09-2026); see the Dutch dictionary. */
+      plainMeaning: "What this means",
+      forWhom: "Who this applies to",
+      scale: "Size of the research",
+      watchOut: "What to keep in mind",
+      deepDive: "View method and source",
+      originalTitle: "Original title",
       findings: "Findings",
       limitations: "Limitations",
       conflict: "Conflict of interest",

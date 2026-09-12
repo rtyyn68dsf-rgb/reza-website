@@ -7,7 +7,7 @@ export function Science({ dictionary }: { dictionary: Dictionary }) {
   const { science } = dictionary.home;
 
   return (
-    <section className="gold-glow section-y bg-surface/40">
+    <section className="section-y bg-surface/40">
       <Container width="wide">
         <div className="max-w-2xl">
           <Eyebrow>{science.eyebrow}</Eyebrow>

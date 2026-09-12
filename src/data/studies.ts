@@ -66,6 +66,24 @@ export interface Study {
   population?: LocalizedText;
   intervention?: LocalizedText;
   outcomes?: LocalizedText;
+  /*
+   * Leeslaag (11-09-2026, opdracht Roberto: "een leek moet in een
+   * handomdraai zien wat een onderzoek betekent"). Alle vijf velden zijn
+   * optioneel en worden per studie ingevuld vanuit het abstract van de
+   * primaire bron; zolang ze ontbreken valt de pagina terug op de
+   * bestaande velden. Nooit invullen zonder bron: liever leeg dan
+   * verzonnen.
+   */
+  /** Nederlandse werktitel in gewone taal; de officiële titel blijft in `topic`. */
+  plainTitle?: LocalizedText;
+  /** De uitkomst in één zin, met de cijfers uit het abstract waar die er zijn. */
+  verdict?: LocalizedText;
+  /** Op wie de bevinding van toepassing is (leeftijd, trainingsstatus, geslacht). */
+  forWhom?: LocalizedText;
+  /** Aantal studies en deelnemers, in gewone taal. */
+  scale?: LocalizedText;
+  /** Wat de bevinding relativeert, in gewone taal. */
+  caveat?: LocalizedText;
   /** Datum waarop deze studie voor het laatst is bijgewerkt (YYYY-MM-DD). */
   lastUpdated?: string;
   /** Slug-aliases naar verwante studies (cross-referencing). */

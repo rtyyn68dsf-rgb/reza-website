@@ -16,7 +16,7 @@ export function AchterReza({ locale, dictionary }: { locale: Locale; dictionary:
   const { achterReza } = dictionary.home;
 
   return (
-    <section className="gold-glow section-y">
+    <section className="section-y">
       <Container width="wide" className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
         <Reveal className="mx-auto w-full max-w-[16rem] lg:max-w-none">
           <Image
@@ -39,10 +39,10 @@ export function AchterReza({ locale, dictionary }: { locale: Locale; dictionary:
             ))}
           </div>
 
-          <dl className="mt-10 flex snap-x snap-mandatory gap-0 overflow-x-auto overscroll-x-contain pb-3 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0">
+          <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {achterReza.values.map((value, i) => (
-              <div key={value.title} className="min-w-[78vw] snap-start border-l border-border/60 px-6 first:border-l-0 first:pl-0 sm:min-w-0 sm:px-5 sm:first:pl-0 sm:last:pr-0">
-                <Reveal delayMs={i * 50}><dt className="!text-base font-medium text-gold">{value.title}</dt><dd className="mt-1 text-[0.9375rem] text-muted-foreground">{value.description}</dd></Reveal>
+              <div key={value.title} className="hairline pt-4">
+                <Reveal delayMs={i * 50}><dt className="text-base font-semibold text-foreground">{value.title}</dt><dd className="mt-1 text-[0.9375rem] text-muted-foreground">{value.description}</dd></Reveal>
               </div>
             ))}
           </dl>
