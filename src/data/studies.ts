@@ -29,6 +29,7 @@
  */
 import { studies100 } from "@/data/studies100";
 import { studiesRezaPr2 } from "@/data/studies-reza-pr2";
+import { metLeeslaag } from "@/data/leeslaag";
 import type { Locale } from "@/i18n/config";
 
 export type Pillar = "training" | "voeding" | "mentaal" | "prestatie" | "herstel";
@@ -66,6 +67,24 @@ export interface Study {
   population?: LocalizedText;
   intervention?: LocalizedText;
   outcomes?: LocalizedText;
+  /*
+   * Leeslaag (11-09-2026, opdracht Roberto: "een leek moet in een
+   * handomdraai zien wat een onderzoek betekent"). Alle vijf velden zijn
+   * optioneel en worden per studie ingevuld vanuit het abstract van de
+   * primaire bron; zolang ze ontbreken valt de pagina terug op de
+   * bestaande velden. Nooit invullen zonder bron: liever leeg dan
+   * verzonnen.
+   */
+  /** Nederlandse werktitel in gewone taal; de officiële titel blijft in `topic`. */
+  plainTitle?: LocalizedText;
+  /** De uitkomst in één zin, met de cijfers uit het abstract waar die er zijn. */
+  verdict?: LocalizedText;
+  /** Op wie de bevinding van toepassing is (leeftijd, trainingsstatus, geslacht). */
+  forWhom?: LocalizedText;
+  /** Aantal studies en deelnemers, in gewone taal. */
+  scale?: LocalizedText;
+  /** Wat de bevinding relativeert, in gewone taal. */
+  caveat?: LocalizedText;
   /** Datum waarop deze studie voor het laatst is bijgewerkt (YYYY-MM-DD). */
   lastUpdated?: string;
   /** Slug-aliases naar verwante studies (cross-referencing). */
@@ -1396,7 +1415,13 @@ const studies60: Study[] = [
  * 152 + 12 = 164 studies. Zie studies100.ts en studies-reza-pr2.ts voor de
  * herkomst van de uitbreidingen.
  */
-export const studies: Study[] = [...studies60, ...studies100, ...studiesRezaPr2];
+/*
+ * De leeslaag (plainTitle/verdict/forWhom/scale/caveat) wordt per pijler
+ * in src/data/leeslaag/ bijgehouden en hier over de bibliografische data
+ * heen gelegd. Zo blijft de brondata onaangeroerd en schrijven meerdere
+ * agenten nooit in hetzelfde bestand. Zie docs/opdracht-evidence-leeslaag.md.
+ */
+export const studies: Study[] = [...studies60, ...studies100, ...studiesRezaPr2].map(metLeeslaag);
 
 /** Datum van de laatste inhoudelijke wijziging aan de evidence library. */
 export const LIBRARY_LAST_UPDATED = "2026-08-28T00:00:00.000Z";

@@ -36,8 +36,11 @@ describe("onderzoeken detailpagina — titel-wrapping", () => {
       join(process.cwd(), "src/app/[locale]/onderzoeken/[slug]/page.tsx"),
       "utf8",
     );
-    const h1Line = source.split("\n").find((l) => l.includes("study.topic[locale]") && l.includes("<h1"));
-    expect(h1Line, "kon de <h1> met study.topic niet vinden").toBeDefined();
+    // De titel staat sinds de gelaagde opbouw (11-09-2026) op een eigen
+    // regel onder de <h1>; de test controleert daarom de <h1>-regel zelf.
+    const h1Line = source.split("\n").find((l) => l.includes("<h1"));
+    expect(h1Line, "kon de <h1> niet vinden").toBeDefined();
     expect(h1Line).toMatch(/overflow-wrap:anywhere|break-words|hyphens-auto/);
+    expect(source).toContain("study.topic[locale]");
   });
 });

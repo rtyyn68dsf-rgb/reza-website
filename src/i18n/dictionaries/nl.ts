@@ -72,7 +72,7 @@ export const nl = {
       eyebrow: "REZA Health & Performance",
       title: "Sterker worden op een manier",
       titleAccent: "die in uw leven past.",
-      lead: "Persoonlijke begeleiding in kracht, voeding en herstel. Geen standaardprogramma, maar een plan dat begint bij uw lichaam, uw agenda en wat u daadwerkelijk wilt kunnen.",
+      lead: "Persoonlijke begeleiding in kracht, voeding en herstel. Uw programma volgt uw lichaam, uw agenda en wat u in het dagelijks leven wilt kunnen.",
       ctaPrimary: "Plan een kennismaking",
       ctaSecondary: "Bekijk hoe het werkt",
     },
@@ -610,6 +610,17 @@ export const nl = {
       back: "Terug naar de evidence library",
       methodology: "Methodologie",
       essence: "Kernconclusie",
+      /*
+       * Gelaagde onderzoekspagina (11-09-2026): laag 1 is de conclusie in
+       * gewone taal, laag 2 de context, laag 3 (ingeklapt) de methode en
+       * de bron. Labels bewust in mensentaal, niet in onderzoeksjargon.
+       */
+      plainMeaning: "Wat dit betekent",
+      forWhom: "Voor wie geldt dit",
+      scale: "Omvang van het onderzoek",
+      watchOut: "Waar u op moet letten",
+      deepDive: "Methode en bronvermelding bekijken",
+      originalTitle: "Originele titel",
       findings: "Bevindingen",
       limitations: "Beperkingen",
       conflict: "Belangenverstrengeling",

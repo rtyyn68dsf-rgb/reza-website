@@ -71,8 +71,10 @@ export function ResearchCard({ study, locale, pillarLabel, labels, index }: Rese
           <p className="text-[0.8125rem] text-muted-foreground">{authorLine}</p>
           <p className="mt-0.5 text-[0.8125rem] text-subtle-foreground">{journalLine}</p>
         </div>
+        {/* Bewijsniveau als letter zonder kader (11-09-2026): een omrand
+            badge-blokje per rij gaf de lijst het template-uiterlijk. */}
         <span
-          className="text-eyebrow shrink-0 rounded-[var(--radius-control)] border border-gold-border px-2 py-1 !text-[0.6875rem]"
+          className="shrink-0 text-[0.9375rem] font-semibold text-gold"
           aria-label={`${labels.viewDetail}: ${study.rating}`}
         >
           {study.rating}

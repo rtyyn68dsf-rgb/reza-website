@@ -22,10 +22,10 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
   const { hero } = dictionary.home;
 
   return (
-    <section className="gold-glow relative flex min-h-[90vh] items-center overflow-hidden">
+    <section className="relative flex items-center overflow-hidden">
       <Container
         width="wide"
-        className="grid w-full gap-16 py-24 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-12 lg:py-32"
+        className="grid w-full gap-12 py-14 sm:py-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-16 lg:py-20"
       >
         <div>
           <Eyebrow>{hero.eyebrow}</Eyebrow>
@@ -42,10 +42,13 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
             * gezondheidscijfer. Vlakke capsules (.status-chip-flat),
             * bewust geen pil-vorm of glow (richtlijn sectie 5).
             */}
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label={dictionary.home.pillars.eyebrow}>
-            {dictionary.home.pillars.items.map((item) => (
-              <li key={item.title} className="status-chip-flat">
-                <span className="status-chip-flat-dot" aria-hidden="true" />
+          <ul
+            className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground"
+            aria-label={dictionary.home.pillars.eyebrow}
+          >
+            {dictionary.home.pillars.items.map((item, index) => (
+              <li key={item.title} className="flex items-center gap-x-5">
+                {index > 0 ? <span aria-hidden="true" className="h-3 w-px bg-border" /> : null}
                 {item.title}
               </li>
             ))}
@@ -60,7 +63,8 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-[20rem] overflow-hidden rounded-[var(--radius-surface)] border border-border lg:max-w-none">
+        {/* Logo zonder kader (11-09-2026): het merkteken staat direct op de achtergrond. */}
+        <div className="mx-auto w-full max-w-[18rem] lg:max-w-none">
           <HeroLogo />
         </div>
       </Container>

@@ -84,25 +84,28 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-3 z-50 px-0">
-      <div
-        className={cn(
-          "glass-nav-flat mx-auto flex h-16 w-[min(94%,1200px)] items-center justify-between px-6 sm:px-8",
-          scrolled && "glass-nav-flat-scrolled",
-        )}
-      >
+    /*
+     * Design foundation (11 september 2026, opdracht Roberto): dekkende
+     * balk over de volle breedte, 72px hoog, één hairline eronder, sticky
+     * vanaf top-0. De zwevende glasbalk liet paginatekst zichtbaar achter
+     * en boven de navigatie doorlopen; dat is hiermee weg. Menu in gewone
+     * schrijfwijze op 15px; onder 1280px het mobiele menu, zodat geen
+     * enkel item over twee regels breekt.
+     */
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
+      <div className="mx-auto flex h-[72px] w-full max-w-[1280px] items-center justify-between gap-x-8 px-6 sm:px-8">
         <NavLogo href={`/${locale}`} label={dictionary.meta.siteName} />
 
-        <nav className="hidden items-center gap-5 lg:flex" aria-label={dictionary.a11y.mainNav}>
+        <nav className="hidden items-center gap-x-6 xl:flex" aria-label={dictionary.a11y.mainNav}>
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={isActive(link.href) ? "page" : undefined}
               className={cn(
-                "relative text-[0.75rem] font-medium uppercase tracking-[0.1em] transition-colors duration-150 ease-out",
+                "relative whitespace-nowrap text-[0.9375rem] transition-colors duration-150 ease-out",
                 isActive(link.href)
-                  ? "text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:bg-gold after:content-['']"
+                  ? "text-foreground after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:bg-gold after:content-['']"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -111,29 +114,29 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-5 xl:flex">
           <Link
             href={switchedPath}
             hrefLang={otherLocale}
             lang={otherLocale}
             data-locale-switch="desktop"
-            className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-subtle-foreground transition-colors duration-150 ease-out hover:text-gold"
+            className="text-sm font-medium text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground"
             aria-label={`${dictionary.footer.langSwitchLabel}: ${otherLocale.toUpperCase()}`}
           >
             {otherLocale.toUpperCase()}
           </Link>
-          <Button href={`/${locale}/contact`} variant="secondary" size="md">
+          <Button href={`/${locale}/contact`} variant="primary" size="sm">
             {dictionary.nav.cta}
           </Button>
         </div>
 
-        <div className="flex items-center gap-3 lg:hidden">
+        <div className="flex items-center gap-3 xl:hidden">
           <Link
             href={switchedPath}
             hrefLang={otherLocale}
             lang={otherLocale}
             data-locale-switch="mobile"
-            className="inline-flex h-10 min-w-10 items-center justify-center rounded-[var(--radius-control)] px-2 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="inline-flex h-11 min-w-11 items-center justify-center rounded-[var(--radius-control)] px-2 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             aria-label={`${dictionary.footer.langSwitchLabel}: ${otherLocale.toUpperCase()}`}
           >
             {otherLocale.toUpperCase()}
@@ -174,7 +177,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
         id="mobile-nav-panel"
         className={cn(
           styles.panel,
-          "absolute left-1/2 top-[76px] w-[min(94%,1200px)] -translate-x-1/2 rounded-[var(--radius-surface)] border border-divider bg-background px-6 py-6 lg:hidden",
+          "absolute left-0 top-[72px] w-full border-b border-divider bg-background px-6 py-6 sm:px-8 xl:hidden",
         )}
         data-open={open}
         aria-hidden={!open}
@@ -187,7 +190,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
               tabIndex={open ? 0 : -1}
               aria-current={isActive(link.href) ? "page" : undefined}
               className={cn(
-                "rounded-[var(--radius-control)] px-2 py-3 text-[0.8125rem] font-medium uppercase tracking-[0.08em] transition-colors duration-150 ease-out hover:text-gold",
+                "rounded-[var(--radius-control)] py-3 text-base transition-colors duration-150 ease-out hover:text-gold",
                 isActive(link.href) ? "text-gold" : "text-foreground",
               )}
             >

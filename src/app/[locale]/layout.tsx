@@ -74,9 +74,9 @@ export default async function LocaleLayout({
           {dictionary.a11y.skipToContent}
         </a>
         <Header locale={typedLocale} dictionary={dictionary} />
-        {/* pt-[92px] compenseert de zwevende glasbalk-header (mt-3 + h-16 + ademruimte; richtlijn: navbar is fixed
+        {/* De header is sinds 11-09-2026 sticky en dekkend; de eerdere pt-[92px] compenseerde de zwevende glasbalk (richtlijn: navbar is fixed
             i.p.v. sticky, dus neemt geen ruimte meer in de document flow in). */}
-        <main id="main-content" className="flex flex-1 flex-col pt-[92px]">
+        <main id="main-content" className="flex flex-1 flex-col">
           {children}
         </main>
         <Footer locale={typedLocale} dictionary={dictionary} />

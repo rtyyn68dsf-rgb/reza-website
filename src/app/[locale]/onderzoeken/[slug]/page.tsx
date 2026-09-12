@@ -138,103 +138,156 @@ export default async function StudyDetail({
             </ol>
           </nav>
 
-          <div className="mt-6 flex items-center gap-3">
+          {/*
+            * Gelaagde opbouw (11 september 2026, opdracht Roberto). Laag 1:
+            * pijler, bewijsniveau in woorden, de titel en de conclusie in
+            * gewone taal. Laag 2: wat het onderzoek vond, voor wie het geldt,
+            * de omvang en waar u op moet letten. Laag 3: methode, uitkomstmaten
+            * en bron, ingeklapt.
+            *
+            * Hiermee vervalt de dubbeling van vóór vandaag: `practice` stond
+            * zowel in de kernconclusie-callout als onderaan in "Praktische
+            * conclusie voor REZA", terwijl "Bevindingen" (summary) de
+            * uitkomst vaak niet noemde.
+            *
+            * De velden plainTitle/verdict/forWhom/scale/caveat worden per
+            * studie uit het abstract ingevuld; zolang ze ontbreken valt de
+            * pagina terug op topic/practice/summary/population/limitation.
+            */}
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
             <Eyebrow className="!mb-0">{pillarLabel}</Eyebrow>
-            <span
-              className="text-eyebrow border-gold-border shrink-0 rounded-[2px] border px-2 py-1 !text-[0.6875rem]"
-              title={rating?.label}
-            >
-              {study.rating}
-            </span>
+            {rating ? (
+              <span className="text-[0.8125rem] text-muted-foreground">
+                <span className="text-gold">{study.rating}</span> · {rating.label}
+              </span>
+            ) : null}
           </div>
 
-          {/* break-words: sommige studietitels bevatten lange, ononderbroken
-              woorden (bv. "postmenopausal") die anders bij 320px de
-              h1 buiten de viewport duwen — WCAG 1.4.10 Reflow. */}
-          <h1 className="mt-3 [overflow-wrap:anywhere]">{study.topic[locale]}</h1>
-          <p className="mt-3 text-muted-foreground">
+          <h1 className="mt-4 [overflow-wrap:anywhere]">
+            {study.plainTitle ? study.plainTitle[locale] : study.topic[locale]}
+          </h1>
+
+          {study.plainTitle ? (
+            <p className="mt-3 text-[0.9375rem] italic text-subtle-foreground [overflow-wrap:anywhere]">
+              {onderzoeken.detail.originalTitle}: {study.topic[locale]}
+            </p>
+          ) : null}
+
+          {/* Laag 1 — de conclusie, in gewone taal. */}
+          <div className="mt-8 border-l-2 border-gold pl-5">
+            <p className="text-eyebrow">{onderzoeken.detail.plainMeaning}</p>
+            <p className="mt-2 text-lg leading-relaxed text-foreground">
+              {study.verdict
+                ? study.verdict[locale]
+                : study.practice
+                  ? study.practice[locale]
+                  : study.summary[locale]}
+            </p>
+          </div>
+
+          <p className="mt-6 text-[0.9375rem] text-subtle-foreground">
             {study.authors} · {study.year} · {study.journal}
           </p>
           {rating ? (
-            <details className="mt-2 text-[0.8125rem] text-subtle-foreground">
+            <details className="mt-3 text-[0.8125rem] text-subtle-foreground">
               <summary className="interactive-motion cursor-pointer select-none hover:text-gold">
-                {onderzoeken.ratingTitle} {study.rating}: {rating.label} — {onderzoeken.detail.ratingExplainerToggle}
+                {onderzoeken.detail.ratingExplainerToggle}
               </summary>
               <p className="mt-2 max-w-prose text-muted-foreground">{rating.description}</p>
             </details>
           ) : null}
-
-          {/* Kernconclusie-callout (11-09-2026): direct onder de titel, voor
-              alle 164 studies, zodat de essentie zichtbaar is zonder te
-              scrollen — ook voor de ~95 studies zonder eigen `practice`-veld
-              (13-08-2026-uitbreiding). Toont `practice` wanneer aanwezig
-              (REZA's eigen praktijkvertaling), anders de vetted `summary`
-              (kernbevinding uit de brontekst) — nooit nieuwe tekst, dus geen
-              verzonnen claim. Bij aanwezig `practice` staat die tekst
-              hieronder én verderop in de aparte "Praktische conclusie
-              voor REZA"-sectie; bewust behouden (TL;DR-boven, detail
-              -onder), niet verwijderd. */}
-          <Card className="mt-6">
-            <p className="text-eyebrow text-subtle-foreground">{onderzoeken.detail.essence}</p>
-            <p className="mt-2 text-foreground">{study.practice ? study.practice[locale] : study.summary[locale]}</p>
-          </Card>
         </Container>
       </Section>
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="article">
-          <h2 className="!text-base">{onderzoeken.detail.methodology}</h2>
-          <p className="mt-3 text-muted-foreground">{study.studyType[locale]}</p>
+          {/* Laag 2 — context: wat er gevonden is, voor wie, hoe groot en wat het relativeert. */}
+          <div className="index-row pt-6">
+            <h2 className="!text-base">{onderzoeken.detail.findings}</h2>
+            <p className="mt-3 text-muted-foreground">{study.summary[locale]}</p>
+          </div>
 
-          {study.population ? (
-            <>
-              <h2 className="mt-8 !text-base">{onderzoeken.detail.population}</h2>
-              <p className="mt-3 text-muted-foreground">{study.population[locale]}</p>
-            </>
+          {study.forWhom || study.population ? (
+            <div className="index-row pt-6 mt-6">
+              <h2 className="!text-base">{onderzoeken.detail.forWhom}</h2>
+              <p className="mt-3 text-muted-foreground">
+                {study.forWhom ? study.forWhom[locale] : study.population![locale]}
+              </p>
+            </div>
           ) : null}
 
-          {study.intervention ? (
-            <>
-              <h2 className="mt-8 !text-base">{onderzoeken.detail.intervention}</h2>
-              <p className="mt-3 text-muted-foreground">{study.intervention[locale]}</p>
-            </>
+          {study.scale ? (
+            <div className="index-row pt-6 mt-6">
+              <h2 className="!text-base">{onderzoeken.detail.scale}</h2>
+              <p className="mt-3 text-muted-foreground">{study.scale[locale]}</p>
+            </div>
           ) : null}
 
-          <div className="hairline-fade mt-8" />
-
-          <h2 className="mt-8 !text-base">{onderzoeken.detail.findings}</h2>
-          <p className="mt-3 text-muted-foreground">{study.summary[locale]}</p>
-
-          {study.outcomes ? (
-            <>
-              <h2 className="mt-8 !text-base">{onderzoeken.detail.outcomes}</h2>
-              <p className="mt-3 text-muted-foreground">{study.outcomes[locale]}</p>
-            </>
+          {study.caveat || study.limitation ? (
+            <div className="index-row pt-6 mt-6">
+              <h2 className="!text-base">{onderzoeken.detail.watchOut}</h2>
+              <p className="mt-3 text-muted-foreground">
+                {study.caveat ? study.caveat[locale] : study.limitation![locale]}
+              </p>
+            </div>
           ) : null}
 
-          {study.limitation ? (
-            <>
-              <h2 className="mt-8 !text-base">{onderzoeken.detail.limitations}</h2>
-              <p className="mt-3 text-muted-foreground">{study.limitation[locale]}</p>
-            </>
-          ) : null}
-
-          {study.conflictOfInterest ? (
-            <>
-              <h2 className="mt-8 !text-base">{onderzoeken.detail.conflict}</h2>
-              <p className="mt-3 text-muted-foreground">{study.conflictOfInterest[locale]}</p>
-            </>
-          ) : null}
-
-          {study.practice ? (
-            <>
-              <div className="hairline-fade mt-8" />
-              <h2 className="mt-8 !text-base">{onderzoeken.detail.practice}</h2>
+          {/* `practice` staat alleen hier wanneer laag 1 al door `verdict` wordt gevuld;
+              anders zou dezelfde zin twee keer op de pagina staan. */}
+          {study.practice && study.verdict ? (
+            <div className="index-row pt-6 mt-6">
+              <h2 className="!text-base">{onderzoeken.detail.practice}</h2>
               <p className="mt-3 text-muted-foreground">{study.practice[locale]}</p>
-            </>
+            </div>
           ) : null}
 
-          <div className="hairline-fade mt-8" />
+          {/* Laag 3 — methode en bron, ingeklapt voor wie het wil nakijken. */}
+          <details className="group mt-10">
+            <summary className="interactive-motion cursor-pointer select-none text-[0.9375rem] text-muted-foreground hover:text-gold">
+              {onderzoeken.detail.deepDive}
+            </summary>
+            <div className="mt-6 border-t border-divider pt-6">
+              <h2 className="!text-base">{onderzoeken.detail.methodology}</h2>
+              <p className="mt-3 text-muted-foreground">{study.studyType[locale]}</p>
+
+              {study.population && study.forWhom ? (
+                <>
+                  <h2 className="mt-8 !text-base">{onderzoeken.detail.population}</h2>
+                  <p className="mt-3 text-muted-foreground">{study.population[locale]}</p>
+                </>
+              ) : null}
+
+              {study.intervention ? (
+                <>
+                  <h2 className="mt-8 !text-base">{onderzoeken.detail.intervention}</h2>
+                  <p className="mt-3 text-muted-foreground">{study.intervention[locale]}</p>
+                </>
+              ) : null}
+
+              {study.outcomes ? (
+                <>
+                  <h2 className="mt-8 !text-base">{onderzoeken.detail.outcomes}</h2>
+                  <p className="mt-3 text-muted-foreground">{study.outcomes[locale]}</p>
+                </>
+              ) : null}
+
+              {study.limitation && study.caveat ? (
+                <>
+                  <h2 className="mt-8 !text-base">{onderzoeken.detail.limitations}</h2>
+                  <p className="mt-3 text-muted-foreground">{study.limitation[locale]}</p>
+                </>
+              ) : null}
+
+              {study.conflictOfInterest ? (
+                <>
+                  <h2 className="mt-8 !text-base">{onderzoeken.detail.conflict}</h2>
+                  <p className="mt-3 text-muted-foreground">{study.conflictOfInterest[locale]}</p>
+                </>
+              ) : null}
+            </div>
+          </details>
+
+          <div className="hairline-fade mt-10" />
 
           <h2 className="mt-8 !text-base">{onderzoeken.detail.source}</h2>
           <p className="mt-3 text-[0.9375rem] text-subtle-foreground">
