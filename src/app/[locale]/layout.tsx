@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AnalyticsConsent } from "@/components/analytics/AnalyticsConsent";
+import { StickyCta } from "@/components/ui/StickyCta";
 import { buildAlternates, buildOrganizationJsonLd } from "@/lib/seo";
 import { playfairDisplay, plusJakarta } from "@/fonts";
 import "../globals.css";
@@ -80,6 +81,7 @@ export default async function LocaleLayout({
           {children}
         </main>
         <Footer locale={typedLocale} dictionary={dictionary} />
+        <StickyCta />
         <AnalyticsConsent
           measurementId="G-WK1556JN37"
           privacyHref={`/${typedLocale}/privacy`}

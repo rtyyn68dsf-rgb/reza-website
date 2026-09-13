@@ -44,6 +44,7 @@ const EXPECTED_FILES = [
   "src/lib/brand-boundary.test.ts",
   "src/lib/contact-inbox.test.ts",
   "src/lib/contact-validation.test.ts",
+  "src/lib/cta-contract.test.ts",
   "src/lib/format-date.test.ts",
   "src/lib/jarvis/__tests__/jarvis.demo.test.ts",
   "src/lib/jarvis/__tests__/jarvis.intelligence-flow.test.ts",
@@ -57,7 +58,8 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 199; // 14-09-2026: geverifieerd met een volledige `npm test`-run.
+const EXPECTED_TEST_COUNT = 205; // 14-09-2026: 199 + 6 nieuwe tests in src/lib/cta-contract.test.ts
+// (gedeeld CTA-contract, zie src/lib/cta-contract.ts), geverifieerd met een volledige `npm test`-run.
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,

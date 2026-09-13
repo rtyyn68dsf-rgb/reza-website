@@ -1,9 +1,10 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { CtaPair } from "@/components/ui/CtaPair";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { HeroLogo } from "@/components/ui/AnimatedLogo";
+import { getCtaContract } from "@/lib/cta-contract";
 
 /*
  * Hero — Concept 1: The Private Atelier (14-08-2026-pivot, richtlijn
@@ -53,14 +54,13 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <Button href={`/${locale}/contact`} variant="primary" size="lg">
-              {hero.ctaPrimary}
-            </Button>
-            <Button href={`/${locale}/werkwijze`} variant="ghost" size="lg" className="sm:ml-2 sm:self-center">
-              {hero.ctaSecondary}
-            </Button>
-          </div>
+          {/*
+            * CTA-contract v1 (13-09-2026, gedeeld met Legal): de labels en
+            * bestemmingen komen nu uit één bron (`getCtaContract`) i.p.v.
+            * losse dictionary-strings, zodat een wijziging aan de belofte
+            * niet op de twee sites los bijgehouden hoeft te worden.
+            */}
+          <CtaPair contract={getCtaContract(locale)} showFollowUp={false} className="mt-8" />
         </div>
 
         {/* Logo zonder kader (11-09-2026): het merkteken staat direct op de achtergrond. */}
