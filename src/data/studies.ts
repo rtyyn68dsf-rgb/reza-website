@@ -1842,6 +1842,25 @@ export const LIBRARY_LAST_UPDATED = "2026-09-14T00:00:00.000Z";
 /** Gezaghebbende publicatieversie van de Evidence Library (gesynchroniseerd met App en API). */
 export const EVIDENCE_PUBLICATION_VERSION = "2026.09.14";
 
+/**
+ * Datum van de laatste actualiteitenronde, als kale datum (YYYY-MM-DD).
+ * Afgeleid van LIBRARY_LAST_UPDATED, zodat er maar één waarheid is.
+ */
+export const LAATSTE_RONDE = LIBRARY_LAST_UPDATED.slice(0, 10);
+
+/**
+ * Is deze studie in de laatste ronde toegevoegd of herzien?
+ *
+ * Bewust niet "de afgelopen zeven dagen": de pagina's zijn statisch en
+ * worden bij de build vastgelegd, dus een tijdvenster zou na een paar
+ * weken zonder deploy nog steeds "nieuw" roepen. Door te vergelijken met
+ * de ronde zelf verspringt het label automatisch zodra de volgende ronde
+ * live gaat, en staat er nooit iets op de site wat niet klopt.
+ */
+export function isNieuwInLaatsteRonde(study: Study): boolean {
+  return study.lastUpdated === LAATSTE_RONDE;
+}
+
 /** Volgorde van bewijskracht-rating voor sortering (A = hoogste kwaliteit). */
 export const ratingOrder: Rating[] = ["A", "B", "C", "D"];
 
@@ -1861,6 +1880,8 @@ export interface StudySummary {
   year: number;
   rating: Rating;
   pillar: Pillar;
+  /** Toegevoegd of herzien in de laatste actualiteitenronde. */
+  isNieuw: boolean;
 }
 
 /**
@@ -1871,7 +1892,8 @@ export function toStudySummary(study: Study, locale: Locale): StudySummary {
   const topicText = locale === "en" ? study.topic.en : study.topic.nl;
   const summaryText = locale === "en" ? study.summary.en : study.summary.nl;
   const plainTitleText = study.plainTitle
-    ? (locale === "en" ? study.plainTitle.en : study.plainTitle.nl).trim() || null
+    ? (locale === "en" ? study.plainTitle.en : study.plainTitle.nl).trim() ||
+      null
     : null;
   const verdictText = study.verdict
     ? (locale === "en" ? study.verdict.en : study.verdict.nl).trim() || null
@@ -1891,6 +1913,7 @@ export function toStudySummary(study: Study, locale: Locale): StudySummary {
     slug: study.slug,
     topic: topicText,
     summary: summaryText,
+    isNieuw: isNieuwInLaatsteRonde(study),
     plainTitle: plainTitleText,
     verdict: verdictText,
     practice: practiceText,

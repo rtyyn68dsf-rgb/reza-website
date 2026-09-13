@@ -6,7 +6,12 @@ import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
-import { getAdjacentStudiesInPillar, getStudyBySlug, studies } from "@/data/studies";
+import {
+  getAdjacentStudiesInPillar,
+  getStudyBySlug,
+  isNieuwInLaatsteRonde,
+  studies,
+} from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import {
@@ -92,7 +97,7 @@ export default async function StudyDetail({
           zichtbare broodkruimels hieronder spiegelt. */}
       <script
         type="application/ld+json"
-         
+
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             buildScholarlyArticleJsonLd({
@@ -109,8 +114,12 @@ export default async function StudyDetail({
       />
       <script
         type="application/ld+json"
-         
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbJsonLd(locale, breadcrumbItems)) }}
+
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildBreadcrumbJsonLd(locale, breadcrumbItems),
+          ),
+        }}
       />
 
       <Section rhythm="tight">
@@ -118,16 +127,25 @@ export default async function StudyDetail({
           {/* Broodkruimels (Fase 3.4): vervangen de geschrapte Table of
               Contents — acht korte secties op één schermhoogte hadden er
               geen aan; navigatie/context wel. */}
-          <nav aria-label={dictionary.a11y.breadcrumb} className="text-[0.8125rem] text-subtle-foreground">
+          <nav
+            aria-label={dictionary.a11y.breadcrumb}
+            className="text-[0.8125rem] text-subtle-foreground"
+          >
             <ol className="flex flex-wrap items-center gap-x-2">
               <li>
-                <Link href={`/${locale}`} className="interactive-motion hover:text-gold hover:underline">
+                <Link
+                  href={`/${locale}`}
+                  className="interactive-motion hover:text-gold hover:underline"
+                >
                   {onderzoeken.detail.breadcrumbHome}
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href={`/${locale}/onderzoeken`} className="interactive-motion hover:text-gold hover:underline">
+                <Link
+                  href={`/${locale}/onderzoeken`}
+                  className="interactive-motion hover:text-gold hover:underline"
+                >
                   {onderzoeken.eyebrow}
                 </Link>
               </li>
@@ -139,26 +157,34 @@ export default async function StudyDetail({
           </nav>
 
           {/*
-            * Gelaagde opbouw (11 september 2026, opdracht Roberto). Laag 1:
-            * pijler, bewijsniveau in woorden, de titel en de conclusie in
-            * gewone taal. Laag 2: wat het onderzoek vond, voor wie het geldt,
-            * de omvang en waar u op moet letten. Laag 3: methode, uitkomstmaten
-            * en bron, ingeklapt.
-            *
-            * Hiermee vervalt de dubbeling van vóór vandaag: `practice` stond
-            * zowel in de kernconclusie-callout als onderaan in "Praktische
-            * conclusie voor REZA", terwijl "Bevindingen" (summary) de
-            * uitkomst vaak niet noemde.
-            *
-            * De velden plainTitle/verdict/forWhom/scale/caveat worden per
-            * studie uit het abstract ingevuld; zolang ze ontbreken valt de
-            * pagina terug op topic/practice/summary/population/limitation.
-            */}
+           * Gelaagde opbouw (11 september 2026, opdracht Roberto). Laag 1:
+           * pijler, bewijsniveau in woorden, de titel en de conclusie in
+           * gewone taal. Laag 2: wat het onderzoek vond, voor wie het geldt,
+           * de omvang en waar u op moet letten. Laag 3: methode, uitkomstmaten
+           * en bron, ingeklapt.
+           *
+           * Hiermee vervalt de dubbeling van vóór vandaag: `practice` stond
+           * zowel in de kernconclusie-callout als onderaan in "Praktische
+           * conclusie voor REZA", terwijl "Bevindingen" (summary) de
+           * uitkomst vaak niet noemde.
+           *
+           * De velden plainTitle/verdict/forWhom/scale/caveat worden per
+           * studie uit het abstract ingevuld; zolang ze ontbreken valt de
+           * pagina terug op topic/practice/summary/population/limitation.
+           */}
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
             <Eyebrow className="!mb-0">{pillarLabel}</Eyebrow>
             {rating ? (
               <span className="text-[0.8125rem] text-muted-foreground">
-                <span className="text-gold">{study.rating}</span> · {rating.label}
+                <span className="text-gold">{study.rating}</span> ·{" "}
+                {rating.label}
+              </span>
+            ) : null}
+            {/* Toegevoegd in de laatste actualiteitenronde; verspringt
+                automatisch zodra de volgende ronde live gaat. */}
+            {isNieuwInLaatsteRonde(study) ? (
+              <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gold">
+                {locale === "nl" ? "Nieuw deze ronde" : "New this round"}
               </span>
             ) : null}
           </div>
@@ -193,7 +219,9 @@ export default async function StudyDetail({
               <summary className="interactive-motion cursor-pointer select-none hover:text-gold">
                 {onderzoeken.detail.ratingExplainerToggle}
               </summary>
-              <p className="mt-2 max-w-prose text-muted-foreground">{rating.description}</p>
+              <p className="mt-2 max-w-prose text-muted-foreground">
+                {rating.description}
+              </p>
             </details>
           ) : null}
         </Container>
@@ -204,14 +232,18 @@ export default async function StudyDetail({
           {/* Laag 2 — context: wat er gevonden is, voor wie, hoe groot en wat het relativeert. */}
           <div className="index-row pt-6">
             <h2 className="!text-base">{onderzoeken.detail.findings}</h2>
-            <p className="mt-3 text-muted-foreground">{study.summary[locale]}</p>
+            <p className="mt-3 text-muted-foreground">
+              {study.summary[locale]}
+            </p>
           </div>
 
           {study.forWhom || study.population ? (
             <div className="index-row pt-6 mt-6">
               <h2 className="!text-base">{onderzoeken.detail.forWhom}</h2>
               <p className="mt-3 text-muted-foreground">
-                {study.forWhom ? study.forWhom[locale] : study.population![locale]}
+                {study.forWhom
+                  ? study.forWhom[locale]
+                  : study.population![locale]}
               </p>
             </div>
           ) : null}
@@ -219,7 +251,9 @@ export default async function StudyDetail({
           {study.scale ? (
             <div className="index-row pt-6 mt-6">
               <h2 className="!text-base">{onderzoeken.detail.scale}</h2>
-              <p className="mt-3 text-muted-foreground">{study.scale[locale]}</p>
+              <p className="mt-3 text-muted-foreground">
+                {study.scale[locale]}
+              </p>
             </div>
           ) : null}
 
@@ -227,7 +261,9 @@ export default async function StudyDetail({
             <div className="index-row pt-6 mt-6">
               <h2 className="!text-base">{onderzoeken.detail.watchOut}</h2>
               <p className="mt-3 text-muted-foreground">
-                {study.caveat ? study.caveat[locale] : study.limitation![locale]}
+                {study.caveat
+                  ? study.caveat[locale]
+                  : study.limitation![locale]}
               </p>
             </div>
           ) : null}
@@ -237,7 +273,9 @@ export default async function StudyDetail({
           {study.practice && study.verdict ? (
             <div className="index-row pt-6 mt-6">
               <h2 className="!text-base">{onderzoeken.detail.practice}</h2>
-              <p className="mt-3 text-muted-foreground">{study.practice[locale]}</p>
+              <p className="mt-3 text-muted-foreground">
+                {study.practice[locale]}
+              </p>
             </div>
           ) : null}
 
@@ -248,40 +286,62 @@ export default async function StudyDetail({
             </summary>
             <div className="mt-6 border-t border-divider pt-6">
               <h2 className="!text-base">{onderzoeken.detail.methodology}</h2>
-              <p className="mt-3 text-muted-foreground">{study.studyType[locale]}</p>
+              <p className="mt-3 text-muted-foreground">
+                {study.studyType[locale]}
+              </p>
 
               {study.population && study.forWhom ? (
                 <>
-                  <h2 className="mt-8 !text-base">{onderzoeken.detail.population}</h2>
-                  <p className="mt-3 text-muted-foreground">{study.population[locale]}</p>
+                  <h2 className="mt-8 !text-base">
+                    {onderzoeken.detail.population}
+                  </h2>
+                  <p className="mt-3 text-muted-foreground">
+                    {study.population[locale]}
+                  </p>
                 </>
               ) : null}
 
               {study.intervention ? (
                 <>
-                  <h2 className="mt-8 !text-base">{onderzoeken.detail.intervention}</h2>
-                  <p className="mt-3 text-muted-foreground">{study.intervention[locale]}</p>
+                  <h2 className="mt-8 !text-base">
+                    {onderzoeken.detail.intervention}
+                  </h2>
+                  <p className="mt-3 text-muted-foreground">
+                    {study.intervention[locale]}
+                  </p>
                 </>
               ) : null}
 
               {study.outcomes ? (
                 <>
-                  <h2 className="mt-8 !text-base">{onderzoeken.detail.outcomes}</h2>
-                  <p className="mt-3 text-muted-foreground">{study.outcomes[locale]}</p>
+                  <h2 className="mt-8 !text-base">
+                    {onderzoeken.detail.outcomes}
+                  </h2>
+                  <p className="mt-3 text-muted-foreground">
+                    {study.outcomes[locale]}
+                  </p>
                 </>
               ) : null}
 
               {study.limitation && study.caveat ? (
                 <>
-                  <h2 className="mt-8 !text-base">{onderzoeken.detail.limitations}</h2>
-                  <p className="mt-3 text-muted-foreground">{study.limitation[locale]}</p>
+                  <h2 className="mt-8 !text-base">
+                    {onderzoeken.detail.limitations}
+                  </h2>
+                  <p className="mt-3 text-muted-foreground">
+                    {study.limitation[locale]}
+                  </p>
                 </>
               ) : null}
 
               {study.conflictOfInterest ? (
                 <>
-                  <h2 className="mt-8 !text-base">{onderzoeken.detail.conflict}</h2>
-                  <p className="mt-3 text-muted-foreground">{study.conflictOfInterest[locale]}</p>
+                  <h2 className="mt-8 !text-base">
+                    {onderzoeken.detail.conflict}
+                  </h2>
+                  <p className="mt-3 text-muted-foreground">
+                    {study.conflictOfInterest[locale]}
+                  </p>
                 </>
               ) : null}
             </div>
@@ -305,7 +365,10 @@ export default async function StudyDetail({
             rel="noopener noreferrer"
             className="interactive-motion mt-3 inline-block text-[0.9375rem] font-medium text-gold hover:underline"
           >
-            {study.pmid ? onderzoeken.detail.externalLink : onderzoeken.detail.externalLinkSource} →
+            {study.pmid
+              ? onderzoeken.detail.externalLink
+              : onderzoeken.detail.externalLinkSource}{" "}
+            →
           </a>
         </Container>
       </Section>
@@ -337,7 +400,9 @@ export default async function StudyDetail({
                   href={`/${locale}/onderzoeken/${next.slug}`}
                   className="interactive-motion group flex-1 text-right"
                 >
-                  <span className="text-eyebrow text-subtle-foreground">{onderzoeken.detail.nextStudy} →</span>
+                  <span className="text-eyebrow text-subtle-foreground">
+                    {onderzoeken.detail.nextStudy} →
+                  </span>
                   <p className="mt-1 text-foreground group-hover:text-gold group-hover:underline">
                     {next.topic[locale]}
                   </p>
@@ -351,7 +416,10 @@ export default async function StudyDetail({
       ) : null}
 
       <Section rhythm="tight" className="!pt-0">
-        <Container width="article" className="flex flex-col justify-center gap-4 text-center sm:flex-row">
+        <Container
+          width="article"
+          className="flex flex-col justify-center gap-4 text-center sm:flex-row"
+        >
           <Button href={`/${locale}/onderzoeken`} variant="secondary" size="lg">
             {onderzoeken.detail.back}
           </Button>

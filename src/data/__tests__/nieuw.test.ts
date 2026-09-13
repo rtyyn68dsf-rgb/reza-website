@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import {
+  studies,
+  toStudySummary,
+  isNieuwInLaatsteRonde,
+  LAATSTE_RONDE,
+  LIBRARY_LAST_UPDATED,
+} from "@/data/studies";
+
+/*
+ * De NIEUW-markering (14-09-2026). Bezoekers komen voor de wekelijkse
+ * update; het label dat dat aankondigt mag daarom nooit iets beweren wat
+ * niet klopt. Deze test bewaakt twee dingen: het label hangt aan de ronde
+ * (niet aan een tijdvenster dat bij een statische build verloopt), en het
+ * aantal op de pagina komt uit de data.
+ */
+describe("NIEUW-markering", () => {
+  it("LAATSTE_RONDE volgt LIBRARY_LAST_UPDATED", () => {
+    expect(LAATSTE_RONDE).toBe(LIBRARY_LAST_UPDATED.slice(0, 10));
+    expect(LAATSTE_RONDE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it("markeert uitsluitend studies uit de laatste ronde", () => {
+    const nieuw = studies.filter(isNieuwInLaatsteRonde);
+    expect(nieuw.length).toBeGreaterThan(0);
+    for (const study of nieuw) {
+      expect(study.lastUpdated, study.slug).toBe(LAATSTE_RONDE);
+    }
+  });
+
+  it("de ronde van 14 september bevat de drie geverifieerde publicaties", () => {
+    const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug);
+    expect(slugs).toContain("creatine-krachttraining-zestigplussers-2026");
+    expect(slugs).toContain("repetitietempo-en-spiergroei-2026");
+    expect(slugs).toContain(
+      "eiwitinname-knijpkracht-postmenopauzale-vrouwen-2026",
+    );
+  });
+
+  it("een studie zonder lastUpdated is nooit nieuw", () => {
+    const zonderDatum = studies.filter((s) => !s.lastUpdated);
+    expect(zonderDatum.length).toBeGreaterThan(0);
+    for (const study of zonderDatum) {
+      expect(isNieuwInLaatsteRonde(study), study.slug).toBe(false);
+    }
+  });
+
+  it("toStudySummary geeft het label door aan de lijstweergave", () => {
+    const nieuw = studies.find(isNieuwInLaatsteRonde);
+    const oud = studies.find((s) => !isNieuwInLaatsteRonde(s));
+    expect(nieuw && toStudySummary(nieuw, "nl").isNieuw).toBe(true);
+    expect(oud && toStudySummary(oud, "nl").isNieuw).toBe(false);
+  });
+});
