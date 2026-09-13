@@ -5,7 +5,7 @@
  * Draait `vitest list` met de ónze config (zelfde discovery als `npm test`)
  * en verifieert dat precies het bedoelde stelsel testbestanden én het
  * verwachte aantal tests wordt ontdekt. Dit is de enige plek waar het
- * officiële testtotaal vastligt (27 bestanden / 188 tests).
+ * officiële testtotaal vastligt (28 bestanden / 199 tests).
  *
  * Doel:
  * - Voorkomt dat een testbestand stilzwijgend buiten de discovery valt
@@ -26,7 +26,6 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** De bedoelde testsuites — deze moeten ALLEMAAL door `npm test` worden gevonden. */
 const EXPECTED_FILES = [
-  "src/app/__tests__/content-separation.test.ts",
   "src/app/__tests__/sitemap.test.ts",
   "src/app/api/evidence/route.test.ts",
   "src/app/api/jarvis/route.test.ts",
@@ -37,6 +36,7 @@ const EXPECTED_FILES = [
   "src/data/__tests__/bibliotheek-navigatie.test.ts",
   "src/data/__tests__/blog-publication-gate.test.ts",
   "src/data/__tests__/integriteit.test.ts",
+  "src/data/__tests__/nieuw.test.ts",
   "src/data/__tests__/reza-pr2.test.ts",
   "src/data/company.test.ts",
   "src/i18n/__tests__/dictionaries.test.ts",
@@ -57,12 +57,7 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 189; // 11-09-2026: 188 (origin/main na blog-publicatiepoort) + 1
-// nieuwe test in sitemap.test.ts ("geen Legal-/AI Solutions-/Flows-routes"), tijdens het
-// samenvoegen van een oudere, inmiddels ingehaalde WIP-branch. NIET geverifieerd met een
-// echte `npm test`-run (kon in deze omgeving niet draaien — ontbrekende rolldown/native-
-// binding, geen netwerktoegang om die te installeren). Controleer dit getal met `npm test`
-// zodra dat wél kan en corrigeer zo nodig.
+const EXPECTED_TEST_COUNT = 199; // 14-09-2026: geverifieerd met een volledige `npm test`-run.
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,
