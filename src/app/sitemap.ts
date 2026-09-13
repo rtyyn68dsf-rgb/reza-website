@@ -67,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: route.priority,
       alternates: alternates(route.path),
     })),
-    // Eén route per studie in de evidence library (164), zie content-pack/07
+    // Eén route per studie in de evidence library (167), zie content-pack/07
     // sectie F1 punt 8: elke studie krijgt een eigen URL onder /onderzoeken/.
     ...studies.map((study) => {
       const route = `/onderzoeken/${study.slug}`;

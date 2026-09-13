@@ -16,8 +16,8 @@ import { getAllStudies, getStudy, searchStudies, getStudyContext } from "@/lib/j
 describe("JARVIS Data Access Layer", () => {
   it("getAllStudies should return the full combined library", () => {
     const all = getAllStudies();
-    // studies60 (60) + studies100 (92 after TASK-HEALTH-007 deduplication) + 12 uit PR #2 = 164 total
-    expect(all.length).toBe(164);
+    // studies60 (60) + studies100 (92 after TASK-HEALTH-007 deduplication) + 12 uit PR #2 + 3 uit de actualiteitenronde = 167 total
+    expect(all.length).toBe(167);
   });
 
   it("getStudy should resolve a known slug", () => {

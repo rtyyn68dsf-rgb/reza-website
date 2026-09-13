@@ -431,7 +431,7 @@ export const en: Dictionary = {
     meta: {
       title: "The research behind training, nutrition and recovery | REZA Health & Performance",
       description:
-        "164 selected publications, translated into what you can do with them in practice. Not a scientific paper, but a clear rationale.",
+        "167 selected publications, translated into what you can do with them in practice. Not a scientific paper, but a clear rationale.",
     },
     eyebrow: "Evidence library",
     title: "What our choices are based on",

@@ -15,7 +15,7 @@ export const dynamic = "force-static";
 
 /**
  * Gedeelde publicatie-endpoint voor de REZA Evidence Library.
- * Exporteert de volledige gezaghebbende dataset (164 studies) met
+ * Exporteert de volledige gezaghebbende dataset (167 studies) met
  * publicatieversie, datumstempel en optionele filters.
  *
  * Cache: 1 uur in browser, 24 uur in CDN met stale-while-revalidate.
