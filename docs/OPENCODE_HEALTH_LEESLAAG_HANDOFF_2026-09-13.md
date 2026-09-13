@@ -60,6 +60,15 @@ Alle velden gebaseerd op abstracts van primaire publicaties (DOI/PMID). Geen gez
 
 De test-inventaris mismatch is pre-existing en niet gerelateerd aan deze wijziging.
 
+### Integratiecontrole 14-09-2026
+
+Codex heeft de door Hermes genoemde inventarisblokkade opnieuw onderzocht. De lijst
+verwachtte ten onrechte een bestand dat niet in `origin/main` bestond en kende de
+nieuwe, wel ontdekte `nieuw.test.ts` nog niet. De inventaris is daarom gesynchroniseerd
+met de werkelijk volledig uitgevoerde suite: **28 testbestanden / 199 tests**. De
+volledige `npm test`-opdracht is daarna groen afgerond. De uiteindelijke SHA volgt in
+de Git-historie van deze branch.
+
 ## Resterende werk
 
 1. **Training**: 66 studies nog zonder leeslaag (volgende batch: studies.ts #16-27, studies100.ts training, studies-reza-pr2.ts training)
