@@ -336,4 +336,334 @@ export const leeslaagTraining: LeeslaagMap = {
       en: "Very low evidence quality (GRADE); high heterogeneity (I² 84.4%); only randomized/controlled trials; no strength outcome data in abstract.",
     },
   },
+  "gelijktijdige-duur-en-krachttraining": {
+    plainTitle: {
+      nl: "Cardio en krachttraining combineren: effect op spiergroei en kracht",
+      en: "Combining cardio and strength training: effect on muscle growth and strength",
+    },
+    verdict: {
+      nl: "Gelijktijdige cardio- en krachttraining belemmerde spierhypertrofie en maximale kracht niet ten opzichte van krachttraining alleen (SMD hypertrofie -0,01, p=0,919; SMD maximale kracht -0,06, p=0,446). Explosieve kracht was wel iets lager (SMD -0,28, p=0,007), met name als cardio en kracht in dezelfde sessie plaatsvonden. 43 studies, 1090 deelnemers.",
+      en: "Concurrent aerobic and strength training did not compromise muscle hypertrophy or maximal strength vs strength alone (SMD hypertrophy -0.01, p=0.919; SMD maximal strength -0.06, p=0.446). Explosive strength was slightly lower (SMD -0.28, p=0.007), especially when cardio and strength were in the same session. 43 studies, 1090 participants.",
+    },
+    forWhom: {
+      nl: "Gezonde volwassenen, alle leeftijden, beide geslachten, ongetraind en actief.",
+      en: "Healthy adults, all ages, both sexes, untrained and active.",
+    },
+    scale: {
+      nl: "43 studies, 1090 deelnemers.",
+      en: "43 studies, 1090 participants.",
+    },
+    caveat: {
+      nl: "Merendeel studies kortere interventies; explosieve krachtvermindering alleen bij dezelfde sessie; geen data over zeer getrainde sporters.",
+      en: "Mostly shorter interventions; explosive strength reduction only with same session; no data on highly trained athletes.",
+    },
+  },
+  "krachttraining-bij-vrouwen": {
+    plainTitle: {
+      nl: "Krachttraining bij vrouwen: kracht en spiergroei",
+      en: "Strength training in women: strength and muscle growth",
+    },
+    verdict: {
+      nl: "Vrouwen boikten grote krachtwinst: bovenlichaam Hedges' g 1,70 (na trim-and-fill 1,07), onderlichaam 1,40 (na trim-and-fill 0,52). Spierhypertrofie medium effect g=0,52. Trainingsfrequentie en -volume modereerden kracht, niet hypertrofie. 24 studies geïncludeerd.",
+      en: "Women showed large strength gains: upper body Hedges' g 1.70 (after trim-and-fill 1.07), lower body 1.40 (after trim-and-fill 0.52). Hypertrophy medium effect g=0.52. Training frequency and volume moderated strength, not hypertrophy. 24 studies included.",
+    },
+    forWhom: {
+      nl: "Volwassen vrouwen, gemengde trainingsstatus.",
+      en: "Adult women, mixed training status.",
+    },
+    scale: {
+      nl: "24 studies.",
+      en: "24 studies.",
+    },
+    caveat: {
+      nl: "Publicatiebias gecorrigeerd met trim-and-fill; meerderheid ongetraind; geen data over perimenopauzale vrouwen.",
+      en: "Publication bias corrected with trim-and-fill; majority untrained; no data on perimenopausal women.",
+    },
+  },
+  "moderatoren-krachtwinst-hypertrofie": {
+    plainTitle: {
+      nl: "Welke factoren bepalen krachttrainingsresultaat?",
+      en: "Which factors determine strength training results?",
+    },
+    verdict: {
+      nl: "Effectgroottes voor kracht en spiermassa significant voor alle moderatoren bij ongetrainde jongeren (YG) en ouderen (OG), behalve spiermassa in YG bij <3 sets/oefening. Krachtswinst groter in niet-geperiodiseerde vs geperiodiseerde training (YG ES 1,72 vs 1,05; OG 1,40 vs 0,74). Bij ouderen: niet-falen beter dan falen (ES 1,35 vs 0,96), 3 sets beter dan >3 (1,30 vs 0,90), ≥3 dagen/week beter (1,70 vs 0,78), ≥12 weken beter (1,48 vs 0,92). Spiermassa in OG beter bij ≥3 dagen/week (0,50 vs 0,25).",
+      en: "Effect sizes for strength and muscle mass significant for all moderators in untrained young (YG) and older (OG) adults, except muscle mass in YG with <3 sets/exercise. Strength gains greater in non-periodized vs periodized (YG ES 1.72 vs 1.05; OG 1.40 vs 0.74). In older adults: non-failure better than failure (ES 1.35 vs 0.96), 3 sets better than >3 (1.30 vs 0.90), ≥3 days/week better (1.70 vs 0.78), ≥12 weeks better (1.48 vs 0.92). Muscle mass in OG better at ≥3 days/week (0.50 vs 0.25).",
+    },
+    forWhom: {
+      nl: "Ongetrainde jongere en oudere volwassenen.",
+      en: "Untrained younger and older adults.",
+    },
+    scale: {
+      nl: "Meerdere RCT's in meta-analyse.",
+      en: "Multiple RCTs in meta-analysis.",
+    },
+    caveat: {
+      nl: "Alleen RCT's; spiermassa in jongeren niet gemodereerd; heterogeniteit in protocollen.",
+      en: "Only RCTs; muscle mass not moderated in younger adults; protocol heterogeneity.",
+    },
+  },
+  "moderatoren-krachttraining-jonge-vrouwen": {
+    plainTitle: {
+      nl: "Moderatoren van krachttraining bij gezonde jonge vrouwen",
+      en: "Moderators of strength training in healthy young women",
+    },
+    verdict: {
+      nl: "Krachttraining verbeterde vetvrije massa/hypertrofie (SMD 0,4) en spierkracht (SMD 1,2) significant. Meer sessies associeerde met meer hypertrofie (β=0,01, p=0,009). Hogere wekelijkse volume trend naar meer kracht (β=0,01, p=0,053). Spiervermogen verbeterde ongeacht voorschrift. 40 studies, n=1312.",
+      en: "Resistance training significantly improved lean mass/hypertrophy (SMD 0.4) and strength (SMD 1.2). More sessions associated with more hypertrophy (β=0.01, p=0.009). Higher weekly volume trend toward more strength (β=0.01, p=0.053). Muscle power improved regardless of prescription. 40 studies, n=1312.",
+    },
+    forWhom: {
+      nl: "Gezonde jonge vrouwen 18-35 jaar.",
+      en: "Healthy young women 18-35 years.",
+    },
+    scale: {
+      nl: "40 studies, 1312 deelnemers.",
+      en: "40 studies, 1312 participants.",
+    },
+    caveat: {
+      nl: "Alleen jonge vrouwen 18-35; merendeel studies kleine steekproeven; hormonale anticonceptie niet altijd gecontroleerd.",
+      en: "Only young women 18-35; mostly small samples; hormonal contraception not always controlled.",
+    },
+  },
+  "supersets-versus-traditionele-krachttraining": {
+    plainTitle: {
+      nl: "Supersets versus traditionele sets: tijdsefficiëntie en resultaten",
+      en: "Supersets vs traditional sets: time efficiency and results",
+    },
+    verdict: {
+      nl: "Supersets gaven vergelijkbare chronische aanpassingen in maximaal kracht (SMD 0,10, p=0,36), krachuithouding (SMD 0,07, p=0,81) en hypertrofie (SMD -0,05, p=0,87) als traditionele sets. Sessieduur korter, trainings-efficiëntie hoger (SMD 1,74, p=0,01). Agonist-antagonist supersets behielden volume beter. 19 studies, 313 deelnemers.",
+      en: "Supersets produced comparable chronic adaptations in maximal strength (SMD 0.10, p=0.36), strength endurance (SMD 0.07, p=0.81) and hypertrophy (SMD -0.05, p=0.87) as traditional sets. Session duration shorter, training efficiency higher (SMD 1.74, p=0.01). Agonist-antagonist supersets preserved volume better. 19 studies, 313 participants.",
+    },
+    forWhom: {
+      nl: "Volwassenen, gemengde trainingsstatus.",
+      en: "Adults, mixed training status.",
+    },
+    scale: {
+      nl: "19 studies, 313 deelnemers.",
+      en: "19 studies, 313 participants.",
+    },
+    caveat: {
+      nl: "Slechts 3 studies maakten chronische uitkomsten; meeste studies acute effecten; kleine steekproeven per subgroep.",
+      en: "Only 3 studies measured chronic outcomes; most studies acute effects; small subgroup samples.",
+    },
+  },
+  "oefeninterventies-blessurepreventie": {
+    plainTitle: {
+      nl: "Effectiviteit van oefenprogramma's tegen sportblessures",
+      en: "Effectiveness of exercise programmes to prevent sports injuries",
+    },
+    verdict: {
+      nl: "Oefenprogramma's verlaagden sportblessurerisico. Krachttraining meest effectief (RR 0,315), proprioceptie (RR 0,550), meervoudige interventies (RR 0,655). Rekken geen effect (RR 0,963). Acute blessures RR 0,647, overbelasting RR 0,527. 25 trials, 26.610 deelnemers, 3464 blessures.",
+      en: "Exercise programmes reduced sports injury risk. Strength training most effective (RR 0.315), proprioception (RR 0.550), multiple interventions (RR 0.655). Stretching no effect (RR 0.963). Acute injuries RR 0.647, overuse RR 0.527. 25 trials, 26,610 participants, 3464 injuries.",
+    },
+    forWhom: {
+      nl: "Sportbeoefenaars, diverse leeftijden en sportsoorten.",
+      en: "Athletes, various ages and sports.",
+    },
+    scale: {
+      nl: "25 RCT's, 26.610 deelnemers, 3464 blessures.",
+      en: "25 RCTs, 26,610 participants, 3464 injuries.",
+    },
+    caveat: {
+      nl: "Heterogene effectschatting; rekken alleen 3 studies; krachttraining 4 studies; cluster-gecorrigeerde analyses.",
+      en: "Heterogeneous effect estimate; stretching only 3 studies; strength training 4 studies; cluster-adjusted analyses.",
+    },
+  },
+  "krachttraining-dosisafhankelijke-blessurepreventie": {
+    plainTitle: {
+      nl: "Krachttraining als dosisafhankelijke blessurepreventie",
+      en: "Strength training as dose-dependent injury prevention",
+    },
+    verdict: {
+      nl: "Krachttraining verminderde acute en overbelastingsblessures (RR 0,338). 10% meer wekelijkse volume verminderde blessure risico met >4 procentpunten. Intensiteit ook significant geassocieerd. 6 studies, 7738 deelnemers (12-40 jaar), 177 blessures.",
+      en: "Strength training reduced acute and overuse injuries (RR 0.338). 10% more weekly volume reduced injury risk by >4 percentage points. Intensity also significantly associated. 6 studies, 7738 participants (12-40 years), 177 injuries.",
+    },
+    forWhom: {
+      nl: "Sportbeoefenaars 12-40 jaar.",
+      en: "Athletes 12-40 years.",
+    },
+    scale: {
+      nl: "6 studies, 7738 deelnemers, 177 blessures.",
+      en: "6 studies, 7738 participants, 177 injuries.",
+    },
+    caveat: {
+      nl: "Slechts 6 studies; cluster-gecorrigeerde intentie-te-behandelen analyse; interventieduur niet significant in meta-regressie.",
+      en: "Only 6 studies; cluster-adjusted intention-to-treat analysis; intervention duration not significant in meta-regression.",
+    },
+  },
+  "volume-nordic-hamstring-oefening": {
+    plainTitle: {
+      nl: "Hoeveel Nordic hamstring oefening voor kracht en spierarchitectuur?",
+      en: "How much Nordic hamstring exercise for strength and muscle architecture?",
+    },
+    verdict: {
+      nl: "Zowel hoge als lage volume Nordic hamstring oefening gaf zeer grote verbeteringen in excentrische hamstringkracht (g=2,12 vs g=2,28) en biceps femoris fascicle lengte na ≥6 weken. Meta-analyse toonde significante toename in excentrische kracht (SMD 0,68 isokinetisch, 1,11 NHE-test) en fascicle lengte (SMD 0,97). 13 studies, n=589.",
+      en: "Both high and low volume Nordic hamstring exercise produced very large improvements in eccentric hamstring strength (g=2.12 vs g=2.28) and biceps femoris fascicle length after ≥6 weeks. Meta-analysis showed significant increase in eccentric strength (SMD 0.68 isokinetic, 1.11 NHE test) and fascicle length (SMD 0.97). 13 studies, n=589.",
+    },
+    forWhom: {
+      nl: "Recreatief actieve tot atleten (voetbal, handbal, basketbal), 10-30 jaar, 82% mannen.",
+      en: "Recreationally active to athletes (soccer, handball, basketball), 10-30 years, 82% men.",
+    },
+    scale: {
+      nl: "13 studies, 589 deelnemers.",
+      en: "13 studies, 589 participants.",
+    },
+    caveat: {
+      nl: "Heterogeniteit in spierarchitectuur (I² 88%); volume-definities verschillen; compliance in praktijk vaak laag.",
+      en: "High heterogeneity in muscle architecture (I² 88%); volume definitions differ; compliance often low in practice.",
+    },
+  },
+  "excentrische-training-hamstringblessures": {
+    plainTitle: {
+      nl: "Excentrische training tegen hamstringblessures: compliance is cruciaal",
+      en: "Eccentric training for hamstring injuries: compliance is crucial",
+    },
+    verdict: {
+      nl: "Intentie-te-behandelen analyse: excentrische training verminderde hamstringblessures niet significant (RR 0,59, 95% BI 0,24-1,44). Maar deelnemers die wel compliant waren hadden significant minder blessures (RR 0,35, 95% BI 0,23-0,55). 4 studies geïncludeerd uit 349.",
+      en: "Intention-to-treat analysis: eccentric training did not significantly reduce hamstring injuries (RR 0.59, 95% CI 0.24-1.44). But compliant participants had significant reduction (RR 0.35, 95% CI 0.23-0.55). 4 studies included from 349.",
+    },
+    forWhom: {
+      nl: "Sportbeoefenaars met risico op hamstringblessures.",
+      en: "Athletes at risk of hamstring injuries.",
+    },
+    scale: {
+      nl: "4 studies in meta-analyse.",
+      en: "4 studies in meta-analysis.",
+    },
+    caveat: {
+      nl: "Zeer weinig studies (4); brede betrouwbaarheidsintervallen bij intentie-te-behandelen; compliance cruciaal voor effect.",
+      en: "Very few studies (4); wide CIs in intention-to-treat; compliance crucial for effect.",
+    },
+  },
+  "dosering-statisch-rekken-lenigheid": {
+    plainTitle: {
+      nl: "Optimale dosering statisch rekken voor bewegingsuitslag",
+      en: "Optimal dosing of static stretching for flexibility",
+    },
+    verdict: {
+      nl: "Statisch rekken verbeterde lenigheid: acuut moderat effect (Hedges' g 0,63), chronisch groot effect (g 0,96). Maximale verbetering bij 4 min per sessie (acuut) en 10 min per week (chronisch). Geen extra baat boven deze volumes. Intensiteit, frequentie, leeftijd, geslacht, trainingsstatus modereerden niet. 189 studies, 6654 deelnemers.",
+      en: "Static stretching improved flexibility: acute moderate effect (Hedges' g 0.63), chronic large effect (g 0.96). Maximum improvement at 4 min per session (acute) and 10 min per week (chronic). No additional benefit above these volumes. Intensity, frequency, age, sex, training status did not moderate. 189 studies, 6654 participants.",
+    },
+    forWhom: {
+      nl: "Volwassenen ≥18 jaar, alle lenigheidsniveaus.",
+      en: "Adults ≥18 years, all flexibility levels.",
+    },
+    scale: {
+      nl: "189 studies, 6654 deelnemers.",
+      en: "189 studies, 6654 participants.",
+    },
+    caveat: {
+      nl: "Lenigheid ≠ spierstijfheid; geen effect op fascicle lengte; alleen passive controlecondities.",
+      en: "Flexibility ≠ muscle stiffness; no effect on fascicle length; only passive control conditions.",
+    },
+  },
+  "langdurig-statisch-rekken-spierstijfheid": {
+    plainTitle: {
+      nl: "Langdurig statisch rekken verlaagt spierstijfheid",
+      en: "Long-term static stretching reduces muscle stiffness",
+    },
+    verdict: {
+      nl: "Langdurig statisch rekken (3-12 weken) verlaagde spierstijfheid matig (effect size -0,749, p<0,001, I² 56%). Geen verschil tussen geslachten (p=0,131) of meetmethode (p=0,813). Totale rekduur correleerde niet met stijfheidsverandering (p=0,881). 10 studies in meta-analyse.",
+      en: "Long-term static stretching (3-12 weeks) reduced muscle stiffness moderately (effect size -0.749, p<0.001, I² 56%). No difference between sexes (p=0.131) or measurement method (p=0.813). Total stretch duration did not correlate with stiffness change (p=0.881). 10 studies in meta-analysis.",
+    },
+    forWhom: {
+      nl: "Gezonde deelnemers, merendeels jong.",
+      en: "Healthy participants, mostly young.",
+    },
+    scale: {
+      nl: "10 studies in meta-analyse.",
+      en: "10 studies in meta-analysis.",
+    },
+    caveat: {
+      nl: "Andere meta-analyse (Takeuchi 2023a) vond geen significante verandering in spier-pees-eenheid stijfheid; meetmethoden verschillen (ultrasound vs torque-hoek).",
+      en: "Another meta-analysis (Takeuchi 2023a) found no significant change in muscle-tendon unit stiffness; measurement methods differ (ultrasound vs torque-angle).",
+    },
+  },
+  "foam-rolling-in-combinatie-met-rekken": {
+    plainTitle: {
+      nl: "Foam rolling gecombineerd met rekken: geen extra lenigheidswinst",
+      en: "Foam rolling combined with stretching: no extra flexibility gain",
+    },
+    verdict: {
+      nl: "Gecombineerde foam rolling en rekken gaf geen grotere lenigheidswinst dan rekken of foam rolling alleen. Mogelijke verzadigingseffect: lenigheid neemt niet verder toe boven een bepaalde drempel. Geen significant voordeel voor prestatieparameters. Foam rolling (30-120s) of rekken voldoende voor warming-up.",
+      en: "Combined foam rolling and stretching gave no greater flexibility gain than stretching or foam rolling alone. Possible ceiling effect: flexibility does not increase further beyond a threshold. No significant advantage for performance parameters. Foam rolling (30-120s) or stretching sufficient for warm-up.",
+    },
+    forWhom: {
+      nl: "Gezonde deelnemers, warming-up context.",
+      en: "Healthy participants, warm-up context.",
+    },
+    scale: {
+      nl: "Meerdere studies in systematische review en meta-analyse.",
+      en: "Multiple studies in systematic review and meta-analysis.",
+    },
+    caveat: {
+      nl: "Alleen acute effecten gemeten; chronische adaptatie niet; verzadigingseffect mogelijke verklaring.",
+      en: "Only acute effects measured; chronic adaptation not; ceiling effect possible explanation.",
+    },
+  },
+  "statisch-stretchen-prestatie-metabolisch": {
+    plainTitle: {
+      nl: "Statisch strekken vóór inspanning: effect op kracht en explosieve prestatie",
+      en: "Static stretching before exercise: effect on strength and explosive performance",
+    },
+    verdict: {
+      nl: "Pre-exercise statisch strekken verlaagde maximaal kracht (-5,4%), vermogen (-1,9%) en explosieve prestatie (-2,0%). Effecten niet gerelateerd aan leeftijd, geslacht of fitnessniveau; wel sterker bij isometrische tests en langere strekduur. Kleinste negatieve effecten bij ≤45 seconden per spiergroep. 104 studies, 61 datapunten kracht, 12 vermogen, 57 explosieve prestatie.",
+      en: "Pre-exercise static stretching reduced maximal strength (-5.4%), power (-1.9%) and explosive performance (-2.0%). Effects not related to age, gender or fitness level; stronger for isometric tests and longer stretch duration. Smallest negative effects at ≤45 seconds per muscle group. 104 studies, 61 strength data points, 12 power, 57 explosive performance.",
+    },
+    forWhom: {
+      nl: "Volwassenen, alle leeftijden en fitnessniveaus.",
+      en: "Adults, all ages and fitness levels.",
+    },
+    scale: {
+      nl: "104 studies, 130 datapunten.",
+      en: "104 studies, 130 data points.",
+    },
+    caveat: {
+      nl: "Alleen acute effecten; geen data over chronische strektraining; artikelen tot dec 2010.",
+      en: "Only acute effects; no data on chronic stretching training; articles up to Dec 2010.",
+    },
+  },
+  "warming-up-en-prestatie-meta-analyse": {
+    plainTitle: {
+      nl: "Warming-up verbetert fysieke prestatie in 79% van criteria",
+      en: "Warm-up improves physical performance in 79% of criteria",
+    },
+    verdict: {
+      nl: "Warming-up verbeterde prestatie in 79% van de bekeken criteria. 3% geen verandering, 17% negatief effect. Adequate warming-up leverde prestatieverbetering op, weinig bewijs voor nadelig effect. 32 studies van hoge kwaliteit (gemiddelde PEDro 7,6).",
+      en: "Warm-up improved performance in 79% of criteria examined. 3% no change, 17% negative effect. Adequate warm-up produced performance improvement, little evidence for detrimental effect. 32 high-quality studies (mean PEDro 7.6).",
+    },
+    forWhom: {
+      nl: "Menselijke deelnemers in fysieke activiteiten, warming-up zonder strekken.",
+      en: "Human participants in physical activities, warm-up without stretching.",
+    },
+    scale: {
+      nl: "32 studies, hoge kwaliteit.",
+      en: "32 studies, high quality.",
+    },
+    caveat: {
+      nl: "Weinig goed gecontroleerde RCT's; strekken expliciet uitgesloten uit warming-up; meta-analytische schatting beperkt.",
+      en: "Few well-conducted RCTs; stretching explicitly excluded from warm-up; meta-analytic estimate limited.",
+    },
+  },
+  "stretchen-en-blessurepreventie": {
+    plainTitle: {
+      nl: "Stretchen voorkomt geen sportblessures",
+      en: "Stretching does not prevent sports injuries",
+    },
+    verdict: {
+      nl: "Stretchen was niet significant geassocieerd met reductie in totale blessures (OR 0,93, 95% BI 0,78-1,11). Vergelijkbare resultaten in subgroepanalyses. 6 studies uit 361 geïdentificeerde artikelen meetenden.",
+      en: "Stretching was not significantly associated with reduction in total injuries (OR 0.93, 95% CI 0.78-1.11). Similar findings in subgroup analyses. 6 studies from 361 identified articles met criteria.",
+    },
+    forWhom: {
+      nl: "Competitive of recreatieve atleten, strekken voor of na oefening.",
+      en: "Competitive or recreational athletes, stretching before or after exercise.",
+    },
+    scale: {
+      nl: "6 studies in meta-analyse, 361 artikelen gescreend.",
+      en: "6 studies in meta-analysis, 361 articles screened.",
+    },
+    caveat: {
+      nl: "Kwaliteit studies laag tot matig; meta-analyse beperkt tot RCT's en cohortstudies; onvoldoende bewijs om strekken aan te bevelen of af te raden.",
+      en: "Study quality low to moderate; meta-analysis limited to RCTs and cohort studies; insufficient evidence to endorse or discontinue stretching.",
+    },
+  },
 };
