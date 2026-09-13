@@ -23,6 +23,7 @@ const mockStudies: StudySummary[] = [
     year: 2017,
     pillar: "training",
     rating: "A",
+    isNieuw: false,
   },
   {
     slug: "studie-voeding-1",
@@ -37,6 +38,7 @@ const mockStudies: StudySummary[] = [
     year: 2018,
     pillar: "voeding",
     rating: "A",
+    isNieuw: false,
   },
   {
     slug: "studie-herstel-1",
@@ -51,6 +53,7 @@ const mockStudies: StudySummary[] = [
     year: 2018,
     pillar: "herstel",
     rating: "B",
+    isNieuw: false,
   },
 ];
 
@@ -100,6 +103,27 @@ describe("ResearchLibrary (Nederlands & Engels)", () => {
     expect(screen.getByText("Meer trainingssets kunnen meer spiergroei geven")).toBeDefined();
     expect(screen.queryByText("Eiwitinname bij krachttraining")).toBeNull();
     expect(screen.queryByText("Slaapkwaliteit en herstelcapaciteit")).toBeNull();
+  });
+
+  it("toont de NIEUW-markering en filtert op de laatste ronde", () => {
+    const metNieuw = mockStudies.map((study, i) =>
+      i === 1 ? { ...study, isNieuw: true } : study,
+    );
+    render(<ResearchLibrary studies={metNieuw} locale="nl" onderzoeken={nl.onderzoeken} />);
+
+    expect(screen.getAllByText("Nieuw")).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "Nieuw deze ronde (1)" }));
+
+    expect(screen.getByText("Eiwitinname bij krachttraining")).toBeDefined();
+    expect(screen.queryByText("Meer trainingssets kunnen meer spiergroei geven")).toBeNull();
+    expect(screen.queryByText("Slaapkwaliteit en herstelcapaciteit")).toBeNull();
+  });
+
+  it("toont geen filter wanneer er in de laatste ronde niets bij kwam", () => {
+    render(<ResearchLibrary studies={mockStudies} locale="nl" onderzoeken={nl.onderzoeken} />);
+    expect(screen.queryByText("Nieuw")).toBeNull();
+    expect(screen.queryByRole("button", { name: /Nieuw deze ronde/ })).toBeNull();
   });
 
   it("rendert het zoekveld en knoppen correct in het Engels", () => {

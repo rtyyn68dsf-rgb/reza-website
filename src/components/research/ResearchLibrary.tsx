@@ -1,10 +1,23 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import { pillarOrder, ratingOrder, type Pillar, type Rating, type StudySummary } from "@/data/studies";
+import {
+  pillarOrder,
+  ratingOrder,
+  type Pillar,
+  type Rating,
+  type StudySummary,
+} from "@/data/studies";
 import { ResearchCard } from "@/components/research/ResearchCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
@@ -46,7 +59,11 @@ const PAGE_SIZE = 25;
  * 6. actieve filter-chips met 1-klik verwijdering, chevron-indicatoren op selects,
  *    en toetsenbord-sneltoetsen (/ om te zoeken, Escape om te wissen).
  */
-export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibraryProps) {
+export function ResearchLibrary({
+  studies,
+  locale,
+  onderzoeken,
+}: ResearchLibraryProps) {
   const controls = onderzoeken.controls;
   const searchInputId = useId();
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -62,12 +79,13 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
   const [pillar, setPillar] = useState<PillarFilter>(initial.pillar);
   const [rating, setRating] = useState<RatingFilter>(initial.rating);
   const [readableOnly, setReadableOnly] = useState(initial.readableOnly);
+  const [nieuwOnly, setNieuwOnly] = useState(initial.nieuwOnly);
   const [sort, setSort] = useState<SortValue>(initial.sort);
   const [visible, setVisible] = useState(PAGE_SIZE);
 
   // Terug naar de eerste pagina zodra de selectie wijzigt — anders zou een
   // bezoeker die had doorgeklikt ineens midden in een nieuwe lijst staan.
-  const selectionKey = `${query} ${pillar} ${rating} ${readableOnly} ${sort}`;
+  const selectionKey = `${query} ${pillar} ${rating} ${readableOnly} ${nieuwOnly} ${sort}`;
   const [prevSelectionKey, setPrevSelectionKey] = useState(selectionKey);
   if (selectionKey !== prevSelectionKey) {
     setPrevSelectionKey(selectionKey);
@@ -104,13 +122,14 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
     set("pijler", pillar, "alles");
     set("niveau", rating, "alles");
     set("leeslaag", readableOnly ? "ja" : "", "");
+    set("nieuw", nieuwOnly ? "ja" : "", "");
     set("sortering", sort, "newest");
     const search = params.toString();
     const next = `${window.location.pathname}${search ? `?${search}` : ""}`;
     if (next !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, "", next);
     }
-  }, [query, pillar, rating, readableOnly, sort]);
+  }, [query, pillar, rating, readableOnly, nieuwOnly, sort]);
 
   // --- Filteren en sorteren ---------------------------------------------
   const catalogIndex = useMemo(() => {
@@ -126,7 +145,15 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
       map.set(
         s.slug,
         normalize(
-          [s.plainTitle, s.topic, s.verdict, s.summary, s.firstAuthor, s.journal, String(s.year)]
+          [
+            s.plainTitle,
+            s.topic,
+            s.verdict,
+            s.summary,
+            s.firstAuthor,
+            s.journal,
+            String(s.year),
+          ]
             .filter(Boolean)
             .join(" "),
         ),
@@ -142,6 +169,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
       if (pillar !== "alles" && s.pillar !== pillar) return false;
       if (rating !== "alles" && s.rating !== rating) return false;
       if (readableOnly && !s.verdict) return false;
+      if (nieuwOnly && !s.isNieuw) return false;
       if (terms.length === 0) return true;
       const haystack = searchIndex.get(s.slug) ?? "";
       return terms.every((t) => haystack.includes(t));
@@ -151,35 +179,67 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
     return result.sort((a, b) => {
       switch (sort) {
         case "oldest":
-          return a.year - b.year || collator.compare(a.plainTitle || a.topic, b.plainTitle || b.topic);
+          return (
+            a.year - b.year ||
+            collator.compare(a.plainTitle || a.topic, b.plainTitle || b.topic)
+          );
         case "evidence":
           return (
             ratingOrder.indexOf(a.rating) - ratingOrder.indexOf(b.rating) ||
             b.year - a.year
           );
         case "alpha":
-          return collator.compare(a.plainTitle || a.topic, b.plainTitle || b.topic);
+          return collator.compare(
+            a.plainTitle || a.topic,
+            b.plainTitle || b.topic,
+          );
         case "newest":
         default:
-          return b.year - a.year || collator.compare(a.plainTitle || a.topic, b.plainTitle || b.topic);
+          return (
+            b.year - a.year ||
+            collator.compare(a.plainTitle || a.topic, b.plainTitle || b.topic)
+          );
       }
     });
-  }, [studies, searchIndex, query, pillar, rating, readableOnly, sort, locale]);
+  }, [
+    studies,
+    searchIndex,
+    query,
+    pillar,
+    rating,
+    readableOnly,
+    nieuwOnly,
+    sort,
+    locale,
+  ]);
+
+  const nieuwCount = useMemo(
+    () => studies.filter((s) => s.isNieuw).length,
+    [studies],
+  );
 
   const shown = filtered.slice(0, visible);
   const hasFilters =
-    query.trim() !== "" || pillar !== "alles" || rating !== "alles" || readableOnly || sort !== "newest";
+    query.trim() !== "" ||
+    pillar !== "alles" ||
+    rating !== "alles" ||
+    readableOnly ||
+    nieuwOnly ||
+    sort !== "newest";
 
   const reset = useCallback(() => {
     setQuery("");
     setPillar("alles");
     setRating("alles");
     setReadableOnly(false);
+    setNieuwOnly(false);
     setSort("newest");
   }, []);
 
   const countLabel = `${filtered.length} ${
-    filtered.length === 1 ? onderzoeken.countSuffixSingular : onderzoeken.countSuffixPlural
+    filtered.length === 1
+      ? onderzoeken.countSuffixSingular
+      : onderzoeken.countSuffixPlural
   }`;
   const showingLabel = controls.showingCount
     .replace("{shown}", String(shown.length))
@@ -244,8 +304,15 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
       </div>
 
       {/* --- Pijlerfilter -------------------------------------------------- */}
-      <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3" role="group" aria-label={controls.pillarLabel}>
-        <FilterTab active={pillar === "alles"} onClick={() => setPillar("alles")}>
+      <div
+        className="mt-7 flex flex-wrap gap-x-6 gap-y-3"
+        role="group"
+        aria-label={controls.pillarLabel}
+      >
+        <FilterTab
+          active={pillar === "alles"}
+          onClick={() => setPillar("alles")}
+        >
           {onderzoeken.filterAllLabel}
         </FilterTab>
         {pillarOrder.map((p) => (
@@ -255,12 +322,25 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
         ))}
       </div>
 
-      <div className="mt-5">
-        <FilterTab active={readableOnly} onClick={() => setReadableOnly((value) => !value)}>
+      <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+        <FilterTab
+          active={readableOnly}
+          onClick={() => setReadableOnly((value) => !value)}
+        >
           {locale === "nl"
             ? "Alleen met leesbare samenvatting"
             : "Only with a plain-language summary"}
         </FilterTab>
+        {nieuwCount > 0 ? (
+          <FilterTab
+            active={nieuwOnly}
+            onClick={() => setNieuwOnly((value) => !value)}
+          >
+            {locale === "nl"
+              ? `Nieuw deze ronde (${nieuwCount})`
+              : `New this round (${nieuwCount})`}
+          </FilterTab>
+        ) : null}
       </div>
 
       {/* --- Bewijskracht + sortering -------------------------------------- */}
@@ -296,7 +376,10 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
 
       {/* --- Actieve Filter Badges / Chips -------------------------------- */}
       {hasFilters ? (
-        <div className="mt-5 flex flex-wrap items-center gap-2 pt-2 border-t border-divider/60" aria-label={controls.activeFiltersLabel}>
+        <div
+          className="mt-5 flex flex-wrap items-center gap-2 pt-2 border-t border-divider/60"
+          aria-label={controls.activeFiltersLabel}
+        >
           <span className="mr-1 text-[0.75rem] font-medium text-subtle-foreground">
             {controls.activeFiltersLabel}:
           </span>
@@ -327,10 +410,26 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
 
           {readableOnly ? (
             <FilterChip
-              label={locale === "nl" ? "Leesbare samenvatting" : "Plain-language summary"}
+              label={
+                locale === "nl"
+                  ? "Leesbare samenvatting"
+                  : "Plain-language summary"
+              }
               onRemove={() => setReadableOnly(false)}
               removeLabel={`${controls.clearFilter}: ${
-                locale === "nl" ? "leesbare samenvatting" : "plain-language summary"
+                locale === "nl"
+                  ? "leesbare samenvatting"
+                  : "plain-language summary"
+              }`}
+            />
+          ) : null}
+
+          {nieuwOnly ? (
+            <FilterChip
+              label={locale === "nl" ? "Nieuw deze ronde" : "New this round"}
+              onRemove={() => setNieuwOnly(false)}
+              removeLabel={`${controls.clearFilter}: ${
+                locale === "nl" ? "nieuw deze ronde" : "new this round"
               }`}
             />
           ) : null}
@@ -354,10 +453,16 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
       ) : null}
 
       {/* Live Region voor Schermlezers en Status */}
-      <div className="mt-6 flex items-baseline justify-between gap-4" role="status" aria-live="polite">
+      <div
+        className="mt-6 flex items-baseline justify-between gap-4"
+        role="status"
+        aria-live="polite"
+      >
         <p className="text-[0.8125rem] text-subtle-foreground">
           <span className="font-medium text-foreground">{countLabel}</span>
-          {filtered.length > shown.length ? <span className="text-subtle-foreground"> · {showingLabel}</span> : null}
+          {filtered.length > shown.length ? (
+            <span className="text-subtle-foreground"> · {showingLabel}</span>
+          ) : null}
         </p>
       </div>
 
@@ -367,10 +472,17 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-divider text-muted-foreground">
             <SearchGlyph className="static h-5 w-5 translate-y-0 text-muted-foreground" />
           </div>
-          <p className="text-lg font-medium text-foreground">{controls.emptyTitle}</p>
+          <p className="text-lg font-medium text-foreground">
+            {controls.emptyTitle}
+          </p>
           <p className="mt-2 max-w-md mx-auto text-[0.9375rem] text-muted-foreground">
             {controls.emptyBody}
-            {query ? <span className="mt-1 block text-xs text-subtle-foreground">{locale === "en" ? "Search query" : "Zoekopdracht"}: &quot;{query}&quot;</span> : null}
+            {query ? (
+              <span className="mt-1 block text-xs text-subtle-foreground">
+                {locale === "en" ? "Search query" : "Zoekopdracht"}: &quot;
+                {query}&quot;
+              </span>
+            ) : null}
           </p>
           <button
             type="button"
@@ -386,7 +498,9 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
           <div className="mt-8 hidden border-b border-divider pb-3 text-[0.75rem] text-subtle-foreground sm:grid sm:grid-cols-[4.5rem_1fr_14rem] sm:gap-x-8">
             <span>{onderzoeken.library.columnId}</span>
             <span>{onderzoeken.library.columnTitle}</span>
-            <span className="text-right">{onderzoeken.library.columnJournal}</span>
+            <span className="text-right">
+              {onderzoeken.library.columnJournal}
+            </span>
           </div>
 
           <div className="sm:mt-0 divide-y divide-divider/40">
@@ -397,7 +511,11 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
                   locale={locale}
                   pillarLabel={onderzoeken.pillarLabels[study.pillar]}
                   labels={onderzoeken.studyLabels}
-                  ratingLabel={onderzoeken.ratings.find((rating) => rating.grade === study.rating)?.label ?? study.rating}
+                  ratingLabel={
+                    onderzoeken.ratings.find(
+                      (rating) => rating.grade === study.rating,
+                    )?.label ?? study.rating
+                  }
                   index={catalogIndex.get(study.slug) ?? i + 1}
                 />
               </Reveal>
@@ -413,7 +531,9 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
               >
                 {controls.showMore}
               </button>
-              <p className="text-[0.8125rem] text-subtle-foreground">{showingLabel}</p>
+              <p className="text-[0.8125rem] text-subtle-foreground">
+                {showingLabel}
+              </p>
             </div>
           ) : null}
         </>
@@ -429,16 +549,24 @@ function readParams(params: URLSearchParams | ReadonlyURLSearchParamsLike): {
   rating: RatingFilter;
   sort: SortValue;
   readableOnly: boolean;
+  nieuwOnly: boolean;
 } {
   const p = params.get("pijler");
   const r = params.get("niveau");
   const s = params.get("sortering");
   return {
     query: params.get("q") ?? "",
-    pillar: p && (pillarOrder as readonly string[]).includes(p) ? (p as Pillar) : "alles",
-    rating: r && (ratingOrder as readonly string[]).includes(r) ? (r as Rating) : "alles",
+    pillar:
+      p && (pillarOrder as readonly string[]).includes(p)
+        ? (p as Pillar)
+        : "alles",
+    rating:
+      r && (ratingOrder as readonly string[]).includes(r)
+        ? (r as Rating)
+        : "alles",
     sort: s === "oldest" || s === "evidence" || s === "alpha" ? s : "newest",
     readableOnly: params.get("leeslaag") === "ja",
+    nieuwOnly: params.get("nieuw") === "ja",
   };
 }
 
@@ -485,7 +613,10 @@ function FilterTab({
     >
       <span
         aria-hidden="true"
-        className={cn("h-1 w-1 rounded-full bg-gold transition-opacity duration-150", active ? "opacity-100" : "opacity-0")}
+        className={cn(
+          "h-1 w-1 rounded-full bg-gold transition-opacity duration-150",
+          active ? "opacity-100" : "opacity-0",
+        )}
       />
       {children}
     </button>
@@ -554,7 +685,11 @@ function SelectField({
           )}
         >
           {options.map((option) => (
-            <option key={option.value} value={option.value} className="bg-background text-foreground">
+            <option
+              key={option.value}
+              value={option.value}
+              className="bg-background text-foreground"
+            >
               {option.label}
             </option>
           ))}
