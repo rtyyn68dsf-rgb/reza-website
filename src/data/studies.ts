@@ -26,13 +26,17 @@
  * 160 studies; zie de samengestelde `studies`-export onderaan dit bestand.
  * 28-08-2026: uitgebreid met 12 werkelijk nieuwe studies uit REZA Health
  * PR #2 (zie studies-reza-pr2.ts) → 164 studies.
+ * 14-09-2026: actualiteitenronde, drie nieuw geïndexeerde publicaties
+ * (zie studies-actualiteit.ts) → 167 studies.
  */
 import { studies100 } from "@/data/studies100";
 import { studiesRezaPr2 } from "@/data/studies-reza-pr2";
+import { studiesActualiteit } from "@/data/studies-actualiteit";
 import { metLeeslaag } from "@/data/leeslaag";
 import type { Locale } from "@/i18n/config";
 
-export type Pillar = "training" | "voeding" | "mentaal" | "prestatie" | "herstel";
+export type Pillar =
+  "training" | "voeding" | "mentaal" | "prestatie" | "herstel";
 export type Rating = "A" | "B" | "C" | "D";
 export type LocalizedText = { nl: string; en: string };
 
@@ -91,7 +95,13 @@ export interface Study {
   relatedStudies?: string[];
 }
 
-export const pillarOrder: Pillar[] = ["training", "voeding", "mentaal", "prestatie", "herstel"];
+export const pillarOrder: Pillar[] = [
+  "training",
+  "voeding",
+  "mentaal",
+  "prestatie",
+  "herstel",
+];
 
 /** Eerste 60 publicaties (content-pack audit 12-08-2026). Zie studies100.ts voor de uitbreiding. */
 const studies60: Study[] = [
@@ -107,8 +117,14 @@ const studies60: Study[] = [
     doi: "10.1249/MSS.0000000000003897",
     pmid: "41843416",
     url: "https://pubmed.ncbi.nlm.nih.gov/41843416/",
-    studyType: { nl: "Position stand, overzicht van reviews", en: "Position stand, overview of reviews" },
-    topic: { nl: "ACSM position stand: krachttraining voor spierfunctie, hypertrofie en fysiek presteren", en: "Strength training, the big picture" },
+    studyType: {
+      nl: "Position stand, overzicht van reviews",
+      en: "Position stand, overview of reviews",
+    },
+    topic: {
+      nl: "ACSM position stand: krachttraining voor spierfunctie, hypertrofie en fysiek presteren",
+      en: "Strength training, the big picture",
+    },
     summary: {
       nl: "Een officieel standpunt van het American College of Sports Medicine, opgebouwd uit een overkoepelende analyse van bestaande systematische reviews over krachttrainingvoorschriften bij gezonde volwassenen.",
       en: "An official position stand from the American College of Sports Medicine, built from an overarching analysis of existing systematic reviews on strength-training prescriptions for healthy adults.",
@@ -128,8 +144,14 @@ const studies60: Study[] = [
     doi: "10.1080/02640414.2016.1210197",
     pmid: "27433992",
     url: "https://pubmed.ncbi.nlm.nih.gov/27433992/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Dosis-responsrelatie tussen wekelijks trainingsvolume en toename van spiermassa", en: "Training volume and muscle growth" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Dosis-responsrelatie tussen wekelijks trainingsvolume en toename van spiermassa",
+      en: "Training volume and muscle growth",
+    },
     summary: {
       nl: "Meer wekelijkse sets per spiergroep hangt samen met meer spiergroei, met een graduele dosis-responsrelatie.",
       en: "More weekly sets per muscle group are associated with more muscle growth, in a graded dose-response relationship.",
@@ -149,8 +171,14 @@ const studies60: Study[] = [
     doi: "10.1007/s40279-025-02344-w",
     pmid: "41343037",
     url: "https://pubmed.ncbi.nlm.nih.gov/41343037/",
-    studyType: { nl: "Serie meta-regressies", en: "Series of meta-regressions" },
-    topic: { nl: "De dosis-respons van krachttraining: meta-regressies over wekelijks volume en frequentie", en: "Dose-response of strength training: meta-regressions on weekly volume and frequency" },
+    studyType: {
+      nl: "Serie meta-regressies",
+      en: "Series of meta-regressions",
+    },
+    topic: {
+      nl: "De dosis-respons van krachttraining: meta-regressies over wekelijks volume en frequentie",
+      en: "Dose-response of strength training: meta-regressions on weekly volume and frequency",
+    },
     summary: {
       nl: "Een actuele analyse van hoe wekelijks volume en frequentie samenhangen met spiergroei en krachttoename.",
       en: "An up-to-date analysis of how weekly volume and frequency relate to muscle growth and strength gains.",
@@ -170,8 +198,14 @@ const studies60: Study[] = [
     doi: "10.1007/s40279-016-0543-8",
     pmid: "27102172",
     url: "https://pubmed.ncbi.nlm.nih.gov/27102172/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Trainingsfrequentie en spierhypertrofie", en: "Training frequency and muscle hypertrophy" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Trainingsfrequentie en spierhypertrofie",
+      en: "Training frequency and muscle hypertrophy",
+    },
     summary: {
       nl: "Een spiergroep vaker per week trainen hangt samen met meer spiergroei, waarbij het onderscheid met totaal volume lastig te scheiden is.",
       en: "Training a muscle group more often per week is associated with more muscle growth, though the distinction from total volume is hard to isolate.",
@@ -191,8 +225,14 @@ const studies60: Study[] = [
     doi: "10.1080/02640414.2018.1555906",
     pmid: "30558493",
     url: "https://pubmed.ncbi.nlm.nih.gov/30558493/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Hoe vaak per week moet een spier getraind worden voor maximale hypertrofie", en: "How often a muscle needs training for maximum hypertrophy" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Hoe vaak per week moet een spier getraind worden voor maximale hypertrofie",
+      en: "How often a muscle needs training for maximum hypertrophy",
+    },
     summary: {
       nl: "Wanneer het wekelijkse volume gelijk is, is het effect van frequentie op spiergroei beperkt.",
       en: "When weekly volume is matched, the effect of frequency on muscle growth is limited.",
@@ -212,8 +252,14 @@ const studies60: Study[] = [
     doi: "10.1016/j.jshs.2021.01.007",
     pmid: "33497853",
     url: "https://pubmed.ncbi.nlm.nih.gov/33497853/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Trainen tot spierfalen of niet, voor kracht en hypertrofie", en: "Training to muscular failure" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Trainen tot spierfalen of niet, voor kracht en hypertrofie",
+      en: "Training to muscular failure",
+    },
     summary: {
       nl: "Trainen tot het punt waarop geen herhaling meer lukt is niet noodzakelijk om kracht of spiermassa op te bouwen.",
       en: "Training to the point where no further rep is possible is not necessary to build strength or muscle mass.",
@@ -233,14 +279,20 @@ const studies60: Study[] = [
     doi: "10.1007/s40279-022-01784-y",
     pmid: "36334240",
     url: "https://pubmed.ncbi.nlm.nih.gov/36334240/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Invloed van de afstand tot spierfalen op skeletspierhypertrofie", en: "Proximity to failure and skeletal muscle hypertrophy" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Invloed van de afstand tot spierfalen op skeletspierhypertrofie",
+      en: "Proximity to failure and skeletal muscle hypertrophy",
+    },
     summary: {
       nl: "Hoe dicht een set bij spierfalen komt, beïnvloedt de mate van spiergroei.",
       en: "How close a set comes to failure influences the degree of muscle growth.",
     },
     practice: {
-      nl: "De instructie is niet \"tot je niet meer kunt\", maar een concrete afstand tot falen per set, die per oefening en per fase varieert.",
+      nl: 'De instructie is niet "tot je niet meer kunt", maar een concrete afstand tot falen per set, die per oefening en per fase varieert.',
       en: "The instruction isn't \"until you can't anymore\", but a specific distance from failure per set, which varies by exercise and phase.",
     },
   },
@@ -248,14 +300,21 @@ const studies60: Study[] = [
     slug: "dosis-respons-afstand-tot-falen",
     pillar: "training",
     rating: "B",
-    authors: "Robinson ZP, Pelland JC, Remmert JF, Refalo MC, Jukic I, Steele J, Zourdos MC",
+    authors:
+      "Robinson ZP, Pelland JC, Remmert JF, Refalo MC, Jukic I, Steele J, Zourdos MC",
     year: 2024,
     journal: "Sports Medicine 54(9):2209-2231",
     doi: "10.1007/s40279-024-02069-2",
     pmid: "38970765",
     url: "https://pubmed.ncbi.nlm.nih.gov/38970765/",
-    studyType: { nl: "Serie meta-regressies", en: "Series of meta-regressions" },
-    topic: { nl: "Dosis-respons tussen geschatte afstand tot falen, krachtwinst en hypertrofie", en: "Dose-response between estimated proximity to failure, strength gain and hypertrophy" },
+    studyType: {
+      nl: "Serie meta-regressies",
+      en: "Series of meta-regressions",
+    },
+    topic: {
+      nl: "Dosis-respons tussen geschatte afstand tot falen, krachtwinst en hypertrofie",
+      en: "Dose-response between estimated proximity to failure, strength gain and hypertrophy",
+    },
     summary: {
       nl: "Kracht en spiergroei reageren niet op dezelfde manier op hoe dicht een set bij falen wordt uitgevoerd.",
       en: "Strength and muscle growth don't respond the same way to how close to failure a set is taken.",
@@ -269,14 +328,21 @@ const studies60: Study[] = [
     slug: "trainen-tot-falen-kracht-hypertrofie-vermogen",
     pillar: "training",
     rating: "B",
-    authors: "Vieira AF, Umpierre D, Teodoro JL, Lisboa SC, Baroni BM, Izquierdo M, Cadore EL",
+    authors:
+      "Vieira AF, Umpierre D, Teodoro JL, Lisboa SC, Baroni BM, Izquierdo M, Cadore EL",
     year: 2021,
     journal: "Journal of Strength and Conditioning Research 35(4):1165-1175",
     doi: "10.1519/JSC.0000000000003936",
     pmid: "33555822",
     url: "https://pubmed.ncbi.nlm.nih.gov/33555822/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Trainen tot falen of niet: kracht, hypertrofie en vermogen", en: "Training to failure or not: strength, hypertrophy and power" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Trainen tot falen of niet: kracht, hypertrofie en vermogen",
+      en: "Training to failure or not: strength, hypertrophy and power",
+    },
     summary: {
       nl: "Een tweede, onafhankelijke analyse van dezelfde vraag als nr. 6, met vergelijkbare strekking.",
       en: "A second, independent analysis of the same question as no. 6, with a similar conclusion.",
@@ -290,14 +356,21 @@ const studies60: Study[] = [
     slug: "hypertrofie-krachtwinst-gelijk-volume-belasting",
     pillar: "training",
     rating: "B",
-    authors: "Carvalho L, Junior RM, Barreira J, Schoenfeld BJ, Orazem J, Barroso R",
+    authors:
+      "Carvalho L, Junior RM, Barreira J, Schoenfeld BJ, Orazem J, Barroso R",
     year: 2022,
     journal: "Applied Physiology, Nutrition, and Metabolism 47(4):357-368",
     doi: "10.1139/apnm-2021-0515",
     pmid: "35015560",
     url: "https://pubmed.ncbi.nlm.nih.gov/35015560/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Hypertrofie en krachtwinst bij verschillende, in volume gelijkgestelde belastingen", en: "Hypertrophy and strength gain across volume-matched loads" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Hypertrofie en krachtwinst bij verschillende, in volume gelijkgestelde belastingen",
+      en: "Hypertrophy and strength gain across volume-matched loads",
+    },
     summary: {
       nl: "Bij gelijk volume levert trainen met lichtere en zwaardere gewichten vergelijkbare spiergroei op, terwijl krachtwinst gunstiger uitvalt bij zwaardere belasting.",
       en: "At matched volume, training with lighter and heavier weights produces comparable muscle growth, while strength gains favour heavier loads.",
@@ -317,8 +390,14 @@ const studies60: Study[] = [
     doi: "10.1007/s40279-015-0304-0",
     pmid: "25601394",
     url: "https://pubmed.ncbi.nlm.nih.gov/25601394/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Effect van herhalingsduur op spierhypertrofie", en: "Effect of repetition duration on muscle hypertrophy" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Effect van herhalingsduur op spierhypertrofie",
+      en: "Effect of repetition duration on muscle hypertrophy",
+    },
     summary: {
       nl: "Binnen een brede marge maakt het tempo waarin een herhaling wordt uitgevoerd weinig verschil voor spiergroei.",
       en: "Within a broad range, the tempo of a repetition makes little difference to muscle growth.",
@@ -332,14 +411,21 @@ const studies60: Study[] = [
     slug: "periodisering-gelijk-trainingsvolume",
     pillar: "training",
     rating: "B",
-    authors: "Moesgaard L, Beck MM, Christiansen L, Aagaard P, Lundbye-Jensen J",
+    authors:
+      "Moesgaard L, Beck MM, Christiansen L, Aagaard P, Lundbye-Jensen J",
     year: 2022,
     journal: "Sports Medicine 52(7):1647-1666",
     doi: "10.1007/s40279-021-01636-1",
     pmid: "35044672",
     url: "https://pubmed.ncbi.nlm.nih.gov/35044672/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Effect van periodisering bij gelijk trainingsvolume", en: "Effect of periodisation at matched training volume" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Effect van periodisering bij gelijk trainingsvolume",
+      en: "Effect of periodisation at matched training volume",
+    },
     summary: {
       nl: "Wanneer het totale volume gelijk is, is het extra effect van periodisering op kracht en spiergroei beperkter dan vaak wordt aangenomen. ⚠ conclusie nog te herbevestigen tegen de volledige tekst voordat dit als definitief geldt.",
       en: "When total volume is matched, the added effect of periodisation on strength and muscle growth is more limited than often assumed. ⚠ conclusion still to be reconfirmed against the full text before this is treated as final.",
@@ -353,14 +439,21 @@ const studies60: Study[] = [
     slug: "split-versus-fullbody-training",
     pillar: "training",
     rating: "B",
-    authors: "Ramos-Campo DJ, Benito-Peinado PJ, Andreu-Caravaca L, Rojo-Tirado MA, Rubio-Arias JA",
+    authors:
+      "Ramos-Campo DJ, Benito-Peinado PJ, Andreu-Caravaca L, Rojo-Tirado MA, Rubio-Arias JA",
     year: 2024,
     journal: "Journal of Strength and Conditioning Research 38(7):1330-1340",
     doi: "10.1519/JSC.0000000000004774",
     pmid: "38595233",
     url: "https://pubmed.ncbi.nlm.nih.gov/38595233/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Split- versus full-bodytraining voor kracht en spiergroei", en: "Split versus full-body training for strength and muscle growth" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Split- versus full-bodytraining voor kracht en spiergroei",
+      en: "Split versus full-body training for strength and muscle growth",
+    },
     summary: {
       nl: "Een vergelijking tussen programma's die het lichaam opdelen en programma's die het hele lichaam per sessie trainen.",
       en: "A comparison between programmes that divide the body across sessions and programmes that train the whole body each session.",
@@ -374,14 +467,21 @@ const studies60: Study[] = [
     slug: "velocity-loss-thresholds-krachttraining",
     pillar: "training",
     rating: "B",
-    authors: "Jukic I, Castilla AP, Ramos AG, Van Hooren B, McGuigan MR, Helms ER",
+    authors:
+      "Jukic I, Castilla AP, Ramos AG, Van Hooren B, McGuigan MR, Helms ER",
     year: 2023,
     journal: "Sports Medicine 53(1):177-214",
     doi: "10.1007/s40279-022-01754-4",
     pmid: "36178597",
     url: "https://pubmed.ncbi.nlm.nih.gov/36178597/",
-    studyType: { nl: "Systematische review, meta-analyse en kritische beoordeling", en: "Systematic review, meta-analysis and critical appraisal" },
-    topic: { nl: "Velocity loss thresholds bij krachttraining", en: "Velocity loss thresholds in strength training" },
+    studyType: {
+      nl: "Systematische review, meta-analyse en kritische beoordeling",
+      en: "Systematic review, meta-analysis and critical appraisal",
+    },
+    topic: {
+      nl: "Velocity loss thresholds bij krachttraining",
+      en: "Velocity loss thresholds in strength training",
+    },
     summary: {
       nl: "Het sturen van sets op snelheidsverlies is een manier om vermoeidheid binnen een set te begrenzen, met per uitkomstmaat verschillende effecten.",
       en: "Steering sets by velocity loss is one way to limit within-set fatigue, with effects that differ per outcome measure.",
@@ -395,14 +495,21 @@ const studies60: Study[] = [
     slug: "excentrisch-versus-concentrisch-hypertrofie",
     pillar: "training",
     rating: "C",
-    authors: "da Silva LSL, Gonçalves LDS, Alves Campos PH, Benjamim CJR, Tasinafo Junior MF, de Lima LCR, Bueno Junior CR, Alves CPL",
+    authors:
+      "da Silva LSL, Gonçalves LDS, Alves Campos PH, Benjamim CJR, Tasinafo Junior MF, de Lima LCR, Bueno Junior CR, Alves CPL",
     year: 2025,
     journal: "Journal of Strength and Conditioning Research 39(1):115-134",
     doi: "10.1519/JSC.0000000000004981",
     pmid: "39652733",
     url: "https://pubmed.ncbi.nlm.nih.gov/39652733/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Excentrische versus concentrische spieracties en hypertrofie", en: "Eccentric versus concentric muscle actions and hypertrophy" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Excentrische versus concentrische spieracties en hypertrofie",
+      en: "Eccentric versus concentric muscle actions and hypertrophy",
+    },
     summary: {
       nl: "Een vergelijking tussen het remmende en het duwende deel van een beweging als afzonderlijke trainingsprikkel.",
       en: "A comparison between the lowering and pushing phase of a movement as separate training stimuli.",
@@ -416,14 +523,21 @@ const studies60: Study[] = [
     slug: "gelijktijdige-duur-en-krachttraining",
     pillar: "training",
     rating: "B",
-    authors: "Schumann M, Feuerbacher JF, Sünkeler M, Freitag N, Rønnestad BR, Doma K, Lundberg TR",
+    authors:
+      "Schumann M, Feuerbacher JF, Sünkeler M, Freitag N, Rønnestad BR, Doma K, Lundberg TR",
     year: 2022,
     journal: "Sports Medicine 52(3):601-612",
     doi: "10.1007/s40279-021-01587-7",
     pmid: "34757594",
     url: "https://pubmed.ncbi.nlm.nih.gov/34757594/",
-    studyType: { nl: "Bijgewerkte systematische review met meta-analyse", en: "Updated systematic review with meta-analysis" },
-    topic: { nl: "Verenigbaarheid van gelijktijdige duur- en krachttraining", en: "Compatibility of concurrent endurance and strength training" },
+    studyType: {
+      nl: "Bijgewerkte systematische review met meta-analyse",
+      en: "Updated systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Verenigbaarheid van gelijktijdige duur- en krachttraining",
+      en: "Compatibility of concurrent endurance and strength training",
+    },
     summary: {
       nl: "Cardiotraining naast krachttraining hoeft spiergroei en krachtwinst niet in de weg te zitten, mits de opzet klopt.",
       en: "Cardio training alongside strength training doesn't have to get in the way of muscle growth and strength gains, provided the setup is right.",
@@ -443,8 +557,14 @@ const studies60: Study[] = [
     doi: "10.1007/s40279-019-01247-x",
     pmid: "31820374",
     url: "https://pubmed.ncbi.nlm.nih.gov/31820374/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Krachttraining bij vrouwen: kracht en hypertrofie", en: "Strength training in women: strength and hypertrophy" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Krachttraining bij vrouwen: kracht en hypertrofie",
+      en: "Strength training in women: strength and hypertrophy",
+    },
     summary: {
       nl: "Een analyse van de effecten van krachttraining specifiek bij vrouwen, een groep die in veel oudere studies ondervertegenwoordigd is.",
       en: "An analysis of strength training effects specifically in women, a group underrepresented in much of the older literature.",
@@ -464,8 +584,14 @@ const studies60: Study[] = [
     doi: "10.1080/02640414.2021.1924978",
     pmid: "33977848",
     url: "https://pubmed.ncbi.nlm.nih.gov/33977848/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Moderatoren van krachtwinst en hypertrofie", en: "Moderators of strength gain and hypertrophy" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Moderatoren van krachtwinst en hypertrofie",
+      en: "Moderators of strength gain and hypertrophy",
+    },
     summary: {
       nl: "Welke factoren de uitkomst van krachttraining beïnvloeden en hoeveel variatie er tussen individuen bestaat.",
       en: "Which factors influence the outcome of strength training and how much variation exists between individuals.",
@@ -485,8 +611,14 @@ const studies60: Study[] = [
     doi: "10.1519/JSC.0000000000004666",
     pmid: "38090747",
     url: "https://pubmed.ncbi.nlm.nih.gov/38090747/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Moderatoren van krachttrainingseffecten bij gezonde jonge vrouwen", en: "Moderators of strength-training effects in healthy young women" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Moderatoren van krachttrainingseffecten bij gezonde jonge vrouwen",
+      en: "Moderators of strength-training effects in healthy young women",
+    },
     summary: {
       nl: "Aanvulling op nr. 18 voor een specifieke groep.",
       en: "A supplement to no. 18 for a specific group.",
@@ -506,8 +638,14 @@ const studies60: Study[] = [
     doi: "10.1007/s40279-025-02176-8",
     pmid: "39903375",
     url: "https://pubmed.ncbi.nlm.nih.gov/39903375/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Supersets versus traditionele krachttraining", en: "Supersets versus traditional strength training" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Supersets versus traditionele krachttraining",
+      en: "Supersets versus traditional strength training",
+    },
     summary: {
       nl: "Supersets veranderen de tijdsduur en de ervaren zwaarte van een training, met effecten op mechanische en metabole uitkomsten.",
       en: "Supersets change the duration and perceived intensity of a session, with effects on mechanical and metabolic outcomes.",
@@ -527,8 +665,14 @@ const studies60: Study[] = [
     doi: "10.1136/bjsports-2013-092538",
     pmid: "24100287",
     url: "https://pubmed.ncbi.nlm.nih.gov/24100287/",
-    studyType: { nl: "Systematische review met meta-analyse van RCT's", en: "Systematic review with meta-analysis of RCTs" },
-    topic: { nl: "Effectiviteit van oefeninterventies om sportblessures te voorkomen", en: "Effectiveness of exercise interventions to prevent sports injuries" },
+    studyType: {
+      nl: "Systematische review met meta-analyse van RCT's",
+      en: "Systematic review with meta-analysis of RCTs",
+    },
+    topic: {
+      nl: "Effectiviteit van oefeninterventies om sportblessures te voorkomen",
+      en: "Effectiveness of exercise interventions to prevent sports injuries",
+    },
     summary: {
       nl: "Oefenprogramma's verlagen het risico op sportblessures, waarbij krachttraining er als effectiefste categorie uitkomt en rekken geen aantoonbaar beschermend effect laat zien.",
       en: "Exercise programmes reduce the risk of sports injuries, with strength training emerging as the most effective category and stretching showing no demonstrable protective effect.",
@@ -548,8 +692,14 @@ const studies60: Study[] = [
     doi: "10.1136/bjsports-2018-099078",
     pmid: "30131332",
     url: "https://pubmed.ncbi.nlm.nih.gov/30131332/",
-    studyType: { nl: "Systematische review, kwalitatieve analyse en meta-analyse", en: "Systematic review, qualitative analysis and meta-analysis" },
-    topic: { nl: "Krachttraining als dosisafhankelijke en veilige preventie van blessures", en: "Strength training as dose-dependent, safe injury prevention" },
+    studyType: {
+      nl: "Systematische review, kwalitatieve analyse en meta-analyse",
+      en: "Systematic review, qualitative analysis and meta-analysis",
+    },
+    topic: {
+      nl: "Krachttraining als dosisafhankelijke en veilige preventie van blessures",
+      en: "Strength training as dose-dependent, safe injury prevention",
+    },
     summary: {
       nl: "Het beschermende effect van krachttraining op acute en overbelastingsblessures neemt toe met de hoeveelheid training, zonder aanwijzingen voor extra risico.",
       en: "The protective effect of strength training on acute and overuse injuries increases with the amount of training, without evidence of extra risk.",
@@ -569,8 +719,14 @@ const studies60: Study[] = [
     doi: "10.1007/s40279-019-01178-7",
     pmid: "31502142",
     url: "https://pubmed.ncbi.nlm.nih.gov/31502142/",
-    studyType: { nl: "Systematische review met meta-analyses", en: "Systematic review with meta-analyses" },
-    topic: { nl: "Volume van de Nordic hamstring-oefening en excentrische kracht", en: "Volume of the Nordic hamstring exercise and eccentric strength" },
+    studyType: {
+      nl: "Systematische review met meta-analyses",
+      en: "Systematic review with meta-analyses",
+    },
+    topic: {
+      nl: "Volume van de Nordic hamstring-oefening en excentrische kracht",
+      en: "Volume of the Nordic hamstring exercise and eccentric strength",
+    },
     summary: {
       nl: "Hoeveel van deze specifieke oefening nodig is voor aanpassing in kracht en spierarchitectuur.",
       en: "How much of this specific exercise is needed for adaptation in strength and muscle architecture.",
@@ -584,14 +740,21 @@ const studies60: Study[] = [
     slug: "excentrische-training-hamstringblessures",
     pillar: "training",
     rating: "B",
-    authors: "Goode AP, Reiman MP, Harris L, DeLisa L, Kauffman A, Beltramo D, Poole C, Ledbetter L, Taylor AB",
+    authors:
+      "Goode AP, Reiman MP, Harris L, DeLisa L, Kauffman A, Beltramo D, Poole C, Ledbetter L, Taylor AB",
     year: 2015,
     journal: "British Journal of Sports Medicine 49(6):349-356",
     doi: "10.1136/bjsports-2014-093466",
     pmid: "25227125",
     url: "https://pubmed.ncbi.nlm.nih.gov/25227125/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Excentrische training ter voorkoming van hamstringblessures hangt af van therapietrouw", en: "Eccentric training to prevent hamstring injuries depends on adherence" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Excentrische training ter voorkoming van hamstringblessures hangt af van therapietrouw",
+      en: "Eccentric training to prevent hamstring injuries depends on adherence",
+    },
     summary: {
       nl: "Het preventieve effect hangt sterk samen met de mate waarin deelnemers het programma daadwerkelijk uitvoerden.",
       en: "The preventive effect correlates strongly with how faithfully participants actually carried out the programme.",
@@ -605,21 +768,28 @@ const studies60: Study[] = [
     slug: "dosering-statisch-rekken-lenigheid",
     pillar: "training",
     rating: "B",
-    authors: "Ingram LA, Tomkinson GR, d'Unienville NMA, Gower B, Gleadhill S, Boyle T, Bennett H",
+    authors:
+      "Ingram LA, Tomkinson GR, d'Unienville NMA, Gower B, Gleadhill S, Boyle T, Bennett H",
     year: 2025,
     journal: "Sports Medicine 55(3):597-617",
     doi: "10.1007/s40279-024-02143-9",
     pmid: "39614059",
     url: "https://pubmed.ncbi.nlm.nih.gov/39614059/",
-    studyType: { nl: "Systematische review, meta-analyse en multivariate meta-regressie", en: "Systematic review, meta-analysis and multivariate meta-regression" },
-    topic: { nl: "Optimale dosering van statisch rekken voor lenigheid", en: "Optimal dosing of static stretching for flexibility" },
+    studyType: {
+      nl: "Systematische review, meta-analyse en multivariate meta-regressie",
+      en: "Systematic review, meta-analysis and multivariate meta-regression",
+    },
+    topic: {
+      nl: "Optimale dosering van statisch rekken voor lenigheid",
+      en: "Optimal dosing of static stretching for flexibility",
+    },
     summary: {
       nl: "Hoeveel statisch rekken nodig is om de bewegingsuitslag daadwerkelijk te vergroten.",
       en: "How much static stretching is needed to actually increase range of motion.",
     },
     practice: {
-      nl: "Wie meer bewegingsuitslag nodig heeft krijgt een concrete dosering in plaats van \"even goed rekken\".",
-      en: "Anyone needing more range of motion gets a concrete dose rather than \"just stretch properly\".",
+      nl: 'Wie meer bewegingsuitslag nodig heeft krijgt een concrete dosering in plaats van "even goed rekken".',
+      en: 'Anyone needing more range of motion gets a concrete dose rather than "just stretch properly".',
     },
   },
   {
@@ -628,12 +798,19 @@ const studies60: Study[] = [
     rating: "B",
     authors: "Takeuchi K, Nakamura M, Konrad A, Mizuno T",
     year: 2023,
-    journal: "Scandinavian Journal of Medicine & Science in Sports 33(8):1294-1306",
+    journal:
+      "Scandinavian Journal of Medicine & Science in Sports 33(8):1294-1306",
     doi: "10.1111/sms.14402",
     pmid: "37231582",
     url: "https://pubmed.ncbi.nlm.nih.gov/37231582/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Langdurig statisch rekken en spierstijfheid", en: "Long-term static stretching and muscle stiffness" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Langdurig statisch rekken en spierstijfheid",
+      en: "Long-term static stretching and muscle stiffness",
+    },
     summary: {
       nl: "Volgehouden rekprogramma's over langere tijd hangen samen met een afname van spierstijfheid.",
       en: "Sustained stretching programmes over time are associated with a reduction in muscle stiffness.",
@@ -653,8 +830,14 @@ const studies60: Study[] = [
     doi: "10.52082/jssm.2021.535",
     pmid: "34267594",
     url: "https://pubmed.ncbi.nlm.nih.gov/34267594/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Foam rolling in combinatie met rekken", en: "Foam rolling combined with stretching" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Foam rolling in combinatie met rekken",
+      en: "Foam rolling combined with stretching",
+    },
     summary: {
       nl: "Het gecombineerde effect van foam rolling en rekken op bewegingsuitslag en prestatie.",
       en: "The combined effect of foam rolling and stretching on range of motion and performance.",
@@ -670,14 +853,21 @@ const studies60: Study[] = [
     slug: "eiwitsuppletie-spiermassa-kracht",
     pillar: "voeding",
     rating: "A",
-    authors: "Morton RW, Murphy KT, McKellar SR, Schoenfeld BJ, Henselmans M, Helms E, Aragon AA, Devries MC, Banfield L, Krieger JW, Phillips SM",
+    authors:
+      "Morton RW, Murphy KT, McKellar SR, Schoenfeld BJ, Henselmans M, Helms E, Aragon AA, Devries MC, Banfield L, Krieger JW, Phillips SM",
     year: 2018,
     journal: "British Journal of Sports Medicine 52(6):376-384",
     doi: "10.1136/bjsports-2017-097608",
     pmid: "29439952",
     url: "https://pubmed.ncbi.nlm.nih.gov/29439952/",
-    studyType: { nl: "Systematische review, meta-analyse en meta-regressie", en: "Systematic review, meta-analysis and meta-regression" },
-    topic: { nl: "Effect van eiwitsuppletie op spiermassa en kracht bij krachttraining", en: "Protein and muscle preservation" },
+    studyType: {
+      nl: "Systematische review, meta-analyse en meta-regressie",
+      en: "Systematic review, meta-analysis and meta-regression",
+    },
+    topic: {
+      nl: "Effect van eiwitsuppletie op spiermassa en kracht bij krachttraining",
+      en: "Protein and muscle preservation",
+    },
     summary: {
       nl: "Extra eiwit levert een kleine maar reële winst op in kracht en vetvrije massa bij mensen die krachttraining doen, met een punt waarboven meer nauwelijks nog iets toevoegt.",
       en: "Extra protein delivers a small but real gain in strength and fat-free mass for people doing strength training, with a point beyond which more adds almost nothing.",
@@ -691,14 +881,21 @@ const studies60: Study[] = [
     slug: "eiwitinname-behoud-spiermassa-functie",
     pillar: "voeding",
     rating: "A",
-    authors: "Nunes EA, Colenso-Semple L, McKellar SR, Yau T, Ali MU, Fitzpatrick-Lewis D, Sherifali D, Gaudichon C, Tomé D, Atherton PJ, Robles MC, Naranjo-Modad S, Braun M, Landi F, Phillips SM",
+    authors:
+      "Nunes EA, Colenso-Semple L, McKellar SR, Yau T, Ali MU, Fitzpatrick-Lewis D, Sherifali D, Gaudichon C, Tomé D, Atherton PJ, Robles MC, Naranjo-Modad S, Braun M, Landi F, Phillips SM",
     year: 2022,
     journal: "Journal of Cachexia, Sarcopenia and Muscle 13(2):795-810",
     doi: "10.1002/jcsm.12922",
     pmid: "35187864",
     url: "https://pubmed.ncbi.nlm.nih.gov/35187864/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Eiwitinname voor behoud van spiermassa en spierfunctie bij gezonde volwassenen", en: "Protein intake for preserving muscle mass and function in healthy adults" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Eiwitinname voor behoud van spiermassa en spierfunctie bij gezonde volwassenen",
+      en: "Protein intake for preserving muscle mass and function in healthy adults",
+    },
     summary: {
       nl: "De relatie tussen eiwitinname en behoud van spiermassa en spierfunctie bij gezonde volwassenen, buiten de context van suppletie om.",
       en: "The relationship between protein intake and preservation of muscle mass and function in healthy adults, outside the context of supplementation.",
@@ -718,8 +915,14 @@ const studies60: Study[] = [
     doi: "10.1093/jn/nxaa049",
     pmid: "32232404",
     url: "https://pubmed.ncbi.nlm.nih.gov/32232404/",
-    studyType: { nl: "Systematische review met meta-analyse van RCT's", en: "Systematic review with meta-analysis of RCTs" },
-    topic: { nl: "Rol van eiwitinname en de timing daarvan", en: "The role of protein intake and its timing" },
+    studyType: {
+      nl: "Systematische review met meta-analyse van RCT's",
+      en: "Systematic review with meta-analysis of RCTs",
+    },
+    topic: {
+      nl: "Rol van eiwitinname en de timing daarvan",
+      en: "The role of protein intake and its timing",
+    },
     summary: {
       nl: "Een analyse van zowel de hoeveelheid als het tijdstip van eiwitinname in relatie tot lichaamssamenstelling en spierfunctie.",
       en: "An analysis of both the amount and the timing of protein intake in relation to body composition and muscle function.",
@@ -733,14 +936,21 @@ const studies60: Study[] = [
     slug: "eiwitinterventies-krachttraining-ouderen",
     pillar: "voeding",
     rating: "A",
-    authors: "Kirwan RP, Mazidi M, Rodríguez García C, Lane KE, Jafari A, Butler T, Pérez de Heredia F, Davies IG",
+    authors:
+      "Kirwan RP, Mazidi M, Rodríguez García C, Lane KE, Jafari A, Butler T, Pérez de Heredia F, Davies IG",
     year: 2022,
     journal: "American Journal of Clinical Nutrition 115(3):897-913",
     doi: "10.1093/ajcn/nqab355",
     pmid: "34673936",
     url: "https://pubmed.ncbi.nlm.nih.gov/34673936/",
-    studyType: { nl: "Systematische review met meta-analyse van RCT's", en: "Systematic review with meta-analysis of RCTs" },
-    topic: { nl: "Eiwitinterventies versterken het effect van krachttraining bij ouderen", en: "Protein interventions strengthen the effect of strength training in older adults" },
+    studyType: {
+      nl: "Systematische review met meta-analyse van RCT's",
+      en: "Systematic review with meta-analysis of RCTs",
+    },
+    topic: {
+      nl: "Eiwitinterventies versterken het effect van krachttraining bij ouderen",
+      en: "Protein interventions strengthen the effect of strength training in older adults",
+    },
     summary: {
       nl: "Bij ouderen versterkt extra eiwit het effect van krachttraining op spiermassa in de ledematen en op knijpkracht.",
       en: "In older adults, extra protein strengthens the effect of strength training on limb muscle mass and grip strength.",
@@ -754,14 +964,21 @@ const studies60: Study[] = [
     slug: "eiwitbron-en-kwaliteit-spieropbouw",
     pillar: "voeding",
     rating: "B",
-    authors: "Morgan PT, Harris DO, Marshall RN, Quinlan JI, Edwards SJ, Allen SL, Breen L",
+    authors:
+      "Morgan PT, Harris DO, Marshall RN, Quinlan JI, Edwards SJ, Allen SL, Breen L",
     year: 2021,
     journal: "Journal of Nutrition 151(7):1901-1920",
     doi: "10.1093/jn/nxab055",
     pmid: "33851213",
     url: "https://pubmed.ncbi.nlm.nih.gov/33851213/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Eiwitbron en eiwitkwaliteit voor spieropbouw bij jongeren en ouderen", en: "Protein source and quality for muscle building in younger and older adults" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Eiwitbron en eiwitkwaliteit voor spieropbouw bij jongeren en ouderen",
+      en: "Protein source and quality for muscle building in younger and older adults",
+    },
     summary: {
       nl: "Vergelijking van eiwitbronnen en hun kwaliteit in relatie tot spieropbouw, bij twee leeftijdsgroepen.",
       en: "A comparison of protein sources and their quality in relation to muscle building, across two age groups.",
@@ -781,8 +998,14 @@ const studies60: Study[] = [
     doi: "10.3390/nu13020661",
     pmid: "33670701",
     url: "https://pubmed.ncbi.nlm.nih.gov/33670701/",
-    studyType: { nl: "Systematische review met meta-analyse van RCT's", en: "Systematic review with meta-analysis of RCTs" },
-    topic: { nl: "Dierlijk versus plantaardig eiwit voor vetvrije massa en spierkracht", en: "Animal versus plant protein for fat-free mass and muscle strength" },
+    studyType: {
+      nl: "Systematische review met meta-analyse van RCT's",
+      en: "Systematic review with meta-analysis of RCTs",
+    },
+    topic: {
+      nl: "Dierlijk versus plantaardig eiwit voor vetvrije massa en spierkracht",
+      en: "Animal versus plant protein for fat-free mass and muscle strength",
+    },
     summary: {
       nl: "Een directe vergelijking tussen dierlijke en plantaardige eiwitbronnen.",
       en: "A direct comparison between animal and plant protein sources.",
@@ -796,14 +1019,21 @@ const studies60: Study[] = [
     slug: "eiwitsuppletie-zelfstandig-wonende-ouderen",
     pillar: "voeding",
     rating: "B",
-    authors: "ten Haaf DSM, Nuijten MAH, Maessen MFH, Horstman AMH, Eijsvogels TMH, Hopman MTE",
+    authors:
+      "ten Haaf DSM, Nuijten MAH, Maessen MFH, Horstman AMH, Eijsvogels TMH, Hopman MTE",
     year: 2018,
     journal: "American Journal of Clinical Nutrition 108(5):1043-1059",
     doi: "10.1093/ajcn/nqy192",
     pmid: "30475963",
     url: "https://pubmed.ncbi.nlm.nih.gov/30475963/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Eiwitsuppletie bij zelfstandig wonende ouderen zonder kwetsbaarheid", en: "Protein supplementation in healthy, non-frail older adults" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Eiwitsuppletie bij zelfstandig wonende ouderen zonder kwetsbaarheid",
+      en: "Protein supplementation in healthy, non-frail older adults",
+    },
     summary: {
       nl: "Bij ouderen die niet kwetsbaar zijn en al voldoende eiwit binnenkrijgen, laat extra suppletie op zichzelf beperkte effecten zien op vetvrije massa, kracht en fysiek functioneren.",
       en: "In older adults who are not frail and already get enough protein, extra supplementation on its own shows limited effects on fat-free mass, strength and physical function.",
@@ -819,12 +1049,19 @@ const studies60: Study[] = [
     rating: "A",
     authors: "Murphy C, Koehler K",
     year: 2022,
-    journal: "Scandinavian Journal of Medicine & Science in Sports 32(1):125-137",
+    journal:
+      "Scandinavian Journal of Medicine & Science in Sports 32(1):125-137",
     doi: "10.1111/sms.14075",
     pmid: "34623696",
     url: "https://pubmed.ncbi.nlm.nih.gov/34623696/",
-    studyType: { nl: "Meta-analyse met meta-regressie", en: "Meta-analysis with meta-regression" },
-    topic: { nl: "Energietekort remt de toename van vetvrije massa, maar niet van kracht", en: "Energy deficit slows fat-free mass gain, but not strength" },
+    studyType: {
+      nl: "Meta-analyse met meta-regressie",
+      en: "Meta-analysis with meta-regression",
+    },
+    topic: {
+      nl: "Energietekort remt de toename van vetvrije massa, maar niet van kracht",
+      en: "Energy deficit slows fat-free mass gain, but not strength",
+    },
     summary: {
       nl: "Trainen in een energietekort beperkt de opbouw van vetvrije massa, terwijl krachttoename beter overeind blijft.",
       en: "Training in an energy deficit limits the build-up of fat-free mass, while strength gains hold up better.",
@@ -844,8 +1081,14 @@ const studies60: Study[] = [
     doi: "10.3390/nu10040423",
     pmid: "29596307",
     url: "https://pubmed.ncbi.nlm.nih.gov/29596307/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Krachttraining voorkomt spierverlies tijdens caloriebeperking bij ouderen met obesitas", en: "Strength training prevents muscle loss during calorie restriction in older adults with obesity" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Krachttraining voorkomt spierverlies tijdens caloriebeperking bij ouderen met obesitas",
+      en: "Strength training prevents muscle loss during calorie restriction in older adults with obesity",
+    },
     summary: {
       nl: "Krachttraining tijdens een caloriebeperking beperkt het verlies aan spiermassa in deze groep.",
       en: "Strength training during calorie restriction limits the loss of muscle mass in this group.",
@@ -859,14 +1102,21 @@ const studies60: Study[] = [
     slug: "voeding-en-beweging-rond-pensioenleeftijd",
     pillar: "voeding",
     rating: "B",
-    authors: "Eglseer D, Traxler M, Embacher S, Reiter L, Schoufour JD, Weijs PJM, Voortman T, Boirie Y, Cruz-Jentoft A, Bauer S; SO-NUTS consortium",
+    authors:
+      "Eglseer D, Traxler M, Embacher S, Reiter L, Schoufour JD, Weijs PJM, Voortman T, Boirie Y, Cruz-Jentoft A, Bauer S; SO-NUTS consortium",
     year: 2023,
     journal: "Advances in Nutrition 14(3):516-538",
     doi: "10.1016/j.advnut.2023.04.001",
     pmid: "37028708",
     url: "https://pubmed.ncbi.nlm.nih.gov/37028708/",
-    studyType: { nl: "Systematische review met netwerk-meta-analyse van RCT's", en: "Systematic review with network meta-analysis of RCTs" },
-    topic: { nl: "Voeding en beweging voor lichaamssamenstelling rond de pensioenleeftijd", en: "Nutrition and exercise for body composition around retirement age" },
+    studyType: {
+      nl: "Systematische review met netwerk-meta-analyse van RCT's",
+      en: "Systematic review with network meta-analysis of RCTs",
+    },
+    topic: {
+      nl: "Voeding en beweging voor lichaamssamenstelling rond de pensioenleeftijd",
+      en: "Nutrition and exercise for body composition around retirement age",
+    },
     summary: {
       nl: "Een vergelijking van voedings- en beweeginterventies voor mensen met overgewicht rond de pensioenleeftijd, met combinaties die beter uitpakken dan losse interventies.",
       en: "A comparison of nutrition and exercise interventions for people with overweight around retirement age, with combinations outperforming single interventions.",
@@ -886,8 +1136,14 @@ const studies60: Study[] = [
     doi: "10.1016/j.jnha.2024.100184",
     pmid: "38350303",
     url: "https://pubmed.ncbi.nlm.nih.gov/38350303/",
-    studyType: { nl: "Systematische review met meta-analyse van RCT's", en: "Systematic review with meta-analysis of RCTs" },
-    topic: { nl: "Wei-eiwit met of zonder krachttraining bij sarcopenie", en: "Whey protein with or without strength training in sarcopenia" },
+    studyType: {
+      nl: "Systematische review met meta-analyse van RCT's",
+      en: "Systematic review with meta-analysis of RCTs",
+    },
+    topic: {
+      nl: "Wei-eiwit met of zonder krachttraining bij sarcopenie",
+      en: "Whey protein with or without strength training in sarcopenia",
+    },
     summary: {
       nl: "Het effect van wei-eiwit op sarcopenie bij ouderen, met en zonder gelijktijdige krachttraining.",
       en: "The effect of whey protein on sarcopenia in older adults, with and without concurrent strength training.",
@@ -901,14 +1157,21 @@ const studies60: Study[] = [
     slug: "creatine-in-combinatie-met-krachttraining",
     pillar: "voeding",
     rating: "B",
-    authors: "Burke R, Piñero A, Coleman M, Mohan A, Sapuppo M, Augustin F, Aragon AA, Candow DG, Forbes SC, Swinton P, Schoenfeld BJ",
+    authors:
+      "Burke R, Piñero A, Coleman M, Mohan A, Sapuppo M, Augustin F, Aragon AA, Candow DG, Forbes SC, Swinton P, Schoenfeld BJ",
     year: 2023,
     journal: "Nutrients 15(9):2116",
     doi: "10.3390/nu15092116",
     pmid: "37432300",
     url: "https://pubmed.ncbi.nlm.nih.gov/37432300/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Creatine in combinatie met krachttraining, per spiergroep gemeten", en: "Creatine combined with strength training, measured per muscle group" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Creatine in combinatie met krachttraining, per spiergroep gemeten",
+      en: "Creatine combined with strength training, measured per muscle group",
+    },
     summary: {
       nl: "Het effect van creatinesuppletie op spiergroei, uitgesplitst naar lichaamsregio.",
       en: "The effect of creatine supplementation on muscle growth, broken down by body region.",
@@ -922,14 +1185,21 @@ const studies60: Study[] = [
     slug: "creatine-lichaamssamenstelling-krachttraining",
     pillar: "voeding",
     rating: "B",
-    authors: "Desai I, Wewege MA, Jones MD, Clifford BK, Pandit A, Kaakoush NO, Simar D, Hagstrom AD",
+    authors:
+      "Desai I, Wewege MA, Jones MD, Clifford BK, Pandit A, Kaakoush NO, Simar D, Hagstrom AD",
     year: 2024,
     journal: "Journal of Strength and Conditioning Research 38(10):1813-1821",
     doi: "10.1519/JSC.0000000000004862",
     pmid: "39074168",
     url: "https://pubmed.ncbi.nlm.nih.gov/39074168/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Creatine en veranderingen in lichaamssamenstelling bij krachttraining", en: "Creatine and changes in body composition with strength training" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Creatine en veranderingen in lichaamssamenstelling bij krachttraining",
+      en: "Creatine and changes in body composition with strength training",
+    },
     summary: {
       nl: "Een tweede, onafhankelijke analyse van creatine in combinatie met krachttraining.",
       en: "A second, independent analysis of creatine combined with strength training.",
@@ -945,12 +1215,19 @@ const studies60: Study[] = [
     rating: "C",
     authors: "Messina M, Lynch H, Dickinson JM, Reed KE",
     year: 2018,
-    journal: "International Journal of Sport Nutrition and Exercise Metabolism 28(6):674-685",
+    journal:
+      "International Journal of Sport Nutrition and Exercise Metabolism 28(6):674-685",
     doi: "10.1123/ijsnem.2018-0071",
     pmid: "29722584",
     url: "https://pubmed.ncbi.nlm.nih.gov/29722584/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Soja-eiwit versus dierlijk eiwit", en: "Soy protein versus animal protein" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Soja-eiwit versus dierlijk eiwit",
+      en: "Soy protein versus animal protein",
+    },
     summary: {
       nl: "Geen verschil tussen soja-eiwit en dierlijk eiwit voor spiermassa en kracht bij krachttraining.",
       en: "No difference between soy protein and animal protein for muscle mass and strength with strength training.",
@@ -968,14 +1245,18 @@ const studies60: Study[] = [
     slug: "zuivelinname-tijdens-caloriebeperking",
     pillar: "voeding",
     rating: "C",
-    authors: "Stonehouse W, Wycherley T, Luscombe-Marsh N, Taylor P, Brinkworth G, Riley M",
+    authors:
+      "Stonehouse W, Wycherley T, Luscombe-Marsh N, Taylor P, Brinkworth G, Riley M",
     year: 2016,
     journal: "Nutrients 8(7):394",
     doi: "10.3390/nu8070394",
     pmid: "27376321",
     url: "https://pubmed.ncbi.nlm.nih.gov/27376321/",
     studyType: { nl: "Meta-analyse van RCT's", en: "Meta-analysis of RCTs" },
-    topic: { nl: "Zuivelinname tijdens caloriebeperking", en: "Dairy intake during calorie restriction" },
+    topic: {
+      nl: "Zuivelinname tijdens caloriebeperking",
+      en: "Dairy intake during calorie restriction",
+    },
     summary: {
       nl: "Het effect van zuivelinname op gewicht en lichaamssamenstelling tijdens een periode van caloriebeperking.",
       en: "The effect of dairy intake on weight and body composition during a period of calorie restriction.",
@@ -999,8 +1280,14 @@ const studies60: Study[] = [
     doi: "10.3390/nu11061429",
     pmid: "31242624",
     url: "https://pubmed.ncbi.nlm.nih.gov/31242624/",
-    studyType: { nl: "Systematische review met meta-analyse van RCT's", en: "Systematic review with meta-analysis of RCTs" },
-    topic: { nl: "Rundvleeseiwit voor lichaamssamenstelling en prestatie", en: "Beef protein for body composition and performance" },
+    studyType: {
+      nl: "Systematische review met meta-analyse van RCT's",
+      en: "Systematic review with meta-analysis of RCTs",
+    },
+    topic: {
+      nl: "Rundvleeseiwit voor lichaamssamenstelling en prestatie",
+      en: "Beef protein for body composition and performance",
+    },
     summary: {
       nl: "Het effect van rundvleeseiwit als supplement op lichaamssamenstelling en prestatie.",
       en: "The effect of beef protein as a supplement on body composition and performance.",
@@ -1014,14 +1301,22 @@ const studies60: Study[] = [
     slug: "wei-eiwit-bij-ouderen-die-krachttraining-doen",
     pillar: "voeding",
     rating: "C",
-    authors: "Colonetti T, Grande AJ, Milton K, Foster C, Alexandre MC, Uggioni ML, Rosa MI",
+    authors:
+      "Colonetti T, Grande AJ, Milton K, Foster C, Alexandre MC, Uggioni ML, Rosa MI",
     year: 2017,
-    journal: "International Journal of Food Sciences and Nutrition 68(3):257-264",
+    journal:
+      "International Journal of Food Sciences and Nutrition 68(3):257-264",
     doi: "10.1080/09637486.2016.1232702",
     pmid: "27653283",
     url: "https://pubmed.ncbi.nlm.nih.gov/27653283/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Wei-eiwit bij ouderen die krachttraining doen", en: "Whey protein in older adults doing strength training" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Wei-eiwit bij ouderen die krachttraining doen",
+      en: "Whey protein in older adults doing strength training",
+    },
     summary: {
       nl: "Oudere analyse van wei-eiwit bij ouderen in combinatie met krachttraining.",
       en: "An older analysis of whey protein in older adults combined with strength training.",
@@ -1039,12 +1334,19 @@ const studies60: Study[] = [
     rating: "B",
     authors: "Ma H, Wang A, Pei R, Piao M",
     year: 2023,
-    journal: "International Journal of Behavioral Nutrition and Physical Activity 20(1):109",
+    journal:
+      "International Journal of Behavioral Nutrition and Physical Activity 20(1):109",
     doi: "10.1186/s12966-023-01493-3",
     pmid: "37700303",
     url: "https://pubmed.ncbi.nlm.nih.gov/37700303/",
-    studyType: { nl: "Meta-analyse met meta-regressie", en: "Meta-analysis with meta-regression" },
-    topic: { nl: "Effect van interventies gericht op gewoontevorming op beweeggedrag", en: "Habit-formation interventions and movement behaviour" },
+    studyType: {
+      nl: "Meta-analyse met meta-regressie",
+      en: "Meta-analysis with meta-regression",
+    },
+    topic: {
+      nl: "Effect van interventies gericht op gewoontevorming op beweeggedrag",
+      en: "Habit-formation interventions and movement behaviour",
+    },
     summary: {
       nl: "Interventies die zich richten op gewoontevorming versterken de mate waarin bewegen een automatisme wordt.",
       en: "Interventions focused on habit formation strengthen the degree to which exercise becomes automatic.",
@@ -1058,14 +1360,21 @@ const studies60: Study[] = [
     slug: "gedragsveranderingstechnieken-meer-bewegen",
     pillar: "mentaal",
     rating: "C",
-    authors: "Whatnall MC, Sharkey T, Hutchesson MJ, Haslam RL, Bezzina A, Collins CE, Ashton LM",
+    authors:
+      "Whatnall MC, Sharkey T, Hutchesson MJ, Haslam RL, Bezzina A, Collins CE, Ashton LM",
     year: 2021,
     journal: "Journal of Sports Sciences 39(15):1754-1771",
     doi: "10.1080/02640414.2021.1898107",
     pmid: "33685357",
     url: "https://pubmed.ncbi.nlm.nih.gov/33685357/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Gedragsveranderingstechnieken voor meer bewegen", en: "Behaviour-change techniques for increasing physical activity" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Gedragsveranderingstechnieken voor meer bewegen",
+      en: "Behaviour-change techniques for increasing physical activity",
+    },
     summary: {
       nl: "Welke gedragstechnieken samenhangen met meer beweging. Uitgevoerd bij jongvolwassenen.",
       en: "Which behaviour-change techniques are associated with more physical activity. Conducted in young adults.",
@@ -1083,14 +1392,21 @@ const studies60: Study[] = [
     slug: "gedragsveranderingstechnieken-voedingsinname",
     pillar: "mentaal",
     rating: "C",
-    authors: "Ashton LM, Sharkey T, Whatnall MC, Williams RL, Bezzina A, Aguiar EJ, Collins CE, Hutchesson MJ",
+    authors:
+      "Ashton LM, Sharkey T, Whatnall MC, Williams RL, Bezzina A, Aguiar EJ, Collins CE, Hutchesson MJ",
     year: 2019,
     journal: "Nutrients 11(4):825",
     doi: "10.3390/nu11040825",
     pmid: "30979065",
     url: "https://pubmed.ncbi.nlm.nih.gov/30979065/",
-    studyType: { nl: "Systematische review met meta-analyse van RCT's", en: "Systematic review with meta-analysis of RCTs" },
-    topic: { nl: "Gedragsveranderingstechnieken voor betere voedingsinname", en: "Behaviour-change techniques for better nutrition intake" },
+    studyType: {
+      nl: "Systematische review met meta-analyse van RCT's",
+      en: "Systematic review with meta-analysis of RCTs",
+    },
+    topic: {
+      nl: "Gedragsveranderingstechnieken voor betere voedingsinname",
+      en: "Behaviour-change techniques for better nutrition intake",
+    },
     summary: {
       nl: "De tegenhanger van de vorige studie, gericht op voeding.",
       en: "The counterpart to the previous study, focused on nutrition.",
@@ -1110,14 +1426,21 @@ const studies60: Study[] = [
     slug: "trainingsvolume-fysiek-functioneren-ouderen",
     pillar: "prestatie",
     rating: "A",
-    authors: "Radaelli R, Rech A, Molinari T, Markarian AM, Petropoulou M, Granacher U, Hortobágyi T, Lopez P",
+    authors:
+      "Radaelli R, Rech A, Molinari T, Markarian AM, Petropoulou M, Granacher U, Hortobágyi T, Lopez P",
     year: 2025,
     journal: "Sports Medicine 55(1):167-192",
     doi: "10.1007/s40279-024-02123-z",
     pmid: "39405023",
     url: "https://pubmed.ncbi.nlm.nih.gov/39405023/",
-    studyType: { nl: "Systematische review met netwerk-meta-analyse van 151 gerandomiseerde studies", en: "Systematic review with network meta-analysis of 151 randomised trials" },
-    topic: { nl: "Trainingsvolume, fysiek functioneren en spiermassa bij ouderen", en: "Training volume, physical function and muscle mass in older adults" },
+    studyType: {
+      nl: "Systematische review met netwerk-meta-analyse van 151 gerandomiseerde studies",
+      en: "Systematic review with network meta-analysis of 151 randomised trials",
+    },
+    topic: {
+      nl: "Trainingsvolume, fysiek functioneren en spiermassa bij ouderen",
+      en: "Training volume, physical function and muscle mass in older adults",
+    },
     summary: {
       nl: "Hoe verschillende hoeveelheden krachttraining samenhangen met fysiek functioneren, vetvrije massa, spiergroei en kracht bij ouderen.",
       en: "How different amounts of strength training relate to physical function, fat-free mass, muscle growth and strength in older adults.",
@@ -1137,8 +1460,14 @@ const studies60: Study[] = [
     doi: "10.1016/j.exger.2024.112639",
     pmid: "39579806",
     url: "https://pubmed.ncbi.nlm.nih.gov/39579806/",
-    studyType: { nl: "Systematische review, meta-analyse en meta-regressie van RCT's", en: "Systematic review, meta-analysis and meta-regression of RCTs" },
-    topic: { nl: "Spiergroei in de benen bij ouderen na krachttraining", en: "Leg muscle growth in older adults after strength training" },
+    studyType: {
+      nl: "Systematische review, meta-analyse en meta-regressie van RCT's",
+      en: "Systematic review, meta-analysis and meta-regression of RCTs",
+    },
+    topic: {
+      nl: "Spiergroei in de benen bij ouderen na krachttraining",
+      en: "Leg muscle growth in older adults after strength training",
+    },
     summary: {
       nl: "In hoeverre de beenspieren van ouderen reageren op krachttraining en welke factoren dat beïnvloeden.",
       en: "The extent to which older adults' leg muscles respond to strength training, and which factors influence that.",
@@ -1152,14 +1481,21 @@ const studies60: Study[] = [
     slug: "hoger-trainingsvolume-postmenopauzale-vrouwen",
     pillar: "prestatie",
     rating: "B",
-    authors: "Nunes PRP, Kassiano W, Castro-e-Souza P, Camilo BF, Cristina-Souza G, Vieira-Souza LM, Cyrino ES, Carneiro MADS",
+    authors:
+      "Nunes PRP, Kassiano W, Castro-e-Souza P, Camilo BF, Cristina-Souza G, Vieira-Souza LM, Cyrino ES, Carneiro MADS",
     year: 2024,
     journal: "Archives of Gerontology and Geriatrics 124:105474",
     doi: "10.1016/j.archger.2024.105474",
     pmid: "38744142",
     url: "https://pubmed.ncbi.nlm.nih.gov/38744142/",
-    studyType: { nl: "Secundaire analyse van een systematische review met meta-analyse", en: "Secondary analysis of a systematic review with meta-analysis" },
-    topic: { nl: "Hoger trainingsvolume bij postmenopauzale en oudere vrouwen", en: "Higher training volume in postmenopausal and older women" },
+    studyType: {
+      nl: "Secundaire analyse van een systematische review met meta-analyse",
+      en: "Secondary analysis of a systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Hoger trainingsvolume bij postmenopauzale en oudere vrouwen",
+      en: "Higher training volume in postmenopausal and older women",
+    },
     summary: {
       nl: "Meer trainingsvolume hangt in deze groep samen met meer spiergroei over het hele lichaam.",
       en: "More training volume is associated with more whole-body muscle growth in this group.",
@@ -1179,8 +1515,14 @@ const studies60: Study[] = [
     doi: "10.1136/bjsports-2021-105061",
     pmid: "35228201",
     url: "https://pubmed.ncbi.nlm.nih.gov/35228201/",
-    studyType: { nl: "Systematische review met meta-analyse van cohortonderzoek", en: "Systematic review with meta-analysis of cohort studies" },
-    topic: { nl: "Spierversterkende activiteit en risico op ernstige aandoeningen", en: "Muscle-strengthening activity and risk of serious conditions" },
+    studyType: {
+      nl: "Systematische review met meta-analyse van cohortonderzoek",
+      en: "Systematic review with meta-analysis of cohort studies",
+    },
+    topic: {
+      nl: "Spierversterkende activiteit en risico op ernstige aandoeningen",
+      en: "Muscle-strengthening activity and risk of serious conditions",
+    },
     summary: {
       nl: "Spierversterkende activiteit hangt samen met een lager risico op en lagere sterfte door verschillende ernstige aandoeningen.",
       en: "Muscle-strengthening activity is associated with a lower risk of, and lower mortality from, various serious conditions.",
@@ -1198,14 +1540,22 @@ const studies60: Study[] = [
     slug: "spierversterkende-activiteit-en-kanker",
     pillar: "prestatie",
     rating: "C",
-    authors: "Nascimento W, Ferrari G, Martins CB, Rey-López JP, Izquierdo M, Lee DH, Giovannucci EL, Rezende LFM",
+    authors:
+      "Nascimento W, Ferrari G, Martins CB, Rey-López JP, Izquierdo M, Lee DH, Giovannucci EL, Rezende LFM",
     year: 2021,
-    journal: "International Journal of Behavioral Nutrition and Physical Activity 18(1):69",
+    journal:
+      "International Journal of Behavioral Nutrition and Physical Activity 18(1):69",
     doi: "10.1186/s12966-021-01142-7",
     pmid: "34051796",
     url: "https://pubmed.ncbi.nlm.nih.gov/34051796/",
-    studyType: { nl: "Systematische review met meta-analyse van observationeel onderzoek", en: "Systematic review with meta-analysis of observational research" },
-    topic: { nl: "Spierversterkende activiteit en kanker", en: "Muscle-strengthening activity and cancer" },
+    studyType: {
+      nl: "Systematische review met meta-analyse van observationeel onderzoek",
+      en: "Systematic review with meta-analysis of observational research",
+    },
+    topic: {
+      nl: "Spierversterkende activiteit en kanker",
+      en: "Muscle-strengthening activity and cancer",
+    },
     summary: {
       nl: "Samenhang tussen spierversterkende activiteit en het optreden van en de sterfte aan kanker.",
       en: "Association between muscle-strengthening activity and the occurrence of, and mortality from, cancer.",
@@ -1229,13 +1579,22 @@ const studies60: Study[] = [
     doi: "10.1123/japa.2018-0348",
     pmid: "31810062",
     url: "https://pubmed.ncbi.nlm.nih.gov/31810062/",
-    studyType: { nl: "Meta-analyse van observationeel onderzoek", en: "Meta-analysis of observational research" },
-    topic: { nl: "Knijpkracht en ziektespecifieke sterfte bij ouderen", en: "Grip strength and disease-specific mortality in older adults" },
+    studyType: {
+      nl: "Meta-analyse van observationeel onderzoek",
+      en: "Meta-analysis of observational research",
+    },
+    topic: {
+      nl: "Knijpkracht en ziektespecifieke sterfte bij ouderen",
+      en: "Grip strength and disease-specific mortality in older adults",
+    },
     summary: {
       nl: "Knijpkracht hangt samen met sterfte door verschillende aandoeningen bij ouderen.",
       en: "Grip strength is associated with mortality from various conditions in older adults.",
     },
-    limitation: { nl: "Observationeel onderzoek.", en: "Observational research." },
+    limitation: {
+      nl: "Observationeel onderzoek.",
+      en: "Observational research.",
+    },
     practice: {
       nl: "Knijpkracht is een eenvoudige, betekenisvolle meting die we opnemen in de uitgangswaarden. Als graadmeter, niet als voorspelling.",
       en: "Grip strength is a simple, meaningful measure that REZA includes in the baseline figures, as an indicator, not a prediction.",
@@ -1245,14 +1604,21 @@ const studies60: Study[] = [
     slug: "gecombineerde-training-diabetes-type-2",
     pillar: "prestatie",
     rating: "C",
-    authors: "Al-Mhanna SB, Batrakoulis A, Wan Ghazali WS, Mohamed M, Aldayel A, Alhussain MH, Afolabi HA, Wada Y, Gülü M, Elkholi S, Abubakar BD, Rojas-Valverde D",
+    authors:
+      "Al-Mhanna SB, Batrakoulis A, Wan Ghazali WS, Mohamed M, Aldayel A, Alhussain MH, Afolabi HA, Wada Y, Gülü M, Elkholi S, Abubakar BD, Rojas-Valverde D",
     year: 2024,
     journal: "PeerJ 12:e17525",
     doi: "10.7717/peerj.17525",
     pmid: "38887616",
     url: "https://pubmed.ncbi.nlm.nih.gov/38887616/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Gecombineerde duur- en krachttraining bij diabetes type 2 met overgewicht", en: "Combined endurance and strength training in type 2 diabetes with overweight" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Gecombineerde duur- en krachttraining bij diabetes type 2 met overgewicht",
+      en: "Combined endurance and strength training in type 2 diabetes with overweight",
+    },
     summary: {
       nl: "Effecten van gecombineerde training op bloedsuikerregulatie, bloeddruk, ontstekingsmarkers, conditie en kwaliteit van leven in deze patiëntengroep.",
       en: "Effects of combined training on blood-sugar regulation, blood pressure, inflammation markers, fitness and quality of life in this patient group.",
@@ -1268,14 +1634,21 @@ const studies60: Study[] = [
     slug: "acuut-slaaptekort-fysieke-prestaties",
     pillar: "herstel",
     rating: "A",
-    authors: "Craven J, McCartney D, Desbrow B, Sabapathy S, Bellinger P, Roberts L, Irwin C",
+    authors:
+      "Craven J, McCartney D, Desbrow B, Sabapathy S, Bellinger P, Roberts L, Irwin C",
     year: 2022,
     journal: "Sports Medicine 52(11):2669-2690",
     doi: "10.1007/s40279-022-01706-y",
     pmid: "35708888",
     url: "https://pubmed.ncbi.nlm.nih.gov/35708888/",
-    studyType: { nl: "Systematische en meta-analytische review", en: "Systematic and meta-analytic review" },
-    topic: { nl: "Effect van acuut slaaptekort op fysieke prestaties", en: "Acute sleep deprivation and physical performance" },
+    studyType: {
+      nl: "Systematische en meta-analytische review",
+      en: "Systematic and meta-analytic review",
+    },
+    topic: {
+      nl: "Effect van acuut slaaptekort op fysieke prestaties",
+      en: "Acute sleep deprivation and physical performance",
+    },
     summary: {
       nl: "Een nacht of periode met te weinig slaap gaat samen met een meetbare afname in fysieke prestaties.",
       en: "A night or period of insufficient sleep is associated with a measurable drop in physical performance.",
@@ -1295,8 +1668,14 @@ const studies60: Study[] = [
     doi: "10.1136/bjsports-2018-099322",
     pmid: "30217831",
     url: "https://pubmed.ncbi.nlm.nih.gov/30217831/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Effect van training en wedstrijden op de slaap van topsporters", en: "Effect of training and competition on the sleep of elite athletes" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Effect van training en wedstrijden op de slaap van topsporters",
+      en: "Effect of training and competition on the sleep of elite athletes",
+    },
     summary: {
       nl: "Intensieve trainingsperioden hangen samen met verslechterde slaap.",
       en: "Intensive training periods are associated with worse sleep.",
@@ -1314,14 +1693,21 @@ const studies60: Study[] = [
     slug: "middagdutje-en-fysieke-prestaties",
     pillar: "herstel",
     rating: "B",
-    authors: "Boukhris O, Trabelsi K, Suppiah H, Ammar A, Clark CCT, Jahrami H, Chtourou H, Driller M",
+    authors:
+      "Boukhris O, Trabelsi K, Suppiah H, Ammar A, Clark CCT, Jahrami H, Chtourou H, Driller M",
     year: 2024,
     journal: "Sports Medicine 54(2):323-345",
     doi: "10.1007/s40279-023-01920-2",
     pmid: "37700141",
     url: "https://pubmed.ncbi.nlm.nih.gov/37700141/",
-    studyType: { nl: "Systematische review, meta-analyse en meta-regressie", en: "Systematic review, meta-analysis and meta-regression" },
-    topic: { nl: "Effect van een middagdutje op fysieke prestaties", en: "Napping and physical performance" },
+    studyType: {
+      nl: "Systematische review, meta-analyse en meta-regressie",
+      en: "Systematic review, meta-analysis and meta-regression",
+    },
+    topic: {
+      nl: "Effect van een middagdutje op fysieke prestaties",
+      en: "Napping and physical performance",
+    },
     summary: {
       nl: "Een dutje overdag na een normale nacht hangt samen met betere fysieke prestaties, waarbij duur en timing uitmaken.",
       en: "A daytime nap after a normal night's sleep is associated with better physical performance, with duration and timing mattering.",
@@ -1341,8 +1727,14 @@ const studies60: Study[] = [
     doi: "10.1371/journal.pone.0303748",
     pmid: "38809828",
     url: "https://pubmed.ncbi.nlm.nih.gov/38809828/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Overbelasting bij duurtraining en de gevolgen voor slaap", en: "Endurance-training overload and its effects on sleep" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Overbelasting bij duurtraining en de gevolgen voor slaap",
+      en: "Endurance-training overload and its effects on sleep",
+    },
     summary: {
       nl: "De relatie tussen een periode van bewuste overbelasting in duurtraining en de kwaliteit van slaap.",
       en: "The relationship between a period of deliberate overload in endurance training and sleep quality.",
@@ -1360,14 +1752,21 @@ const studies60: Study[] = [
     slug: "dagritme-kracht-en-duurprestaties",
     pillar: "herstel",
     rating: "B",
-    authors: "Knaier R, Qian J, Roth R, Infanger D, Notter T, Wang W, Cajochen C, Scheer FAJL",
+    authors:
+      "Knaier R, Qian J, Roth R, Infanger D, Notter T, Wang W, Cajochen C, Scheer FAJL",
     year: 2022,
     journal: "Medicine & Science in Sports & Exercise 54(1):169-180",
     doi: "10.1249/MSS.0000000000002773",
     pmid: "34431827",
     url: "https://pubmed.ncbi.nlm.nih.gov/34431827/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Dagritme en maximale kracht- en duurprestaties", en: "Circadian rhythm and maximal strength and endurance performance" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Dagritme en maximale kracht- en duurprestaties",
+      en: "Circadian rhythm and maximal strength and endurance performance",
+    },
     summary: {
       nl: "Prestaties variëren over de dag, met verschillen tussen kracht en uithoudingsvermogen.",
       en: "Performance varies across the day, with differences between strength and endurance.",
@@ -1381,14 +1780,21 @@ const studies60: Study[] = [
     slug: "herstelstrategieen-na-wedstrijden-voetballers",
     pillar: "herstel",
     rating: "D",
-    authors: "Altarriba-Bartes A, Peña J, Vicens-Bordas J, Milà-Villaroel R, Calleja-González J",
+    authors:
+      "Altarriba-Bartes A, Peña J, Vicens-Bordas J, Milà-Villaroel R, Calleja-González J",
     year: 2020,
     journal: "PLoS One 15(10):e0240135",
     doi: "10.1371/journal.pone.0240135",
     pmid: "33007044",
     url: "https://pubmed.ncbi.nlm.nih.gov/33007044/",
-    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review with meta-analysis" },
-    topic: { nl: "Herstelstrategieën na wedstrijden bij professionele voetballers", en: "Recovery strategies after matches in professional footballers" },
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Herstelstrategieën na wedstrijden bij professionele voetballers",
+      en: "Recovery strategies after matches in professional footballers",
+    },
     summary: {
       nl: "Effecten van herstelstrategieën na wedstrijden bij professionele mannelijke voetballers.",
       en: "Effects of post-match recovery strategies in professional male footballers.",
@@ -1412,8 +1818,10 @@ const studies60: Study[] = [
  * cognitie >50, voeding opbouwfase, sportvoeding, warming-up,
  * stretchen/blessurepreventie, botdichtheid postmenopauzaal, krachttraining
  * ouderen, gestructureerde training bij type 2 diabetes) =
- * 152 + 12 = 164 studies. Zie studies100.ts en studies-reza-pr2.ts voor de
- * herkomst van de uitbreidingen.
+ * 152 + 12 = 164 studies, plus de actualiteitenronde van 14-09-2026
+ * (creatine bij 60-plussers, repetitietempo, eiwitinname en knijpkracht
+ * na de overgang) = 167 studies. Zie studies100.ts, studies-reza-pr2.ts
+ * en studies-actualiteit.ts voor de herkomst van de uitbreidingen.
  */
 /*
  * De leeslaag (plainTitle/verdict/forWhom/scale/caveat) wordt per pijler
@@ -1421,13 +1829,18 @@ const studies60: Study[] = [
  * heen gelegd. Zo blijft de brondata onaangeroerd en schrijven meerdere
  * agenten nooit in hetzelfde bestand. Zie docs/opdracht-evidence-leeslaag.md.
  */
-export const studies: Study[] = [...studies60, ...studies100, ...studiesRezaPr2].map(metLeeslaag);
+export const studies: Study[] = [
+  ...studies60,
+  ...studies100,
+  ...studiesRezaPr2,
+  ...studiesActualiteit,
+].map(metLeeslaag);
 
 /** Datum van de laatste inhoudelijke wijziging aan de evidence library. */
-export const LIBRARY_LAST_UPDATED = "2026-08-28T00:00:00.000Z";
+export const LIBRARY_LAST_UPDATED = "2026-09-14T00:00:00.000Z";
 
 /** Gezaghebbende publicatieversie van de Evidence Library (gesynchroniseerd met App en API). */
-export const EVIDENCE_PUBLICATION_VERSION = "2026.08.28";
+export const EVIDENCE_PUBLICATION_VERSION = "2026.09.14";
 
 /** Volgorde van bewijskracht-rating voor sortering (A = hoogste kwaliteit). */
 export const ratingOrder: Rating[] = ["A", "B", "C", "D"];
@@ -1454,7 +1867,9 @@ export function toStudySummary(study: Study, locale: Locale): StudySummary {
   const topicText = locale === "en" ? study.topic.en : study.topic.nl;
   const summaryText = locale === "en" ? study.summary.en : study.summary.nl;
   const practiceText = study.practice
-    ? (locale === "en" ? study.practice.en : study.practice.nl)
+    ? locale === "en"
+      ? study.practice.en
+      : study.practice.nl
     : null;
 
   // Extract first author from the authors string (semicolon or comma separated)
@@ -1477,7 +1892,10 @@ export function toStudySummary(study: Study, locale: Locale): StudySummary {
 }
 
 /** Converts all studies to locale-specific summaries. */
-export function toStudySummaries(studies: Study[], locale: Locale): StudySummary[] {
+export function toStudySummaries(
+  studies: Study[],
+  locale: Locale,
+): StudySummary[] {
   return studies.map((s) => toStudySummary(s, locale));
 }
 

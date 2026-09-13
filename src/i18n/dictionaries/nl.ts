@@ -501,7 +501,7 @@ export const nl = {
     meta: {
       title: "Onderzoek achter training, voeding en herstel | REZA Health & Performance",
       description:
-        "164 geselecteerde publicaties, vertaald naar wat u ermee kunt in de praktijk. Geen wetenschappelijk artikel, wel een heldere onderbouwing.",
+        "167 geselecteerde publicaties, vertaald naar wat u ermee kunt in de praktijk. Geen wetenschappelijk artikel, wel een heldere onderbouwing.",
     },
     eyebrow: "Evidence library",
     title: "Waar onze keuzes op gebaseerd zijn",

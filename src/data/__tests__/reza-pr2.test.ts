@@ -10,21 +10,26 @@ import { studiesRezaPr2 } from "@/data/studies-reza-pr2";
  *    pagina die al in de bestaande 152 studies zat).
  * 2. Elke nieuwe studie heeft geldige, verplichte velden en een werkende bron-URL.
  * 3. NL/EN zijn per studie synchroon (topic/summary beide talen aanwezig).
- * 4. De bestaande dataset blijft volledig behouden (60 + 92 = 152 plus 12 = 164).
+ * 4. De bestaande dataset blijft volledig behouden (60 + 92 = 152, plus 12 uit
+ *    PR #2 en 3 uit de actualiteitenronde van 14-09-2026 = 167).
  */
 describe("REZA PR #2 studietoevoeging", () => {
   it("should keep the full existing library (60 + 92) and only add 12 unique studies", () => {
     // studies100 bevat de 13-08-uitbreiding (92 na TASK-HEALTH-007-deduplicatie).
-    const existing = studies.filter((s) => !studiesRezaPr2.some((n) => n.slug === s.slug));
-    // 152 bestaande + 12 nieuwe = 164 totaal
-    expect(existing.length).toBe(152);
-    expect(studies).toHaveLength(164);
+    const existing = studies.filter(
+      (s) => !studiesRezaPr2.some((n) => n.slug === s.slug),
+    );
+    // 152 bestaande + 3 uit de actualiteitenronde = 155 buiten PR #2; totaal 167.
+    expect(existing.length).toBe(155);
+    expect(studies).toHaveLength(167);
     expect(studiesRezaPr2).toHaveLength(12);
   });
 
   it("should add exactly 12 studies from PR #2 as genuinely new", () => {
     expect(studiesRezaPr2).toHaveLength(12);
-    const pmids = studiesRezaPr2.map((s) => s.pmid).filter((p): p is string => p !== undefined);
+    const pmids = studiesRezaPr2
+      .map((s) => s.pmid)
+      .filter((p): p is string => p !== undefined);
     // Alle 12 hebben een PMID en die moet uniek zijn binnen de hele bibliotheek.
     const allPmids = studies
       .map((s) => s.pmid)
@@ -91,7 +96,7 @@ describe("REZA PR #2 studietoevoeging", () => {
 
   it("the new studies should be reflected in the per-pillar counts", () => {
     const total = Object.values(studyCountByPillar).reduce((a, b) => a + b, 0);
-    expect(total).toBe(164);
+    expect(total).toBe(167);
   });
 
   it("the new studies should resolve via getStudyBySlug-style lookup", () => {

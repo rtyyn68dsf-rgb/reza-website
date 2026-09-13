@@ -39,7 +39,7 @@ type FaqButton = {
 };
 
 const WELCOME_MSG =
-  "Hoi! Ik ben JARVIS, je wetenschappelijke assistent van REZA. Stel me een vraag over krachttraining, voeding, of herstel — gebaseerd op onze evidence library van 164 studies.";
+  "Hoi! Ik ben JARVIS, je wetenschappelijke assistent van REZA. Stel me een vraag over krachttraining, voeding, of herstel — gebaseerd op onze evidence library van 167 studies.";
 
 // Pure helpers (geen Date.now / impure calls tijdens render)
 function nextId(): string {
