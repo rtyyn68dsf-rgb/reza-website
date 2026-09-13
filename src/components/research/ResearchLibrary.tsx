@@ -61,12 +61,13 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
   const [query, setQuery] = useState(initial.query);
   const [pillar, setPillar] = useState<PillarFilter>(initial.pillar);
   const [rating, setRating] = useState<RatingFilter>(initial.rating);
+  const [readableOnly, setReadableOnly] = useState(initial.readableOnly);
   const [sort, setSort] = useState<SortValue>(initial.sort);
   const [visible, setVisible] = useState(PAGE_SIZE);
 
   // Terug naar de eerste pagina zodra de selectie wijzigt — anders zou een
   // bezoeker die had doorgeklikt ineens midden in een nieuwe lijst staan.
-  const selectionKey = `${query} ${pillar} ${rating} ${sort}`;
+  const selectionKey = `${query} ${pillar} ${rating} ${readableOnly} ${sort}`;
   const [prevSelectionKey, setPrevSelectionKey] = useState(selectionKey);
   if (selectionKey !== prevSelectionKey) {
     setPrevSelectionKey(selectionKey);
@@ -102,13 +103,14 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
     set("q", query.trim(), "");
     set("pijler", pillar, "alles");
     set("niveau", rating, "alles");
+    set("leeslaag", readableOnly ? "ja" : "", "");
     set("sortering", sort, "newest");
     const search = params.toString();
     const next = `${window.location.pathname}${search ? `?${search}` : ""}`;
     if (next !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, "", next);
     }
-  }, [query, pillar, rating, sort]);
+  }, [query, pillar, rating, readableOnly, sort]);
 
   // --- Filteren en sorteren ---------------------------------------------
   const catalogIndex = useMemo(() => {
@@ -121,7 +123,14 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
   const searchIndex = useMemo(() => {
     const map = new Map<string, string>();
     for (const s of studies) {
-      map.set(s.slug, normalize([s.topic, s.summary, s.firstAuthor, s.journal, String(s.year)].join(" ")));
+      map.set(
+        s.slug,
+        normalize(
+          [s.plainTitle, s.topic, s.verdict, s.summary, s.firstAuthor, s.journal, String(s.year)]
+            .filter(Boolean)
+            .join(" "),
+        ),
+      );
     }
     return map;
   }, [studies]);
@@ -132,6 +141,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
     const result = studies.filter((s) => {
       if (pillar !== "alles" && s.pillar !== pillar) return false;
       if (rating !== "alles" && s.rating !== rating) return false;
+      if (readableOnly && !s.verdict) return false;
       if (terms.length === 0) return true;
       const haystack = searchIndex.get(s.slug) ?? "";
       return terms.every((t) => haystack.includes(t));
@@ -141,28 +151,30 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
     return result.sort((a, b) => {
       switch (sort) {
         case "oldest":
-          return a.year - b.year || collator.compare(a.topic, b.topic);
+          return a.year - b.year || collator.compare(a.plainTitle || a.topic, b.plainTitle || b.topic);
         case "evidence":
           return (
             ratingOrder.indexOf(a.rating) - ratingOrder.indexOf(b.rating) ||
             b.year - a.year
           );
         case "alpha":
-          return collator.compare(a.topic, b.topic);
+          return collator.compare(a.plainTitle || a.topic, b.plainTitle || b.topic);
         case "newest":
         default:
-          return b.year - a.year || collator.compare(a.topic, b.topic);
+          return b.year - a.year || collator.compare(a.plainTitle || a.topic, b.plainTitle || b.topic);
       }
     });
-  }, [studies, searchIndex, query, pillar, rating, sort, locale]);
+  }, [studies, searchIndex, query, pillar, rating, readableOnly, sort, locale]);
 
   const shown = filtered.slice(0, visible);
-  const hasFilters = query.trim() !== "" || pillar !== "alles" || rating !== "alles" || sort !== "newest";
+  const hasFilters =
+    query.trim() !== "" || pillar !== "alles" || rating !== "alles" || readableOnly || sort !== "newest";
 
   const reset = useCallback(() => {
     setQuery("");
     setPillar("alles");
     setRating("alles");
+    setReadableOnly(false);
     setSort("newest");
   }, []);
 
@@ -223,7 +235,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
         ) : (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-divider bg-surface px-1.5 py-0.5 text-[0.6875rem] font-mono text-subtle-foreground"
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-divider bg-surface px-1.5 py-0.5 text-[0.6875rem] text-subtle-foreground"
             title="Druk op / om te zoeken"
           >
             /
@@ -241,6 +253,14 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
             {onderzoeken.pillarLabels[p]}
           </FilterTab>
         ))}
+      </div>
+
+      <div className="mt-5">
+        <FilterTab active={readableOnly} onClick={() => setReadableOnly((value) => !value)}>
+          {locale === "nl"
+            ? "Alleen met leesbare samenvatting"
+            : "Only with a plain-language summary"}
+        </FilterTab>
       </div>
 
       {/* --- Bewijskracht + sortering -------------------------------------- */}
@@ -267,7 +287,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
           <button
             type="button"
             onClick={reset}
-            className="interactive-motion self-start text-[0.8125rem] font-medium text-gold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:self-end sm:pb-3"
+            className="interactive-motion self-start text-[0.8125rem] font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:self-end sm:pb-3"
           >
             {controls.reset}
           </button>
@@ -277,7 +297,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
       {/* --- Actieve Filter Badges / Chips -------------------------------- */}
       {hasFilters ? (
         <div className="mt-5 flex flex-wrap items-center gap-2 pt-2 border-t border-divider/60" aria-label={controls.activeFiltersLabel}>
-          <span className="text-[0.75rem] uppercase tracking-[0.08em] text-subtle-foreground font-medium mr-1">
+          <span className="mr-1 text-[0.75rem] font-medium text-subtle-foreground">
             {controls.activeFiltersLabel}:
           </span>
 
@@ -305,6 +325,16 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
             />
           ) : null}
 
+          {readableOnly ? (
+            <FilterChip
+              label={locale === "nl" ? "Leesbare samenvatting" : "Plain-language summary"}
+              onRemove={() => setReadableOnly(false)}
+              removeLabel={`${controls.clearFilter}: ${
+                locale === "nl" ? "leesbare samenvatting" : "plain-language summary"
+              }`}
+            />
+          ) : null}
+
           {sort !== "newest" ? (
             <FilterChip
               label={sortOptions.find((s) => s.value === sort)?.label ?? sort}
@@ -316,7 +346,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
           <button
             type="button"
             onClick={reset}
-            className="interactive-motion ml-auto text-[0.75rem] font-medium text-subtle-foreground hover:text-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
+            className="interactive-motion ml-auto text-[0.75rem] font-medium text-subtle-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
           >
             {controls.clearAll}
           </button>
@@ -334,18 +364,18 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
       {/* --- Index --------------------------------------------------------- */}
       {filtered.length === 0 ? (
         <div className="mt-8 rounded-lg border border-border bg-surface/50 p-8 text-center sm:p-12">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-gold-border/40 bg-gold/5 text-gold">
-            <SearchGlyph className="static h-5 w-5 text-gold translate-y-0" />
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-divider text-muted-foreground">
+            <SearchGlyph className="static h-5 w-5 translate-y-0 text-muted-foreground" />
           </div>
           <p className="text-lg font-medium text-foreground">{controls.emptyTitle}</p>
           <p className="mt-2 max-w-md mx-auto text-[0.9375rem] text-muted-foreground">
             {controls.emptyBody}
-            {query ? <span className="block mt-1 text-subtle-foreground font-mono text-xs">{locale === "en" ? "Search query" : "Zoekopdracht"}: &quot;{query}&quot;</span> : null}
+            {query ? <span className="mt-1 block text-xs text-subtle-foreground">{locale === "en" ? "Search query" : "Zoekopdracht"}: &quot;{query}&quot;</span> : null}
           </p>
           <button
             type="button"
             onClick={reset}
-            className="interactive-motion mt-6 inline-flex items-center justify-center rounded-[var(--radius-control)] border border-gold-border px-5 py-2.5 text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-gold hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="interactive-motion mt-6 inline-flex items-center justify-center rounded-[var(--radius-control)] border border-border-strong px-5 py-2.5 text-[0.8125rem] font-medium text-foreground hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {controls.reset}
           </button>
@@ -353,7 +383,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
       ) : (
         <>
           {/* Kolomkop van de index — alleen op desktop, mobiel toont elke rij haar eigen labels. */}
-          <div className="mt-8 hidden border-b border-divider pb-3 text-eyebrow !text-[0.6875rem] text-subtle-foreground sm:grid sm:grid-cols-[4.5rem_1fr_14rem] sm:gap-x-8">
+          <div className="mt-8 hidden border-b border-divider pb-3 text-[0.75rem] text-subtle-foreground sm:grid sm:grid-cols-[4.5rem_1fr_14rem] sm:gap-x-8">
             <span>{onderzoeken.library.columnId}</span>
             <span>{onderzoeken.library.columnTitle}</span>
             <span className="text-right">{onderzoeken.library.columnJournal}</span>
@@ -367,6 +397,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
                   locale={locale}
                   pillarLabel={onderzoeken.pillarLabels[study.pillar]}
                   labels={onderzoeken.studyLabels}
+                  ratingLabel={onderzoeken.ratings.find((rating) => rating.grade === study.rating)?.label ?? study.rating}
                   index={catalogIndex.get(study.slug) ?? i + 1}
                 />
               </Reveal>
@@ -378,7 +409,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
               <button
                 type="button"
                 onClick={() => setVisible((v) => v + PAGE_SIZE)}
-                className="interactive-motion rounded-[var(--radius-control)] border border-gold-border px-6 py-3 text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-gold hover:bg-[rgb(212_175_55_/_8%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="interactive-motion rounded-[var(--radius-control)] border border-border-strong px-6 py-3 text-[0.8125rem] font-medium text-foreground hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 {controls.showMore}
               </button>
@@ -397,6 +428,7 @@ function readParams(params: URLSearchParams | ReadonlyURLSearchParamsLike): {
   pillar: PillarFilter;
   rating: RatingFilter;
   sort: SortValue;
+  readableOnly: boolean;
 } {
   const p = params.get("pijler");
   const r = params.get("niveau");
@@ -406,6 +438,7 @@ function readParams(params: URLSearchParams | ReadonlyURLSearchParamsLike): {
     pillar: p && (pillarOrder as readonly string[]).includes(p) ? (p as Pillar) : "alles",
     rating: r && (ratingOrder as readonly string[]).includes(r) ? (r as Rating) : "alles",
     sort: s === "oldest" || s === "evidence" || s === "alpha" ? s : "newest",
+    readableOnly: params.get("leeslaag") === "ja",
   };
 }
 
@@ -445,7 +478,7 @@ function FilterTab({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "interactive-motion flex items-center gap-2 border-0 bg-transparent px-0 py-1 text-[0.8125rem] font-medium uppercase tracking-[0.06em]",
+        "interactive-motion flex items-center gap-2 border-0 bg-transparent px-0 py-1 text-[0.8125rem] font-medium",
         "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         active ? "text-gold" : "text-muted-foreground hover:text-foreground",
       )}
@@ -472,13 +505,13 @@ function FilterChip({
   removeLabel: string;
 }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-gold-border/60 bg-gold/5 px-2.5 py-1 text-[0.75rem] font-medium text-foreground">
+    <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border-strong px-2.5 py-1 text-[0.75rem] font-medium text-foreground">
       <span>{label}</span>
       <button
         type="button"
         onClick={onRemove}
         aria-label={removeLabel}
-        className="interactive-motion -mr-0.5 flex h-4 w-4 items-center justify-center rounded-full text-subtle-foreground hover:bg-gold/20 hover:text-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
+        className="interactive-motion -mr-0.5 flex h-4 w-4 items-center justify-center rounded-full text-subtle-foreground hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
       >
         <span aria-hidden="true" className="text-[0.875rem] leading-none">
           ×
@@ -505,7 +538,7 @@ function SelectField({
   const id = useId();
   return (
     <div className="flex min-w-0 flex-col gap-2 sm:min-w-[15rem]">
-      <label htmlFor={id} className="text-eyebrow !text-[0.6875rem] text-subtle-foreground">
+      <label htmlFor={id} className="text-[0.75rem] text-subtle-foreground">
         {label}
       </label>
       <div className="relative">
