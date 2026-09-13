@@ -1437,6 +1437,10 @@ export interface StudySummary {
   slug: string;
   topic: string;
   summary: string;
+  /** Werktitel uit de leeslaag; `null` zolang de officiële titel de terugval is. */
+  plainTitle: string | null;
+  /** Leesbare uitkomst uit de leeslaag; `null` zolang `summary` de terugval is. */
+  verdict: string | null;
   practice: string | null;
   firstAuthor: string;
   hasMultipleAuthors: boolean;
@@ -1453,6 +1457,12 @@ export interface StudySummary {
 export function toStudySummary(study: Study, locale: Locale): StudySummary {
   const topicText = locale === "en" ? study.topic.en : study.topic.nl;
   const summaryText = locale === "en" ? study.summary.en : study.summary.nl;
+  const plainTitleText = study.plainTitle
+    ? (locale === "en" ? study.plainTitle.en : study.plainTitle.nl).trim() || null
+    : null;
+  const verdictText = study.verdict
+    ? (locale === "en" ? study.verdict.en : study.verdict.nl).trim() || null
+    : null;
   const practiceText = study.practice
     ? (locale === "en" ? study.practice.en : study.practice.nl)
     : null;
@@ -1466,6 +1476,8 @@ export function toStudySummary(study: Study, locale: Locale): StudySummary {
     slug: study.slug,
     topic: topicText,
     summary: summaryText,
+    plainTitle: plainTitleText,
+    verdict: verdictText,
     practice: practiceText,
     firstAuthor,
     hasMultipleAuthors,

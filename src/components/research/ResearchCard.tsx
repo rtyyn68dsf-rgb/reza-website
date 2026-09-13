@@ -8,6 +8,7 @@ type ResearchCardProps = {
   locale: Locale;
   pillarLabel: string;
   labels: Dictionary["onderzoeken"]["studyLabels"];
+  ratingLabel: string;
   /** Stabiele catalogusindex (1-gebaseerd) in de ongefilterde lijst — blijft
    * gelijk ongeacht welk pijlerfilter actief is, zoals bij een echte
    * bibliografie-index. */
@@ -29,7 +30,7 @@ type ResearchCardProps = {
  * zonder eerst door te klikken. De bibliografische verificatie
  * (auteur · tijdschrift) blijft de rechterkolom.
  */
-export function ResearchCard({ study, locale, pillarLabel, labels, index }: ResearchCardProps) {
+export function ResearchCard({ study, locale, pillarLabel, labels, ratingLabel, index }: ResearchCardProps) {
   // TASK-HEALTH-004: authorLine is server-side voorbereid in StudySummary
   // (firstAuthor + hasMultipleAuthors). Hier alleen de locale-specifieke
   // "e.a."/"et al."-suffix toevoegen bij meerdere auteurs.
@@ -40,11 +41,11 @@ export function ResearchCard({ study, locale, pillarLabel, labels, index }: Rese
   return (
     <Link
       href={`/${locale}/onderzoeken/${study.slug}`}
-      className="interactive-motion group grid grid-cols-[3.5rem_1fr] gap-x-4 gap-y-2 border-b border-divider py-6 hover:border-gold-hairline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset sm:grid-cols-[4.5rem_1fr_14rem] sm:gap-x-8"
+      className="interactive-motion grid grid-cols-[3.5rem_1fr] gap-x-4 gap-y-2 border-b border-divider py-6 hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset sm:grid-cols-[4.5rem_1fr_14rem] sm:gap-x-8"
     >
       {/* [ID / Jaar] */}
       <div className="text-subtle-foreground">
-        <p className="text-[0.8125rem] tabular-nums tracking-[0.04em] text-muted-foreground">
+        <p className="text-[0.8125rem] tabular-nums text-muted-foreground">
           {String(index).padStart(3, "0")}
         </p>
         <p className="mt-0.5 text-[0.75rem] tabular-nums">{study.year}</p>
@@ -52,13 +53,18 @@ export function ResearchCard({ study, locale, pillarLabel, labels, index }: Rese
 
       {/* [Titel & Onderwerp] */}
       <div className="min-w-0">
-        <span className="text-eyebrow !text-[0.6875rem] text-subtle-foreground">{pillarLabel}</span>
-        <h3 className="mt-1.5 !text-lg !normal-case !tracking-normal text-foreground group-hover:text-gold">
-          {study.topic}
+        <span className="text-[0.75rem] text-subtle-foreground">{pillarLabel}</span>
+        <h3 className="mt-1.5 !text-lg !normal-case !tracking-normal text-foreground">
+          {study.plainTitle || study.topic}
         </h3>
-        {/* Conclusie-eerst: kernbevinding onder de titel, op elk formaat zichtbaar. */}
+        {study.plainTitle ? (
+          <p className="mt-1 text-[0.8125rem] leading-relaxed text-subtle-foreground">
+            {study.topic}
+          </p>
+        ) : null}
+        {/* Conclusie-eerst: leesbare uitkomst, met de bestaande samenvatting als terugval. */}
         <p className="mt-3 line-clamp-2 text-[0.9375rem] text-muted-foreground sm:max-w-[52ch]">
-          {study.summary}
+          {study.verdict || study.summary}
         </p>
         <p className="mt-2 text-[0.8125rem] text-subtle-foreground sm:hidden">
           {authorLine} · {journalLine}
@@ -73,12 +79,13 @@ export function ResearchCard({ study, locale, pillarLabel, labels, index }: Rese
         </div>
         {/* Bewijsniveau als letter zonder kader (11-09-2026): een omrand
             badge-blokje per rij gaf de lijst het template-uiterlijk. */}
-        <span
-          className="shrink-0 text-[0.9375rem] font-semibold text-gold"
-          aria-label={`${labels.viewDetail}: ${study.rating}`}
+        <p
+          className="shrink-0 text-[0.8125rem] text-muted-foreground"
+          aria-label={`${labels.viewDetail}: ${study.rating} — ${ratingLabel}`}
         >
-          {study.rating}
-        </span>
+          <span className="font-semibold text-foreground">{study.rating}</span>
+          {" — "}{ratingLabel}
+        </p>
       </div>
     </Link>
   );

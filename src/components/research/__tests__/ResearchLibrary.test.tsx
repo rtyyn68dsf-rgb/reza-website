@@ -14,6 +14,8 @@ const mockStudies: StudySummary[] = [
     slug: "studie-kracht-1",
     topic: "Hypertrofie en trainingsvolume",
     summary: "Meer wekelijkse sets leiden tot meer spiermassa.",
+    plainTitle: "Meer trainingssets kunnen meer spiergroei geven",
+    verdict: "Wie meer effectieve sets doet, bouwt gemiddeld meer spiermassa op.",
     practice: "Volume actief periodiseren.",
     firstAuthor: "Schoenfeld BJ",
     hasMultipleAuthors: true,
@@ -26,6 +28,8 @@ const mockStudies: StudySummary[] = [
     slug: "studie-voeding-1",
     topic: "Eiwitinname bij krachttraining",
     summary: "Een inname van 1.6 g/kg/dag optimaliseert spieropbouw.",
+    plainTitle: null,
+    verdict: null,
     practice: "Eiwitinname verdelen over de dag.",
     firstAuthor: "Morton RW",
     hasMultipleAuthors: true,
@@ -38,6 +42,8 @@ const mockStudies: StudySummary[] = [
     slug: "studie-herstel-1",
     topic: "Slaapkwaliteit en herstelcapaciteit",
     summary: "Acuut slaaptekort vermindert maximale spierkracht.",
+    plainTitle: null,
+    verdict: null,
     practice: null,
     firstAuthor: "Knowles OE",
     hasMultipleAuthors: false,
@@ -58,6 +64,42 @@ describe("ResearchLibrary (Nederlands & Engels)", () => {
     const searchInput = screen.getByRole("searchbox");
     expect(searchInput).toBeDefined();
     expect(searchInput.getAttribute("placeholder")).toBe(nl.onderzoeken.controls.searchPlaceholder);
+  });
+
+  it("gebruikt plainTitle en verdict, met topic en summary als terugval", () => {
+    render(<ResearchLibrary studies={mockStudies} locale="nl" onderzoeken={nl.onderzoeken} />);
+
+    expect(
+      screen.getByRole("heading", { name: "Meer trainingssets kunnen meer spiergroei geven" }),
+    ).toBeDefined();
+    expect(screen.getByText("Hypertrofie en trainingsvolume")).toBeDefined();
+    expect(
+      screen.getByText("Wie meer effectieve sets doet, bouwt gemiddeld meer spiermassa op."),
+    ).toBeDefined();
+
+    expect(screen.getByRole("heading", { name: "Eiwitinname bij krachttraining" })).toBeDefined();
+    expect(screen.getByText("Een inname van 1.6 g/kg/dag optimaliseert spieropbouw.")).toBeDefined();
+  });
+
+  it("toont de betekenis van het bewijsniveau uit de dictionary", () => {
+    render(<ResearchLibrary studies={mockStudies} locale="nl" onderzoeken={nl.onderzoeken} />);
+
+    expect(
+      screen.getAllByLabelText(`${nl.onderzoeken.studyLabels.viewDetail}: A — Hoog vertrouwen`),
+    ).toHaveLength(2);
+    expect(
+      screen.getByLabelText(`${nl.onderzoeken.studyLabels.viewDetail}: B — Redelijk vertrouwen`),
+    ).toBeDefined();
+  });
+
+  it("filtert op onderzoeken met een leesbare samenvatting", () => {
+    render(<ResearchLibrary studies={mockStudies} locale="nl" onderzoeken={nl.onderzoeken} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Alleen met leesbare samenvatting" }));
+
+    expect(screen.getByText("Meer trainingssets kunnen meer spiergroei geven")).toBeDefined();
+    expect(screen.queryByText("Eiwitinname bij krachttraining")).toBeNull();
+    expect(screen.queryByText("Slaapkwaliteit en herstelcapaciteit")).toBeNull();
   });
 
   it("rendert het zoekveld en knoppen correct in het Engels", () => {

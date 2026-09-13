@@ -31,6 +31,9 @@ export function ResearchLibrarySkeleton({
         ))}
       </div>
 
+      {/* Filter op aanwezigheid van de leeslaag */}
+      <div className="h-4 w-56 rounded bg-border" />
+
       {/* Select velden skeleton */}
       <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:gap-8 pt-1">
         <div className="flex flex-col gap-2 sm:min-w-[15rem]">
@@ -65,14 +68,14 @@ export function ResearchLibrarySkeleton({
               <div className="h-2.5 w-10 rounded bg-border/60" />
             </div>
             <div className="space-y-2.5">
-              <div className="h-2.5 w-24 rounded bg-gold/20" />
+              <div className="h-2.5 w-24 rounded bg-border/60" />
               <div className="h-4 w-3/4 rounded bg-foreground/15" />
               <div className="h-3 w-full max-w-lg rounded bg-border/60" />
             </div>
             <div className="hidden flex-col items-end gap-2 text-right sm:flex">
               <div className="h-3 w-28 rounded bg-border/70" />
               <div className="h-2.5 w-20 rounded bg-border/50" />
-              <div className="h-6 w-8 rounded border border-border bg-surface" />
+              <div className="h-3 w-32 rounded bg-border/60" />
             </div>
           </div>
         ))}

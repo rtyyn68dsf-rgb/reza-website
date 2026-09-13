@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { ResearchLibrary } from "@/components/research/ResearchLibrary";
 import { ResearchLibrarySkeleton } from "@/components/research/ResearchLibrarySkeleton";
@@ -50,7 +48,7 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
 
   // TASK-HEALTH-004: transformeer volledige Study[] → locale-specifieke
   // StudySummary[] server-side, zodat alleen de velden die ResearchCard
-  // gebruikt (8 velden, single-locale) naar de client gaan. Het volledige
+  // gebruikt (single-locale) naar de client gaan. Het volledige
   // Study-object blijft beschikbaar voor de detailpagina via getStudyBySlug.
 
   return (
@@ -65,7 +63,7 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
       />
       <Section rhythm="tight">
         <Container width="article">
-          <Eyebrow>{onderzoeken.eyebrow}</Eyebrow>
+          <p className="text-sm text-muted-foreground">{onderzoeken.eyebrow}</p>
           <h1 className="mt-3">{onderzoeken.title}</h1>
           {onderzoeken.heroIntro.map((paragraph) => (
             <p key={paragraph} className="text-lead mt-4">
@@ -78,15 +76,15 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
       <Section rhythm="tight" className="!pt-0">
         <Container width="article">
           <h2 className="!text-base">{onderzoeken.twoEntries.title}</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2">
-            <Card>
+          <div className="mt-6 divide-y divide-divider border-y border-divider sm:grid sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div className="py-5 sm:pr-8">
               <p className="font-medium text-foreground">{onderzoeken.twoEntries.practical.label}</p>
               <p className="mt-2 text-muted-foreground">{onderzoeken.twoEntries.practical.description}</p>
-            </Card>
-            <Card>
+            </div>
+            <div className="py-5 sm:pl-8">
               <p className="font-medium text-foreground">{onderzoeken.twoEntries.deep.label}</p>
               <p className="mt-2 text-muted-foreground">{onderzoeken.twoEntries.deep.description}</p>
-            </Card>
+            </div>
           </div>
 
           <div className="hairline-fade mt-10" />
@@ -104,7 +102,7 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
           <dl className="mt-6 grid gap-5 sm:grid-cols-2">
             {onderzoeken.ratings.map((rating) => (
               <div key={rating.grade} className="flex gap-4">
-                <dt className="text-gold font-display shrink-0 !text-3xl leading-none">{rating.grade}</dt>
+                <dt className="shrink-0 font-display !text-3xl leading-none text-foreground">{rating.grade}</dt>
                 <dd>
                   <p className="font-medium text-foreground">{rating.label}</p>
                   <p className="mt-1 text-muted-foreground">{rating.description}</p>
