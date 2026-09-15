@@ -15,12 +15,13 @@ export function Method({ locale, dictionary }: { locale: Locale; dictionary: Dic
         <h2 className="mt-3 max-w-xl">{method.title}</h2>
         <p className="text-lead mt-4 max-w-xl">{method.lead}</p>
 
-        <ol className="mt-10 grid list-none gap-x-8 gap-y-10 pl-0 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-12 grid list-none gap-4 pl-0 sm:grid-cols-2 lg:grid-cols-3">
           {method.steps.map((step, i) => (
-            <Reveal as="li" key={step.title} delayMs={i * 50} className="hairline pt-6">
-              <span className="text-gold text-eyebrow !text-[0.7rem]">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-2 !text-lg !normal-case !tracking-normal">{step.title}</h3>
-              <p className="mt-2 text-muted-foreground">{step.description}</p>
+            <Reveal as="li" key={step.title} delayMs={i * 50} className="clinical-panel clinical-panel-hover relative min-h-[16rem] overflow-hidden p-7">
+              <span className="mono-label text-gold">{String(i + 1).padStart(2, "0")}</span>
+              <span className="pointer-events-none absolute -bottom-12 right-3 font-display text-[10rem] leading-none text-white/[0.025]" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-14 !text-2xl">{step.title}</h3>
+              <p className="relative mt-3 text-sm text-subtle-foreground">{step.description}</p>
             </Reveal>
           ))}
         </ol>
