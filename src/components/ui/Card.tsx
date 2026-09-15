@@ -22,9 +22,9 @@ export function Card({ interactive = false, className, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        "interactive-motion border border-border bg-surface p-6 sm:p-8",
+        "interactive-motion border border-border bg-[linear-gradient(145deg,rgb(255_255_255_/_0.035),rgb(255_255_255_/_0.008))] p-6 sm:p-10",
         "rounded-[var(--radius-surface)]",
-        interactive && "hover:border-gold-hairline",
+        interactive && "hover:-translate-y-0.5 hover:border-sage/40 hover:bg-white/[0.035]",
         className,
       )}
       {...props}

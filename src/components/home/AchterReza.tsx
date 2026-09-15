@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { Button } from "@/components/ui/Button";
@@ -18,14 +17,10 @@ export function AchterReza({ locale, dictionary }: { locale: Locale; dictionary:
   return (
     <section className="gold-glow section-y">
       <Container width="wide" className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-        <Reveal className="mx-auto w-full max-w-[16rem] lg:max-w-none">
-          <Image
-            src="/brand/reza-logo-hero.png"
-            alt=""
-            width={600}
-            height={600}
-            className="h-auto w-full opacity-90"
-          />
+        <Reveal className="clinical-panel mx-auto grid aspect-square w-full max-w-[19rem] place-items-center lg:max-w-none">
+          <div className="grid h-40 w-40 place-items-center rounded-full border border-gold/40 text-center shadow-[inset_0_0_0_8px_var(--background),0_0_0_1px_rgb(194_166_117_/_0.12)]">
+            <span className="font-display text-8xl font-normal text-gold">R</span>
+          </div>
         </Reveal>
 
         <div>

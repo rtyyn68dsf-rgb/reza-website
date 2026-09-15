@@ -35,15 +35,12 @@ export function HeroLogo({ className }: { className?: string }) {
 
 export function NavLogo({ href, label }: { href: string; label: string }) {
   return (
-    <Link href={href} className={styles.navMark} aria-label={label}>
-      <Image
-        src="/brand/reza-logo-nav.png"
-        alt=""
-        width={40}
-        height={40}
-        priority
-        className="h-9 w-9 sm:h-10 sm:w-10"
-      />
+    <Link href={href} className={`${styles.navMark} items-center gap-3`} aria-label={label}>
+      <span className="grid h-9 w-9 place-items-center rounded-full border border-gold/50 font-display text-base text-gold" aria-hidden="true">R</span>
+      <span className="hidden leading-none sm:grid">
+        <strong className="font-display text-lg font-normal tracking-[0.16em] text-foreground">REZA</strong>
+        <span className="mt-1.5 font-mono text-[0.48rem] uppercase tracking-[0.15em] text-subtle-foreground">Health &amp; Performance</span>
+      </span>
     </Link>
   );
 }

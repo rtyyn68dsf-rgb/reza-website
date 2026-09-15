@@ -3,7 +3,7 @@ import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { HeroLogo } from "@/components/ui/AnimatedLogo";
+import { PerformanceMatrix } from "@/components/home/PerformanceMatrix";
 
 /*
  * Hero — Concept 1: The Private Atelier (14-08-2026-pivot, richtlijn
@@ -22,17 +22,17 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
   const { hero } = dictionary.home;
 
   return (
-    <section className="gold-glow relative flex min-h-[90vh] items-center overflow-hidden">
+    <section className="relative flex min-h-[90vh] items-center overflow-hidden">
       <Container
         width="wide"
-        className="grid w-full gap-16 py-24 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-12 lg:py-32"
+        className="grid w-full gap-16 py-20 lg:grid-cols-[1.4fr_0.9fr] lg:items-center lg:gap-12 lg:py-28"
       >
         <div>
           <Eyebrow>{hero.eyebrow}</Eyebrow>
-          <h1 className="mt-6">
+          <h1 className="mt-6 max-w-[13ch] text-display">
             {hero.title}
             <br />
-            <span className="text-accent text-gold">{hero.titleAccent}</span>
+            <span className="text-accent text-sage">{hero.titleAccent}</span>
           </h1>
           <p className="text-lead mt-6 max-w-xl">{hero.lead}</p>
           {/*
@@ -60,8 +60,8 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-[20rem] overflow-hidden rounded-[var(--radius-surface)] border border-border lg:max-w-none">
-          <HeroLogo />
+        <div className="mx-auto w-full max-w-[31rem] lg:max-w-none">
+          <PerformanceMatrix />
         </div>
       </Container>
     </section>

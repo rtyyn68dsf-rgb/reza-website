@@ -17,12 +17,12 @@ export function Pillars({ locale, dictionary }: { locale: Locale; dictionary: Di
           <p className="text-lead mt-4">{pillars.lead}</p>
         </div>
 
-        <ol className="mt-12 divide-y divide-border/70">
+        <ol className="mt-12 grid list-none border-y border-border p-0 sm:grid-cols-2 lg:grid-cols-5">
           {pillars.items.map((item, i) => (
-            <li key={item.title} className="flex gap-5 py-8 first:pt-0 last:pb-0">
-              <Reveal delayMs={i * 60} className="flex gap-5">
-                <span className="mt-0.5 shrink-0 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold/60" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                <div><h3 className="!text-lg !normal-case !tracking-normal">{item.title}</h3><p className="mt-2 text-muted-foreground">{item.description}</p></div>
+            <li key={item.title} className="border-b border-l border-border p-6 first:border-l lg:min-h-[17rem] lg:border-b-0">
+              <Reveal delayMs={i * 60} className="flex h-full flex-col">
+                <span className="mono-label text-gold" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <div className="mt-auto pt-12"><h3 className="!text-2xl">{item.title}</h3><p className="mt-3 text-sm text-subtle-foreground">{item.description}</p></div>
               </Reveal>
             </li>
           ))}

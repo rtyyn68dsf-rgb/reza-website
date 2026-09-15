@@ -24,7 +24,7 @@ type Size = "md" | "lg";
  */
 const base =
   "interactive-motion inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] " +
-  "font-medium uppercase tracking-[0.08em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold " +
+  "font-medium tracking-[0.015em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sage " +
   "focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none " +
   "disabled:opacity-50 motion-safe:active:scale-[0.99]";
 
@@ -46,19 +46,21 @@ const base =
  * schalen (transition-all duration-300, exact zoals de richtlijn vraagt).
  */
 const variants: Record<Variant, string> = {
-  primary: "border border-gold bg-transparent text-foreground hover:bg-gold/[0.08] focus-visible:bg-gold/[0.08]",
+  primary:
+    "border border-gold bg-gold text-background shadow-[0_4px_20px_rgb(194_166_117_/_0.12)] " +
+    "hover:-translate-y-0.5 hover:bg-[#ceb486] hover:shadow-[0_8px_26px_rgb(194_166_117_/_0.2)]",
   secondary:
-    "border border-gold-hairline bg-transparent text-gold hover:border-gold hover:bg-gold/[0.04] " +
-    "focus-visible:border-gold",
+    "border border-border bg-white/[0.02] text-foreground hover:-translate-y-0.5 hover:border-sage/40 hover:bg-white/[0.04] " +
+    "focus-visible:border-sage",
   ghost:
-    "relative border-0 bg-transparent px-0 text-gold after:absolute after:inset-x-0 after:-bottom-0.5 " +
-    "after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 " +
+    "relative border-0 bg-transparent px-0 text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 " +
+    "after:h-px after:origin-left after:scale-x-0 after:bg-sage after:transition-transform after:duration-300 " +
     "after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100",
 };
 
 const sizes: Record<Size, string> = {
-  md: "px-6 py-3 text-[0.8125rem]",
-  lg: "px-9 py-4 text-[0.875rem]",
+  md: "px-5 py-2.5 text-[0.8125rem]",
+  lg: "px-7 py-3.5 text-[0.875rem]",
 };
 
 type CommonProps = {
