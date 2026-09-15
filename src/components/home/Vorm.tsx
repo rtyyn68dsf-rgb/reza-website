@@ -27,8 +27,12 @@ export function Vorm({ dictionary }: { dictionary: Dictionary }) {
           {vorm.items.map((item, i) => (
             <Reveal key={item.title} delayMs={i * 60} className={i === 0 ? "sm:col-span-3" : "sm:col-span-2"}>
               <Card className="h-full">
-                <h3 className="!text-lg !normal-case !tracking-normal">{item.title}</h3>
-                <p className="mt-2 text-muted-foreground">{item.description}</p>
+                <div className="mb-14 flex items-center justify-between">
+                  <span className="mono-label rounded-full border border-border px-3 py-2 text-steel">{i === 0 ? "Capaciteit: exclusief" : "Ratio: 1 trainer / 2"}</span>
+                  <span className="mono-label text-subtle-foreground">{String(i + 1).padStart(2, "0")}</span>
+                </div>
+                <h3 className="!text-3xl">{item.title}</h3>
+                <p className="mt-3 text-muted-foreground">{item.description}</p>
               </Card>
             </Reveal>
           ))}

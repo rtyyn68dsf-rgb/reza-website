@@ -30,7 +30,7 @@ type Size = "sm" | "md" | "lg";
  */
 const base =
   "interactive-motion inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] " +
-  "font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold " +
+  "font-medium tracking-[0.015em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sage " +
   "focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none " +
   "disabled:opacity-50";
 
@@ -53,19 +53,21 @@ const base =
  */
 const variants: Record<Variant, string> = {
   primary:
-    "border border-gold bg-gold text-background hover:border-[#e0c15c] hover:bg-[#e0c15c] focus-visible:bg-[#e0c15c]",
+    "border border-gold bg-gold text-background shadow-[0_4px_20px_rgb(194_166_117_/_0.12)] " +
+    "hover:-translate-y-0.5 hover:bg-[#ceb486] hover:shadow-[0_8px_26px_rgb(194_166_117_/_0.2)]",
   secondary:
-    "border border-white/25 bg-transparent text-foreground hover:border-white/60 focus-visible:border-white/60",
+    "border border-border bg-white/[0.02] text-foreground hover:-translate-y-0.5 hover:border-sage/40 hover:bg-white/[0.04] " +
+    "focus-visible:border-sage",
   ghost:
-    "relative border-0 bg-transparent px-0 text-gold after:absolute after:inset-x-0 after:-bottom-0.5 " +
-    "after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 " +
+    "relative border-0 bg-transparent px-0 text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 " +
+    "after:h-px after:origin-left after:scale-x-0 after:bg-sage after:transition-transform after:duration-300 " +
     "after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-10 px-4 text-[0.9375rem]",
-  md: "h-12 px-6 text-[0.9375rem]",
-  lg: "h-[3.25rem] px-8 text-base",
+  sm: "h-10 px-4 text-[0.875rem]",
+  md: "h-12 px-5 text-[0.9375rem]",
+  lg: "h-[3.25rem] px-7 text-base",
 };
 
 type CommonProps = {
