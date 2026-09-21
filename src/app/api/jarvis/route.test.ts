@@ -11,7 +11,7 @@ vi.mock("@/lib/jarvis/faq", () => ({ jarvisFaqs: [] }));
 import { POST } from "./route";
 
 function request(body: BodyInit | null, init: RequestInit = {}) {
-  return new NextRequest("https://reza.nl/api/jarvis", {
+  return new NextRequest("https://rezahealthandperformance.nl/api/jarvis", {
     method: "POST",
     body,
     headers: {
