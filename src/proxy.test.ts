@@ -26,7 +26,7 @@ describe("JARVIS proxy identity boundary", () => {
     vi.stubEnv("VERCEL_ENV", "production");
     vi.stubEnv("ENABLE_DEV_COACH_INJECTION", "true");
 
-    const response = proxy(new NextRequest("https://reza.nl/api/jarvis/health-data", {
+    const response = proxy(new NextRequest("https://rezahealthandperformance.nl/api/jarvis/health-data", {
       headers: {
         "x-coach-id": "spoofed-coach",
         "x-coach-email": "attacker@example.com",
