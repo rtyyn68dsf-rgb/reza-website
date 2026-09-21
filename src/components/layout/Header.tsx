@@ -75,14 +75,6 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dic
    * (.glass-nav-flat) i.p.v. een pil-vorm — die blijft verboden op
    * deze site (richtlijn sectie 5). Zelfde kleuren/blur als voorheen.
    */
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     /*
      * Design foundation (11 september 2026, opdracht Roberto): dekkende
