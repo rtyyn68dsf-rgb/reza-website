@@ -584,8 +584,8 @@ export const en: Dictionary = {
   appLaunch: {
     eyebrow: "The app",
     badge: "Launching 1 January 2027",
-    title: "Strength Log is coming to your phone",
-    lead: "The REZA app will be where you record your training and where your coach follows along. It is in development and is being prepared for iOS and Android.",
+    title: "Your health centre, with your coach close by",
+    lead: "In the REZA app, you record training, nutrition, walking and daily readiness in one place. Your coach sees the connections, discusses patterns with you and adjusts your guidance personally. The app is in development and is being prepared for iOS and Android.",
     dateLabel: "Launch date",
     dateValue: "1 January 2027",
     platformLabel: "Platforms",

@@ -680,8 +680,8 @@ export const nl = {
   appLaunch: {
     eyebrow: "De app",
     badge: "Lancering 1 januari 2027",
-    title: "Strength Log komt op uw telefoon",
-    lead: "De REZA-app wordt de plek waar u uw trainingen vastlegt en waar uw coach meekijkt. De app is in ontwikkeling en wordt voorbereid voor iOS en Android.",
+    title: "Uw gezondheidscentrum, met uw coach dichtbij",
+    lead: "In de REZA-app legt u training, voeding, wandelen en dagelijkse readiness op één plek vast. Uw coach ziet de samenhang, bespreekt patronen met u en stuurt persoonlijk bij. De app is in ontwikkeling en wordt voorbereid voor iOS en Android.",
     dateLabel: "Lanceerdatum",
     dateValue: "1 januari 2027",
     platformLabel: "Platformen",
