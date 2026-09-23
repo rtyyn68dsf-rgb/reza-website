@@ -79,6 +79,19 @@ export async function submitContactForm(
       return { status: "error", errors: {}, formError: dictionary.contact.form.errors.timeout, values };
     } else {
       console.error("[REZA contact] Providerfout; bezorging niet bevestigd.");
+        // TIJDELIJKE DIAGNOSE (Claude, 23-09-2026): geen wachtwoorden, alleen
+        // SMTP-foutvelden van Zoho. Verwijderen zodra de oorzaak vaststaat.
+        if (error instanceof Error) {
+          const smtpError = error as Error & { code?: string; responseCode?: number; response?: string; command?: string };
+          console.error("[REZA contact][diagnose]", {
+            name: smtpError.name,
+            message: smtpError.message,
+            code: smtpError.code,
+            responseCode: smtpError.responseCode,
+            response: smtpError.response,
+            command: smtpError.command,
+          });
+        }
       return { status: "error", errors: {}, formError: dictionary.contact.form.errors.sendFailed, values };
     }
   }
