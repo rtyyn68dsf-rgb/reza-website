@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
     const legalCampaign =
       "https://rezalegal.nl/ai-solutions?utm_source=reza_health&utm_medium=referral&utm_campaign=brand_separation";
     return [
+      { source: "/:locale(nl|en)/onderzoeken/issn-position-stand-diëten-lichaamssamenstelling", destination: "/:locale/onderzoeken/issn-position-stand-dieten-lichaamssamenstelling", permanent: true },
+      { source: "/:locale(nl|en)/onderzoeken/issn-position-stand-di%C3%ABten-lichaamssamenstelling", destination: "/:locale/onderzoeken/issn-position-stand-dieten-lichaamssamenstelling", permanent: true },
       { source: "/flows", destination: legalCampaign, permanent: true },
       { source: "/:locale(nl|en)/flows", destination: legalCampaign, permanent: true },
       { source: "/ai-solutions", destination: legalCampaign, permanent: true },
