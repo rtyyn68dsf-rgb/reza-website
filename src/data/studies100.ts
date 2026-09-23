@@ -307,7 +307,7 @@ export const studies100: Study[] = [
     practice: { nl: "Onderbouwt waarom we trainen niet stoppen zodra het gewicht eraf is: training blijkt cruciaal voor het vasthouden van het resultaat op de lange termijn.", en: "Supports why REZA doesn't stop training once weight is off: exercise proves crucial for maintaining the result long-term." },
   },
   {
-    slug: "issn-position-stand-diëten-lichaamssamenstelling",
+    slug: "issn-position-stand-dieten-lichaamssamenstelling",
     pillar: "voeding",
     rating: "A",
     authors: "Aragon AA, Schoenfeld BJ, Wildman R, Kleiner S, VanDusseldorp T, Taylor L, Earnest CP, Arciero PJ, Wilborn C, Kalman DS, Stout JR, Willoughby DS, Campbell B, Arent SM, Bannock L, Smith-Ryan AE, Antonio J",
