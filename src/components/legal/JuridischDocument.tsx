@@ -48,7 +48,20 @@ function Blok({ blok }: { blok: JuridischBlok }) {
     );
   return (
     <figure className="mt-5">
-      <div className="overflow-x-auto rounded-[var(--radius-control)] border border-border">
+      {/* Telefoon: elke rij als blok met labels; vanaf sm: de tabel. */}
+      <div className="space-y-4 sm:hidden">
+        {blok.tabel.rijen.map((rij, i) => (
+          <dl key={i} className="border border-border p-4 text-sm">
+            {rij.map((cel, j) => (
+              <div key={j} className={j === 0 ? "" : "mt-3"}>
+                <dt className="text-xs uppercase tracking-[0.12em] text-subtle-foreground">{blok.tabel.kop[j]}</dt>
+                <dd className={j === 0 ? "mt-1 font-medium text-foreground" : "mt-1 text-muted-foreground"}>{metLinks(cel)}</dd>
+              </div>
+            ))}
+          </dl>
+        ))}
+      </div>
+      <div className="hidden sm:block overflow-x-auto rounded-[var(--radius-control)] border border-border">
         <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
           <thead>
             <tr>
