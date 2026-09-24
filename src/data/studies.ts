@@ -292,7 +292,7 @@ const studies60: Study[] = [
       en: "How close a set comes to failure influences the degree of muscle growth.",
     },
     practice: {
-      nl: 'De instructie is niet "tot je niet meer kunt", maar een concrete afstand tot falen per set, die per oefening en per fase varieert.',
+      nl: 'De instructie is niet "tot u niet meer kunt", maar een concrete afstand tot falen per set, die per oefening en per fase varieert.',
       en: "The instruction isn't \"until you can't anymore\", but a specific distance from failure per set, which varies by exercise and phase.",
     },
   },
@@ -344,8 +344,8 @@ const studies60: Study[] = [
       en: "Training to failure or not: strength, hypertrophy and power",
     },
     summary: {
-      nl: "Een tweede, onafhankelijke analyse van dezelfde vraag als nr. 6, met vergelijkbare strekking.",
-      en: "A second, independent analysis of the same question as no. 6, with a similar conclusion.",
+      nl: "Een tweede, onafhankelijke analyse van de vraag of trainen tot spierfalen meer kracht en spiergroei oplevert, met een vergelijkbare strekking als de eerdere meta-analyse over dit onderwerp in deze bibliotheek.",
+      en: "A second, independent analysis of whether training to muscle failure produces more strength and muscle growth, with a similar conclusion to the earlier meta-analysis on this topic in this library.",
     },
     practice: {
       nl: "Twee onafhankelijke meta-analyses die dezelfde kant op wijzen maken dit een van de steviger onderbouwde keuzes in de programmering.",
@@ -620,8 +620,8 @@ const studies60: Study[] = [
       en: "Moderators of strength-training effects in healthy young women",
     },
     summary: {
-      nl: "Aanvulling op nr. 18 voor een specifieke groep.",
-      en: "A supplement to no. 18 for a specific group.",
+      nl: "Welke factoren de uitkomst van krachttraining beïnvloeden, specifiek bij jonge vrouwen. Een aanvulling op het bredere onderzoek naar moderatoren van krachtwinst en spiergroei.",
+      en: "Which factors influence the outcome of strength training, specifically in young women. A supplement to the broader study on moderators of strength and muscle gain.",
     },
     practice: {
       nl: "Ondersteunend, niet sturend. Opgenomen voor volledigheid.",
@@ -858,8 +858,8 @@ const studies60: Study[] = [
     year: 2018,
     journal: "British Journal of Sports Medicine 52(6):376-384",
     doi: "10.1136/bjsports-2017-097608",
-    pmid: "29439952",
-    url: "https://pubmed.ncbi.nlm.nih.gov/29439952/",
+    pmid: "28698222",
+    url: "https://pubmed.ncbi.nlm.nih.gov/28698222/",
     studyType: {
       nl: "Systematische review, meta-analyse en meta-regressie",
       en: "Systematic review, meta-analysis and meta-regression",
@@ -901,8 +901,8 @@ const studies60: Study[] = [
       en: "The relationship between protein intake and preservation of muscle mass and function in healthy adults, outside the context of supplementation.",
     },
     practice: {
-      nl: "Relevanter dan de vorige studie voor cliënten die geen supplementen gebruiken. Het gaat om de totale dagelijkse inname, niet om een shake.",
-      en: "More relevant than the previous study for clients who don't use supplements. It's about total daily intake, not a shake.",
+      nl: "Relevanter dan het onderzoek naar eiwitsuppletie voor cliënten die geen supplementen gebruiken. Het gaat om de totale dagelijkse inname, niet om een shake.",
+      en: "More relevant than the protein supplementation study for clients who don't use supplements. It's about total daily intake, not a shake.",
     },
   },
   {
@@ -1408,15 +1408,15 @@ const studies60: Study[] = [
       en: "Behaviour-change techniques for better nutrition intake",
     },
     summary: {
-      nl: "De tegenhanger van de vorige studie, gericht op voeding.",
-      en: "The counterpart to the previous study, focused on nutrition.",
+      nl: "Welke gedragsveranderingstechnieken samenhangen met een gezonder voedingspatroon. De tegenhanger van het onderzoek naar technieken voor meer bewegen.",
+      en: "Which behaviour-change techniques are associated with healthier eating. The counterpart to the study on techniques for more physical activity.",
     },
     limitation: {
-      nl: "Dezelfde leeftijdsbeperking als de vorige studie.",
-      en: "The same age limitation as the previous study.",
+      nl: "De onderzochte groep is aanzienlijk jonger dan de REZA-doelgroep. Vertaling naar veertigers en ouder is niet vanzelfsprekend.",
+      en: "The population studied is considerably younger than REZA's target group. Translating the findings to people in their forties and older isn't straightforward.",
     },
     practice: {
-      nl: "Dezelfde voorzichtigheid als bij de vorige studie: bruikbare aanknopingspunten voor voedingsgedrag, maar niet zomaar te vertalen naar onze doorgaans oudere cliënten.",
+      nl: "Dezelfde voorzichtigheid als bij het onderzoek naar meer bewegen: bruikbare aanknopingspunten voor voedingsgedrag, maar niet zomaar te vertalen naar onze doorgaans oudere cliënten.",
       en: "Same caveat as the companion study: useful cues for nutrition behaviour change, but not directly transferable to REZA's typically older clients.",
     },
   },
