@@ -120,3 +120,69 @@ export async function sendContactEmail(submission: ContactSubmission): Promise<D
 
   return { messageId: result.messageId, accepted };
 }
+
+export type ConfirmationLocale = "nl" | "en";
+
+/**
+ * Tekst van de ontvangstbevestiging aan de bezoeker (24-09-2026). Bewust
+ * zonder de ingevulde vrije tekst: wie het formulier met andermans adres
+ * invult, kan zo geen eigen inhoud via ons adres laten versturen.
+ */
+export function buildConfirmationText(submission: ContactSubmission, locale: ConfirmationLocale): string {
+  const voornaam = sanitizeHeaderValue(submission.name).split(" ")[0] || "";
+  if (locale === "en") {
+    return [
+      voornaam ? `Dear ${voornaam},` : "Hello,",
+      "",
+      "Thank you for your message to REZA Health & Performance. We have received it.",
+      "",
+      "We will contact you personally as soon as possible to arrange a time. If you would like to add anything in the meantime, simply reply to this email.",
+      "",
+      "Kind regards,",
+      "",
+      "REZA Health & Performance",
+      "Stadsring 201, 3817 BA Amersfoort",
+      "",
+      "You are receiving this email because this address was entered on rezahealthandperformance.nl. If you did not do this yourself, you can ignore this message and we will delete the request. Our privacy statement: rezahealthandperformance.nl/en/privacy",
+    ].join("\n");
+  }
+  return [
+    voornaam ? `Beste ${voornaam},` : "Beste lezer,",
+    "",
+    "Dank u voor uw bericht aan REZA Health & Performance. Wij hebben het goed ontvangen.",
+    "",
+    "Wij nemen zo snel mogelijk persoonlijk contact met u op om een moment af te stemmen. Wilt u in de tussentijd iets aanvullen, beantwoord dan gewoon deze e-mail.",
+    "",
+    "Met vriendelijke groet,",
+    "",
+    "REZA Health & Performance",
+    "Stadsring 201, 3817 BA Amersfoort",
+    "",
+    "U ontvangt dit bericht omdat dit e-mailadres is ingevuld op rezahealthandperformance.nl. Heeft u dat niet zelf gedaan, dan kunt u dit bericht negeren; wij verwijderen de aanvraag dan. Onze privacyverklaring: rezahealthandperformance.nl/nl/privacy",
+  ].join("\n");
+}
+
+export async function sendContactConfirmation(
+  submission: ContactSubmission,
+  locale: ConfirmationLocale,
+): Promise<void> {
+  const config = readMailerConfig();
+  if (!config) throw new MailerNotConfiguredError();
+  const transporter = nodemailer.createTransport({
+    host: config.host,
+    port: config.port,
+    secure: config.port === 465,
+    auth: { user: config.user, pass: config.pass },
+    connectionTimeout: 8_000,
+    greetingTimeout: 8_000,
+    socketTimeout: 12_000,
+  });
+  await transporter.sendMail({
+    from: `"REZA Health & Performance" <${config.from}>`,
+    to: { name: sanitizeHeaderValue(submission.name), address: submission.email },
+    replyTo: config.to,
+    subject: locale === "en" ? "Received: your message to REZA Health & Performance" : "Ontvangen: uw bericht aan REZA Health & Performance",
+    text: buildConfirmationText(submission, locale),
+    headers: { "Auto-Submitted": "auto-replied", "X-Auto-Response-Suppress": "All" },
+  });
+}

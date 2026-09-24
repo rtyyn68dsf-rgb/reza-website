@@ -227,11 +227,13 @@ export const en: Dictionary = {
       message: "Where do you stand right now?",
       messagePlaceholder: "A few sentences is enough. What you're doing now, what you want to achieve, and what hasn't worked so far.",
       consent:
-        "I agree that REZA Health & Performance may use this information to contact me about this message.",
+        "I have read the privacy statement and understand that REZA Health & Performance uses my details to contact me about this message.",
       submit: "Send message",
       submitting: "Sending…",
       successTitle: "Your message has been sent.",
       successBody: "We'll get in touch with you personally to agree on a time.",
+      confirmationSent: "You will receive a confirmation by email. If you don't see it, please check your spam folder.",
+      confirmationFailed: "The automatic confirmation could not be sent, but your message has been received.",
       errors: {
         required: "This field is required.",
         invalidEmail: "Please enter a valid email address.",

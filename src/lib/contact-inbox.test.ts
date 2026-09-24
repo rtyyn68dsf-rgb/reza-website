@@ -71,3 +71,18 @@ describe("contact inbox", () => {
     expect(send).toHaveBeenCalledOnce();
   });
 });
+
+describe("confirmContactSubmission", () => {
+  it("geeft false terug en gooit niet als de bevestiging faalt", async () => {
+    const { confirmContactSubmission } = await import("@/lib/contact-inbox");
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const ok = await confirmContactSubmission(
+      { name: "A", email: "a@example.test", message: "Bericht van tien tekens" },
+      "nl",
+      { send: async () => { throw new Error("smtp"); } },
+    );
+    expect(ok).toBe(false);
+    expect(JSON.stringify(log.mock.calls)).not.toContain("a@example.test");
+    log.mockRestore();
+  });
+});

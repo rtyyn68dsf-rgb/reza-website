@@ -10,6 +10,8 @@ export type ContactFormState = {
   status: "idle" | "success" | "error";
   errors: ContactFieldErrors;
   formError?: string;
+  /** Alleen bij success: of de ontvangstbevestiging aan de bezoeker is verzonden. */
+  confirmed?: boolean;
   values?: ContactFormValues;
 };
 
