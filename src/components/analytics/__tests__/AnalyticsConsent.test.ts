@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { loadAnalytics } from "../AnalyticsConsent";
+import { loadAnalytics, meaningfulActionEvent } from "../AnalyticsConsent";
 
 describe("loadAnalytics", () => {
   afterEach(() => {
@@ -23,5 +23,21 @@ describe("loadAnalytics", () => {
     loadAnalytics("G-TEST123");
     expect(document.head.querySelectorAll('script[data-reza-ga="G-TEST123"]')).toHaveLength(1);
     expect(window.dataLayer).toHaveLength(2);
+  });
+});
+
+describe("meaningfulActionEvent", () => {
+  it("classificeert zowel het tijdelijke als het definitieve profieldomein", () => {
+    expect(meaningfulActionEvent("https://reza-health-leadgenerator.vercel.app/?utm_content=hero")).toBe("performance_profile_start");
+    expect(meaningfulActionEvent("https://profiel.rezahealthandperformance.nl/?utm_content=footer")).toBe("performance_profile_start");
+  });
+
+  it("gebruikt de campagnemarkering als de host verandert", () => {
+    expect(meaningfulActionEvent("https://example.test/?utm_campaign=performance_profile")).toBe("performance_profile_start");
+  });
+
+  it("behoudt contactattributie en negeert overige links", () => {
+    expect(meaningfulActionEvent("/nl/contact")).toBe("contact_start");
+    expect(meaningfulActionEvent("/nl/onderzoek")).toBeNull();
   });
 });
