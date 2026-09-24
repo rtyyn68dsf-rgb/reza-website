@@ -256,11 +256,13 @@ export const nl = {
       message: "Waar staat u nu?",
       messagePlaceholder: "Een paar zinnen is genoeg. Wat u nu doet, wat u wilt bereiken en wat tot nu toe niet lukte.",
       consent:
-        "Ik ga ermee akkoord dat REZA Health & Performance deze gegevens gebruikt om contact met mij op te nemen naar aanleiding van dit bericht.",
+        "Ik heb de privacyverklaring gelezen en begrijp dat REZA Health & Performance mijn gegevens gebruikt om naar aanleiding van dit bericht contact met mij op te nemen.",
       submit: "Verstuur bericht",
       submitting: "Bezig met versturen…",
       successTitle: "Uw bericht is verstuurd.",
       successBody: "We nemen persoonlijk contact met u op om een moment af te stemmen.",
+      confirmationSent: "U ontvangt een ontvangstbevestiging per e-mail. Ziet u die niet, kijk dan ook in uw map met ongewenste e-mail.",
+      confirmationFailed: "De automatische ontvangstbevestiging kon niet worden verstuurd, maar uw bericht is wel binnen.",
       errors: {
         required: "Dit veld is verplicht.",
         invalidEmail: "Vul een geldig e-mailadres in.",

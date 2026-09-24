@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isRateLimited } from "@/lib/rate-limit";
 import { MailerNotConfiguredError } from "@/lib/mailer";
-import { ContactDeliveryTimeoutError, deliverContactSubmission } from "@/lib/contact-inbox";
+import { ContactDeliveryTimeoutError, confirmContactSubmission, deliverContactSubmission } from "@/lib/contact-inbox";
 import { isInterestKey, validateContactForm } from "@/lib/contact-validation";
 import type { ContactFormState } from "@/lib/contact-form-state";
 
@@ -62,14 +62,16 @@ export async function submitContactForm(
   const interestLabel = isInterestKey(rawInterest) ? dictionary.contact.form.interestOptions[rawInterest] : undefined;
 
   try {
-    await deliverContactSubmission({
+    const submission = {
       name: values.name,
       email: values.email,
       phone: values.phone || undefined,
       interest: interestLabel,
       message: values.message,
-    });
-    return { status: "success", errors: {} };
+    };
+    await deliverContactSubmission(submission);
+    const confirmed = await confirmContactSubmission(submission, locale === "en" ? "en" : "nl");
+    return { status: "success", errors: {}, confirmed };
   } catch (error) {
     if (error instanceof MailerNotConfiguredError) {
       console.error("[REZA contact] Mailer is niet geconfigureerd; aanvraag niet verzonden.");

@@ -43,6 +43,8 @@ function loadAnalytics(measurementId: string) {
     anonymize_ip: true,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
+    // 13 maanden (395 dagen) i.p.v. de standaard 2 jaar; zie de cookieverklaring.
+    cookie_expires: 60 * 60 * 24 * 395,
   });
 
   const script = document.createElement("script");

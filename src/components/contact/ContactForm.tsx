@@ -73,6 +73,9 @@ export function ContactForm({ locale, dictionary }: { locale: Locale; dictionary
       <div role="status" aria-live="polite" className="py-2">
         <p className="text-lead !text-foreground">{form.successTitle}</p>
         <p className="mt-2 text-muted-foreground">{form.successBody}</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {state.confirmed ? form.confirmationSent : form.confirmationFailed}
+        </p>
       </div>
     );
   }

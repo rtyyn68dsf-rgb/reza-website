@@ -5,7 +5,7 @@ import { studies } from "@/data/studies";
 import { publishedBlogPosts } from "@/data/blog";
 import { locales } from "@/i18n/config";
 
-const PAGE_ROUTES = 10; // Home, over-reza, begeleiding, werkwijze, strength-log, maaltijdbriefing, onderzoeken, blog, contact, privacy
+const PAGE_ROUTES = 12; // Home, over-reza, begeleiding, werkwijze, strength-log, maaltijdbriefing, onderzoeken, blog, contact, privacy, cookies, disclaimer
 
 describe("sitemap", () => {
   const entries = sitemap();

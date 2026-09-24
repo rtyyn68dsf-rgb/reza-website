@@ -2,7 +2,9 @@ import "server-only";
 
 import { createHash } from "node:crypto";
 import {
+  sendContactConfirmation,
   sendContactEmail,
+  type ConfirmationLocale,
   type ContactSubmission,
   type DeliveryReceipt,
 } from "@/lib/mailer";
@@ -85,4 +87,23 @@ export async function deliverContactSubmission(
 
 export function resetContactInboxForTests(): void {
   deliveries.clear();
+}
+
+/**
+ * Ontvangstbevestiging aan de bezoeker, best effort: de aanvraag is op dit
+ * punt al bij REZA binnen. Mislukt de bevestiging, dan wordt dat gelogd
+ * (zonder persoonsgegevens) en krijgt de bezoeker een eerlijke melding.
+ */
+export async function confirmContactSubmission(
+  submission: ContactSubmission,
+  locale: ConfirmationLocale,
+  options: { send?: (s: ContactSubmission, l: ConfirmationLocale) => Promise<void>; timeoutMs?: number } = {},
+): Promise<boolean> {
+  try {
+    await withTimeout((options.send ?? sendContactConfirmation)(submission, locale), options.timeoutMs ?? DELIVERY_TIMEOUT_MS);
+    return true;
+  } catch {
+    console.error("[REZA contact] Ontvangstbevestiging aan bezoeker niet verzonden.");
+    return false;
+  }
 }

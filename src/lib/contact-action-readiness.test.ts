@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { deliverContactSubmission, isRateLimited } = vi.hoisted(() => ({
+const { deliverContactSubmission, confirmContactSubmission, isRateLimited } = vi.hoisted(() => ({
   deliverContactSubmission: vi.fn(),
+  confirmContactSubmission: vi.fn(async () => true),
   isRateLimited: vi.fn(),
 }));
 
@@ -12,6 +13,7 @@ vi.mock("next/headers", () => ({
 vi.mock("@/lib/contact-inbox", () => ({
   ContactDeliveryTimeoutError: class ContactDeliveryTimeoutError extends Error {},
   deliverContactSubmission,
+  confirmContactSubmission,
 }));
 vi.mock("@/lib/rate-limit", () => ({ isRateLimited }));
 
@@ -80,7 +82,18 @@ describe("contact action readiness", () => {
     expect(settled).toBe(false);
 
     confirm();
-    await expect(pending).resolves.toEqual({ status: "success", errors: {} });
+    await expect(pending).resolves.toEqual({ status: "success", errors: {}, confirmed: true });
+    expect(confirmContactSubmission).toHaveBeenCalledWith(
+      expect.objectContaining({ email: "privacy-marker@example.test" }),
+      "nl",
+    );
+  });
+
+  it("reports honestly when only the visitor confirmation fails", async () => {
+    deliverContactSubmission.mockResolvedValue(undefined);
+    confirmContactSubmission.mockResolvedValueOnce(false);
+    const result = await submitContactForm("nl", initialContactFormState, validForm());
+    expect(result).toEqual({ status: "success", errors: {}, confirmed: false });
   });
 
   it("logs no contact content when delivery fails", async () => {
