@@ -64,7 +64,7 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
         </div>
 
         <div className="mx-auto w-full max-w-[31rem] lg:max-w-none">
-          <PerformanceMatrix />
+          <PerformanceMatrix locale={locale} />
         </div>
       </Container>
     </section>
