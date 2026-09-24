@@ -46,7 +46,7 @@ export const BriefingDemo: React.FC<BriefingDemoProps> = ({ onUpload, loading, e
           </section>
           {data.coachVraag && (
             <div className="p-4 bg-background/60 border-l border-gold rounded-r-[var(--radius-control)] text-sm">
-                <p className="font-medium text-gold mb-1">Vraag van je coach:</p>
+                <p className="font-medium text-gold mb-1">Vraag van uw coach:</p>
                 <p className="text-muted-foreground">{data.coachVraag}</p>
             </div>
           )}

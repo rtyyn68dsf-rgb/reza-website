@@ -52,6 +52,34 @@ function loadAnalytics(measurementId: string) {
   document.head.appendChild(script);
 }
 
+/**
+ * Intrekken moet even eenvoudig zijn als toestemming geven (art. 7, lid 3,
+ * AVG). Zet het verzamelen direct stil in de huidige pagina en ruimt de
+ * Google Analytics-cookies op die na eerdere toestemming zijn geplaatst.
+ */
+function disableAnalytics(measurementId: string) {
+  (window as unknown as Record<string, unknown>)[`ga-disable-${measurementId}`] = true;
+  const host = window.location.hostname;
+  const domains = ["", host, `.${host}`, `.${host.replace(/^www\./, "")}`];
+  for (const cookie of document.cookie.split(";")) {
+    const name = cookie.split("=")[0]?.trim();
+    if (!name || !name.startsWith("_ga")) continue;
+    for (const domain of domains) {
+      document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ""}`;
+    }
+  }
+}
+
+/** Opent de keuze opnieuw (footerlink "Cookie-instellingen"). */
+export function openAnalyticsSettings() {
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Opslag geblokkeerd: de balk verschijnt dan hoe dan ook bij elke weergave.
+  }
+  window.dispatchEvent(new Event(CONSENT_EVENT));
+}
+
 function trackMeaningfulAction(event: MouseEvent) {
   const anchor = (event.target as HTMLElement | null)?.closest("a");
   if (!anchor || !window.gtag) return;
@@ -70,7 +98,12 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
   const choice = useSyncExternalStore(subscribeToConsent, getConsentSnapshot, () => null);
 
   useEffect(() => {
-    if (choice === "granted") loadAnalytics(measurementId);
+    if (choice === "granted") {
+      (window as unknown as Record<string, unknown>)[`ga-disable-${measurementId}`] = false;
+      loadAnalytics(measurementId);
+    } else if (choice === "denied") {
+      disableAnalytics(measurementId);
+    }
   }, [choice, measurementId]);
 
   useEffect(() => {

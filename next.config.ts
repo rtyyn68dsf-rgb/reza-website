@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
     const legalCampaign =
       "https://rezalegal.nl/ai-solutions?utm_source=reza_health&utm_medium=referral&utm_campaign=brand_separation";
     return [
+      // Ingetrokken 23-09-2026: de opgegeven bron (DOI 10.3389/fspor.2025.1536360) is een
+      // enquête onder 154 physique-atleten, geen meta-analyse; de getoonde conclusie was
+      // niet uit die bron herleidbaar. Tijdelijke redirect naar de bibliotheek.
+      // Samengevoegd 23-09-2026: dit record was een dubbele opname van Grgic et al. 2022
+      // (DOI 10.1016/j.jshs.2021.01.007), met een onjuiste DOI en auteurslijst.
+      { source: "/:locale(nl|en)/onderzoeken/trainen-tot-falen-versus-niet-falen-kracht-hypertrofie", destination: "/:locale/onderzoeken/trainen-tot-spierfalen-kracht-hypertrofie", permanent: true },
+      { source: "/:locale(nl|en)/onderzoeken/wekelijks-setvolume-per-spiergroep-2025", destination: "/:locale/onderzoeken", permanent: false },
       { source: "/:locale(nl|en)/onderzoeken/issn-position-stand-diëten-lichaamssamenstelling", destination: "/:locale/onderzoeken/issn-position-stand-dieten-lichaamssamenstelling", permanent: true },
       { source: "/:locale(nl|en)/onderzoeken/issn-position-stand-di%C3%ABten-lichaamssamenstelling", destination: "/:locale/onderzoeken/issn-position-stand-dieten-lichaamssamenstelling", permanent: true },
       { source: "/flows", destination: legalCampaign, permanent: true },

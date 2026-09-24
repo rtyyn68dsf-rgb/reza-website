@@ -8,6 +8,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { getPublishedBlogPost, publishedBlogPosts } from "@/data/blog";
+import { getStudyBySlug } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import {
@@ -73,6 +74,9 @@ export default async function BlogArtikel({
   const gerelateerd = post.gerelateerdeSlugs
     .map((s) => getPublishedBlogPost(s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const bronnen = post.evidenceSlugs
+    .map((s) => getStudyBySlug(s))
+    .filter((study): study is NonNullable<typeof study> => Boolean(study));
   const dateLocale = locale === "nl" ? "nl-NL" : "en-GB";
   const articleJsonLd = buildBlogArticleJsonLd({
     locale,
@@ -106,7 +110,7 @@ export default async function BlogArtikel({
           <Eyebrow>{`${blog.hero.eyebrow} // ${post.categorie[locale]}`}</Eyebrow>
           <h1 className="mt-3">{post.titel[locale]}</h1>
           <p className="mt-4 text-[0.8125rem] text-subtle-foreground">
-            {post.auteur.naam} — {post.auteur.rol[locale]} ·{" "}
+            {post.auteur.naam}, {post.auteur.rol[locale]} ·{" "}
             {new Date(post.gepubliceerdOp).toLocaleDateString(dateLocale, {
               year: "numeric",
               month: "long",
@@ -132,6 +136,38 @@ export default async function BlogArtikel({
             {post.inhoud.map((alinea, i) => (
               <p key={i}>{alinea[locale]}</p>
             ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <div className="border-t border-border pt-8">
+            {bronnen.length > 0 && (
+              <>
+                <h2 className="!text-base">{blog.sourcesTitle}</h2>
+                <ul className="mt-4 space-y-3">
+                  {bronnen.map((study) => (
+                    <li key={study.slug}>
+                      <Link
+                        href={`/${locale}/onderzoeken/${study.slug}`}
+                        className="text-foreground underline underline-offset-4 transition-colors duration-150 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      >
+                        {study.plainTitle ? study.plainTitle[locale] : study.topic[locale]}
+                      </Link>
+                      <span className="block text-[0.875rem] text-subtle-foreground">
+                        {study.authors.split(",")[0]} e.a. · {study.year} · {study.journal}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <h2 className="mt-8 !text-base">{blog.limitationsTitle}</h2>
+            <p className="mt-3 text-muted-foreground">{post.review.beperkingen[locale]}</p>
+            <p className="mt-6 text-[0.9375rem] leading-relaxed text-muted-foreground">
+              {post.review.medischeDisclaimer[locale]} {blog.generalDisclaimer}
+            </p>
           </div>
         </Container>
       </Section>

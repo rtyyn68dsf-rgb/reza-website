@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { Container } from "@/components/ui/Container";
 import { company, companyAddressLine } from "@/data/company";
+import { ConsentSettingsLink } from "@/components/analytics/ConsentSettingsLink";
 
 export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const year = new Date().getFullYear();
@@ -46,7 +47,11 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
         </nav>
       </Container>
       <Container width="wide" className="hairline pb-10 pt-6 text-[0.8125rem] text-subtle-foreground">
-        © {year} {company.name} · KvK {company.kvk} · {companyAddressLine}. {dictionary.footer.rights}
+        © {year} {company.name} · KvK {company.kvk} · {companyAddressLine}. {dictionary.footer.rights}{" "}
+        <ConsentSettingsLink
+          label={locale === "en" ? "Cookie settings" : "Cookie-instellingen"}
+          className="underline underline-offset-4 transition-colors duration-150 ease-out hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        />
       </Container>
     </footer>
   );

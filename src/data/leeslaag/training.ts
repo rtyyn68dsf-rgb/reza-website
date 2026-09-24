@@ -140,7 +140,7 @@ export const leeslaagTraining: LeeslaagMap = {
   },
   "afstand-tot-spierfalen-hypertrofie": {
     plainTitle: {
-      nl: "Hoe dicht bij spierfalen moet je trainen voor spiergroei?",
+      nl: "Hoe dicht bij spierfalen moet u trainen voor spiergroei?",
       en: "How close to failure must you train for muscle growth?",
     },
     verdict: {

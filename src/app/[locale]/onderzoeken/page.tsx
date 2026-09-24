@@ -211,6 +211,9 @@ export default async function Onderzoeken({
           <p className="mt-8 max-w-2xl text-muted-foreground">
             {onderzoeken.closing}
           </p>
+          <p className="mt-6 max-w-2xl border-t border-border pt-6 text-[0.9375rem] leading-relaxed text-muted-foreground">
+            {onderzoeken.medicalDisclaimer}
+          </p>
         </Container>
       </Section>
 
