@@ -33,11 +33,23 @@ function getConsentSnapshot(): ConsentValue | null {
   return window.localStorage.getItem(STORAGE_KEY) as ConsentValue | null;
 }
 
-function loadAnalytics(measurementId: string) {
+/**
+ * gtag.js verwerkt alleen `arguments`-objecten in de dataLayer; een gewone
+ * array (zoals `(...args) => push(args)`) wordt stil genegeerd, waardoor er
+ * geen cookie en geen pageview ontstaat. Daarom bewust een klassieke functie.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- de parameters typeren alleen de aanroep
+function gtag(..._args: unknown[]) {
+  window.dataLayer = window.dataLayer || [];
+  // eslint-disable-next-line prefer-rest-params -- zie hierboven: gtag.js eist `arguments`
+  window.dataLayer.push(arguments);
+}
+
+export function loadAnalytics(measurementId: string) {
   if (document.querySelector(`script[data-reza-ga="${measurementId}"]`)) return;
 
   window.dataLayer = window.dataLayer || [];
-  window.gtag = (...args: unknown[]) => window.dataLayer?.push(args);
+  window.gtag = gtag;
   window.gtag("js", new Date());
   window.gtag("config", measurementId, {
     anonymize_ip: true,
