@@ -74,3 +74,25 @@ komt in dezelfde PR. Roberto merget; daarna controleert Hermes live.
 - Een datum, aantal, ECLI of effectgrootte overnemen zonder primaire bron.
 - Een record wijzigen zonder de datum van laatste verificatie bij te werken.
 - Publiceren op zondagavond of maandagochtend zonder dat Roberto het heeft gezien.
+
+## Uitvoering sinds 24 september 2026
+
+De ronde van maandag 21 september is niet uitgevoerd; er bestond geen geplande
+taak die dat afdwong. Sindsdien:
+
+1. **Scanner** (`release-evidence/weekly-maintenance/weekly_actualiteit.py` op de
+   Mac van Roberto). Scant rechtspraak.nl Open Data, EUR-Lex (SPARQL,
+   wijzigingshandelingen AI-verordening, AVG, Data Act, DSA), Staatsblad (SRU)
+   en PubMed; ontdubbelt tegen ECLI's, PMID's en DOI's in `origin/main` en open
+   actualiteit-branches; signaleert controledata ouder dan 90 dagen. Het venster
+   loopt vanaf de laatste geslaagde run, dus een gemiste week wordt ingehaald.
+   Schrijft `runs/<run-id>/rapport.md` + `run.json` en een regel in `log.jsonl`.
+   Uitkomst NOTHING_NEW, CANDIDATES, PARTIAL of FAILED; bij PARTIAL/FAILED een
+   macOS-melding en exitcode ≠ 0.
+2. **Geplande taak** "REZA wekelijkse actualiteitsronde (Legal + Health)", elke
+   maandag 05:00 UTC (07:00 zomertijd, 06:00 wintertijd). Draait de scanner,
+   beoordeelt de signalen tegen primaire bronnen, schrijft `beoordeling.md` en
+   opent alleen bij aantoonbare relevantie een DRAFT-PR met "VEREIST
+   JURIDISCHE/MEDISCHE REVIEW". Merget nooit. Meldt "niets nieuws" en mislukte
+   runs expliciet (push en e-mail).
+3. **Review en merge** blijven bij Roberto, zoals hierboven.

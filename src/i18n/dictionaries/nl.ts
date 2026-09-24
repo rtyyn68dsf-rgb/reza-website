@@ -820,22 +820,22 @@ export const nl = {
    * 3817 BA Amersfoort — adres gewijzigd en bevestigd door Roberto op 02-09-2026).
    */
   privacy: {
-    eyebrow: "Juridisch // Privacy",
+    eyebrow: "Juridisch / Privacy",
     title: "Privacyverklaring",
-    lead: "REZA Health & Performance verwerkt uitsluitend de gegevens die nodig zijn om u persoonlijk te begeleiden. Geen tracking, geen profilering, geen verkoop van gegevens.",
+    lead: "In deze verklaring leest u welke persoonsgegevens REZA Health & Performance via deze website verwerkt, waarom, met wie ze worden gedeeld en welke rechten u heeft. Wij verkopen geen gegevens en maken geen advertentieprofielen.",
     sectionsTitle: "Wat wij verwerken en waarom",
     verantwoordelijkeTitle: "Verwerkingsverantwoordelijke",
     verantwoordelijkePrefix: "Verwerkingsverantwoordelijke in de zin van de AVG is",
     verantwoordelijkeKvkPrefix: "ingeschreven bij de Kamer van Koophandel onder nummer",
     formTitle: "Het contactformulier",
-    formBody: "Het formulier op de contactpagina stuurt uw bericht uitsluitend per e-mail zodra de e-mailverzending is geconfigureerd. Zolang die configuratie ontbreekt, toont het formulier eerlijk een fout en wordt er niets opgeslagen — er is geen tijdelijke inbox die berichten wegleegt. Uw gegevens worden alleen gebruikt om contact met u op te nemen naar aanleiding van uw aanvraag.",
-    noTrackingTitle: "Geen tracking of analytics",
-    noTrackingBody: "Deze website gebruikt geen advertentie-, marketing- of analysediensten die uw gedrag volgen. Er worden geen cookies geplaatst voor profilering.",
+    formBody: "Wat u via het contactformulier invult (naam, e-mailadres, eventueel telefoonnummer en uw bericht) wordt per e-mail naar REZA Health & Performance verstuurd en niet in een database op de website opgeslagen. Wij gebruiken het alleen om uw vraag te beantwoorden en een kennismaking voor te bereiden. Grondslag: maatregelen op uw verzoek voorafgaand aan een overeenkomst (artikel 6, lid 1, onder b, AVG). Deel in het formulier bij voorkeur geen medische details; die bespreken we liever persoonlijk. Berichten die niet tot begeleiding leiden, bewaren we niet langer dan nodig voor de afhandeling.",
+    noTrackingTitle: "Websitestatistieken (alleen met uw toestemming)",
+    noTrackingBody: "Alleen als u daarvoor toestemming geeft, gebruikt deze website Google Analytics 4 om te meten hoe bezoekers de site gebruiken. Advertentiefuncties en Google-signalen staan uit; er worden geen advertentieprofielen gemaakt. Zonder toestemming wordt het script niet geladen en worden er geen statistiekcookies geplaatst. Grondslag: toestemming (artikel 6, lid 1, onder a, AVG). U kunt uw keuze op elk moment wijzigen of intrekken via \"Cookie-instellingen\" onderaan elke pagina.",
     hostingTitle: "Hosting en serverlogs",
-    hostingBody: "De inhoud wordt geleverd vanaf onze hostingomgeving. Daarbij kunnen technische toegangsgegevens (zoals IP-adres, browsertype en bezochte pagina) in functionele serverlogs terechtkomen om de veilige werking van de website te waarborgen.",
+    hostingBody: "De website wordt gehost door Vercel. Daarbij kunnen technische toegangsgegevens (zoals IP-adres, browsertype en bezochte pagina) in serverlogs terechtkomen om de website veilig te laten werken (gerechtvaardigd belang, artikel 6, lid 1, onder f, AVG). Voor de werking van de website en de e-mail schakelen wij verwerkers in (Vercel, de aanbieder van onze zakelijke e-mail en, alleen na uw toestemming, Google). Waar een verwerker gegevens buiten de Europese Economische Ruimte verwerkt, gebeurt dat op basis van een passende doorgiftegrondslag, zoals een adequaatheidsbesluit of standaardcontractbepalingen.",
     rechtenTitle: "Uw rechten",
-    rechtenBody: "U hebt recht op inzage, correctie, beperking en wissen van uw gegevens, en op het indienen van een klacht bij de Autoriteit Persoonsgegevens. Neem daarvoor contact op via de contactpagina van deze website.",
-    updatedLabel: "Laatst bijgewerkt: 29 augustus 2026",
+    rechtenBody: "U heeft recht op inzage, rectificatie en verwijdering van uw gegevens, op beperking van de verwerking, op overdraagbaarheid en op bezwaar. Toestemming kunt u altijd intrekken. Neem daarvoor contact op via de contactpagina; wij reageren binnen een maand. U kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.",
+    updatedLabel: "Laatst bijgewerkt: 23 september 2026",
   },
   /** error.tsx / global-error.tsx (Fase 5, technische inventarisatie 20-08-2026: ontbrak — bezoeker zag Next.js' kale foutscherm bij een runtime-fout). */
   errorPage: {

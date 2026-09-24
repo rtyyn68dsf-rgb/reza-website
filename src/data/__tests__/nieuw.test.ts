@@ -28,13 +28,15 @@ describe("NIEUW-markering", () => {
     }
   });
 
-  it("de ronde van 14 september bevat de drie geverifieerde publicaties", () => {
+  it("de ronde van 23 september bevat de twee geverifieerde publicaties", () => {
     const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug);
-    expect(slugs).toContain("creatine-krachttraining-zestigplussers-2026");
-    expect(slugs).toContain("repetitietempo-en-spiergroei-2026");
-    expect(slugs).toContain(
-      "eiwitinname-knijpkracht-postmenopauzale-vrouwen-2026",
+    expect(slugs).toEqual(
+      expect.arrayContaining([
+        "valpreventie-multifactoriele-interventies-cochrane-2026",
+        "training-botgezondheid-onderarm-vrouwen-2026",
+      ]),
     );
+    expect(slugs).not.toContain("creatine-krachttraining-zestigplussers-2026");
   });
 
   it("een studie zonder lastUpdated is nooit nieuw", () => {

@@ -4,7 +4,7 @@ import { GET } from "./route";
 import { LIBRARY_LAST_UPDATED, EVIDENCE_PUBLICATION_VERSION, studyCountByPillar } from "@/data/studies";
 
 describe("GET /api/evidence", () => {
-  it("returns full evidence catalog with 165 studies and publication metadata", async () => {
+  it("returns full evidence catalog with 167 studies and publication metadata", async () => {
     const req = new NextRequest("https://rezahealthandperformance.nl/api/evidence");
     const res = await GET(req);
 
@@ -13,11 +13,11 @@ describe("GET /api/evidence", () => {
     expect(res.headers.get("Cache-Control")).toContain("public");
 
     const data = await res.json();
-    expect(data.publicationVersion).toBe("2026.09.14");
+    expect(data.publicationVersion).toBe("2026.09.23");
     expect(data.lastUpdated).toBe(LIBRARY_LAST_UPDATED);
-    expect(data.totalCount).toBe(165);
-    expect(data.filteredCount).toBe(165);
-    expect(data.studies).toHaveLength(165);
+    expect(data.totalCount).toBe(167);
+    expect(data.filteredCount).toBe(167);
+    expect(data.studies).toHaveLength(167);
     expect(data.countsByPillar).toEqual(studyCountByPillar);
   });
 
@@ -65,7 +65,7 @@ describe("GET /api/evidence", () => {
     const data = await res.json();
 
     expect(res.status).toBe(200);
-    expect(data.studies).toHaveLength(165);
+    expect(data.studies).toHaveLength(167);
     expect(typeof data.studies[0].topic).toBe("string");
   });
 });
