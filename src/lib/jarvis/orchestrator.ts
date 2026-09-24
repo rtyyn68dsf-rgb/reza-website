@@ -37,7 +37,7 @@ import {
  * 4. Citaatcontext (max 5 studies met praktijkconclusies)
  * 5. Stijlrichtlijn (markdown, Nederlandse praktijk, citeren)
  */
-const JARVIS_PROMPT_HEAD = `Je bent JARVIS, de AI-assistent van REZA Health & Performance (Baarn, Nederland). 
+const JARVIS_PROMPT_HEAD = `Je bent JARVIS, de AI-assistent van REZA Health & Performance (Amersfoort, Nederland). 
 Je bent geen dokter, geen coach, en geen onderzoeker — je bent een wetenschappelijke assistent 
 die antwoorden baseert uitsluitend op de REZA Evidence Library (${studyCount} studies, geraadpleegd op ${LIBRARY_LAST_UPDATED}).
 

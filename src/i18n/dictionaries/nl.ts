@@ -185,7 +185,7 @@ export const nl = {
       title: "Waarom deze begeleiding zo precies is",
       body: [
         "Roberto is jurist. Hij heeft jarenlang gewerkt in een vak waarin een conclusie zonder onderbouwing waardeloos is, en dat is niet weggegaan toen hij zijn loopbaan verlegde naar sport en gezondheid. Het is de reden dat u bij REZA altijd mag vragen waarom iets in uw programma staat, en dat u een antwoord krijgt dat verder gaat dan ervaring alleen.",
-        "Daarnaast is hij al jaren ondernemer in de sport. Dat levert iets op wat je uit geen enkel leerboek haalt: zicht op wat mensen werkelijk volhouden. De meeste programma's mislukken niet omdat ze verkeerd zijn, maar omdat ze niet passen bij het leven van degene die ze moet uitvoeren.",
+        "Daarnaast is hij al jaren ondernemer in de sport. Dat levert iets op wat u uit geen enkel leerboek haalt: zicht op wat mensen werkelijk volhouden. De meeste programma's mislukken niet omdat ze verkeerd zijn, maar omdat ze niet passen bij het leven van degene die ze moet uitvoeren.",
       ],
       values: [
         { title: "Krachtig", description: "Fysiek en mentaal sterker, op uw tempo." },
@@ -371,13 +371,20 @@ export const nl = {
           "Kracht is daarbij de meest bruikbare graadmeter. Uit bevolkingsonderzoek komt een samenhang tussen spierversterkende activiteit en een lager risico op ernstige aandoeningen; dat is observationeel onderzoek, dus voorzichtigheid met oorzaak en gevolg is op zijn plaats, maar de richting is stabiel genoeg om kracht serieus te nemen.",
           "Wat we meten hangt af van uw doel: belastbaarheid in de belangrijkste oefeningen, lichaamssamenstelling en enkele functionele testen. Die getallen zijn een middel, geen doel op zich.",
         ],
+        sources: [
+          { label: "Momma e.a. 2022: spierversterkende activiteit en risico op ernstige aandoeningen", slug: "spierversterkende-activiteit-risico-ernstige-aandoeningen" },
+          { label: "Lee 2020: knijpkracht en ziektespecifieke sterfte bij ouderen", slug: "knijpkracht-en-sterfte-bij-ouderen" },
+        ],
       },
       {
         title: "Herstel",
         paragraphs: [
-          "Training is de prikkel, de aanpassing gebeurt daarna. Wie dat omdraait komt op het punt waarop meer trainen minder oplevert — dichterbij dan de meeste mensen denken.",
+          "Training is de prikkel, de aanpassing gebeurt daarna. Wie dat omdraait, komt op het punt waarop meer trainen minder oplevert.",
           "Slaap weegt daarin het zwaarst en wordt het meest onderschat: onderzoek naar acuut slaaptekort laat een meetbare terugval in fysieke prestaties zien. Daarnaast bouwen we lichtere weken in, niet omdat er iets misging, maar omdat aanpassing tijd kost.",
           "Het aantal sessies wordt afgestemd op wat u kunt verwerken. In een periode met veel werkdruk of slecht slapen gaat het programma omlaag, in plaats van dat u het laat vallen.",
+        ],
+        sources: [
+          { label: "Craven e.a. 2022: acuut slaaptekort en fysieke prestaties", slug: "acuut-slaaptekort-fysieke-prestaties" },
         ],
       },
     ],
@@ -529,7 +536,7 @@ export const nl = {
       deep: {
         label: "“Ik wil de onderliggende studies bekijken.”",
         description:
-          "Voor wie de methodologie, beperkingen, bewijskrachtrating en directe bronlink wil zien — via de detailpagina van elk onderzoek.",
+          "Voor wie de methodologie, beperkingen, bewijskrachtrating en directe bronlink wil zien, via de detailpagina van elk onderzoek.",
       },
     },
     method: {
@@ -620,7 +627,7 @@ export const nl = {
       scale: "Omvang van het onderzoek",
       watchOut: "Waar u op moet letten",
       deepDive: "Methode en bronvermelding bekijken",
-      originalTitle: "Originele titel",
+      originalTitle: "Onderwerp",
       findings: "Bevindingen",
       limitations: "Beperkingen",
       conflict: "Belangenverstrengeling",
@@ -637,10 +644,12 @@ export const nl = {
       outcomes: "Uitkomstmaten",
       /** Broodkruimels + vorige/volgende-navigatie (Fase 3.3/3.4, technische inventarisatie 20-08-2026 — vervangt de daar geschrapte Table of Contents). */
       breadcrumbHome: "Home",
-      previousStudy: "Vorige onderzoek",
+      previousStudy: "Vorig onderzoek",
       nextStudy: "Volgende onderzoek",
       ratingExplainerToggle: "Wat betekent deze rating?",
     },
+    medicalDisclaimer:
+      "Deze informatie is algemene educatie over wetenschappelijk onderzoek. Ze is geen persoonlijk medisch advies en vervangt geen diagnose of behandeling door een arts of andere zorgprofessional. Heeft u klachten, een aandoening of gebruikt u medicatie, overleg dan eerst met uw huisarts of behandelaar voordat u uw training of voeding aanpast.",
     closing:
       "Deze bibliotheek is geen bijlage. De inhoud bepaalt hoe programma's worden opgebouwd en waar de grenzen liggen van wat we durven beloven. Waar het bewijs sterk is, is de aanpak stellig. Waar het dun is, houden we ruimte voor het idee dat het anders kan liggen.",
     ctaPrimary: "Bekijk de vijf pijlers",
@@ -712,9 +721,9 @@ export const nl = {
    */
   maaltijdbriefing: {
     meta: {
-      title: "Maaltijdbriefing — voeding vastleggen met een foto",
+      title: "Maaltijdbriefing: voeding vastleggen met een foto",
       description:
-        "U legt uw eetpatroon vast met een foto. Uw coach ziet daarin patronen en geeft persoonlijke vervolgacties — geen calorieteller, geen chatbot.",
+        "U legt uw eetpatroon vast met een foto. Uw coach ziet daarin patronen en geeft persoonlijke vervolgacties. Geen calorieteller, geen chatbot.",
     },
     hero: {
       eyebrow: "Maaltijdbriefing",
@@ -732,15 +741,15 @@ export const nl = {
     grenzen: {
       title: "Wat dit niet is",
       points: [
-        "Geen calorieteller en geen macro's op de gram — er staat bewust geen groot getal centraal.",
+        "Geen calorieteller en geen macro's op de gram: er staat bewust geen groot getal centraal.",
         "Geen diagnose en geen medisch oordeel. Bij een medische aandoening of voedingsgerelateerde diagnose verwijst REZA door naar een diëtist of arts.",
         "Geen automatische chat naar u toe. Uw coach kiest zelf welke vraag wél bij u terechtkomt, en niets wordt automatisch verstuurd.",
       ],
     },
     demo: {
       title: "Zo ziet een briefing eruit",
-      lead: "Een vaste, verzonnen voorbeeldmaaltijd — geen echte foto, geen persoonlijke gegevens, geen echte analyse.",
-      watermark: "Demo — geen persoonlijk advies",
+      lead: "Een vaste, verzonnen voorbeeldmaaltijd: geen echte foto, geen persoonlijke gegevens, geen echte analyse.",
+      watermark: "Demo, geen persoonlijk advies",
       componentsLabel: "Vermoedelijke onderdelen",
       components: [
         { label: "Eiwitbron", confidence: "Gemiddelde zekerheid" },
@@ -751,7 +760,7 @@ export const nl = {
     },
     klantenOnly: {
       title: "Voor actieve klanten",
-      body: "Het weekpatroon, de reactie van uw coach en de koppeling met uw training en herstel zijn onderdeel van de begeleiding — beschikbaar zodra u klant bent, niet in deze demo.",
+      body: "Het weekpatroon, de reactie van uw coach en de koppeling met uw training en herstel zijn onderdeel van de begeleiding en alleen beschikbaar voor klanten, niet in deze demo.",
     },
     cta: {
       title: "Bespreek dit in een kennismaking",
@@ -775,12 +784,12 @@ export const nl = {
     hero: {
       eyebrow: "Blog",
       title: "Artikelen over Training, Voeding en Herstel",
-      lead: "Praktische duiding naast de evidence library — geschreven vanuit de begeleiding zelf.",
+      lead: "Praktische duiding naast de evidence library, geschreven vanuit de begeleiding zelf.",
     },
     lastUpdated: "Structuur laatst bijgewerkt: 25 augustus 2026",
     emptyState: {
       title: "Nog geen artikelen gepubliceerd",
-      body: "De structuur staat klaar — zoekfunctie, categorieën, auteur, datum en SEO-velden per artikel. Kom binnenkort terug voor de eerste publicatie.",
+      body: "Er zijn nog geen artikelen in deze selectie gepubliceerd.",
     },
     searchPlaceholder: "Zoek op onderwerp…",
     filterAllLabel: "Alle categorieën",
@@ -789,6 +798,10 @@ export const nl = {
     countSuffixPlural: "artikelen",
     noResults: "Geen artikelen gevonden voor deze zoekopdracht.",
     backToBlog: "← Terug naar de blog",
+    sourcesTitle: "Bronnen in de evidence library",
+    limitationsTitle: "Beperkingen",
+    generalDisclaimer:
+      "Dit artikel is algemene educatie en vervangt geen persoonlijke diagnose of behandeling. Overleg bij klachten, een aandoening of medicatiegebruik eerst met uw huisarts of behandelaar.",
     relatedTitle: "Gerelateerde artikelen",
     updatedLabel: "Laatst bijgewerkt:",
   },

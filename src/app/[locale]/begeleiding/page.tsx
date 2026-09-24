@@ -77,6 +77,22 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
                       {paragraph}
                     </p>
                   ))}
+                  {"sources" in service && service.sources ? (
+                    <p className="mt-4 max-w-prose text-[0.9375rem] text-subtle-foreground">
+                      {locale === "nl" ? "Bron: " : "Source: "}
+                      {service.sources.map((bron, index) => (
+                        <span key={bron.slug}>
+                          {index > 0 ? "; " : null}
+                          <a
+                            href={`/${locale}/onderzoeken/${bron.slug}`}
+                            className="underline underline-offset-4 transition-colors duration-150 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                          >
+                            {bron.label}
+                          </a>
+                        </span>
+                      ))}
+                    </p>
+                  ) : null}
                 </div>
               </Reveal>
             ))}

@@ -67,7 +67,7 @@ export const blogPosts: BlogPost[] = [
     slug: "trainen-tot-falen-of-niet",
     categorie: { nl: "Training", en: "Training" },
     titel: {
-      nl: "Moet je trainen tot spierfalen voor resultaat?",
+      nl: "Moet u tot spierfalen trainen voor resultaat?",
       en: "Do you need to train to muscle failure for results?",
     },
     samenvatting: {
@@ -212,7 +212,7 @@ export const blogPosts: BlogPost[] = [
     ogImage: "/blog/slaaptekort-prestatie-og.png",
     inhoud: [
       {
-        nl: "Iedereen heeft wel eens een slechte nacht. Maar wat doet dat met je training de volgende dag? Een systematische en meta-analytische review (Craven et al., 2022) bundelde de evidence over acuut slaaptekort — één nacht of een korte periode met onvoldoende slaap — en fysieke prestaties.",
+        nl: "Iedereen heeft wel eens een slechte nacht. Maar wat doet dat met uw training de volgende dag? Een systematische en meta-analytische review (Craven et al., 2022) bundelde de evidence over acuut slaaptekort — één nacht of een korte periode met onvoldoende slaap — en fysieke prestaties.",
         en: "Everyone has a bad night sometimes. But what does that do to your training the next day? A systematic and meta-analytic review (Craven et al., 2022) pooled the evidence on acute sleep deprivation — one night or a short period of insufficient sleep — and physical performance.",
       },
       {

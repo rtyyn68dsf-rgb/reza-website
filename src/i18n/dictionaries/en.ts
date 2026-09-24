@@ -330,13 +330,20 @@ export const en: Dictionary = {
           "Strength is the most useful yardstick here, and not just because it's measurable. Population research shows a consistent link between muscle-strengthening activity and a lower risk of serious conditions, and between grip strength and general health outcomes in older adults. That's observational data, so caution around cause and effect is warranted. But the direction is stable enough to take strength seriously as something that reaches further than the gym.",
           "What gets measured depends on your goal. Usually that's a combination of capacity in the key exercises, body composition and a few functional tests. Those numbers aren't the point in themselves. They're the means to establish whether the approach is working, because that's the only question that matters in week eight.",
         ],
+        sources: [
+          { label: "Momma et al. 2022: muscle-strengthening activity and risk of serious conditions", slug: "spierversterkende-activiteit-risico-ernstige-aandoeningen" },
+          { label: "Lee 2020: grip strength and disease-specific mortality in older adults", slug: "knijpkracht-en-sterfte-bij-ouderen" },
+        ],
       },
       {
         title: "Recovery",
         paragraphs: [
-          "Training is the stimulus. Adaptation happens afterwards. Get that reversed and you reach the point where more training delivers less, and that point sits closer than most people assume. Sleep is the heaviest-weighing part of this, and also the most underestimated. Research on acute sleep deprivation shows a measurable drop in physical performance, and among people who train intensively, worse sleep tracks with periods of excessive load. For someone sleeping short four nights a week and wondering why progress has stalled, that's often a more relevant lever than the training programme itself.",
+          "Training is the stimulus. Adaptation happens afterwards. Get that reversed and you reach the point where more training delivers less. Sleep is the heaviest-weighing part of this, and also the most underestimated. Research on acute sleep deprivation shows a measurable drop in physical performance, and among people who train intensively, worse sleep tracks with periods of excessive load. For someone sleeping short four nights a week and wondering why progress has stalled, that's often a more relevant lever than the training programme itself.",
           "The balance between load and recovery is also actively managed. A good programme includes lighter weeks, and they aren't built in because something went wrong. They're built in because adaptation takes time and constantly pushing harder eventually stalls.",
           "What you notice from this in practice: the number of sessions is matched to what you can handle, not to what's theoretically possible. And during a stretch of heavy workload, poor sleep or illness, the programme scales down instead of you dropping it altogether.",
+        ],
+        sources: [
+          { label: "Craven et al. 2022: acute sleep deprivation and physical performance", slug: "acuut-slaaptekort-fysieke-prestaties" },
         ],
       },
     ],
@@ -531,7 +538,7 @@ export const en: Dictionary = {
       scale: "Size of the research",
       watchOut: "What to keep in mind",
       deepDive: "View method and source",
-      originalTitle: "Original title",
+      originalTitle: "Subject",
       findings: "Findings",
       limitations: "Limitations",
       conflict: "Conflict of interest",
@@ -552,6 +559,8 @@ export const en: Dictionary = {
       nextStudy: "Next study",
       ratingExplainerToggle: "What does this rating mean?",
     },
+    medicalDisclaimer:
+      "This information is general education about scientific research. It is not personal medical advice and does not replace diagnosis or treatment by a doctor or other healthcare professional. If you have symptoms, a medical condition or take medication, consult your GP or treating professional before changing your training or nutrition.",
     closing:
       "This library isn't an appendix. Its contents determine how programmes are built and where the limits sit on what we're willing to promise. Where the evidence is strong, the approach is definite. Where it's thin, we leave room for the idea that it could be different.",
     ctaPrimary: "See the five pillars",
@@ -669,7 +678,7 @@ export const en: Dictionary = {
     lastUpdated: "Structure last updated: 25 August 2026",
     emptyState: {
       title: "No articles published yet",
-      body: "The structure is ready — search, categories, author, date and SEO fields per article. Check back soon for the first publication.",
+      body: "No articles have been published in this selection yet.",
     },
     searchPlaceholder: "Search by topic…",
     filterAllLabel: "All categories",
@@ -678,6 +687,10 @@ export const en: Dictionary = {
     countSuffixPlural: "articles",
     noResults: "No articles found for this search.",
     backToBlog: "← Back to the blog",
+    sourcesTitle: "Sources in the evidence library",
+    limitationsTitle: "Limitations",
+    generalDisclaimer:
+      "This article is general education and does not replace personal diagnosis or treatment. If you have symptoms, a condition or take medication, consult your GP or treating professional first.",
     relatedTitle: "Related articles",
     updatedLabel: "Last updated:",
   },

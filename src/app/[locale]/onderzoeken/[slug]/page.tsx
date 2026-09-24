@@ -415,6 +415,14 @@ export default async function StudyDetail({
       ) : null}
 
       <Section rhythm="tight" className="!pt-0">
+        <Container width="article">
+          <p className="border-t border-border pt-6 text-[0.9375rem] leading-relaxed text-muted-foreground">
+            {onderzoeken.medicalDisclaimer}
+          </p>
+        </Container>
+      </Section>
+
+      <Section rhythm="tight" className="!pt-0">
         <Container
           width="article"
           className="flex flex-col justify-center gap-4 text-center sm:flex-row"
