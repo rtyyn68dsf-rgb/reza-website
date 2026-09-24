@@ -5,7 +5,7 @@
  * Draait `vitest list` met de ónze config (zelfde discovery als `npm test`)
  * en verifieert dat precies het bedoelde stelsel testbestanden én het
  * verwachte aantal tests wordt ontdekt. Dit is de enige plek waar het
- * officiële testtotaal vastligt (32 bestanden / 237 tests).
+ * officiële testtotaal vastligt (32 bestanden / 240 tests).
  *
  * Doel:
  * - Voorkomt dat een testbestand stilzwijgend buiten de discovery valt
@@ -61,7 +61,7 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 237; // 24-09-2026: geverifieerd met een volledige `npm test`-run (+ leadgenerator-webhook, Performance Profile, AnalyticsConsent).
+const EXPECTED_TEST_COUNT = 240; // 24-09-2026: geverifieerd met een volledige `npm test`-run (+ profiel-CTA-attributie).
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,

@@ -94,16 +94,28 @@ export function openAnalyticsSettings() {
   window.dispatchEvent(new Event(CONSENT_EVENT));
 }
 
+export function meaningfulActionEvent(href: string): string | null {
+  if (
+    href.includes("profiel.rezahealthandperformance.nl") ||
+    href.includes("reza-health-leadgenerator.vercel.app") ||
+    href.includes("utm_campaign=performance_profile")
+  ) {
+    return "performance_profile_start";
+  }
+  if (href.includes("/quickscan")) return "quickscan_start";
+  if (href.includes("/contact") || href.startsWith("mailto:") || href.startsWith("tel:")) {
+    return "contact_start";
+  }
+  return null;
+}
+
 function trackMeaningfulAction(event: MouseEvent) {
   const anchor = (event.target as HTMLElement | null)?.closest("a");
   if (!anchor || !window.gtag) return;
   const href = anchor.getAttribute("href") || "";
 
-  if (href.includes("/quickscan")) {
-    window.gtag("event", "quickscan_start");
-  } else if (href.includes("/contact") || href.startsWith("mailto:") || href.startsWith("tel:")) {
-    window.gtag("event", "contact_start");
-  }
+  const eventName = meaningfulActionEvent(href);
+  if (eventName) window.gtag("event", eventName);
 }
 
 export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
