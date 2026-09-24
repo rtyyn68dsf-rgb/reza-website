@@ -1,0 +1,27 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { loadAnalytics } from "../AnalyticsConsent";
+
+describe("loadAnalytics", () => {
+  afterEach(() => {
+    delete window.dataLayer;
+    delete window.gtag;
+    document.head.querySelectorAll("script[data-reza-ga]").forEach((s) => s.remove());
+  });
+
+  it("zet gtag-commando's als arguments-object in de dataLayer (geen array)", () => {
+    loadAnalytics("G-TEST123");
+    const [js, config] = window.dataLayer as unknown[];
+    expect(Object.prototype.toString.call(js)).toBe("[object Arguments]");
+    expect(Object.prototype.toString.call(config)).toBe("[object Arguments]");
+    expect(Array.isArray(config)).toBe(false);
+    expect((config as IArguments)[0]).toBe("config");
+    expect((config as IArguments)[1]).toBe("G-TEST123");
+  });
+
+  it("laadt het script één keer", () => {
+    loadAnalytics("G-TEST123");
+    loadAnalytics("G-TEST123");
+    expect(document.head.querySelectorAll('script[data-reza-ga="G-TEST123"]')).toHaveLength(1);
+    expect(window.dataLayer).toHaveLength(2);
+  });
+});
