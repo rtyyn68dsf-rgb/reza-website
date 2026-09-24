@@ -24,6 +24,12 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL("https://rezahealthandperformance.nl"),
+    // Machineleesbaar voorbehoud tekst- en datamining (art. 15o Auteurswet);
+    // blokkeert geen zoekmachines. Zie /disclaimer.
+    other: {
+      "tdm-reservation": "1",
+      "tdm-policy": `https://rezahealthandperformance.nl/${locale}/disclaimer#links-ie`,
+    },
     title: {
       default: dictionary.meta.siteName,
       template: `%s | ${dictionary.meta.siteName}`,
