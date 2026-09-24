@@ -18,6 +18,8 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
     { href: `/${locale}/maaltijdbriefing`, label: dictionary.nav.maaltijdbriefing },
     { href: `/${locale}/blog`, label: dictionary.nav.blog },
     { href: `/${locale}/privacy`, label: dictionary.nav.privacy },
+    { href: `/${locale}/cookies`, label: locale === "en" ? "Cookie statement" : "Cookieverklaring" },
+    { href: `/${locale}/disclaimer`, label: "Disclaimer" },
     { href: `/${locale}/contact`, label: dictionary.nav.contact },
   ];
 
