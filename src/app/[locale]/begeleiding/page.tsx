@@ -9,6 +9,7 @@ import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
 
 export async function generateMetadata({
   params,
@@ -127,6 +128,14 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
           </div>
         </Container>
       </Section>
+
+      {locale === "nl" ? (
+        <Section rhythm="tight" className="!pt-0">
+          <Container width="article">
+            <PerformanceProfileCard placement="begeleiding_page" />
+          </Container>
+        </Section>
+      ) : null}
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="article" className="text-center">

@@ -60,7 +60,16 @@ function SubmitButton({ label, pendingLabel }: { label: string; pendingLabel: st
   );
 }
 
-export function ContactForm({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
+export function ContactForm({
+  locale,
+  dictionary,
+  defaultInterest,
+}: {
+  locale: Locale;
+  dictionary: Dictionary;
+  /** Voorselectie, bv. vanuit het Performance Profile (?voorkeur=one|two). */
+  defaultInterest?: string;
+}) {
   const boundAction = submitContactForm.bind(null, locale) as (
     state: ContactFormState,
     formData: FormData,
@@ -111,7 +120,7 @@ export function ContactForm({ locale, dictionary }: { locale: Locale; dictionary
       </Field>
 
       <Field label={form.interest} htmlFor="interest" optionalLabel={form.optionalLabel}>
-        <select id="interest" name="interest" defaultValue={state.values?.interest ?? ""} className={cn(fieldClass, "appearance-none")}>
+        <select id="interest" name="interest" defaultValue={state.values?.interest ?? defaultInterest ?? ""} className={cn(fieldClass, "appearance-none")}>
           <option value="">{form.interestPlaceholder}</option>
           {Object.entries(form.interestOptions).map(([key, label]) => (
             <option key={key} value={key}>

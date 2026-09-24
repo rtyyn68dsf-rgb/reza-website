@@ -22,7 +22,7 @@ export const privacy: Tweetalig = {
       "REZA Health & Performance gaat zorgvuldig om met uw persoonsgegevens, en in het bijzonder met gegevens over uw gezondheid. In deze verklaring leest u welke gegevens wij verwerken, waarom, op welke grondslag, hoe lang wij ze bewaren, met wie wij ze delen en welke rechten u heeft.",
       "Wij verkopen geen gegevens, maken geen advertentieprofielen en gebruiken uw gegevens niet voor andere doelen dan hieronder staan.",
     ],
-    versie: "2.0",
+    versie: "2.1",
     bijgewerkt: "24 september 2026",
     secties: [
       {
@@ -66,6 +66,7 @@ export const privacy: Tweetalig = {
               rijen: [
                 ["Contactformulier en e-mail", "Naam, e-mailadres, eventueel telefoonnummer, onderwerp van interesse, uw bericht", "Uw vraag beantwoorden en een kennismaking plannen", "Maatregelen op uw verzoek voorafgaand aan een overeenkomst (art. 6 lid 1 sub b)", "12 maanden na het laatste contact als er geen begeleiding volgt"],
                 ["Ontvangstbevestiging", "Naam en e-mailadres", "U laten weten dat uw bericht is ontvangen", "Als hierboven", "Als hierboven"],
+                ["Performance Profile (bij het openen van de volledige uitslag)", "Voornaam, e-mailadres, profieluitkomst met drie prioriteiten, voorkeur voor begeleidingsvorm en timing, bron- en campagnegegevens, sessiereferentie, toestemmingskeuzes; géén losse antwoorden of scores", "U de uitslag toesturen en u persoonlijk opvolgen", "Uitdrukkelijke toestemming (art. 6 lid 1 sub a en art. 9 lid 2 sub a)", "90 dagen na het laatste contact als er geen begeleiding volgt"],
                 ["Persoonlijke begeleiding", "Contactgegevens, doelen, trainingsschema's, voortgang, afspraken", "De begeleiding uitvoeren zoals afgesproken", "Uitvoering van de overeenkomst (art. 6 lid 1 sub b)", "12 maanden na afloop van de begeleiding"],
                 ["Gezondheidsgegevens bij begeleiding", "Bijvoorbeeld blessures, klachten, relevante medische voorgeschiedenis of medicatie die u zelf met ons deelt", "Veilig en verantwoord trainen, programma's afstemmen", "Uw uitdrukkelijke toestemming (art. 9 lid 2 sub a)", "12 maanden na afloop van de begeleiding, of eerder als u uw toestemming intrekt"],
                 ["Financiële administratie", "Naam, adres, facturen, betalingen", "Voldoen aan fiscale verplichtingen", "Wettelijke verplichting (art. 6 lid 1 sub c; art. 52 Algemene wet inzake rijksbelastingen)", "7 jaar"],
@@ -87,7 +88,49 @@ export const privacy: Tweetalig = {
             p: "De website slaat uw bericht niet op in een database; het staat alleen in onze zakelijke mailbox. Om misbruik te beperken, houdt de server uw IP-adres kort in het werkgeheugen bij om het aantal berichten per tien minuten te begrenzen. Dat IP-adres wordt niet opgeslagen en verdwijnt uiterlijk na tien minuten.",
           },
           {
-            let: "Deel in het formulier bij voorkeur geen medische details. Die bespreken wij liever persoonlijk, bij de intake, waar wij u ook om uw toestemming vragen (zie artikel 5).",
+            let: "Deel in het formulier bij voorkeur geen medische details. Die bespreken wij liever persoonlijk, bij de intake, waar wij u ook om uw toestemming vragen (zie artikel 6).",
+          },
+        ],
+      },
+      {
+        id: "performance-profile",
+        titel: "Het Performance Profile (profiel.rezahealthandperformance.nl)",
+        blokken: [
+          {
+            p: "Het Performance Profile is een online vragenlijst van REZA Health & Performance van ongeveer vier minuten. U beantwoordt vragen over training, voeding, gewoontes, prestatie en herstel, waaronder uw slaap. Op basis daarvan ziet u welke factor uw vooruitgang op dit moment het meest begrenst, met drie prioriteiten en een passende eerste stap.",
+          },
+          {
+            p: "Uw losse antwoorden en de scores per onderdeel worden alleen gebruikt om uw profiel te berekenen: in uw browser en, als u de volledige uitslag opent, kortstondig op de server van het profiel. Zij worden niet opgeslagen en niet naar REZA doorgestuurd.",
+          },
+          {
+            p: "Opent u de volledige uitslag, dan ontvangen wij alleen het minimale gegevenspakket dat nodig is om u de uitslag te sturen en persoonlijk op te volgen:",
+          },
+          {
+            ul: [
+              "uw voornaam en e-mailadres;",
+              "de uitkomst van het profiel: de profielnaam, de drie prioriteiten en de aanbevolen eerste stap;",
+              "de begeleidingsvorm die uw voorkeur heeft (1-op-1, 1-op-2 of nog te bespreken) en wanneer u wilt starten;",
+              "via welke pagina of campagne u bij het profiel kwam (UTM-gegevens en de naam van de verwijzende website) en een willekeurige sessiereferentie;",
+              "uw toestemmingskeuzes, met de versie van de toestemmingstekst en het tijdstip.",
+            ],
+          },
+          {
+            p: "Doel: u de aangevraagde uitslag toesturen en u persoonlijk kunnen opvolgen met een passende kennismaking. Omdat een profieluitkomst iets kan zeggen over bijvoorbeeld uw herstel of slaap, vragen wij daarvoor uw uitdrukkelijke toestemming (art. 6 lid 1 sub a en art. 9 lid 2 sub a AVG). U kunt die toestemming altijd intrekken via [info@rezahealthandperformance.nl](mailto:info@rezahealthandperformance.nl); wij verwijderen uw gegevens dan.",
+          },
+          {
+            p: "Het profiel stuurt deze gegevens via een beveiligde server-naar-serverkoppeling naar onze zakelijke mailbox bij Zoho. U ontvangt daarna een eenmalige bevestiging met uw uitkomst; dat is geen nieuwsbrief. Er is geen aparte database. Om dubbele verzending te voorkomen, houdt de server een referentie van uw sessie maximaal een uur in het werkgeheugen bij.",
+          },
+          {
+            p: "Berichten over relevante inzichten en aanbod ontvangt u alleen als u daarvoor het aparte, optionele vakje aanvinkt. Die keuze staat los van uw uitslag en kunt u op elk moment intrekken.",
+          },
+          {
+            p: "Om te zien hoeveel mensen het profiel starten, afronden en een uitslag openen, gebruikt het profiel Vercel Web Analytics, zonder cookies. Daarbij worden alleen stappen, het soort profiel, de prioriteit en de gekozen route gemeten; nooit uw naam, e-mailadres, antwoorden of vrije tekst.",
+          },
+          {
+            p: "Leidt het profiel niet tot begeleiding, dan verwijderen wij uw gegevens uiterlijk 90 dagen na het laatste contact, tenzij een klantrelatie of een wettelijke plicht een andere termijn vereist. U kunt altijd inzage, correctie of verwijdering vragen (zie het artikel over uw rechten).",
+          },
+          {
+            let: "Het Performance Profile geeft algemene leefstijl- en trainingsinzichten. Het is geen medische diagnose of behandeling. Heeft u pijn, klachten of medische vragen, bespreek die dan met uw huisarts of een andere bevoegde zorgprofessional.",
           },
         ],
       },
@@ -154,8 +197,8 @@ export const privacy: Tweetalig = {
             tabel: {
               kop: ["Partij", "Waarvoor", "Waar", "Grondslag voor doorgifte buiten de EER"],
               rijen: [
-                ["Zoho Corporation B.V. (Utrecht)", "Zakelijke e-mail en verzending van het contactformulier", "Datacenters van Zoho in de EU", "Niet van toepassing (verwerking in de EU)"],
-                ["Vercel Inc.", "Hosting van de website en serverfuncties", "Serverfuncties in Frankfurt; wereldwijd leveringsnetwerk", "EU-VS Data Privacy Framework (adequaatheidsbesluit (EU) 2023/1795); Vercel is daaronder gecertificeerd"],
+                ["Zoho Corporation B.V. (Utrecht)", "Zakelijke e-mail, verzending van het contactformulier en van de uitkomst van het Performance Profile", "Datacenters van Zoho in de EU", "Niet van toepassing (verwerking in de EU)"],
+                ["Vercel Inc.", "Hosting van de website en het Performance Profile, serverfuncties, bezoekersstatistieken van het profiel (zonder cookies)", "Serverfuncties in Frankfurt; wereldwijd leveringsnetwerk", "EU-VS Data Privacy Framework (adequaatheidsbesluit (EU) 2023/1795); Vercel is daaronder gecertificeerd"],
                 ["Google Ireland Limited", "Websitestatistieken, alleen na uw toestemming", "EU en VS (Google LLC als subverwerker)", "EU-VS Data Privacy Framework (adequaatheidsbesluit (EU) 2023/1795); Google LLC is daaronder gecertificeerd"],
               ],
             },
@@ -174,6 +217,7 @@ export const privacy: Tweetalig = {
               kop: ["Gegevens", "Maximale bewaartermijn"],
               rijen: [
                 ["Bericht of aanvraag zonder vervolg", "12 maanden na het laatste contact"],
+                ["Performance Profile zonder vervolg", "90 dagen na het laatste contact"],
                 ["Begeleidingsgegevens (doelen, schema's, voortgang)", "12 maanden na afloop van de begeleiding"],
                 ["Gezondheidsgegevens", "12 maanden na afloop van de begeleiding, of eerder bij intrekken van toestemming"],
                 ["Facturen en overige financiële administratie", "7 jaar (art. 52 Algemene wet inzake rijksbelastingen)"],
@@ -190,7 +234,7 @@ export const privacy: Tweetalig = {
         titel: "Geautomatiseerde besluitvorming",
         blokken: [
           {
-            p: "Wij nemen geen besluiten over u die uitsluitend op geautomatiseerde verwerking berusten (artikel 22 AVG) en maken geen profielen van bezoekers. Uw programma wordt door een mens samengesteld.",
+            p: "Wij nemen geen besluiten over u die uitsluitend op geautomatiseerde verwerking berusten (artikel 22 AVG) en maken geen advertentieprofielen van bezoekers. De uitkomst van het Performance Profile is een indicatief vertrekpunt op basis van uw eigen antwoorden; er wordt geen besluit over u op gebaseerd. Uw programma wordt door een mens samengesteld.",
           },
         ],
       },
@@ -228,7 +272,7 @@ export const privacy: Tweetalig = {
             p: "Onze begeleiding is gericht op volwassenen. Van jongeren onder de 16 jaar verwerken wij alleen gegevens met toestemming van een ouder of voogd (artikel 8 AVG en artikel 5 Uitvoeringswet AVG).",
           },
           {
-            p: "Wij passen deze verklaring aan wanneer onze diensten of de regelgeving veranderen; de versie en datum bovenaan laten zien wanneer dat voor het laatst is gebeurd. Versie 2.0 van 24 september 2026 vervangt versie 1 van 23 september 2026 en voegt onder meer de ontvangstbevestiging, de begeleiding en gezondheidsgegevens, de verwerkers en de bewaartermijnen toe.",
+            p: "Wij passen deze verklaring aan wanneer onze diensten of de regelgeving veranderen; de versie en datum bovenaan laten zien wanneer dat voor het laatst is gebeurd. Versie 2.1 van 24 september 2026 voegt het Performance Profile toe (artikel 5). Versie 2.0 van 24 september 2026 vervangt versie 1 van 23 september 2026 en voegt onder meer de ontvangstbevestiging, de begeleiding en gezondheidsgegevens, de verwerkers en de bewaartermijnen toe.",
           },
         ],
       },
@@ -241,7 +285,7 @@ export const privacy: Tweetalig = {
       "REZA Health & Performance handles your personal data with care, and data about your health in particular. This statement explains which data we process, why, on what legal basis, how long we keep it, with whom we share it and what your rights are.",
       "We do not sell data, do not build advertising profiles and do not use your data for purposes other than those described below. This is a translation; if the Dutch and English versions differ, the [Dutch version](/nl/privacy) prevails.",
     ],
-    versie: "2.0",
+    versie: "2.1",
     bijgewerkt: "24 September 2026",
     secties: [
       {
@@ -285,6 +329,7 @@ export const privacy: Tweetalig = {
               rijen: [
                 ["Contact form and email", "Name, email address, phone number (optional), topic of interest, your message", "Answering your question and arranging an introduction", "Steps taken at your request before entering into a contract (Art. 6(1)(b))", "12 months after the last contact if no coaching follows"],
                 ["Confirmation email", "Name and email address", "Letting you know your message was received", "As above", "As above"],
+                ["Performance Profile (when opening the full result)", "First name, email address, profile outcome with three priorities, preferred form of coaching and timing, source and campaign data, session reference, consent choices; no individual answers or scores", "Sending you the result and following up personally", "Explicit consent (Art. 6(1)(a) and Art. 9(2)(a))", "90 days after the last contact if no coaching follows"],
                 ["Personal coaching", "Contact details, goals, training plans, progress, appointments", "Providing the coaching as agreed", "Performance of the contract (Art. 6(1)(b))", "12 months after the coaching ends"],
                 ["Health data during coaching", "For example injuries, complaints, relevant medical history or medication you choose to share", "Training safely and responsibly, tailoring your programme", "Your explicit consent (Art. 9(2)(a))", "12 months after the coaching ends, or earlier if you withdraw consent"],
                 ["Financial records", "Name, address, invoices, payments", "Meeting tax obligations", "Legal obligation (Art. 6(1)(c); Section 52 of the Dutch General Tax Act)", "7 years"],
@@ -306,7 +351,49 @@ export const privacy: Tweetalig = {
             p: "The website does not store your message in a database; it exists only in our business mailbox. To limit abuse, the server briefly keeps your IP address in memory to cap the number of messages per ten minutes. That IP address is not stored and disappears after ten minutes at the latest.",
           },
           {
-            let: "Please do not include medical details in the form. We prefer to discuss those in person at the intake, where we also ask for your consent (see section 5).",
+            let: "Please do not include medical details in the form. We prefer to discuss those in person at the intake, where we also ask for your consent (see section 6).",
+          },
+        ],
+      },
+      {
+        id: "performance-profile",
+        titel: "The Performance Profile (profiel.rezahealthandperformance.nl)",
+        blokken: [
+          {
+            p: "The Performance Profile is an online questionnaire by REZA Health & Performance that takes about four minutes (currently available in Dutch only). You answer questions about training, nutrition, habits, performance and recovery, including your sleep. Based on this, you see which factor currently limits your progress most, with three priorities and a suitable first step.",
+          },
+          {
+            p: "Your individual answers and the scores per area are only used to calculate your profile: in your browser and, if you open the full result, briefly on the profile's server. They are not stored and not forwarded to REZA.",
+          },
+          {
+            p: "If you open the full result, we only receive the minimum set of data needed to send you the result and follow up personally:",
+          },
+          {
+            ul: [
+              "your first name and email address;",
+              "the profile outcome: the profile name, the three priorities and the recommended first step;",
+              "your preferred form of coaching (1-on-1, 1-on-2 or to be discussed) and when you would like to start;",
+              "which page or campaign brought you to the profile (UTM data and the name of the referring website) and a random session reference;",
+              "your consent choices, with the version of the consent text and the time.",
+            ],
+          },
+          {
+            p: "Purpose: sending you the result you requested and following up with a suitable introductory meeting. Because a profile outcome may say something about, for example, your recovery or sleep, we ask for your explicit consent (Art. 6(1)(a) and Art. 9(2)(a) GDPR). You can withdraw that consent at any time via [info@rezahealthandperformance.nl](mailto:info@rezahealthandperformance.nl); we will then delete your data.",
+          },
+          {
+            p: "The profile sends this data through a secure server-to-server connection to our business mailbox at Zoho. You then receive a one-off confirmation with your outcome; this is not a newsletter. There is no separate database. To prevent duplicate sending, the server keeps a reference to your session in memory for at most one hour.",
+          },
+          {
+            p: "You only receive messages about relevant insights and offers if you tick the separate, optional box. That choice is independent of your result and can be withdrawn at any time.",
+          },
+          {
+            p: "To see how many people start, complete and open a result, the profile uses Vercel Web Analytics, without cookies. Only steps, the type of profile, the priority and the chosen route are measured; never your name, email address, answers or free text.",
+          },
+          {
+            p: "If the profile does not lead to coaching, we delete your data no later than 90 days after the last contact, unless a client relationship or a legal obligation requires a different period. You can always request access, correction or deletion (see the section on your rights).",
+          },
+          {
+            let: "The Performance Profile provides general lifestyle and training insights. It is not a medical diagnosis or treatment. If you have pain, complaints or medical questions, please discuss them with your GP or another qualified healthcare professional.",
           },
         ],
       },
@@ -373,8 +460,8 @@ export const privacy: Tweetalig = {
             tabel: {
               kop: ["Party", "Purpose", "Location", "Basis for transfers outside the EEA"],
               rijen: [
-                ["Zoho Corporation B.V. (Utrecht)", "Business email and sending the contact form", "Zoho data centres in the EU", "Not applicable (processing in the EU)"],
-                ["Vercel Inc.", "Website hosting and server functions", "Server functions in Frankfurt; global delivery network", "EU-US Data Privacy Framework (adequacy decision (EU) 2023/1795); Vercel is certified"],
+                ["Zoho Corporation B.V. (Utrecht)", "Business email, sending the contact form and the Performance Profile outcome", "Zoho data centres in the EU", "Not applicable (processing in the EU)"],
+                ["Vercel Inc.", "Hosting of the website and the Performance Profile, server functions, visitor statistics for the profile (without cookies)", "Server functions in Frankfurt; global delivery network", "EU-US Data Privacy Framework (adequacy decision (EU) 2023/1795); Vercel is certified"],
                 ["Google Ireland Limited", "Website analytics, only with your consent", "EU and US (Google LLC as sub-processor)", "EU-US Data Privacy Framework (adequacy decision (EU) 2023/1795); Google LLC is certified"],
               ],
             },
@@ -393,6 +480,7 @@ export const privacy: Tweetalig = {
               kop: ["Data", "Maximum retention"],
               rijen: [
                 ["Message or enquiry with no follow-up", "12 months after the last contact"],
+                ["Performance Profile with no follow-up", "90 days after the last contact"],
                 ["Coaching data (goals, plans, progress)", "12 months after the coaching ends"],
                 ["Health data", "12 months after the coaching ends, or earlier if consent is withdrawn"],
                 ["Invoices and other financial records", "7 years (Section 52 Dutch General Tax Act)"],
@@ -409,7 +497,7 @@ export const privacy: Tweetalig = {
         titel: "Automated decision-making",
         blokken: [
           {
-            p: "We do not take decisions about you based solely on automated processing (Article 22 GDPR) and do not profile visitors. Your programme is put together by a person.",
+            p: "We do not take decisions about you based solely on automated processing (Article 22 GDPR) and do not build advertising profiles of visitors. The Performance Profile outcome is an indicative starting point based on your own answers; no decision about you is based on it. Your programme is put together by a person.",
           },
         ],
       },
@@ -447,7 +535,7 @@ export const privacy: Tweetalig = {
             p: "Our coaching is aimed at adults. We only process data of young people under 16 with the consent of a parent or guardian (Article 8 GDPR and Article 5 of the Dutch GDPR Implementation Act).",
           },
           {
-            p: "We update this statement when our services or the law change; the version and date at the top show when that last happened. Version 2.0 of 24 September 2026 replaces version 1 of 23 September 2026 and adds, among other things, the confirmation email, coaching and health data, processors and retention periods.",
+            p: "We update this statement when our services or the law change; the version and date at the top show when that last happened. Version 2.1 of 24 September 2026 adds the Performance Profile (section 5). Version 2.0 of 24 September 2026 replaces version 1 of 23 September 2026 and adds, among other things, the confirmation email, coaching and health data, processors and retention periods.",
           },
         ],
       },

@@ -8,6 +8,7 @@ import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
 
 export async function generateMetadata({
   params,
@@ -90,6 +91,14 @@ export default async function Werkwijze({ params }: { params: Promise<{ locale: 
           ))}
         </Container>
       </Section>
+
+      {locale === "nl" ? (
+        <Section rhythm="tight" className="!pt-0">
+          <Container width="article">
+            <PerformanceProfileCard placement="werkwijze_page" title="Weten waar u nu staat?" />
+          </Container>
+        </Section>
+      ) : null}
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="article" className="flex flex-col justify-center gap-4 text-center sm:flex-row">

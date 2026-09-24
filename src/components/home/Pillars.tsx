@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { PERFORMANCE_PROFILE, performanceProfileUrl } from "@/lib/performance-profile";
 
 export function Pillars({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { pillars } = dictionary.home;
@@ -31,6 +32,14 @@ export function Pillars({ locale, dictionary }: { locale: Locale; dictionary: Di
         <Button href={`/${locale}/begeleiding`} variant="secondary" size="md" className="mt-8">
           {pillars.linkLabel}
         </Button>
+        {locale === "nl" ? (
+          <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
+            Twijfelt u welke pijler bij u nu het meeste aandacht vraagt?{" "}
+            <a href={performanceProfileUrl("pillars")} className="text-link" data-cta="secondary">
+              {PERFORMANCE_PROFILE.cta}
+            </a>
+          </p>
+        ) : null}
       </Container>
     </section>
   );

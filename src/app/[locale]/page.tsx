@@ -13,6 +13,8 @@ import { Method } from "@/components/home/Method";
 import { AchterReza } from "@/components/home/AchterReza";
 import { FinalCta } from "@/components/home/FinalCta";
 import { AppLaunchBand } from "@/components/app-launch/AppLaunch";
+import { Container } from "@/components/ui/Container";
+import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
 
 export async function generateMetadata({
   params,
@@ -55,6 +57,13 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
         */}
       <AppLaunchBand t={dictionary.appLaunch} locale={locale} />
       <ForWho dictionary={dictionary} />
+      {locale === "nl" ? (
+        <section className="pb-8 sm:pb-12">
+          <Container width="wide">
+            <PerformanceProfileCard placement="for_whom_card" />
+          </Container>
+        </section>
+      ) : null}
       <Pillars locale={locale} dictionary={dictionary} />
       <Vorm dictionary={dictionary} />
       <Science dictionary={dictionary} />

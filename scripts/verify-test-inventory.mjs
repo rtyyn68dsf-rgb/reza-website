@@ -5,7 +5,7 @@
  * Draait `vitest list` met de ónze config (zelfde discovery als `npm test`)
  * en verifieert dat precies het bedoelde stelsel testbestanden én het
  * verwachte aantal tests wordt ontdekt. Dit is de enige plek waar het
- * officiële testtotaal vastligt (28 bestanden / 199 tests).
+ * officiële testtotaal vastligt (32 bestanden / 237 tests).
  *
  * Doel:
  * - Voorkomt dat een testbestand stilzwijgend buiten de discovery valt
@@ -28,7 +28,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const EXPECTED_FILES = [
   "src/app/__tests__/sitemap.test.ts",
   "src/app/api/evidence/route.test.ts",
+  "src/app/api/internal/lead-generator/route.test.ts",
   "src/app/api/jarvis/route.test.ts",
+  "src/components/analytics/__tests__/AnalyticsConsent.test.ts",
   "src/components/layout/__tests__/Header.test.tsx",
   "src/components/research/__tests__/ResearchLibrary.test.tsx",
   "src/components/research/__tests__/ResearchLibrarySkeleton.test.tsx",
@@ -45,19 +47,21 @@ const EXPECTED_FILES = [
   "src/lib/contact-inbox.test.ts",
   "src/lib/contact-validation.test.ts",
   "src/lib/format-date.test.ts",
+  "src/lib/lead-generator/lead-generator.test.ts",
   "src/lib/jarvis/__tests__/jarvis.demo.test.ts",
   "src/lib/jarvis/__tests__/jarvis.intelligence-flow.test.ts",
   "src/lib/jarvis/__tests__/jarvis.intelligence.test.ts",
   "src/lib/jarvis/__tests__/jarvis.personalization.test.ts",
   "src/lib/locale-content.test.ts",
   "src/lib/mailer-readiness.test.ts",
+  "src/lib/performance-profile.test.ts",
   "src/lib/production-policy.test.ts",
   "src/lib/story.test.ts",
   "src/proxy.test.ts",
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 199; // 14-09-2026: geverifieerd met een volledige `npm test`-run.
+const EXPECTED_TEST_COUNT = 237; // 24-09-2026: geverifieerd met een volledige `npm test`-run (+ leadgenerator-webhook, Performance Profile, AnalyticsConsent).
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,

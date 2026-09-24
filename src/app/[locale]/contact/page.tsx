@@ -36,8 +36,18 @@ export async function generateMetadata({
  * + lib/mailer.ts voor de volledige flow en de bewuste "wacht op
  * Zoho"-tussenstand).
  */
-export default async function Contact({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function Contact({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ bron?: string | string[]; voorkeur?: string | string[] }>;
+}) {
   const { locale } = await params;
+  const query = await searchParams;
+  // Bezoekers die vanuit de uitslag van het Performance Profile komen (24-09-2026).
+  const vanProfiel = locale === "nl" && query.bron === "performance-profile";
+  const voorkeur = query.voorkeur === "one" ? "pt1op1" : query.voorkeur === "two" ? "pt1op2" : undefined;
   const dictionary = getDictionary(locale);
   const { contact } = dictionary;
 
@@ -55,6 +65,13 @@ export default async function Contact({ params }: { params: Promise<{ locale: Lo
           <Eyebrow>{contact.hero.eyebrow}</Eyebrow>
           <h1 className="mt-3 max-w-xl">{contact.hero.title}</h1>
           <p className="text-lead mt-4 max-w-lg">{contact.hero.lead}</p>
+          {vanProfiel ? (
+            <p className="mt-6 max-w-lg border-l border-gold/40 pl-4 text-muted-foreground">
+              Dank u voor het invullen van uw Performance Profile. Laat hieronder weten wanneer het u
+              uitkomt; wij nemen persoonlijk contact met u op voor een kennismaking. Uw uitslag hoeft u
+              niet over te typen.
+            </p>
+          ) : null}
 
           <div className="hairline-fade mt-10" />
 
@@ -79,7 +96,7 @@ export default async function Contact({ params }: { params: Promise<{ locale: Lo
 
         <Reveal delayMs={60}>
           <Card className="relative overflow-hidden">
-            <ContactForm locale={locale} dictionary={dictionary} />
+            <ContactForm locale={locale} dictionary={dictionary} defaultInterest={vanProfiel ? voorkeur : undefined} />
           </Card>
         </Reveal>
       </Container>
