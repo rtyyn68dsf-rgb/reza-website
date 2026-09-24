@@ -1837,10 +1837,10 @@ export const studies: Study[] = [
 ].map(metLeeslaag);
 
 /** Datum van de laatste inhoudelijke wijziging aan de evidence library. */
-export const LIBRARY_LAST_UPDATED = "2026-09-14T00:00:00.000Z";
+export const LIBRARY_LAST_UPDATED = "2026-09-23T00:00:00.000Z";
 
 /** Gezaghebbende publicatieversie van de Evidence Library (gesynchroniseerd met App en API). */
-export const EVIDENCE_PUBLICATION_VERSION = "2026.09.14";
+export const EVIDENCE_PUBLICATION_VERSION = "2026.09.23";
 
 /**
  * Datum van de laatste actualiteitenronde, als kale datum (YYYY-MM-DD).

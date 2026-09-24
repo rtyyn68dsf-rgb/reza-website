@@ -21,7 +21,8 @@ describe("Evidence Library Integrity", () => {
       // studies60 (60) + studies100 (92 after 8 duplicate/removal) + 12 uit
       // PR #2 (studies-reza-pr2, 28-08-2026) = 167; actualiteitenronde 14-09-2026 = 167
       // 23-09-2026: twee records uit studies100 ingetrokken (onverifieerbaar record en een dubbele opname van Grgic 2022); zie docs/actualiteit/2026-09-23-health-evidence.md.
-      expect(studies).toHaveLength(165);
+      // + 2 uit de inhaalronde van 23-09-2026 = 167
+      expect(studies).toHaveLength(167);
     });
 
     it("should have no duplicate slugs", () => {
@@ -151,7 +152,7 @@ describe("Evidence Library Integrity", () => {
       expect(missing.map((s) => s.slug)).toEqual([]);
     });
 
-    it("de sitemap verwijst naar precies 165 unieke studie-detailroutes per taal", () => {
+    it("de sitemap verwijst naar precies 167 unieke studie-detailroutes per taal", () => {
       const urls = sitemap().map((entry) => entry.url);
       expect(new Set(urls).size).toBe(urls.length);
       const nlStudy = urls.filter((u) =>
@@ -160,8 +161,8 @@ describe("Evidence Library Integrity", () => {
       const enStudy = urls.filter((u) =>
         u.startsWith("https://rezahealthandperformance.nl/en/onderzoeken/"),
       );
-      expect(nlStudy).toHaveLength(165);
-      expect(enStudy).toHaveLength(165);
+      expect(nlStudy).toHaveLength(167);
+      expect(enStudy).toHaveLength(167);
 
       const slugs = studies.map((s) => s.slug).sort();
       const nlSlugs = nlStudy.map((u) => u.split("/onderzoeken/")[1]).sort();

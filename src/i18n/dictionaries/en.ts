@@ -708,22 +708,22 @@ export const en: Dictionary = {
    * Stadsring 201, 3817 BA Amersfoort — address changed and confirmed 02-09-2026).
    */
   privacy: {
-    eyebrow: "Legal // Privacy",
+    eyebrow: "Legal / Privacy",
     title: "Privacy Policy",
-    lead: "REZA Health & Performance only processes the information needed to coach you personally. No tracking, no profiling, no selling of data.",
+    lead: "This statement explains which personal data REZA Health & Performance processes through this website, why, with whom it is shared and what rights you have. We do not sell data or build advertising profiles.",
     sectionsTitle: "What we process and why",
     verantwoordelijkeTitle: "Data Controller",
     verantwoordelijkePrefix: "The data controller under the GDPR is",
     verantwoordelijkeKvkPrefix: "registered with the Dutch Chamber of Commerce (KvK) under number",
     formTitle: "The contact form",
-    formBody: "The contact form sends your message by email only once email delivery is configured. Until then it honestly shows an error and stores nothing — there is no temporary inbox that silently discards messages. Your data is used solely to respond to your request.",
-    noTrackingTitle: "No tracking or analytics",
-    noTrackingBody: "This website uses no advertising, marketing or analytics services that follow your behaviour, and no cookies for profiling.",
+    formBody: "What you enter in the contact form (name, email address, optional phone number and your message) is sent by email to REZA Health & Performance and is not stored in a database on the website. We use it only to answer your question and prepare an introductory meeting. Legal basis: steps taken at your request before entering into a contract (Article 6(1)(b) GDPR). Please avoid sharing medical details in the form; we prefer to discuss those in person. Messages that do not lead to coaching are kept no longer than needed to handle them.",
+    noTrackingTitle: "Website analytics (only with your consent)",
+    noTrackingBody: "Only if you consent does this website use Google Analytics 4 to measure how visitors use the site. Advertising features and Google signals are switched off; no advertising profiles are created. Without consent the script is not loaded and no analytics cookies are set. Legal basis: consent (Article 6(1)(a) GDPR). You can change or withdraw your choice at any time via \"Cookie settings\" at the bottom of every page.",
     hostingTitle: "Hosting and server logs",
-    hostingBody: "Content is served from our hosting environment. Technical access data (such as IP address, browser type and visited page) may appear in functional server logs to keep the website running safely.",
+    hostingBody: "The website is hosted by Vercel. Technical access data (such as IP address, browser type and visited page) may appear in server logs to keep the website secure (legitimate interest, Article 6(1)(f) GDPR). We use processors for the website and email (Vercel, our business email provider and, only with your consent, Google). Where a processor handles data outside the European Economic Area, this is based on an appropriate transfer mechanism such as an adequacy decision or standard contractual clauses.",
     rechtenTitle: "Your rights",
-    rechtenBody: "You have the right to access, correct, restrict and erase your data, and to lodge a complaint with a supervisory authority. Contact us through the contact page of this website.",
-    updatedLabel: "Last updated: August 29, 2026",
+    rechtenBody: "You have the right to access, rectify and erase your data, to restrict processing, to data portability and to object. You can withdraw consent at any time. Contact us through the contact page; we respond within one month. You may also lodge a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).",
+    updatedLabel: "Last updated: September 23, 2026",
   },
   /** error.tsx / global-error.tsx (Fase 5, technical inventory 20-08-2026: missing — visitors saw Next.js' bare error screen on a runtime error). */
   errorPage: {

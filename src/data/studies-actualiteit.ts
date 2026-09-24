@@ -29,8 +29,120 @@ import type { Study } from "@/data/studies";
  * - PMID 42709703 (repetitietempo en spiergroei; tijdschriftuitgave
  *   december 2025, pas op 8 september 2026 geïndexeerd)
  * - PMID 42709647 (eiwitinname en knijpkracht na de overgang)
+ *
+ * Inhaalronde 23-09-2026 (ronde van 21-09 niet uitgevoerd), PubMed
+ * Entrez-datum 14 t/m 23 september 2026, twee publicaties:
+ * - PMID 42764178 (Cochrane-update valpreventie, 110 RCT's)
+ * - PMID 42771253 (training en botgezondheid onderarm bij vrouwen)
+ * Rapport: docs/actualiteit/2026-09-23-health-evidence.md.
  */
 export const studiesActualiteit: Study[] = [
+  {
+    slug: "valpreventie-multifactoriele-interventies-cochrane-2026",
+    pillar: "prestatie",
+    rating: "B",
+    authors: "Swarnalatha C, Wood L, Newell P, Clark CE, Adedire O, Clemson L, Sherrington C, Lamb SE",
+    year: 2026,
+    journal: "Cochrane Database of Systematic Reviews 9:CD012221",
+    doi: "10.1002/14651858.CD012221.pub3",
+    pmid: "42764178",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42764178/",
+    studyType: {
+      nl: "Cochrane systematische review met meta-analyse (update)",
+      en: "Cochrane systematic review with meta-analysis (update)",
+    },
+    topic: {
+      nl: "Multifactoriële en meervoudige interventies om vallen te voorkomen bij thuiswonende ouderen",
+      en: "Multifactorial and multiple component interventions for preventing falls in older people living in the community",
+    },
+    summary: {
+      nl: "Deze update van een Cochrane-review bundelt 110 gerandomiseerde studies met 48.919 thuiswonende mensen van 60 jaar en ouder. Programma's die per persoon op diens valrisicofactoren worden afgestemd (multifactorieel) verminderen mogelijk het aantal valpartijen (rate ratio 0,76; 95% BI 0,67 tot 0,87) en het risico om herhaaldelijk te vallen (RR 0,87) ten opzichte van gebruikelijke zorg, met lage zekerheid. Op het risico om überhaupt te vallen hadden ze weinig of geen effect. Vergeleken met alleen voorlichting gaven ze geen extra voordeel, en vergeleken met oefenen is het effect onzeker. Programma's met voor iedereen dezelfde onderdelen (meervoudig) hadden weinig of geen effect op het aantal valpartijen.",
+      en: "This Cochrane update pools 110 randomised trials with 48,919 community-dwelling people aged 60 and over. Programmes tailored to each person's fall risk factors (multifactorial) may reduce the rate of falls (rate ratio 0.76; 95% CI 0.67 to 0.87) and the risk of recurrent falls (RR 0.87) compared with usual care, with low certainty. They had little or no effect on the risk of falling at all. Compared with falls advice or education they gave no additional benefit, and compared with exercise the effect is uncertain. Programmes giving everyone the same components (multiple component) had little or no effect on the rate of falls.",
+    },
+    practice: {
+      nl: "Een uitgebreid, op maat gemaakt valpreventieprogramma is niet vanzelf beter dan een goed oefenprogramma: ten opzichte van oefenen is het effect onzeker. Voor REZA betekent dit dat training voor kracht en balans de kern blijft; waar iemand medische risicofactoren voor vallen heeft, hoort de beoordeling daarvan bij de huisarts.",
+      en: "An extensive, tailored falls prevention programme is not automatically better than a good exercise programme: compared with exercise the effect is uncertain. For REZA this means strength and balance training remains the core; where someone has medical risk factors for falls, assessing those belongs with their GP.",
+    },
+    limitation: {
+      nl: "De zekerheid van het bewijs was voor de meeste vergelijkingen laag, door risico op vertekening en grote verschillen tussen studies (bij het aantal valpartijen I² = 92%). Mensen met een beroerte of de ziekte van Parkinson waren uitgesloten.",
+      en: "Certainty of evidence was low for most comparisons, due to risk of bias and large heterogeneity between studies (I² = 92% for rate of falls). People with stroke or Parkinson's disease were excluded.",
+    },
+    plainTitle: {
+      nl: "Helpen valpreventieprogramma's op maat bij thuiswonende ouderen?",
+      en: "Do tailored falls prevention programmes help older people living at home?",
+    },
+    verdict: {
+      nl: "Mogelijk iets minder valpartijen (rate ratio 0,76) dan bij gebruikelijke zorg, maar geen extra voordeel ten opzichte van voorlichting, en onzeker ten opzichte van oefenen.",
+      en: "Possibly somewhat fewer falls (rate ratio 0.76) than with usual care, but no added benefit over falls advice or education, and uncertain compared with exercise.",
+    },
+    forWhom: {
+      nl: "Thuiswonende mensen van 60 jaar en ouder. Niet onderzocht bij mensen met een beroerte of de ziekte van Parkinson.",
+      en: "Community-dwelling people aged 60 and over. Not studied in people with stroke or Parkinson's disease.",
+    },
+    scale: {
+      nl: "110 gerandomiseerde studies met samen 48.919 deelnemers.",
+      en: "110 randomised trials with a total of 48,919 participants.",
+    },
+    caveat: {
+      nl: "De meeste uitkomsten hebben een lage zekerheid. Het gaat om groepsgemiddelden; een persoonlijk valrisico wordt door een arts beoordeeld.",
+      en: "Most outcomes have low certainty. These are group averages; an individual's fall risk is assessed by a doctor.",
+    },
+    lastUpdated: "2026-09-23",
+    relatedStudies: ["powertraining-valrisico-functionele-capaciteit-ouderen", "progressieve-krachttraining-ouderen-fysiek-functioneren"],
+  },
+  {
+    slug: "training-botgezondheid-onderarm-vrouwen-2026",
+    pillar: "training",
+    rating: "C",
+    authors: "Reverte-Pagola G, Gil-Delgado JL, Wing D, Sañudo B",
+    year: 2026,
+    journal: "Current Osteoporosis Reports 24(1):40",
+    doi: "10.1007/s11914-026-00988-9",
+    pmid: "42771253",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42771253/",
+    studyType: {
+      nl: "Systematische review met meta-analyse van gecontroleerde studies",
+      en: "Systematic review with meta-analysis of controlled trials",
+    },
+    topic: {
+      nl: "Training en botgezondheid van onderarm en pols bij vrouwen: soort en intensiteit van oefenen",
+      en: "Exercise Improves Upper-Limb Bone Health in Women: A Systematic Review and Meta-Analysis of Exercise Type and Intensity",
+    },
+    summary: {
+      nl: "26 gecontroleerde studies met 1.880 vrouwen. Gemiddeld verbeterde oefenen de botuitkomsten van arm en pols (gestandaardiseerd verschil 1,05; 95% BI 0,68 tot 1,43), maar de verschillen tussen studies waren zeer groot (I² = 91%) en het voorspellingsinterval liep van −0,96 tot 3,06: het effect kan per programma en groep sterk verschillen. Gecombineerde en dynamische, gewichtdragende programma's en programma's met hoge of matig hoge intensiteit kwamen er in verkennende analyses gunstig uit. Het effect op het aantal polsbreuken is onbekend.",
+      en: "26 controlled trials with 1,880 women. On average, exercise improved upper-limb bone outcomes (standardised mean difference 1.05; 95% CI 0.68 to 1.43), but heterogeneity was very high (I² = 91%) and the prediction interval ranged from −0.96 to 3.06: effects may vary substantially across programmes and populations. Combined and dynamic weight-bearing programmes and high or moderate-to-high intensity programmes looked favourable in exploratory analyses. The effect on wrist fracture incidence is unknown.",
+    },
+    practice: {
+      nl: "Een aanwijzing, geen regel: gevarieerde, gewichtdragende en geleidelijk zwaardere training lijkt ook voor arm- en polsbotten zinvol. Omdat alleen tussenuitkomsten zijn gemeten (botdichtheid, geen breuken), beloven we geen preventie van polsbreuken.",
+      en: "A pointer, not a rule: varied, weight-bearing and progressively heavier training appears worthwhile for arm and wrist bones too. Because only surrogate outcomes were measured (bone density, not fractures), REZA does not promise prevention of wrist fractures.",
+    },
+    limitation: {
+      nl: "Zeer lage zekerheid van bewijs (GRADE) voor botdichtheid van de pols gemeten met DXA; zeer grote heterogeniteit; alleen tussenuitkomsten; de indeling naar intensiteit verschilt per type oefening en is niet onderling vergelijkbaar.",
+      en: "Very low certainty of evidence (GRADE) for DXA-measured distal radius bone density; very high heterogeneity; surrogate outcomes only; intensity categories are modality-specific and not directly comparable.",
+    },
+    plainTitle: {
+      nl: "Maakt training de botten van onderarm en pols sterker bij vrouwen?",
+      en: "Does exercise strengthen forearm and wrist bones in women?",
+    },
+    verdict: {
+      nl: "Mogelijk wel: gemiddeld een positief effect op de botwaarden, maar met zeer lage zekerheid en grote verschillen tussen programma's. Of er minder polsbreuken door komen, is niet onderzocht.",
+      en: "Possibly: on average a positive effect on bone measures, but with very low certainty and large differences between programmes. Whether it reduces wrist fractures was not studied.",
+    },
+    forWhom: {
+      nl: "Vrouwen in gecontroleerde trainingsstudies. Het abstract noemt geen specifieke leeftijdsgroep.",
+      en: "Women in controlled exercise trials. The abstract does not specify an age group.",
+    },
+    scale: {
+      nl: "26 gecontroleerde studies met samen 1.880 vrouwen.",
+      en: "26 controlled trials with a total of 1,880 women.",
+    },
+    caveat: {
+      nl: "Zeer lage zekerheid en grote spreiding. De auteurs noemen hun analyses van soort en intensiteit hypothesevormend.",
+      en: "Very low certainty and wide variation. The authors describe their analyses of type and intensity as hypothesis-generating.",
+    },
+    lastUpdated: "2026-09-23",
+    relatedStudies: ["oefening-botdichtheid-postmenopauzale-vrouwen"],
+  },
   {
     slug: "creatine-krachttraining-zestigplussers-2026",
     pillar: "voeding",
