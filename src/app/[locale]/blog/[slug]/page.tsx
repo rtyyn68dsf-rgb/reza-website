@@ -16,6 +16,7 @@ import {
   buildBlogArticleJsonLd,
   buildBreadcrumbJsonLd,
 } from "@/lib/seo";
+import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
 
 /*
  * Artikeltemplate — werkt zodra src/data/blog.ts echte, tweetalige
@@ -195,6 +196,14 @@ export default async function BlogArtikel({
           </Container>
         </Section>
       )}
+
+      {locale === "nl" ? (
+        <Section rhythm="tight" className="!pt-0">
+          <Container width="article">
+            <PerformanceProfileCard placement="blog_article" />
+          </Container>
+        </Section>
+      ) : null}
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="wide">
