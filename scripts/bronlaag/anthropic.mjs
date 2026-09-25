@@ -3,8 +3,9 @@
  *
  * - Kleine aantallen (≤ BATCH_THRESHOLD) gaan direct via /v1/messages.
  * - Grotere aantallen gaan via de Message Batches API (50% goedkoper).
- * - Uitvoer is altijd gestructureerd via één verplichte tool, zodat er
- *   nooit vrije tekst geparsed hoeft te worden.
+ * - Uitvoer is altijd gestructureerd via JSON outputs (output_config.format),
+ *   zodat het antwoord gegarandeerd aan het schema voldoet. Opus 5.5 kent
+ *   geen geforceerde tool_choice meer.
  *
  * Identiek in de REZA Legal- en de REZA Health-repo.
  */
@@ -42,20 +43,45 @@ async function call(path, init = {}, attempt = 1) {
  * @typedef {{ id: string, input: object | null, error?: string, usage?: { input_tokens: number, output_tokens: number } }} JobResult
  */
 
+/**
+ * Maakt een JSON-schema geschikt voor structured outputs: elk object
+ * `additionalProperties: false`, geen niet-ondersteunde array-limieten.
+ */
+function strictSchema(node) {
+  if (Array.isArray(node)) return node.map(strictSchema);
+  if (node === null || typeof node !== "object") return node;
+  const out = {};
+  for (const [key, value] of Object.entries(node)) {
+    if (key === "maxItems" || key === "maxLength" || key === "minLength") continue;
+    out[key] = strictSchema(value);
+  }
+  if (out.type === "object") out.additionalProperties = false;
+  return out;
+}
+
 function params(job, model, maxTokens) {
   return {
     model,
     max_tokens: maxTokens,
-    system: [{ type: "text", text: job.system, cache_control: { type: "ephemeral" } }],
+    system: [
+      { type: "text", text: `${job.system}\n\nOpdracht voor de uitvoer: ${job.tool.description}` },
+    ],
     messages: [{ role: "user", content: job.user }],
-    tools: [job.tool],
-    tool_choice: { type: "tool", name: job.tool.name },
+    output_config: { format: { type: "json_schema", schema: strictSchema(job.tool.input_schema) } },
   };
 }
 
 function toolInput(message) {
-  const block = (message.content ?? []).find((part) => part.type === "tool_use");
-  return block ? block.input : null;
+  const text = (message.content ?? [])
+    .filter((part) => part.type === "text")
+    .map((part) => part.text)
+    .join("");
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
 }
 
 async function runDirect(jobs, model, maxTokens) {
