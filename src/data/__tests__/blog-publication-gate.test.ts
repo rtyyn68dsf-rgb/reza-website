@@ -158,6 +158,13 @@ describe("oktoberblog 2026: minimale effectieve dosis krachttraining", () => {
     ]);
   });
 
+  it("zet de SEO-titel absoluut, zodat het merk niet dubbel in de titel staat", async () => {
+    for (const locale of ["nl", "en"] as const) {
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, slug: SLUG }) });
+      expect(metadata.title).toEqual({ absolute: getPublishedBlogPost(SLUG)?.seoTitle[locale] });
+    }
+  });
+
   it("staat in de sitemap in beide talen", () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls.some((url) => url.endsWith(`/nl/blog/${SLUG}`))).toBe(true);

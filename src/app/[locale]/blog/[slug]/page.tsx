@@ -38,7 +38,8 @@ export async function generateMetadata({
   if (!post) return {};
 
   return {
-    title: post.seoTitle[locale],
+    // seoTitle bevat het merk al; `absolute` voorkomt een dubbel merk via het layout-template.
+    title: { absolute: post.seoTitle[locale] },
     description: post.seoDescription[locale],
     alternates: buildAlternates(locale, `/blog/${slug}`),
     openGraph: {
