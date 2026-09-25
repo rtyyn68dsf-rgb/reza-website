@@ -45,3 +45,6 @@ next-env.d.ts
 .aider.chat.history.md
 .aider.tags.cache.v4/
 RELEASE_COORDINATION_REPORT.md
+
+# Werkmap van de actualiteitsscan (workflow)
+.scan-actualiteit/

@@ -1,0 +1,228 @@
+# Actualiteitsronde: elke maandag 05:00 UTC.
+#
+# 1. Scan (scripts/actualiteit/scan.py, geen API-kosten): PubMed
+#    sinds de laatste geslaagde ronde, ontdubbeld tegen
+#    de bank en eerdere rapporten.
+# 2. Alleen bij signalen: Claude beoordeelt tegen de primaire bron volgens
+#    docs/actualiteitenronde.md en scripts/actualiteit/opdracht.md.
+# 3. Alleen bij wijzigingen: concept-PR "VEREIST MEDISCHE REVIEW".
+#    Niets gaat live zonder review en merge door Roberto.
+# 4. Altijd: weekmelding als reactie op het issue "Actualiteitsronde:
+#    weekmeldingen", ook bij "niets nieuws" en bij fouten.
+#
+# Een mislukte of onvolledige scan maakt de run rood; de volgende ronde
+# begint dan bij de laatste geslaagde, zodat er geen week wegvalt.
+name: Actualiteitsronde
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      van:
+        description: "Begin scanvenster (JJJJ-MM-DD, leeg = sinds laatste geslaagde ronde)"
+        required: false
+        default: ""
+      tot:
+        description: "Einde scanvenster (JJJJ-MM-DD, leeg = gisteren)"
+        required: false
+        default: ""
+      alleen_scan:
+        description: "Alleen scannen, geen beoordeling door Claude (geen API-kosten)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: actualiteit
+  cancel-in-progress: false
+
+env:
+  BANK: health
+  REVIEW: MEDISCHE
+  SCAN: .scan-actualiteit
+  MELDING_ISSUE: "Actualiteitsronde: weekmeldingen"
+  EIGENAAR: rtyyn68dsf-rgb
+  MAX_BUDGET_USD: "8"
+
+jobs:
+  ronde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_CUSTOM_HEADERS: "anthropic-workspace-id: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}"
+      CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Scanvenster bepalen
+        id: venster
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IN_VAN: ${{ inputs.van }}
+          IN_TOT: ${{ inputs.tot }}
+        run: |
+          # Alleen geplande rondes tellen: een handmatige proefrun (bijv. alleen
+          # scannen) mag het venster van de volgende maandag niet verschuiven.
+          van="$IN_VAN"
+          if [ -z "$van" ]; then
+            laatste=$(gh run list --workflow actualiteit.yml --event schedule --status success --limit 1 --json createdAt -q '.[0].createdAt' 2>/dev/null || true)
+            van="${laatste:0:10}"
+          fi
+          echo "van=$van" >> "$GITHUB_OUTPUT"
+          echo "tot=$IN_TOT" >> "$GITHUB_OUTPUT"
+          echo "datum=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+          echo "Scanvenster vanaf: ${van:-standaard (7 dagen)}"
+
+      - name: Scan
+        id: scan
+        run: |
+          args=(--bank "$BANK" --out "$SCAN")
+          [ -n "${{ steps.venster.outputs.van }}" ] && args+=(--van "${{ steps.venster.outputs.van }}")
+          [ -n "${{ steps.venster.outputs.tot }}" ] && args+=(--tot "${{ steps.venster.outputs.tot }}")
+          if ! python3 scripts/actualiteit/scan.py "${args[@]}"; then
+            echo "uitkomst=FAILED" >> "$GITHUB_OUTPUT"
+            mkdir -p "$SCAN"; echo "Scanscript is vastgelopen; zie de log van deze run." > "$SCAN/rapport.md"
+          fi
+          cat "$SCAN/rapport.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Sleutel aanwezig?
+        id: key
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::Geen ANTHROPIC_API_KEY; beoordeling overgeslagen."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v5
+        if: steps.key.outputs.skip != 'true' && !inputs.alleen_scan && (steps.scan.outputs.uitkomst == 'CANDIDATES' || steps.scan.outputs.uitkomst == 'PARTIAL') && steps.scan.outputs.signalen != '0'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Afhankelijkheden
+        if: steps.key.outputs.skip != 'true' && !inputs.alleen_scan && (steps.scan.outputs.uitkomst == 'CANDIDATES' || steps.scan.outputs.uitkomst == 'PARTIAL') && steps.scan.outputs.signalen != '0'
+        run: npm ci --no-audit --no-fund
+
+      - name: Beoordeling (Claude)
+        id: claude
+        if: steps.key.outputs.skip != 'true' && !inputs.alleen_scan && (steps.scan.outputs.uitkomst == 'CANDIDATES' || steps.scan.outputs.uitkomst == 'PARTIAL') && steps.scan.outputs.signalen != '0'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: |
+            Voer de actualiteitsronde uit volgens scripts/actualiteit/opdracht.md.
+            Bank: ${{ env.BANK }}. Rondedatum: ${{ steps.venster.outputs.datum }}.
+            Scanvenster: ${{ steps.scan.outputs.van }} t/m ${{ steps.scan.outputs.tot }}.
+            Scanresultaten: ${{ env.SCAN }}/ (rapport.md, run.json en één JSON per bron).
+          claude_args: >-
+            --model claude-opus-5-5
+            --max-turns 120
+            --max-budget-usd ${{ env.MAX_BUDGET_USD }}
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(npx tsc --noEmit),Bash(npm run lint),Bash(npm test),Bash(npx vitest run:*),Bash(git diff:*),Bash(git status)"
+
+      - name: Concept-PR openen
+        id: pr
+        if: steps.claude.outcome == 'success' || steps.claude.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          datum=$(date -u +%F)
+          branch="bot/actualiteit-$BANK-$datum"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add -A -- docs/actualiteit src
+          if git diff --cached --quiet; then
+            echo "Geen wijzigingen door de beoordeling."
+            exit 0
+          fi
+          git commit -q -m "content(actualiteit): ronde $BANK $datum (ter review)"
+          git push --force origin "$branch"
+          body="$RUNNER_TEMP/pr-body.md"
+          {
+            echo "**VEREIST $REVIEW REVIEW vóór merge.** Automatische actualiteitsronde; niets hiervan is live."
+            echo
+            [ -f "$SCAN/weekmelding.md" ] && cat "$SCAN/weekmelding.md" && echo
+            echo "Rapport met de zeven gate-velden per onderwerp: \`docs/actualiteit/\` in deze PR."
+            echo
+            echo "<details><summary>Ruwe scan</summary>"
+            echo
+            cat "$SCAN/rapport.md"
+            echo
+            echo "</details>"
+          } > "$body"
+          if [ "$(gh pr view "$branch" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit "$branch" --body-file "$body"
+            url=$(gh pr view "$branch" --json url -q .url)
+          else
+            url=$(gh pr create --draft --base main --head "$branch" \
+              --title "Actualiteitsronde $BANK $datum — VEREIST $REVIEW REVIEW" \
+              --body-file "$body")
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          # PR's van GITHUB_TOKEN starten zelf geen CI; workflow_dispatch wel.
+          gh workflow run ci.yml --ref "$branch"
+
+      - name: Weekmelding
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UITKOMST: ${{ steps.scan.outputs.uitkomst || 'FAILED' }}
+          CLAUDE: ${{ steps.claude.outcome }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          kosten=""
+          if [ -n "$EXEC_FILE" ] && [ -f "$EXEC_FILE" ]; then
+            kosten=$(jq -r '[.[] | select(.type=="result")] | last | .total_cost_usd // empty' "$EXEC_FILE" 2>/dev/null || true)
+          fi
+          case "$UITKOMST" in
+            NOTHING_NEW) kop="Niets nieuws" ;;
+            CANDIDATES) kop="Signalen beoordeeld" ;;
+            PARTIAL) kop="⚠️ Scan onvolledig" ;;
+            *) kop="❌ Ronde mislukt" ;;
+          esac
+          melding="$RUNNER_TEMP/melding.md"
+          {
+            echo "### $kop — $BANK, $(date -u +%F)"
+            echo
+            echo "@$EIGENAAR"
+            echo
+            if [ -f "$SCAN/weekmelding.md" ]; then cat "$SCAN/weekmelding.md"; echo; fi
+            if [ -n "$PR_URL" ]; then echo "**Ter review:** $PR_URL"; else echo "Geen concept-PR (geen inhoudelijke wijziging)."; fi
+            [ "$CLAUDE" = "failure" ] && echo && echo "⚠️ De beoordeling is niet volledig afgerond (budget, beurten of fout); zie de run."
+            [ -n "$kosten" ] && echo && echo "API-kosten beoordeling: \$$(printf '%.2f' "$kosten")"
+            echo
+            echo "[Run]($run_url)"
+            echo
+            echo "<details><summary>Scan</summary>"
+            echo
+            cat "$SCAN/rapport.md" 2>/dev/null | head -c 50000
+            echo
+            echo "</details>"
+          } > "$melding"
+          nr=$(gh issue list --state open --search "\"$MELDING_ISSUE\" in:title" --json number,title -q ".[] | select(.title==\"$MELDING_ISSUE\") | .number" | head -1)
+          if [ -z "$nr" ]; then
+            url=$(gh issue create --title "$MELDING_ISSUE" --body "Elke maandag een reactie van de workflow Actualiteitsronde: wat er is gescand, wat eruit kwam en welke PR op review wacht. Abonneer je op dit issue voor een melding.")
+            nr="${url##*/}"
+          fi
+          gh issue comment "$nr" --body-file "$melding"
+
+      - name: Rood bij onvolledige ronde
+        if: steps.scan.outputs.uitkomst == 'PARTIAL' || steps.scan.outputs.uitkomst == 'FAILED' || steps.scan.outputs.uitkomst == '' || steps.claude.outcome == 'failure'
+        run: |
+          echo "::error::Scan ${{ steps.scan.outputs.uitkomst || 'FAILED' }}, beoordeling ${{ steps.claude.outcome || 'niet gestart' }}; de volgende ronde begint bij de laatste geslaagde."
+          exit 1
