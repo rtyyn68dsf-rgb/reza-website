@@ -1,0 +1,186 @@
+# Maandelijkse blog: de 1e van elke maand 05:00 UTC.
+#
+# Claude (Opus 5.5, via de API, met budgetplafond) schrijft het artikel van
+# de maandeditie volgens scripts/blog/opdracht.md en de publicatiepoort.
+# Resultaat is altijd een concept-PR: mergen = publiceren, en dat doet
+# alleen Roberto. Melding als reactie op het issue "Blog: maandmeldingen".
+name: Maandblog
+
+on:
+  schedule:
+    - cron: "0 5 1 * *"
+  workflow_dispatch:
+    inputs:
+      onderwerp:
+        description: "Onderwerp (leeg = Claude kiest en onderbouwt de keuze)"
+        required: false
+        default: ""
+      editie:
+        description: "Editie, bijv. 'november 2026' (leeg = huidige maand)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: blog
+  cancel-in-progress: false
+
+env:
+  MERK: health
+  REVIEW: MEDISCHE
+  WERKMAP: .scan-blog
+  MELDING_ISSUE: "Blog: maandmeldingen"
+  EIGENAAR: rtyyn68dsf-rgb
+  MAX_BUDGET_USD: "15"
+
+jobs:
+  blog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ANTHROPIC_CUSTOM_HEADERS: "anthropic-workspace-id: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}"
+      CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Editie bepalen
+        id: editie
+        env:
+          IN_EDITIE: ${{ inputs.editie }}
+        run: |
+          maanden=(januari februari maart april mei juni juli augustus september oktober november december)
+          editie="$IN_EDITIE"
+          if [ -z "$editie" ]; then
+            editie="${maanden[$((10#$(date -u +%m) - 1))]} $(date -u +%Y)"
+          fi
+          slug=$(echo "$editie" | tr ' ' '-' | tr '[:upper:]' '[:lower:]')
+          echo "editie=$editie" >> "$GITHUB_OUTPUT"
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          mkdir -p "$WERKMAP"
+
+      - name: Sleutel aanwezig?
+        id: key
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Geen ANTHROPIC_API_KEY; geen blog geschreven."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v5
+        if: steps.key.outputs.skip != 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Afhankelijkheden
+        if: steps.key.outputs.skip != 'true'
+        run: |
+          npm ci --no-audit --no-fund
+          # Nodig voor CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: houdt de API-sleutel
+          # en het GitHub-token buiten commando's die Claude uitvoert.
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends bubblewrap socat
+          if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+
+      - name: Artikel schrijven (Claude)
+        id: claude
+        if: steps.key.outputs.skip != 'true'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: |
+            Schrijf de maandblog volgens scripts/blog/opdracht.md.
+            Editie: ${{ steps.editie.outputs.editie }}.
+            Onderwerp: ${{ inputs.onderwerp || 'vrij te kiezen volgens de opdracht' }}.
+            Werkmap voor de melding: ${{ env.WERKMAP }}/.
+          claude_args: >-
+            --model claude-opus-5-5
+            --max-turns 200
+            --max-budget-usd ${{ env.MAX_BUDGET_USD }}
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(npx tsc --noEmit),Bash(npm run lint),Bash(npm test),Bash(npx vitest run:*),Bash(git diff:*),Bash(git status)"
+
+      - name: Concept-PR openen
+        id: pr
+        if: steps.claude.outcome == 'success' || steps.claude.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDITIE: ${{ steps.editie.outputs.editie }}
+          SLUG: ${{ steps.editie.outputs.slug }}
+        run: |
+          branch="bot/blog-$SLUG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add -A -- src docs public
+          if git diff --cached --quiet; then
+            echo "::error::Geen artikel geschreven."
+            exit 1
+          fi
+          git commit -q -m "content(blog): editie $EDITIE (ter review)"
+          git push --force origin "$branch"
+          body="$RUNNER_TEMP/pr-body.md"
+          {
+            echo "**VEREIST $REVIEW REVIEW. Mergen = publiceren op productie.** @$EIGENAAR"
+            echo
+            [ -f "$WERKMAP/melding.md" ] && cat "$WERKMAP/melding.md" && echo
+            echo "Verslag met onderwerpkeuze, bronnen en ⚠️-punten: \`docs/blog-publicatie-$SLUG.md\` in deze PR. Controleer de Vercel-preview vóór de merge."
+          } > "$body"
+          if [ "$(gh pr view "$branch" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit "$branch" --body-file "$body"
+            url=$(gh pr view "$branch" --json url -q .url)
+          else
+            url=$(gh pr create --draft --base main --head "$branch" \
+              --title "Blog $EDITIE — VEREIST $REVIEW REVIEW" --body-file "$body")
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          gh workflow run ci.yml --ref "$branch"
+
+      - name: Melding
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDITIE: ${{ steps.editie.outputs.editie }}
+          CLAUDE: ${{ steps.claude.outcome }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          kosten=""
+          if [ -n "$EXEC_FILE" ] && [ -f "$EXEC_FILE" ]; then
+            kosten=$(jq -r '[.[] | select(.type=="result")] | last | .total_cost_usd // empty' "$EXEC_FILE" 2>/dev/null || true)
+          fi
+          melding="$RUNNER_TEMP/melding.md"
+          {
+            if [ -n "$PR_URL" ] && [ "$CLAUDE" = "success" ]; then echo "### Blog $EDITIE klaar voor review"; else echo "### ⚠️ Blog $EDITIE niet (volledig) gelukt"; fi
+            echo
+            echo "@$EIGENAAR"
+            echo
+            [ -f "$WERKMAP/melding.md" ] && cat "$WERKMAP/melding.md" && echo
+            [ -n "$PR_URL" ] && echo "**Ter review (merge = publicatie):** $PR_URL"
+            [ "$CLAUDE" = "failure" ] && echo && echo "De schrijfstap is niet volledig afgerond (budget, beurten of fout); zie de run."
+            [ -n "$kosten" ] && echo && echo "API-kosten: \$$(printf '%.2f' "$kosten")"
+            echo
+            echo "[Run]($run_url)"
+          } > "$melding"
+          nr=$(gh issue list --state open --search "\"$MELDING_ISSUE\" in:title" --json number,title -q ".[] | select(.title==\"$MELDING_ISSUE\") | .number" | head -1)
+          if [ -z "$nr" ]; then
+            url=$(gh issue create --title "$MELDING_ISSUE" --body "Elke 1e van de maand een reactie van de workflow Maandblog met de concept-PR van de nieuwe editie. Abonneer je op dit issue voor een melding.")
+            nr="${url##*/}"
+          fi
+          gh issue comment "$nr" --body-file "$melding"
+
+      - name: Rood bij mislukte editie
+        if: steps.key.outputs.skip == 'true' || steps.claude.outcome == 'failure'
+        run: exit 1
