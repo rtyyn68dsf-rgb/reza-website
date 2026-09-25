@@ -1,5 +1,8 @@
 # Wekelijkse updatecheck. Minor/patch-updates komen gebundeld in één PR,
 # zodat de CI-poort ze test en er geen stapel losse PR's ontstaat.
+# Major-versies (TypeScript, ESLint, Vitest, Next, nodemailer ...) komen
+# niet automatisch: die vragen een bewuste migratie. Beveiligingsupdates
+# (Dependabot security updates) blijven wel altijd doorkomen.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -13,6 +16,9 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     labels: [dependencies]
   - package-ecosystem: github-actions
     directory: /

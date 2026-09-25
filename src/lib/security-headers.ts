@@ -50,7 +50,8 @@ export function buildContentSecurityPolicy(env: { isPreview?: boolean } = {}): s
     "manifest-src": ["'self'"],
     "media-src": ["'self'"],
     "worker-src": ["'self'", "blob:"],
-    "upgrade-insecure-requests": [],
+    // `upgrade-insecure-requests` pas toevoegen bij het afdwingen: in
+    // Report-Only negeert de browser hem en logt hij een consolefout.
     "report-uri": [CSP_REPORT_PATH],
   };
   return Object.entries(directives)
