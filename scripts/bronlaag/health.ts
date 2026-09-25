@@ -178,6 +178,11 @@ async function main() {
   }
 
   const results = await runJobs(jobs, { model: MODEL });
+  if (results.length > 0 && results.every((r) => !r.input)) {
+    // Alles mislukt (sleutel, workspace, tegoed): de run moet rood worden, niet stil "niets nieuws" melden.
+    console.error(`Alle ${results.length} verzoeken mislukt. Eerste fout: ${results[0].error}`);
+    process.exit(1);
+  }
   const today = new Date().toISOString().slice(0, 10);
   const report: string[] = [];
   let acceptedStudies = 0;

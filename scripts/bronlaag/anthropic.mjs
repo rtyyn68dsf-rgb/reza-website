@@ -16,7 +16,10 @@ const BATCH_THRESHOLD = 10;
 function headers() {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) throw new Error("ANTHROPIC_API_KEY ontbreekt");
-  return { "x-api-key": key, "anthropic-version": VERSION, "content-type": "application/json" };
+  const base = { "x-api-key": key, "anthropic-version": VERSION, "content-type": "application/json" };
+  // Sleutels die niet aan één workspace vastzitten, vragen de workspace-ID per verzoek.
+  const workspace = process.env.ANTHROPIC_WORKSPACE_ID;
+  return workspace ? { ...base, "anthropic-workspace-id": workspace } : base;
 }
 
 async function call(path, init = {}, attempt = 1) {
