@@ -177,7 +177,7 @@ async function main() {
     return;
   }
 
-  const results = await runJobs(jobs, { model: MODEL });
+  const results = await runJobs(jobs, { model: MODEL, maxTokens: 4000 });
   if (results.length > 0 && results.every((r) => !r.input)) {
     // Alles mislukt (sleutel, workspace, tegoed): de run moet rood worden, niet stil "niets nieuws" melden.
     console.error(`Alle ${results.length} verzoeken mislukt. Eerste fout: ${results[0].error}`);
