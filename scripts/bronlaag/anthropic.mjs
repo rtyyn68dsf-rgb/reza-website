@@ -72,6 +72,7 @@ function params(job, model, maxTokens) {
 }
 
 function toolInput(message) {
+  if (message.stop_reason && message.stop_reason !== "end_turn") return null;
   const text = (message.content ?? [])
     .filter((part) => part.type === "text")
     .map((part) => part.text)
@@ -91,7 +92,8 @@ async function runDirect(jobs, model, maxTokens) {
     try {
       const response = await call("/messages", { method: "POST", body: JSON.stringify(params(job, model, maxTokens)) });
       const message = await response.json();
-      results.push({ id: job.id, input: toolInput(message), usage: message.usage });
+      const input = toolInput(message);
+      results.push({ id: job.id, input, usage: message.usage, error: input ? undefined : `geen bruikbare JSON (stop_reason ${message.stop_reason})` });
     } catch (error) {
       results.push({ id: job.id, input: null, error: String(error.message ?? error) });
     }
@@ -103,7 +105,8 @@ async function runBatch(jobs, model, maxTokens, log) {
   const created = await (
     await call("/messages/batches", {
       method: "POST",
-      body: JSON.stringify({ requests: jobs.map((job) => ({ custom_id: job.id, params: params(job, model, maxTokens) })) }),
+      // custom_id mag maximaal 64 tekens zijn; slugs zijn soms langer.
+      body: JSON.stringify({ requests: jobs.map((job, i) => ({ custom_id: `job-${i}`, params: params(job, model, maxTokens) })) }),
     })
   ).json();
   log(`Batch ${created.id} aangemaakt met ${jobs.length} verzoeken.`);
@@ -122,10 +125,13 @@ async function runBatch(jobs, model, maxTokens, log) {
   const results = [];
   for (const line of text.split("\n").filter(Boolean)) {
     const row = JSON.parse(line);
+    const id = jobs[Number(String(row.custom_id).replace("job-", ""))]?.id ?? row.custom_id;
     if (row.result?.type === "succeeded") {
-      results.push({ id: row.custom_id, input: toolInput(row.result.message), usage: row.result.message.usage });
+      const message = row.result.message;
+      const input = toolInput(message);
+      results.push({ id, input, usage: message.usage, error: input ? undefined : `geen bruikbare JSON (stop_reason ${message.stop_reason})` });
     } else {
-      results.push({ id: row.custom_id, input: null, error: row.result?.type ?? "onbekend" });
+      results.push({ id, input: null, error: row.result?.type ?? "onbekend" });
     }
   }
   return results;
