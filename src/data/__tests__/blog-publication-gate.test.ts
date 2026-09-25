@@ -12,6 +12,7 @@ import {
   type BlogPostPublished,
 } from "@/data/blog";
 import { studies } from "@/data/studies";
+import { extractLinks, isHeading, renderInline } from "@/components/blog/ArticleText";
 import sitemap from "@/app/sitemap";
 import {
   generateMetadata,
@@ -45,10 +46,10 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("publiceert precies vier tweetalige, gereviewde artikelen", () => {
-    expect(blogPosts).toHaveLength(4);
+  it("publiceert precies vijf tweetalige, gereviewde artikelen", () => {
+    expect(blogPosts).toHaveLength(5);
     expect(draftBlogPosts).toHaveLength(0);
-    expect(publishedBlogPosts).toHaveLength(4);
+    expect(publishedBlogPosts).toHaveLength(5);
 
     for (const post of publishedBlogPosts) {
       expect(post.status).toBe("published");
@@ -85,7 +86,7 @@ describe("medische blogpublicatiepoort", () => {
   });
 
   it("sluit een niet-bestaand concept uit van lookup en metadata", async () => {
-    expect(generateStaticParams()).toHaveLength(4);
+    expect(generateStaticParams()).toHaveLength(5);
     const urls = sitemap().map((entry) => entry.url);
 
     expect(getPublishedBlogPost("tijdelijk-concept")).toBeUndefined();
@@ -127,10 +128,103 @@ describe("medische blogpublicatiepoort", () => {
     ["auteurvelden", (post: BlogPostPublished) => ({ ...post, auteur: { ...post.auteur, naam: "" } })],
     ["publicatiedatum", (post: BlogPostPublished) => ({ ...post, gepubliceerdOp: "morgen" })],
     ["updatedatum", (post: BlogPostPublished) => ({ ...post, laatstBijgewerktOp: "2026-09-07" })],
+    ["aanvullende bron met DOI en PMID", (post: BlogPostPublished) => ({ ...post, aanvullendeBronnen: [{ citaat: "Bron", doi: "", pmid: "" }] })],
+    ["profiellink op het eigen domein", (post: BlogPostPublished) => ({ ...post, profielCtaUrl: "https://example.com/?utm_source=blog" })],
   ])("weigert publicatie zonder geldige %s", (_veld, wijzig) => {
     const onvolledig = wijzig(volledigGereviewdTestrecord()) as BlogPost;
 
     expect(passesBlogPublicationGate(onvolledig)).toBe(false);
     expect(selectPublishedBlogPosts([onvolledig])).toEqual([]);
+  });
+});
+
+describe("oktoberblog 2026: minimale effectieve dosis krachttraining", () => {
+  const SLUG = "minimale-effectieve-dosis-krachttraining";
+  const CAMPAGNE =
+    "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=oktober_2026_minimale_dosis";
+
+  it("is gepubliceerd, gereviewd en gekoppeld aan bestaande evidence", () => {
+    const post = getPublishedBlogPost(SLUG);
+    expect(post).toBeDefined();
+    expect(post?.gepubliceerdOp).toBe("2026-09-25");
+    expect(post?.evidenceSlugs).toEqual([
+      "trainingsvolume-fysiek-functioneren-ouderen",
+      "dosis-respons-krachttraining-gezonde-oudere-volwassenen",
+    ]);
+    const dois = post?.evidenceSlugs.map((slug) => studies.find((s) => s.slug === slug)?.doi);
+    expect(dois).toEqual(["10.1007/s40279-024-02123-z", "10.1007/s40279-015-0385-9"]);
+    expect(post?.aanvullendeBronnen).toEqual([
+      expect.objectContaining({ doi: "10.1016/j.exger.2017.09.012", pmid: "28962853" }),
+    ]);
+  });
+
+  it("zet de SEO-titel absoluut, zodat het merk niet dubbel in de titel staat", async () => {
+    for (const locale of ["nl", "en"] as const) {
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, slug: SLUG }) });
+      expect(metadata.title).toEqual({ absolute: getPublishedBlogPost(SLUG)?.seoTitle[locale] });
+    }
+  });
+
+  it("staat in de sitemap in beide talen", () => {
+    const urls = sitemap().map((entry) => entry.url);
+    expect(urls.some((url) => url.endsWith(`/nl/blog/${SLUG}`))).toBe(true);
+    expect(urls.some((url) => url.endsWith(`/en/blog/${SLUG}`))).toBe(true);
+  });
+
+  it("verwijst primair naar het Performance Profile met de oktobercampagne", () => {
+    const post = getPublishedBlogPost(SLUG);
+    expect(post?.profielCtaUrl).toBe(CAMPAGNE);
+    const nl = post?.inhoud.map((alinea) => alinea.nl).join("\n") ?? "";
+    const links = extractLinks(nl);
+    expect(links.filter((link) => link.href.startsWith("https://profiel."))).toEqual([
+      { label: "Performance Profile", href: CAMPAGNE },
+    ]);
+    // Het profiel is alleen Nederlandstalig; de Engelse tekst linkt er niet naar.
+    const en = post?.inhoud.map((alinea) => alinea.en).join("\n") ?? "";
+    expect(en).not.toContain("profiel.rezahealthandperformance.nl");
+  });
+
+  it("linkt intern alleen naar bestaande, gepubliceerde artikelen en pagina's", () => {
+    const post = getPublishedBlogPost(SLUG);
+    for (const locale of ["nl", "en"] as const) {
+      const tekst = post?.inhoud.map((alinea) => alinea[locale]).join("\n") ?? "";
+      const intern = extractLinks(tekst).filter((link) => link.href.startsWith("/"));
+      expect(intern.length).toBeGreaterThanOrEqual(3);
+      for (const { href } of intern) {
+        expect(href.startsWith(`/${locale}/`), href).toBe(true);
+        const blogMatch = href.match(/\/blog\/([^/]+)$/);
+        if (blogMatch) expect(getPublishedBlogPost(blogMatch[1]), href).toBeDefined();
+        else expect(href).toBe(`/${locale}/begeleiding`);
+      }
+    }
+  });
+
+  it("gebruikt tussenkoppen en geen gedachtestreepjes of verboden opvulwoorden", () => {
+    const post = getPublishedBlogPost(SLUG);
+    const nl = post?.inhoud.map((alinea) => alinea.nl) ?? [];
+    expect(nl.filter(isHeading).length).toBeGreaterThanOrEqual(4);
+    const tekst = nl.join("\n");
+    expect(tekst).not.toMatch(/[—–]/);
+    expect(tekst).not.toMatch(/\b(cruciaal|baanbrekend|naadloos|essentieel|transformatief|robuust|gamechanger|ongekend)\b/i);
+    expect(tekst).not.toMatch(/\bje\b|\bjouw?\b/i); // u-vorm
+  });
+});
+
+describe("artikeltekst: tussenkoppen en inline links", () => {
+  it("herkent alleen veilige interne en https-links", () => {
+    expect(extractLinks("Zie [dit](/nl/blog/x) en [dat](https://example.org/)")).toEqual([
+      { label: "dit", href: "/nl/blog/x" },
+      { label: "dat", href: "https://example.org/" },
+    ]);
+    expect(extractLinks("[fout](javascript:alert(1)) en [ook](//evil.test)")).toEqual([]);
+  });
+
+  it("laat bestaande artikelen zonder opmaak ongewijzigd", () => {
+    for (const post of publishedBlogPosts.filter((p) => p.slug !== "minimale-effectieve-dosis-krachttraining")) {
+      for (const alinea of post.inhoud) {
+        expect(isHeading(alinea.nl)).toBe(false);
+        expect(renderInline(alinea.nl)).toEqual([alinea.nl]);
+      }
+    }
   });
 });
