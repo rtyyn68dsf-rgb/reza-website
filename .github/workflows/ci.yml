@@ -8,6 +8,9 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # Voor PR's die een workflow zelf opent (bronlaag): die starten via
+  # GITHUB_TOKEN geen pull_request-run, maar een dispatch wel.
+  workflow_dispatch:
 
 permissions:
   contents: read

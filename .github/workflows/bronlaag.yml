@@ -1,0 +1,107 @@
+# Bronlaag: vult automatisch de leeslaag voor nieuwe studies in de
+# Evidence Library, vanuit het abstract van de primaire bron.
+#
+# Draait na elke wijziging aan de studiedata op main, elke dinsdag als
+# vangnet en handmatig. Resultaat is altijd een concept-PR: niets gaat
+# live zonder review en merge. Zonder ANTHROPIC_API_KEY-secret slaat de
+# job zichzelf over.
+name: Bronlaag
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/data/studies*.ts"
+      - "src/data/leeslaag/*.ts"
+  schedule:
+    - cron: "0 5 * * 2"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximaal aantal studies in deze run (leeg = alle)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: bronlaag
+  cancel-in-progress: false
+
+env:
+  BRANCH: bot/bronlaag-leeslaag
+  OUTPUT: src/data/leeslaag/gegenereerd.json
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Sleutel aanwezig?
+        id: key
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice::Geen ANTHROPIC_API_KEY ingesteld; bronlaag overgeslagen."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Eerder gegenereerd, nog niet gemerged werk meenemen
+        if: steps.key.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh pr view "$BRANCH" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+            git fetch origin "$BRANCH"
+            git checkout "origin/$BRANCH" -- "$OUTPUT"
+          fi
+
+      - if: steps.key.outputs.skip != 'true'
+        run: npm ci --no-audit --no-fund
+
+      - name: Leeslaag genereren
+        if: steps.key.outputs.skip != 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          LIMIT_ARG=""
+          if [[ "$LIMIT" =~ ^[0-9]+$ ]]; then LIMIT_ARG="--limit $LIMIT"; fi
+          npx tsx scripts/bronlaag/health.ts $LIMIT_ARG --report "$RUNNER_TEMP/rapport.md"
+
+      - name: Concept-PR openen of bijwerken
+        if: steps.key.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- "$OUTPUT"; then
+            echo "Geen nieuwe leeslagen."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add "$OUTPUT"
+          git commit -m "content(leeslaag): bronlaag uit abstracts ($(date +%F))"
+          git push --force origin "$BRANCH"
+          if [ "$(gh pr view "$BRANCH" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/rapport.md"
+          else
+            gh pr create --draft --base main --head "$BRANCH" \
+              --title "Leeslaag Evidence Library (bronlaag, ter review)" \
+              --body-file "$RUNNER_TEMP/rapport.md"
+          fi
+          # PR's van GITHUB_TOKEN starten zelf geen CI; workflow_dispatch wel.
+          gh workflow run ci.yml --ref "$BRANCH"
