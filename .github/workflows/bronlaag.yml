@@ -75,6 +75,7 @@ jobs:
         if: steps.key.outputs.skip != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
           LIMIT: ${{ inputs.limit }}
         run: |
           LIMIT_ARG=""
