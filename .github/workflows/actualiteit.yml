@@ -111,7 +111,15 @@ jobs:
           cache: npm
       - name: Afhankelijkheden
         if: steps.key.outputs.skip != 'true' && !inputs.alleen_scan && (steps.scan.outputs.uitkomst == 'CANDIDATES' || steps.scan.outputs.uitkomst == 'PARTIAL') && steps.scan.outputs.signalen != '0'
-        run: npm ci --no-audit --no-fund
+        run: |
+          npm ci --no-audit --no-fund
+          # Nodig voor CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: houdt de API-sleutel
+          # en het GitHub-token buiten commando's die Claude uitvoert.
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends bubblewrap socat
+          if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
 
       - name: Beoordeling (Claude)
         id: claude
@@ -191,7 +199,7 @@ jobs:
           fi
           case "$UITKOMST" in
             NOTHING_NEW) kop="Niets nieuws" ;;
-            CANDIDATES) kop="Signalen beoordeeld" ;;
+            CANDIDATES) if [ -n "$CLAUDE" ] && [ "$CLAUDE" != "skipped" ]; then kop="Signalen beoordeeld"; else kop="Signalen gevonden, niet beoordeeld (alleen scan of geen sleutel)"; fi ;;
             PARTIAL) kop="⚠️ Scan onvolledig" ;;
             *) kop="❌ Ronde mislukt" ;;
           esac
