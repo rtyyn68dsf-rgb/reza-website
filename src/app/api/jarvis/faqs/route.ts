@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { jarvisFaqs } from "@/lib/jarvis/faq";
 import type { Locale } from "@/i18n/config";
+import { isJarvisPublicApiEnabled, jarvisDisabledResponse } from "@/lib/jarvis/availability";
 
 /**
  * GET /api/jarvis/faqs — exposeert de FAQ-presets voor de UI.
@@ -9,6 +10,8 @@ import type { Locale } from "@/i18n/config";
  * Zie TASK-HEALTH-006 — architectuurdefinitie.
  */
 export async function GET(request: NextRequest) {
+  if (!isJarvisPublicApiEnabled()) return jarvisDisabledResponse();
+
   const { searchParams } = new URL(request.url);
   const locale = (searchParams.get("locale") ?? "nl") as Locale;
 

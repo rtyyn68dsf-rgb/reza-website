@@ -1,0 +1,38 @@
+# CI-poort: elke PR naar main moet door lint, typecheck, tests en een
+# kwetsbaarhedenscan voordat hij gemerged mag worden. De productiebuild
+# zelf draait als Vercel-preview op dezelfde PR.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint, typecheck, test, audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Test
+        run: npm test
+      - name: Dependency audit (productie-afhankelijkheden, high en hoger)
+        run: npm audit --omit=dev --audit-level=high
