@@ -75,7 +75,28 @@ komt in dezelfde PR. Roberto merget; daarna controleert Hermes live.
 - Een record wijzigen zonder de datum van laatste verificatie bij te werken.
 - Publiceren op zondagavond of maandagochtend zonder dat Roberto het heeft gezien.
 
-## Uitvoering sinds 24 september 2026
+## Uitvoering sinds 28 september 2026 (GitHub Actions)
+
+De ronde draait niet meer op de Mac van Roberto maar per repository als
+workflow `.github/workflows/actualiteit.yml`, elke maandag 05:00 UTC:
+
+1. **Scan** (`scripts/actualiteit/scan.py`, geen API-kosten). Legal:
+   rechtspraak.nl, EUR-Lex, Staatsblad en controledata ouder dan 90 dagen.
+   Health: PubMed. Het venster loopt vanaf de laatste geslaagde geplande
+   ronde; ontdubbeld wordt tegen `main`, open `bot/actualiteit-*`-branches
+   én eerdere rapporten in `docs/actualiteit/`, zodat wat eerder is gelezen
+   niet terugkomt.
+2. **Beoordeling** door Claude (Opus 5.5, via de API, met een budgetplafond)
+   volgens `scripts/actualiteit/opdracht.md`, alleen als er signalen zijn.
+3. **Concept-PR** `Actualiteitsronde <bank> <datum> — VEREIST JURIDISCHE/
+   MEDISCHE REVIEW` met rapport en eventuele records. Merget nooit.
+4. **Weekmelding** als reactie op het issue "Actualiteitsronde:
+   weekmeldingen", ook bij niets nieuws en bij fouten. Een onvolledige ronde
+   wordt rood en wordt de week erna ingehaald.
+
+De kennisbank staat in REZA-Legal-App en valt nog buiten deze workflow.
+
+## Uitvoering 24–27 september 2026 (lokaal, vervangen)
 
 De ronde van maandag 21 september is niet uitgevoerd; er bestond geen geplande
 taak die dat afdwong. Sindsdien:
