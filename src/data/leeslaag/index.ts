@@ -24,6 +24,7 @@ import { leeslaagVoeding } from "./voeding";
 import { leeslaagMentaal } from "./mentaal";
 import { leeslaagPrestatie } from "./prestatie";
 import { leeslaagHerstel } from "./herstel";
+import gegenereerd from "./gegenereerd.json";
 
 /** De vijf velden die een studiepagina leesbaar maken voor een leek. */
 export type Leeslaag = {
@@ -36,7 +37,26 @@ export type Leeslaag = {
 
 export type LeeslaagMap = Record<string, Leeslaag>;
 
+const LEESLAAG_VELDEN = ["plainTitle", "verdict", "forWhom", "scale", "caveat"] as const;
+
+/**
+ * Leeslagen uit de bronlaag-automatisering (scripts/bronlaag/health.ts):
+ * afgeleid uit het abstract, automatisch gecontroleerd en pas na review
+ * van de PR gepubliceerd. Alleen de vijf leeslaagvelden worden overgenomen;
+ * de `_bron`-metadata blijft in het JSON-bestand.
+ */
+function uitGegenereerd(raw: Record<string, Record<string, unknown>>): LeeslaagMap {
+  return Object.fromEntries(
+    Object.entries(raw).map(([slug, entry]) => [
+      slug,
+      Object.fromEntries(LEESLAAG_VELDEN.filter((veld) => entry[veld]).map((veld) => [veld, entry[veld]])) as Leeslaag,
+    ]),
+  );
+}
+
+// Volgorde is bewust: handmatige leeslagen overschrijven gegenereerde.
 const alleLeeslagen: LeeslaagMap = {
+  ...uitGegenereerd(gegenereerd as Record<string, Record<string, unknown>>),
   ...leeslaagTraining,
   ...leeslaagVoeding,
   ...leeslaagMentaal,

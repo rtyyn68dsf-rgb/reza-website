@@ -76,3 +76,23 @@ Eén agent per bestand. Twee agenten werken nooit in hetzelfde bestand.
 Per batch: één commit, `npx tsc --noEmit` en `npx vitest run` groen, en in
 de commitboodschap hoeveel studies zijn ingevuld en welke zijn
 overgeslagen omdat het abstract onvoldoende gegevens gaf.
+
+## Automatische bronlaag (sinds 25 september 2026)
+
+Nieuwe studies krijgen hun leeslaag automatisch via
+`.github/workflows/bronlaag.yml` en `scripts/bronlaag/health.ts`:
+
+1. Na elke wijziging aan de studiedata op `main` (en elke dinsdag als
+   vangnet) haalt het script het abstract op bij PubMed, of via de DOI bij
+   Europe PMC.
+2. Claude vult de vijf velden volgens precies deze opdracht. Dit bestand
+   is letterlijk de instructie.
+3. Elk veld wordt automatisch gecontroleerd (`src/lib/bronlaag/validate.ts`):
+   lengte, gedachtestreepjes, claimtaal, en elk getal moet in het abstract
+   staan. Een veld dat faalt, wordt weggelaten.
+4. Het resultaat komt in `src/data/leeslaag/gegenereerd.json` en als
+   concept-PR `bot/bronlaag-leeslaag`. Pas na review en merge staat het live.
+
+Handmatige leeslagen in `src/data/leeslaag/<pijler>.ts` gaan altijd voor
+op gegenereerde. Wijzig `gegenereerd.json` niet met de hand, behalve om een
+entry te verwijderen die niet door de review komt.
