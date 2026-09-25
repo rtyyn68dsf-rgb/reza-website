@@ -11,14 +11,17 @@ export function PerformanceProfileButton({
   placement,
   size = "lg",
   className,
+  href,
 }: {
   placement: string;
   size?: "md" | "lg";
   className?: string;
+  /** Optionele vaste campagnelink (bv. per blogartikel); standaard de plaatsingslink. */
+  href?: string;
 }) {
   return (
     <Button
-      href={performanceProfileUrl(placement)}
+      href={href ?? performanceProfileUrl(placement)}
       variant="secondary"
       size={size}
       data-cta="secondary"
@@ -35,10 +38,12 @@ export function PerformanceProfileCard({
   placement,
   title = "Wat begrenst uw vooruitgang nu?",
   className,
+  href,
 }: {
   placement: string;
   title?: string;
   className?: string;
+  href?: string;
 }) {
   return (
     <aside
@@ -53,7 +58,7 @@ export function PerformanceProfileCard({
         passende eerste stap die in uw week past.
       </p>
       <div className="mt-8">
-        <PerformanceProfileButton placement={placement} />
+        <PerformanceProfileButton placement={placement} href={href} />
       </div>
       <p className="mt-4 text-sm text-subtle-foreground">
         Algemene leefstijl- en trainingsinzichten, geen medische diagnose. Uw losse antwoorden worden

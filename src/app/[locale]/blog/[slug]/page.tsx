@@ -17,6 +17,7 @@ import {
   buildBreadcrumbJsonLd,
 } from "@/lib/seo";
 import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
+import { ArticleText } from "@/components/blog/ArticleText";
 
 /*
  * Artikeltemplate — werkt zodra src/data/blog.ts echte, tweetalige
@@ -133,11 +134,7 @@ export default async function BlogArtikel({
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="article">
-          <div className="space-y-6 text-muted-foreground">
-            {post.inhoud.map((alinea, i) => (
-              <p key={i}>{alinea[locale]}</p>
-            ))}
-          </div>
+          <ArticleText alineas={post.inhoud.map((alinea) => alinea[locale])} />
         </Container>
       </Section>
 
@@ -158,6 +155,21 @@ export default async function BlogArtikel({
                       </Link>
                       <span className="block text-[0.875rem] text-subtle-foreground">
                         {study.authors.split(",")[0]} e.a. · {study.year} · {study.journal}
+                      </span>
+                    </li>
+                  ))}
+                  {post.aanvullendeBronnen?.map((bron) => (
+                    <li key={bron.doi}>
+                      <span className="text-foreground">{bron.citaat}</span>
+                      <span className="block text-[0.875rem] text-subtle-foreground">
+                        DOI:{" "}
+                        <a
+                          href={`https://doi.org/${bron.doi}`}
+                          className="underline underline-offset-4 transition-colors duration-150 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                        >
+                          {bron.doi}
+                        </a>{" "}
+                        · PMID: {bron.pmid}
                       </span>
                     </li>
                   ))}
@@ -200,7 +212,7 @@ export default async function BlogArtikel({
       {locale === "nl" ? (
         <Section rhythm="tight" className="!pt-0">
           <Container width="article">
-            <PerformanceProfileCard placement="blog_article" />
+            <PerformanceProfileCard placement="blog_article" href={post.profielCtaUrl} />
           </Container>
         </Section>
       ) : null}

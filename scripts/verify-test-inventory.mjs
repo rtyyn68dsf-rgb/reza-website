@@ -61,7 +61,7 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 240; // 24-09-2026: geverifieerd met een volledige `npm test`-run (+ profiel-CTA-attributie).
+const EXPECTED_TEST_COUNT = 249; // 25-09-2026: +9 tests oktoberblog (minimale dosis, inline links, aanvullende bronnen, profiellink).
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,
