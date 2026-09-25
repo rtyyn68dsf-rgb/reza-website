@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./src/lib/security-headers";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  /** Geen `X-Powered-By: Next.js`: vertelt aanvallers gratis welk framework draait. */
+  poweredByHeader: false,
 
   async redirects() {
     const legalCampaign =
@@ -30,23 +32,16 @@ const nextConfig: NextConfig = {
   },
 
   /**
-   * Basale security headers (REZA-regel "security en privacy by design",
-   * Foutenpreventie-sectie 8 "Techniek"). Vercel zet zelf al
-   * Strict-Transport-Security; dit vult de headers aan die Next.js niet
-   * standaard meestuurt. Geen CSP hier — de site gebruikt geen externe
-   * scripts/embeds, en een te strikte CSP zonder audit kan makkelijker
-   * dingen breken (bv. next/font, Vercel-analytics) dan het oplevert.
+   * Security headers (REZA-regel "security en privacy by design",
+   * Foutenpreventie-sectie 8 "Techniek"). De waarden en de onderbouwing
+   * staan in src/lib/security-headers.ts, inclusief de CSP die eerst in
+   * Report-Only meet (besluit 25-09-2026).
    */
   async headers() {
     return [
       {
         source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-        ],
+        headers: securityHeaders({ isPreview: process.env.VERCEL_ENV === "preview" }),
       },
       {
         source: "/api/:path*",

@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { generateJarvisResponse, type JarvisResponse } from "@/lib/jarvis/orchestrator";
 import { jarvisFaqs } from "@/lib/jarvis/faq";
 import type { Locale } from "@/i18n/config";
+import { isJarvisPublicApiEnabled, jarvisDisabledResponse } from "@/lib/jarvis/availability";
 
 /**
  * API-route voor JARVIS AI Orchestration (L3 → L4 bridge).
@@ -92,6 +93,8 @@ function invalidRequest(error: string, status = 400) {
 // ───────────────────────────────────────────────────────────────
 
 export async function POST(request: NextRequest) {
+  if (!isJarvisPublicApiEnabled()) return jarvisDisabledResponse();
+
   // IP extractie (Vercel x-forwarded-for of direct)
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
@@ -197,6 +200,8 @@ export async function POST(request: NextRequest) {
  * Wordt door de ChatWidget gebruikt om quick-reply buttons te renderen.
  */
 export async function GET(request: NextRequest) {
+  if (!isJarvisPublicApiEnabled()) return jarvisDisabledResponse();
+
   const { searchParams } = new URL(request.url);
   const locale = (searchParams.get("locale") ?? "nl") as Locale;
 

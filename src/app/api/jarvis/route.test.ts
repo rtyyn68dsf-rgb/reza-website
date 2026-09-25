@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 
 const { generateJarvisResponse } = vi.hoisted(() => ({
@@ -8,7 +8,7 @@ const { generateJarvisResponse } = vi.hoisted(() => ({
 vi.mock("@/lib/jarvis/orchestrator", () => ({ generateJarvisResponse }));
 vi.mock("@/lib/jarvis/faq", () => ({ jarvisFaqs: [] }));
 
-import { POST } from "./route";
+import { GET, POST } from "./route";
 
 function request(body: BodyInit | null, init: RequestInit = {}) {
   return new NextRequest("https://rezahealthandperformance.nl/api/jarvis", {
@@ -29,6 +29,41 @@ beforeEach(() => {
     citedStudies: [],
     source: "fallback",
     generatedAt: "2026-08-28T00:00:00.000Z",
+  });
+});
+
+describe("JARVIS public API kill switch", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("is closed on production unless explicitly enabled", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("JARVIS_PUBLIC_API_ENABLED", "");
+
+    const post = await POST(request(JSON.stringify({ query: "herstel" })));
+    const get = await GET(new NextRequest("https://rezahealthandperformance.nl/api/jarvis?locale=nl"));
+
+    expect(post.status).toBe(404);
+    expect(get.status).toBe(404);
+    expect(generateJarvisResponse).not.toHaveBeenCalled();
+  });
+
+  it("opens on production only with JARVIS_PUBLIC_API_ENABLED=true", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("JARVIS_PUBLIC_API_ENABLED", "true");
+
+    const response = await POST(request(JSON.stringify({ query: "herstel" })));
+
+    expect(response.status).toBe(200);
+  });
+
+  it("stays available on previews for testing", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+
+    const response = await POST(request(JSON.stringify({ query: "herstel" })));
+
+    expect(response.status).toBe(200);
   });
 });
 

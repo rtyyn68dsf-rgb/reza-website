@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { getHealthData } from "@/lib/jarvis/health-bridge";
 import { getCurrentCoach } from "@/lib/jarvis/auth";
+import { isJarvisPublicApiEnabled, jarvisDisabledResponse } from "@/lib/jarvis/availability";
 
 /**
  * API-route: JARVIS Health Data Proxy (Fase 3 — bridge stub)
@@ -19,6 +20,8 @@ import { getCurrentCoach } from "@/lib/jarvis/auth";
  */
 
 export async function GET() {
+  if (!isJarvisPublicApiEnabled()) return jarvisDisabledResponse();
+
   // 1. Auth-gating: geen coach → 401
   const coach = await getCurrentCoach();
   if (!coach) {

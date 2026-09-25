@@ -164,8 +164,8 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
     >
       <p className="text-sm leading-6 text-white/85">
         {isEnglish
-          ? "We use privacy-friendly analytics only with your permission to improve this website. No advertising profiles."
-          : "We gebruiken alleen met uw toestemming privacyvriendelijke statistieken om deze website te verbeteren. Geen advertentieprofielen."}
+          ? "Only with your permission do we measure how this website is used, with Google Analytics. No advertising profiles."
+          : "Alleen met uw toestemming meten wij het gebruik van deze website, met Google Analytics. Geen advertentieprofielen."}
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button
