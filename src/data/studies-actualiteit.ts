@@ -35,8 +35,70 @@ import type { Study } from "@/data/studies";
  * - PMID 42764178 (Cochrane-update valpreventie, 110 RCT's)
  * - PMID 42771253 (training en botgezondheid onderarm bij vrouwen)
  * Rapport: docs/actualiteit/2026-09-23-health-evidence.md.
+ *
+ * Ronde 28-09-2026 (GitHub Actions), scanvenster 21 t/m 27 september
+ * 2026, één publicatie:
+ * - PMID 42797082 (koolhydraat-mondspoelen en prestatie, 90 trials)
+ * Rapport: docs/actualiteit/2026-09-28-health-evidence.md.
  */
 export const studiesActualiteit: Study[] = [
+  {
+    slug: "koolhydraat-mondspoelen-prestatie-2026",
+    pillar: "prestatie",
+    rating: "B",
+    authors:
+      "Zalagkitis C, Kraniotaki A, Simitzis N, Dallas K, Moustogiannis A, Chatzinikita E, Paradisis G, Tenta R, Maridaki M, Veskoukis A, Metsios G, Philippou A, Chryssanthopoulos C, Dinas PC",
+    year: 2026,
+    journal: "Nutrients 18(18):3099",
+    doi: "10.3390/nu18183099",
+    pmid: "42797082",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42797082/",
+    studyType: {
+      nl: "Systematische review met meta-analyse van gecontroleerde cross-overstudies",
+      en: "Systematic review with meta-analysis of controlled crossover trials",
+    },
+    topic: {
+      nl: "Mondspoelen met koolhydraten en inspanningsvermogen en prestatie",
+      en: "Effects of Carbohydrate Mouth Rinse on Human Capacity and Performance: A Systematic Review and Meta-Analysis of 90 Controlled Trials",
+    },
+    summary: {
+      nl: "90 gecontroleerde cross-overstudies bij volwassenen van elk gezondheids- en fitheidsniveau, die vóór en tijdens een inspanning de mond spoelden met een koolhydraatoplossing. Spoelen gaf kleine verbeteringen in afgelegde afstand (g = 0,17; 95% BI 0,03 tot 0,30), prestatietijd (g = −0,15; 95% BI −0,25 tot −0,05), snelheid (g = 0,17; 95% BI 0,05 tot 0,30), geleverde arbeid (g = 0,25; 95% BI 0,08 tot 0,41) en maximale vrijwillige spierkracht (g = 0,18; 95% BI 0,02 tot 0,34). Op spieruithoudingsvermogen, maximaal vermogen en VO2max werd geen effect gevonden.",
+      en: "90 controlled crossover trials in adults of any health and fitness status who rinsed their mouth with a carbohydrate solution before and during exercise. Rinsing produced small improvements in distance covered (g = 0.17; 95% CI 0.03 to 0.30), performance time (g = −0.15; 95% CI −0.25 to −0.05), speed (g = 0.17; 95% CI 0.05 to 0.30), workload (g = 0.25; 95% CI 0.08 to 0.41) and maximum voluntary contraction (g = 0.18; 95% CI 0.02 to 0.34). No effect was found on muscular endurance, maximum power output or VO2max.",
+    },
+    practice: {
+      nl: "De bibliotheek bevatte al onderzoek naar het innemen van koolhydraten rond duur- en krachttraining; dit vult daar het spoelen zonder doorslikken aan. De winst is klein en hangt af van de uitkomst. Voor REZA is het een detail voor wie de eigen prestatie tijdens een inspanning wil verfijnen, geen onderdeel van de basis van een programma.",
+      en: "The library already covered carbohydrate intake around endurance and strength training; this adds rinsing without swallowing. The gain is small and depends on the outcome. For REZA it is a detail for people who want to fine-tune performance during a session, not part of the foundation of a programme.",
+    },
+    limitation: {
+      nl: "Het bewijs geldt vooral voor mannelijke deelnemers. Het gaat om acute effecten binnen één inspanning. Voor maximale vrijwillige spierkracht is het bewijs minder robuust. Het abstract noemt geen GRADE-beoordeling van de zekerheid van het bewijs.",
+      en: "The evidence mainly applies to male participants. Effects are acute, within a single exercise session. The evidence for maximum voluntary contraction is less robust. The abstract reports no GRADE assessment of certainty of evidence.",
+    },
+    plainTitle: {
+      nl: "Helpt mondspoelen met koolhydraten tijdens het sporten?",
+      en: "Does rinsing your mouth with carbohydrate help during exercise?",
+    },
+    verdict: {
+      nl: "Een beetje: kleine verbeteringen in onder meer afgelegde afstand (g = 0,17) en geleverde arbeid (g = 0,25), maar geen effect op spieruithoudingsvermogen, maximaal vermogen of VO2max.",
+      en: "A little: small improvements in, among others, distance covered (g = 0.17) and workload (g = 0.25), but no effect on muscular endurance, maximum power output or VO2max.",
+    },
+    forWhom: {
+      nl: "Volwassenen ouder dan 18 jaar van elk gezondheids- en fitheidsniveau, in de onderzochte studies vooral mannen. Het abstract noemt geen aparte uitkomsten voor 40- tot 70-jarigen.",
+      en: "Adults over 18 of any health and fitness status, mostly men in the included studies. The abstract reports no separate outcomes for people aged 40 to 70.",
+    },
+    scale: {
+      nl: "90 gecontroleerde cross-overstudies.",
+      en: "90 controlled crossover trials.",
+    },
+    caveat: {
+      nl: "De effecten zijn klein en verschillen per uitkomst. Spoelen is vergeleken met een controleconditie, niet met het werkelijk innemen van koolhydraten; of spoelen innemen kan vervangen, zegt dit onderzoek niet.",
+      en: "The effects are small and differ by outcome. Rinsing was compared with a control condition, not with actually ingesting carbohydrate; this research does not say whether rinsing can replace ingestion.",
+    },
+    lastUpdated: "2026-09-28",
+    relatedStudies: [
+      "acute-koolhydraatinname-duurprestatie",
+      "acute-koolhydraatinname-krachttrainingsprestatie",
+    ],
+  },
   {
     slug: "valpreventie-multifactoriele-interventies-cochrane-2026",
     pillar: "prestatie",
