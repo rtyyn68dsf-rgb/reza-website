@@ -1,0 +1,92 @@
+// @vitest-environment node
+/**
+ * Vitest-test voor de doorzetmodule. Te plaatsen naast de module in
+ * REZA-Legal en reza-website (src/lib/lead-generator/).
+
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { forwardToLeadDesk } from "./lead-desk-forward";
+
+vi.mock("server-only", () => ({}));
+
+const baseLead = {
+  brand: "legal" as const,
+  name: "Proef Persoon",
+  email: "proef@example.com",
+  profile: { id: "p1", title: "Verkenner", summary: "s", priorities: ["a", "b", "c"] as [string, string, string], action: "a", route: "r", bookingLabel: "b", bookingUrl: "https://rezalegal.nl/contact" },
+  intent: { priority: "high" as const, timing: "nu", routeHint: "intake" },
+  attribution: { last_utm_source: "blog" },
+  sessionId: "sess123",
+  source: "https://scan.rezalegal.nl/",
+  consent: { privacyAccepted: true as const, marketingOptIn: false, version: "2.1", timestamp: "2026-10-01T08:00:00Z" },
+  submittedAt: "2026-10-01T08:00:00Z",
+  answers: { q1: "a" },
+  scores: { risk: 70 },
+};
+
+describe("forwardToLeadDesk", () => {
+  beforeEach(() => {
+    process.env.LEAD_DESK_URL = "https://abcdefghijklmnop.supabase.co";
+    process.env.LEAD_DESK_PUBLISHABLE_KEY = "sb_publishable_test";
+    process.env.LEAD_DESK_INGEST_TOKEN = "t".repeat(64);
+  });
+  afterEach(() => {
+    delete process.env.LEAD_DESK_URL;
+    delete process.env.LEAD_DESK_PUBLISHABLE_KEY;
+    delete process.env.LEAD_DESK_INGEST_TOKEN;
+    vi.restoreAllMocks();
+  });
+
+  it("slaat over zonder configuratie (fail-soft)", async () => {
+    delete process.env.LEAD_DESK_URL;
+    const f = vi.fn();
+    expect(await forwardToLeadDesk(baseLead, f as unknown as typeof fetch)).toBe("skipped_not_configured");
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  it("weigert een niet-Supabase-URL", async () => {
+    process.env.LEAD_DESK_URL = "https://evil.example.com";
+    const f = vi.fn();
+    expect(await forwardToLeadDesk(baseLead, f as unknown as typeof fetch)).toBe("skipped_not_configured");
+  });
+
+  it("stuurt geen antwoorden of scores door", async () => {
+    const f = vi.fn().mockResolvedValue(new Response(JSON.stringify({ created: true }), { status: 200 }));
+    expect(await forwardToLeadDesk(baseLead, f as unknown as typeof fetch)).toBe("forwarded");
+    const body = JSON.parse((f.mock.calls[0][1] as RequestInit).body as string);
+    expect(body.p.answers).toBeUndefined();
+    expect(body.p.scores).toBeUndefined();
+    expect(body.p.business_unit).toBe("legal");
+    expect(body.p_token).toBe("t".repeat(64));
+    const [url, init] = f.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe("https://abcdefghijklmnop.supabase.co/rest/v1/rpc/ld_ingest_inbound_token");
+    expect((init.headers as Record<string, string>).Authorization).toBeUndefined();
+  });
+
+  it("slaat over zonder ingest-token", async () => {
+    delete process.env.LEAD_DESK_INGEST_TOKEN;
+    const f = vi.fn();
+    expect(await forwardToLeadDesk(baseLead, f as unknown as typeof fetch)).toBe("skipped_not_configured");
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  it("stuurt bij Health geen profieltitel door", async () => {
+    const f = vi.fn().mockResolvedValue(new Response(JSON.stringify({ created: true }), { status: 200 }));
+    await forwardToLeadDesk({ ...baseLead, brand: "health" }, f as unknown as typeof fetch);
+    const body = JSON.parse((f.mock.calls[0][1] as RequestInit).body as string);
+    expect(body.p.profile_title).toBeUndefined();
+  });
+
+  it("meldt duplicaat en faalt zacht bij fouten, zonder PII in logs", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const dup = vi.fn().mockResolvedValue(new Response(JSON.stringify({ created: false, duplicate: true }), { status: 200 }));
+    expect(await forwardToLeadDesk(baseLead, dup as unknown as typeof fetch)).toBe("duplicate");
+    const err = vi.fn().mockResolvedValue(new Response("x", { status: 500 }));
+    expect(await forwardToLeadDesk(baseLead, err as unknown as typeof fetch)).toBe("failed");
+    const net = vi.fn().mockRejectedValue(new Error("boom"));
+    expect(await forwardToLeadDesk(baseLead, net as unknown as typeof fetch)).toBe("failed");
+    const logged = log.mock.calls.flat().join(" ");
+    expect(logged).not.toContain("proef@example.com");
+    expect(logged).not.toContain("Proef");
+  });
+});

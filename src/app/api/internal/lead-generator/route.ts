@@ -5,6 +5,7 @@ import { deliverLead, LeadDeliveryTimeoutError } from "@/lib/lead-generator/deli
 import { LeadMailerNotConfiguredError } from "@/lib/lead-generator/mailer";
 import { authFailureLimiter, emailLimiter } from "@/lib/lead-generator/limiters";
 import { hashKey, isAuthorized, readBodyWithLimit } from "@/lib/lead-generator/security";
+import { forwardToLeadDesk } from "@/lib/lead-generator/lead-desk-forward";
 
 /*
  * POST /api/internal/lead-generator
@@ -104,6 +105,8 @@ export async function POST(request: Request) {
 
   try {
     const result = await deliverLead(lead);
+    // Fail-soft: de Lead Desk blokkeert nooit de lead; Zoho blijft het vangnet.
+    await forwardToLeadDesk(lead);
     if (result.confirmation === "failed") logCode("confirmation_failed");
     return respond(200, {
       accepted: true,
