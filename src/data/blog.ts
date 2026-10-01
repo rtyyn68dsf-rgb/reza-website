@@ -461,6 +461,153 @@ export const blogPosts: BlogPost[] = [
     gepubliceerdOp: "2026-09-25",
     laatstBijgewerktOp: "2026-09-25",
   },
+
+  // ---- Oktober 2026 (maandeditie 1 oktober): Voeding — creatine na de vijftig ----
+  {
+    slug: "creatine-krachttraining-na-vijftig",
+    categorie: { nl: "Voeding", en: "Nutrition" },
+    titel: {
+      nl: "Heeft creatine nog zin als u na uw vijftigste krachttraining doet?",
+      en: "Is creatine worth taking if you strength train after 50?",
+    },
+    samenvatting: {
+      nl: "Creatine is een van de best onderzochte supplementen. Wat laten recente meta-analyses zien bij oudere volwassenen, en waarom blijft de training het belangrijkste deel?",
+      en: "Creatine is one of the most researched supplements. What do recent meta-analyses show in older adults, and why does the training itself remain the main part?",
+    },
+    auteur: {
+      naam: "Roberto",
+      rol: {
+        nl: "Oprichter, REZA Health & Performance",
+        en: "Founder, REZA Health & Performance",
+      },
+    },
+    seoTitle: {
+      nl: "Creatine na uw vijftigste: wat zegt het onderzoek? | REZA Health & Performance",
+      en: "Creatine after 50: what does the research say? | REZA Health & Performance",
+    },
+    seoDescription: {
+      nl: "Creatine naast krachttraining bij 60-plussers en vrouwen na de overgang: een kleine extra krachtwinst, minder zekerheid over spiermassa. Wat dat betekent en wat niet.",
+      en: "Creatine alongside strength training in adults over 60 and postmenopausal women: a small extra strength gain, less certainty about muscle mass. What that means and what it does not.",
+    },
+    ogImage: "/og/reza-og-nl.png",
+    inhoud: [
+      {
+        nl: "Wie na de vijftig met krachttraining begint, komt creatine al snel tegen. Het is een van de best onderzochte supplementen, maar het meeste onderzoek ging lang over jonge sporters. De vraag is dus of het op latere leeftijd nog iets toevoegt.",
+        en: "Start strength training after 50 and you will soon come across creatine. It is one of the most researched supplements, but for a long time most of that research involved young athletes. So the question is whether it still adds anything later in life.",
+      },
+      {
+        nl: "Het korte antwoord uit recente meta-analyses: naast krachttraining kan creatine de krachttoename iets vergroten. Over spiermassa en dagelijks functioneren is het bewijs bij oudere volwassenen minder zeker. Het werkzame deel blijft de training zelf.",
+        en: "The short answer from recent meta-analyses is that, alongside strength training, creatine can add a little to strength gains. For muscle mass and everyday physical function the evidence in older adults is less certain. The effective part remains the training itself.",
+      },
+      {
+        nl: "## Wat het onderzoek bij 60-plussers laat zien",
+        en: "## What research in people over 60 shows",
+      },
+      {
+        nl: "Yao en collega's bundelden in 2026 elf gerandomiseerde studies bij volwassenen van 60 jaar en ouder. Overal deden beide groepen krachttraining; het verschil was of er creatine bij kwam. Met creatine viel de krachttoename iets hoger uit. Dat effect was klein maar statistisch significant, en de zekerheid van het bewijs was redelijk.",
+        en: "In 2026, Yao and colleagues pooled eleven randomised trials in adults aged 60 and over. In every trial both groups did strength training; the difference was whether creatine was added. With creatine, strength gains were somewhat larger. The effect was small but statistically significant, and the certainty of the evidence was moderate.",
+      },
+      {
+        nl: "Voor spiermassa en fysiek functioneren vonden de onderzoekers geen statistisch significant verschil, met een lage en een zeer lage zekerheid van bewijs. De dosis, een laadfase, de duur van de studie en hoe vaak of hoe zwaar er werd getraind, verklaarden de verschillen tussen de studies niet. De auteurs schrijven er uitdrukkelijk bij dat hun bevindingen niet zomaar gelden voor kwetsbare ouderen, voor mensen met sarcopenie of voor wie functioneel beperkt is.",
+        en: "For muscle mass and physical function the researchers found no statistically significant difference, with low and very low certainty of evidence respectively. Dose, a loading phase, study length and how often or how hard people trained did not explain the differences between studies. The authors state explicitly that their findings should not simply be applied to frail older adults, people with sarcopenia or those with functional limitations.",
+      },
+      {
+        nl: "## Vrouwen na de overgang",
+        en: "## Women after menopause",
+      },
+      {
+        nl: "Een meta-analyse van Naddafha en collega's uit 2026 keek naar zeven gerandomiseerde, placebogecontroleerde studies met 608 vrouwen na de overgang, gemiddeld ongeveer 62 jaar oud. De studies duurden 12 tot 104 weken. Creatine gaf gemiddeld 0,37 kilo meer vetvrije massa en 7,5 kilo meer winst op de beenpers.",
+        en: "A 2026 meta-analysis by Naddafha and colleagues looked at seven randomised, placebo-controlled trials with 608 postmenopausal women, with an average age of about 62. The trials lasted 12 to 104 weeks. Creatine produced on average 0.37 kg more lean mass and a 7.5 kg larger gain on the leg press.",
+      },
+      {
+        nl: "Die voordelen waren zichtbaar wanneer minstens 5 gram creatine per dag werd gecombineerd met krachttraining. Studies met 3 gram of minder per dag zonder krachttraining vonden geen meetbaar effect. De botdichtheid veranderde over het geheel niet. Bijwerkingen waren mild en kwamen even vaak voor als bij placebo, en de nierwaarden bleven gelijk. De onderzoekers beoordeelden het risico op vertekening in de meeste studies als reden tot enige zorg.",
+        en: "Those benefits were seen when at least 5 grams of creatine a day was combined with strength training. Trials using 3 grams a day or less without strength training found no measurable effect. Bone density did not change overall. Side effects were mild and as common as with placebo, and kidney markers did not change. The researchers rated the risk of bias in most trials as raising some concerns.",
+      },
+      {
+        nl: "Vetvrije massa is alles in het lichaam behalve vet. Het is dus geen directe maat voor spier.",
+        en: "Lean mass is everything in the body except fat, so it is not a direct measure of muscle.",
+      },
+      {
+        nl: "## En tussen de 40 en 60?",
+        en: "## And between 40 and 60?",
+      },
+      {
+        nl: "Voor deze groep is er minder gericht onderzoek. Desai en collega's analyseerden in 2024 twaalf studies bij volwassenen jonger dan 50. Creatine naast krachttraining gaf daar 1,14 kilo meer vetvrije massa dan training alleen, en een vetpercentage dat 0,88 procentpunt lager uitkwam. Of iemand al getraind was, maakte geen verschil.",
+        en: "There is less targeted research for this group. In 2024, Desai and colleagues analysed twelve studies in adults younger than 50. Creatine alongside strength training produced 1.14 kg more lean mass than training alone, and a body fat percentage 0.88 percentage points lower. Training experience made no difference.",
+      },
+      {
+        nl: "Burke en collega's keken in 2023 naar tien studies die spiergroei direct maten met MRI, CT of echografie. Het extra effect van creatine was klein: 0,10 tot 0,16 centimeter meer spierdikte, in boven- en onderlichaam. Jongere volwassenen leken iets meer baat te hebben dan oudere, maar dat verschil was klein.",
+        en: "In 2023, Burke and colleagues looked at ten studies that measured muscle growth directly with MRI, CT or ultrasound. The additional effect of creatine was small: 0.10 to 0.16 cm more muscle thickness, in both the upper and lower body. Younger adults appeared to benefit slightly more than older adults, but that difference was small.",
+      },
+      {
+        nl: "Wie tussen de 50 en 60 is, valt dus tussen de onderzochte groepen in. De richting is in alle analyses dezelfde, maar het gaat steeds om groepsgemiddelden en om bescheiden verschillen.",
+        en: "If you are between 50 and 60, you fall between the groups that were studied. The direction is the same in every analysis, but these are always group averages and modest differences.",
+      },
+      {
+        nl: "## Wat dit in de praktijk betekent",
+        en: "## What this means in practice",
+      },
+      {
+        nl: "De studies vergeleken training met creatine met dezelfde training zonder creatine. Ze laten dus zien wat creatine bovenop training doet, niet wat het in plaats van training doet. Traint u nog niet vast, begin dan daar. In ons artikel over [hoe weinig krachttraining genoeg is](/nl/blog/minimale-effectieve-dosis-krachttraining) leest u hoe u klein begint.",
+        en: "The studies compared training with creatine against the same training without it. They show what creatine adds on top of training, not what it does instead of training. If you do not train regularly yet, that is where to start. Our article on [how little strength training is enough](/en/blog/minimale-effectieve-dosis-krachttraining) explains how to start small.",
+      },
+      {
+        nl: "Daarna komt voeding. Hoeveel eiwit u over de dag binnenkrijgt, is een grotere vraag dan het tijdstip; daarover schreven we in [hoeveel eiwit, en wanneer](/nl/blog/eiwitinname-hoeveelheid-timing). Creatine is pas een vervolgvraag als die basis staat.",
+        en: "Nutrition comes next. How much protein you eat across the day is a bigger question than when you eat it; we covered that in [how much protein, and when](/en/blog/eiwitinname-hoeveelheid-timing). Creatine only becomes a question once that foundation is in place.",
+      },
+      {
+        nl: "De doseringen uit de studies zijn onderzoeksdoseringen, geen persoonlijk advies. In de studies bij vrouwen na de overgang zagen de onderzoekers voordelen vanaf 5 gram per dag samen met krachttraining. De analyse bij volwassenen onder de 50 noemt 7 gram of 0,3 gram per kilo lichaamsgewicht per dag. Alle onderzoeken staan met hun beperkingen in onze [Evidence Library](/nl/onderzoeken/creatine-krachttraining-zestigplussers-2026).",
+        en: "The doses in these studies are research doses, not personal advice. In the trials in postmenopausal women, benefits appeared from 5 grams a day combined with strength training. The analysis in adults under 50 mentions 7 grams, or 0.3 grams per kilogram of body weight, a day. All of the studies, with their limitations, are in our [Evidence Library](/en/onderzoeken/creatine-krachttraining-zestigplussers-2026).",
+      },
+      {
+        nl: "## Wanneer u beter eerst overlegt",
+        en: "## When to check first",
+      },
+      {
+        nl: "Heeft u een nieraandoening, gebruikt u medicatie of bent u onder behandeling voor een chronische aandoening? Overleg dan met uw arts of apotheker voordat u een supplement gaat gebruiken. Dat de nierwaarden in de studies gelijk bleven, zegt iets over de deelnemers aan die studies en niet over uw situatie.",
+        en: "Do you have a kidney condition, take medication or receive treatment for a chronic condition? Then talk to your doctor or pharmacist before you start taking a supplement. The fact that kidney markers did not change in the studies says something about the people in those studies, not about your situation.",
+      },
+      {
+        nl: "## Eerst de training",
+        en: "## Training first",
+      },
+      {
+        nl: "Creatine is geen vervanging voor training en geen snelle route naar meer spier. Wie consequent traint en goed eet, kan het als kleine aanvulling overwegen. Of dat voor u zinvol is, hangt af van uw doel, uw gezondheid en wat u al doet.",
+        en: "Creatine is not a substitute for training and not a shortcut to more muscle. If you train consistently and eat well, you might consider it as a small addition. Whether that makes sense for you depends on your goal, your health and what you already do.",
+      },
+      {
+        nl: "Dit artikel is algemene uitleg. Persoonlijke coaching gaat verder: daar kijken we naar uw situatie, uw belastbaarheid en uw doelen, en wat voor u de volgende stap is. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=oktober_2026_creatine). Dat kost ongeveer vier minuten en laat zien welke factor uw vooruitgang op dit moment het meest begrenst. U kunt ook lezen hoe onze [persoonlijke begeleiding](/nl/begeleiding) werkt.",
+        en: "This article is general education. Personal coaching goes further: there we look at your situation, your capacity and your goals, and at what the next step is for you. You can read how our [personal coaching](/en/begeleiding) works.",
+      },
+    ],
+    gerelateerdeSlugs: ["minimale-effectieve-dosis-krachttraining", "eiwitinname-hoeveelheid-timing"],
+    evidenceSlugs: [
+      "creatine-krachttraining-zestigplussers-2026",
+      "creatine-vetvrije-massa-kracht-botdichtheid-postmenopauzaal",
+      "creatine-lichaamssamenstelling-krachttraining",
+      "creatine-in-combinatie-met-krachttraining",
+    ],
+    profielCtaUrl:
+      "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=oktober_2026_creatine",
+    status: "published",
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-10-01",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: {
+        nl: "De onderzoeken gingen over volwassenen van 60 jaar en ouder, vrouwen na de overgang (gemiddeld ongeveer 62 jaar) en volwassenen jonger dan 50; voor 50 tot 60 jaar is geen gerichte analyse gebruikt. Het zijn groepsgemiddelden van grotendeels gezonde deelnemers die krachttraining deden. Voor spiermassa en fysiek functioneren bij 60-plussers was de zekerheid van het bewijs laag tot zeer laag, en de bevindingen gelden niet zonder meer voor kwetsbare, sarcopene of functioneel beperkte ouderen.",
+        en: "The studies involved adults aged 60 and over, postmenopausal women (average age about 62) and adults younger than 50; no analysis specifically covering ages 50 to 60 was used. They are group averages of mostly healthy participants who did strength training. For muscle mass and physical function in people over 60 the certainty of evidence was low to very low, and the findings do not simply apply to frail, sarcopenic or functionally limited older adults.",
+      },
+      medischeDisclaimer: {
+        nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch of voedingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Raadpleeg een arts, apotheker of andere bevoegde zorgprofessional voordat u een supplement gaat gebruiken of met krachttraining begint, zeker bij een nieraandoening of andere bestaande aandoening, medicatiegebruik of klachten tijdens inspanning.",
+        en: "This article is intended solely as general educational information. It is not medical or nutritional advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor, pharmacist or other qualified healthcare professional before taking a supplement or starting strength training, especially if you have a kidney condition or other existing condition, take medication or experience symptoms during exertion.",
+      },
+    },
+    gepubliceerdOp: "2026-10-01",
+    laatstBijgewerktOp: "2026-10-01",
+  },
 ];
 
 const evidenceSlugs = new Set(studies.map((study) => study.slug));
