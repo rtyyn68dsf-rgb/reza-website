@@ -71,7 +71,7 @@ export const privacy: Tweetalig = {
                 ["Gezondheidsgegevens bij begeleiding", "Bijvoorbeeld blessures, klachten, relevante medische voorgeschiedenis of medicatie die u zelf met ons deelt", "Veilig en verantwoord trainen, programma's afstemmen", "Uw uitdrukkelijke toestemming (art. 9 lid 2 sub a)", "12 maanden na afloop van de begeleiding, of eerder als u uw toestemming intrekt"],
                 ["Financiële administratie", "Naam, adres, facturen, betalingen", "Voldoen aan fiscale verplichtingen", "Wettelijke verplichting (art. 6 lid 1 sub c; art. 52 Algemene wet inzake rijksbelastingen)", "7 jaar"],
                 ["Websitestatistieken (Google Analytics 4)", "Pseudonieme cookie-ID, bezochte pagina's, apparaat- en browsergegevens, afgeleide regio", "Begrijpen hoe de website wordt gebruikt en die verbeteren", "Toestemming (art. 6 lid 1 sub a; art. 11.7a Telecommunicatiewet)", "14 maanden in Google Analytics; cookies maximaal 13 maanden"],
-                ["Bezoekersstatistieken website en Performance Profile (Vercel Web Analytics)", "Bezochte pagina, verwijzende website, campagnelabel in de link, land, apparaat- en browsertype; geen cookies", "Het gebruik van de website en het profiel meten", "Gerechtvaardigd belang (art. 6 lid 1 sub f)", "Geen bezoekersprofielen; zie artikel 6"],
+                ["Bezoekersstatistieken website en Performance Profile (Vercel Web Analytics)", "Bezochte pagina, verwijzende website, campagnelabel in de link, land en regio, apparaat- en browsertype; geen cookies", "Het gebruik van de website en het profiel meten", "Gerechtvaardigd belang (art. 6 lid 1 sub f)", "Geen bezoekersprofielen; zie artikel 6"],
                 ["Beveiliging en technische logbestanden", "IP-adres, tijdstip, opgevraagde pagina, browsertype, foutmeldingen", "De website veilig en werkend houden, misbruik tegengaan", "Gerechtvaardigd belang (art. 6 lid 1 sub f)", "Maximaal 30 dagen"],
               ],
             },
@@ -163,7 +163,7 @@ export const privacy: Tweetalig = {
             p: "Bij uw eerste bezoek vragen wij of u statistieken toestaat. Alleen als u op 'Statistieken toestaan' klikt, laadt de website Google Analytics 4. Weigert u of kiest u niets, dan wordt Google Analytics niet geladen en worden er geen statistiekcookies geplaatst.",
           },
           {
-            p: "Daarnaast telt deze website bezoeken met Vercel Web Analytics. Dat gebeurt zonder cookies en zonder andere opslag op uw apparaat: een bezoek wordt herkend aan een tijdelijke, versleutelde code die na 24 uur vervalt. Wij zien alleen totalen, zoals bezochte pagina's, de verwijzende website, het campagnelabel in een link, het land en het soort apparaat. Hiervoor is geen toestemming nodig; de grondslag is ons gerechtvaardigd belang om te weten hoe de website wordt gebruikt (artikel 6, eerste lid, onder f AVG).",
+            p: "Daarnaast telt deze website bezoeken met Vercel Web Analytics. Dat gebeurt zonder cookies en zonder andere opslag op uw apparaat: een bezoek wordt herkend aan een tijdelijke, onomkeerbaar omgerekende code (een hash) die na 24 uur vervalt. Wij zien alleen totalen, zoals bezochte pagina's, de verwijzende website, het campagnelabel in een link, land en regio en het soort apparaat. Hiervoor is geen toestemming nodig; de grondslag is ons gerechtvaardigd belang om te weten hoe de website wordt gebruikt (artikel 6, eerste lid, onder f AVG).",
           },
           {
             ul: [
@@ -338,7 +338,7 @@ export const privacy: Tweetalig = {
                 ["Health data during coaching", "For example injuries, complaints, relevant medical history or medication you choose to share", "Training safely and responsibly, tailoring your programme", "Your explicit consent (Art. 9(2)(a))", "12 months after the coaching ends, or earlier if you withdraw consent"],
                 ["Financial records", "Name, address, invoices, payments", "Meeting tax obligations", "Legal obligation (Art. 6(1)(c); Section 52 of the Dutch General Tax Act)", "7 years"],
                 ["Website analytics (Google Analytics 4)", "Pseudonymous cookie ID, pages visited, device and browser data, derived region", "Understanding how the website is used and improving it", "Consent (Art. 6(1)(a); Section 11.7a Dutch Telecommunications Act)", "14 months in Google Analytics; cookies at most 13 months"],
-                ["Visitor statistics for the website and Performance Profile (Vercel Web Analytics)", "Page visited, referring website, campaign label in the link, country, device and browser type; no cookies", "Measuring use of the website and the profile", "Legitimate interest (Art. 6(1)(f))", "No visitor profiles; see section 6"],
+                ["Visitor statistics for the website and Performance Profile (Vercel Web Analytics)", "Page visited, referring website, campaign label in the link, country and region, device and browser type; no cookies", "Measuring use of the website and the profile", "Legitimate interest (Art. 6(1)(f))", "No visitor profiles; see section 6"],
                 ["Security and technical logs", "IP address, time, page requested, browser type, error messages", "Keeping the website secure and working, preventing abuse", "Legitimate interest (Art. 6(1)(f))", "At most 30 days"],
               ],
             },
@@ -430,7 +430,7 @@ export const privacy: Tweetalig = {
             p: "On your first visit we ask whether you allow analytics. Only if you click 'Allow analytics' does the website load Google Analytics 4. If you decline or make no choice, Google Analytics is not loaded and no analytics cookies are set.",
           },
           {
-            p: "In addition, this website counts visits with Vercel Web Analytics. This happens without cookies and without any other storage on your device: a visit is recognised by a temporary, encrypted code that expires after 24 hours. We only see totals, such as pages visited, the referring website, the campaign label in a link, the country and the type of device. No consent is needed for this; the legal basis is our legitimate interest in knowing how the website is used (Article 6(1)(f) GDPR).",
+            p: "In addition, this website counts visits with Vercel Web Analytics. This happens without cookies and without any other storage on your device: a visit is recognised by a temporary, irreversibly converted code (a hash) that expires after 24 hours. We only see totals, such as pages visited, the referring website, the campaign label in a link, country and region and the type of device. No consent is needed for this; the legal basis is our legitimate interest in knowing how the website is used (Article 6(1)(f) GDPR).",
           },
           {
             ul: [
