@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AnalyticsConsent } from "@/components/analytics/AnalyticsConsent";
+import { Analytics } from "@vercel/analytics/next";
 import { buildAlternates, buildOrganizationJsonLd } from "@/lib/seo";
 import { playfairDisplay, plusJakarta } from "@/fonts";
 import "../globals.css";
@@ -91,6 +92,7 @@ export default async function LocaleLayout({
           privacyHref={`/${typedLocale}/privacy`}
           brand="health"
         />
+        <Analytics />
       </body>
     </html>
   );
