@@ -22,7 +22,7 @@ export const privacy: Tweetalig = {
       "REZA Health & Performance gaat zorgvuldig om met uw persoonsgegevens, en in het bijzonder met gegevens over uw gezondheid. In deze verklaring leest u welke gegevens wij verwerken, waarom, op welke grondslag, hoe lang wij ze bewaren, met wie wij ze delen en welke rechten u heeft.",
       "Wij verkopen geen gegevens, maken geen advertentieprofielen en gebruiken uw gegevens niet voor andere doelen dan hieronder staan.",
     ],
-    versie: "2.2",
+    versie: "2.3",
     bijgewerkt: "2 oktober 2026",
     secties: [
       {
@@ -71,7 +71,7 @@ export const privacy: Tweetalig = {
                 ["Gezondheidsgegevens bij begeleiding", "Bijvoorbeeld blessures, klachten, relevante medische voorgeschiedenis of medicatie die u zelf met ons deelt", "Veilig en verantwoord trainen, programma's afstemmen", "Uw uitdrukkelijke toestemming (art. 9 lid 2 sub a)", "12 maanden na afloop van de begeleiding, of eerder als u uw toestemming intrekt"],
                 ["Financiële administratie", "Naam, adres, facturen, betalingen", "Voldoen aan fiscale verplichtingen", "Wettelijke verplichting (art. 6 lid 1 sub c; art. 52 Algemene wet inzake rijksbelastingen)", "7 jaar"],
                 ["Websitestatistieken (Google Analytics 4)", "Pseudonieme cookie-ID, bezochte pagina's, apparaat- en browsergegevens, afgeleide regio", "Begrijpen hoe de website wordt gebruikt en die verbeteren", "Toestemming (art. 6 lid 1 sub a; art. 11.7a Telecommunicatiewet)", "14 maanden in Google Analytics; cookies maximaal 13 maanden"],
-                ["Bezoekersstatistieken website en Performance Profile (Vercel Web Analytics)", "Bezochte pagina, verwijzende website, campagnelabel in de link, land en regio, apparaat- en browsertype; geen cookies", "Het gebruik van de website en het profiel meten", "Gerechtvaardigd belang (art. 6 lid 1 sub f)", "Geen bezoekersprofielen; de dagelijkse code vervalt na 24 uur. Totalen zijn voor ons 12 maanden inzichtelijk (rapportagevenster Vercel); Vercel kan geaggregeerde gegevens langer bewaren. Zie artikel 6"],
+                ["Bezoekersstatistieken website en Performance Profile (Vercel Web Analytics)", "Bezochte pagina, verwijzende website, campagnelabel in de link, land, regio en stad, apparaat- en browsertype; geen cookies", "Het gebruik van de website en het profiel meten", "Gerechtvaardigd belang (art. 6 lid 1 sub f)", "Geen bezoekersprofielen; de dagelijkse code vervalt na 24 uur. Totalen zijn voor ons 12 maanden inzichtelijk (rapportagevenster Vercel); Vercel kan geaggregeerde gegevens langer bewaren. Zie artikel 7"],
                 ["Beveiliging en technische logbestanden", "IP-adres, tijdstip, opgevraagde pagina, browsertype, foutmeldingen", "De website veilig en werkend houden, misbruik tegengaan", "Gerechtvaardigd belang (art. 6 lid 1 sub f)", "Maximaal 30 dagen"],
               ],
             },
@@ -163,7 +163,7 @@ export const privacy: Tweetalig = {
             p: "Bij uw eerste bezoek vragen wij of u statistieken toestaat. Alleen als u op 'Statistieken toestaan' klikt, laadt de website Google Analytics 4. Weigert u of kiest u niets, dan wordt Google Analytics niet geladen en worden er geen statistiekcookies geplaatst.",
           },
           {
-            p: "Daarnaast telt deze website bezoeken met Vercel Web Analytics. Dat gebeurt zonder cookies en zonder andere opslag op uw apparaat: een bezoek wordt herkend aan een tijdelijke, onomkeerbaar omgerekende code (een hash) die na 24 uur vervalt. Wij zien alleen totalen, zoals bezochte pagina's, de verwijzende website, het campagnelabel in een link, land en regio en het soort apparaat. Hiervoor is geen toestemming nodig; de grondslag is ons gerechtvaardigd belang om te weten hoe de website wordt gebruikt (artikel 6, eerste lid, onder f AVG).",
+            p: "Daarnaast telt deze website bezoeken met Vercel Web Analytics. Dat gebeurt zonder cookies en zonder andere opslag op uw apparaat: een bezoek wordt herkend aan een tijdelijke, onomkeerbaar omgerekende code (een hash) die na 24 uur vervalt. Wij zien alleen geaggregeerde cijfers, geen individuele bezoekers: bijvoorbeeld bezochte pagina's, de verwijzende website, het campagnelabel in een link, land, regio en stad en het soort apparaat. Wij vragen hiervoor geen toestemming; de grondslag is ons gerechtvaardigd belang om te weten hoe de website wordt gebruikt (artikel 6, eerste lid, onder f AVG).",
           },
           {
             ul: [
@@ -276,7 +276,7 @@ export const privacy: Tweetalig = {
             p: "Onze begeleiding is gericht op volwassenen. Van jongeren onder de 16 jaar verwerken wij alleen gegevens met toestemming van een ouder of voogd (artikel 8 AVG en artikel 5 Uitvoeringswet AVG).",
           },
           {
-            p: "Wij passen deze verklaring aan wanneer onze diensten of de regelgeving veranderen; de versie en datum bovenaan laten zien wanneer dat voor het laatst is gebeurd. Versie 2.2 van 2 oktober 2026 voegt de cookieloze bezoekersstatistieken van Vercel voor de hele website toe (artikel 6). Versie 2.1 van 24 september 2026 voegt het Performance Profile toe (artikel 5). Versie 2.0 van 24 september 2026 vervangt versie 1 van 23 september 2026 en voegt onder meer de ontvangstbevestiging, de begeleiding en gezondheidsgegevens, de verwerkers en de bewaartermijnen toe.",
+            p: "Wij passen deze verklaring aan wanneer onze diensten of de regelgeving veranderen; de versie en datum bovenaan laten zien wanneer dat voor het laatst is gebeurd. Versie 2.3 van 2 oktober 2026 corrigeert de beschrijving van die statistieken (locatie tot op stadsniveau, geen totalen maar geaggregeerde cijfers, verwijzing naar artikel 7). Versie 2.2 van 2 oktober 2026 voegt de cookieloze bezoekersstatistieken van Vercel voor de hele website toe (artikel 7). Versie 2.1 van 24 september 2026 voegt het Performance Profile toe (artikel 5). Versie 2.0 van 24 september 2026 vervangt versie 1 van 23 september 2026 en voegt onder meer de ontvangstbevestiging, de begeleiding en gezondheidsgegevens, de verwerkers en de bewaartermijnen toe.",
           },
         ],
       },
@@ -289,7 +289,7 @@ export const privacy: Tweetalig = {
       "REZA Health & Performance handles your personal data with care, and data about your health in particular. This statement explains which data we process, why, on what legal basis, how long we keep it, with whom we share it and what your rights are.",
       "We do not sell data, do not build advertising profiles and do not use your data for purposes other than those described below. This is a translation; if the Dutch and English versions differ, the [Dutch version](/nl/privacy) prevails.",
     ],
-    versie: "2.2",
+    versie: "2.3",
     bijgewerkt: "2 October 2026",
     secties: [
       {
@@ -338,7 +338,7 @@ export const privacy: Tweetalig = {
                 ["Health data during coaching", "For example injuries, complaints, relevant medical history or medication you choose to share", "Training safely and responsibly, tailoring your programme", "Your explicit consent (Art. 9(2)(a))", "12 months after the coaching ends, or earlier if you withdraw consent"],
                 ["Financial records", "Name, address, invoices, payments", "Meeting tax obligations", "Legal obligation (Art. 6(1)(c); Section 52 of the Dutch General Tax Act)", "7 years"],
                 ["Website analytics (Google Analytics 4)", "Pseudonymous cookie ID, pages visited, device and browser data, derived region", "Understanding how the website is used and improving it", "Consent (Art. 6(1)(a); Section 11.7a Dutch Telecommunications Act)", "14 months in Google Analytics; cookies at most 13 months"],
-                ["Visitor statistics for the website and Performance Profile (Vercel Web Analytics)", "Page visited, referring website, campaign label in the link, country and region, device and browser type; no cookies", "Measuring use of the website and the profile", "Legitimate interest (Art. 6(1)(f))", "No visitor profiles; the daily code expires after 24 hours. We can view totals for 12 months (Vercel reporting window); Vercel may keep aggregated data longer. See section 6"],
+                ["Visitor statistics for the website and Performance Profile (Vercel Web Analytics)", "Page visited, referring website, campaign label in the link, country, region and city, device and browser type; no cookies", "Measuring use of the website and the profile", "Legitimate interest (Art. 6(1)(f))", "No visitor profiles; the daily code expires after 24 hours. We can view totals for 12 months (Vercel reporting window); Vercel may keep aggregated data longer. See section 7"],
                 ["Security and technical logs", "IP address, time, page requested, browser type, error messages", "Keeping the website secure and working, preventing abuse", "Legitimate interest (Art. 6(1)(f))", "At most 30 days"],
               ],
             },
@@ -430,7 +430,7 @@ export const privacy: Tweetalig = {
             p: "On your first visit we ask whether you allow analytics. Only if you click 'Allow analytics' does the website load Google Analytics 4. If you decline or make no choice, Google Analytics is not loaded and no analytics cookies are set.",
           },
           {
-            p: "In addition, this website counts visits with Vercel Web Analytics. This happens without cookies and without any other storage on your device: a visit is recognised by a temporary, irreversibly converted code (a hash) that expires after 24 hours. We only see totals, such as pages visited, the referring website, the campaign label in a link, country and region and the type of device. No consent is needed for this; the legal basis is our legitimate interest in knowing how the website is used (Article 6(1)(f) GDPR).",
+            p: "In addition, this website counts visits with Vercel Web Analytics. This happens without cookies and without any other storage on your device: a visit is recognised by a temporary, irreversibly converted code (a hash) that expires after 24 hours. We only see aggregated figures, not individual visitors: for example pages visited, the referring website, the campaign label in a link, country, region and city and the type of device. We do not ask for consent for this; the legal basis is our legitimate interest in knowing how the website is used (Article 6(1)(f) GDPR).",
           },
           {
             ul: [
@@ -543,7 +543,7 @@ export const privacy: Tweetalig = {
             p: "Our coaching is aimed at adults. We only process data of young people under 16 with the consent of a parent or guardian (Article 8 GDPR and Article 5 of the Dutch GDPR Implementation Act).",
           },
           {
-            p: "We update this statement when our services or the law change; the version and date at the top show when that last happened. Version 2.2 of 2 October 2026 adds cookieless Vercel visitor statistics for the whole website (section 6). Version 2.1 of 24 September 2026 adds the Performance Profile (section 5). Version 2.0 of 24 September 2026 replaces version 1 of 23 September 2026 and adds, among other things, the confirmation email, coaching and health data, processors and retention periods.",
+            p: "We update this statement when our services or the law change; the version and date at the top show when that last happened. Version 2.3 of 2 October 2026 corrects the description of those statistics (location down to city level, aggregated figures rather than totals, reference to section 7). Version 2.2 of 2 October 2026 adds cookieless Vercel visitor statistics for the whole website (section 7). Version 2.1 of 24 September 2026 adds the Performance Profile (section 5). Version 2.0 of 24 September 2026 replaces version 1 of 23 September 2026 and adds, among other things, the confirmation email, coaching and health data, processors and retention periods.",
           },
         ],
       },

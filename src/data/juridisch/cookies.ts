@@ -16,7 +16,7 @@ export const cookies: Tweetalig = {
       "Kort gezegd: zonder uw toestemming plaatst deze website geen enkele cookie. Alleen als u statistieken toestaat, plaatst Google Analytics twee cookies. Wij gebruiken geen advertentie-, marketing- of social-mediacookies.",
     ],
     versie: "1.0",
-    bijgewerkt: "24 september 2026",
+    bijgewerkt: "2 oktober 2026",
     secties: [
       {
         id: "wat-zijn-cookies",
@@ -52,7 +52,7 @@ export const cookies: Tweetalig = {
             p: "Hoe wij Google Analytics hebben ingesteld, staat in artikel 6 van de [privacyverklaring](/nl/privacy#statistieken).",
           },
           {
-            p: "Daarnaast meet deze website bezoekersaantallen met Vercel Web Analytics. Dat gebeurt zonder cookies en zonder andere opslag op uw apparaat; een bezoek wordt herkend aan een tijdelijke, onomkeerbaar omgerekende code (een hash) die na 24 uur vervalt. Er wordt niets op uw apparaat opgeslagen en wij zien alleen totalen. Wij vragen hiervoor daarom geen toestemming: het gaat om een meting met geen of geringe gevolgen voor uw privacy (artikel 11.7a, derde lid, Telecommunicatiewet).",
+            p: "Daarnaast meet deze website bezoekersaantallen met Vercel Web Analytics. Dat gebeurt zonder cookies en zonder andere opslag op uw apparaat; een bezoek wordt herkend aan een tijdelijke, onomkeerbaar omgerekende code (een hash) die na 24 uur vervalt. Er wordt niets op uw apparaat opgeslagen en wij zien alleen geaggregeerde cijfers, geen individuele bezoekers. Wij vragen hiervoor daarom geen toestemming: het gaat om een meting met geen of geringe gevolgen voor uw privacy (artikel 11.7a, derde lid, Telecommunicatiewet).",
           },
         ],
       },
@@ -87,7 +87,7 @@ export const cookies: Tweetalig = {
       "In short: without your consent, this website sets no cookies at all. Only if you allow analytics does Google Analytics set two cookies. We use no advertising, marketing or social media cookies. If the Dutch and English versions differ, the [Dutch version](/nl/cookies) prevails.",
     ],
     versie: "1.0",
-    bijgewerkt: "24 September 2026",
+    bijgewerkt: "2 October 2026",
     secties: [
       {
         id: "wat-zijn-cookies",
@@ -123,7 +123,7 @@ export const cookies: Tweetalig = {
             p: "How we configured Google Analytics is described in section 6 of the [privacy statement](/en/privacy#statistieken).",
           },
           {
-            p: "In addition, this website measures visitor numbers with Vercel Web Analytics. This happens without cookies and without any other storage on your device; a visit is recognised by a temporary, irreversibly converted code (a hash) that expires after 24 hours. Nothing is stored on your device and we only see totals. We therefore do not ask for consent: this is a measurement with no or minor impact on your privacy (Section 11.7a(3) Dutch Telecommunications Act).",
+            p: "In addition, this website measures visitor numbers with Vercel Web Analytics. This happens without cookies and without any other storage on your device; a visit is recognised by a temporary, irreversibly converted code (a hash) that expires after 24 hours. Nothing is stored on your device and we only see aggregated figures, not individual visitors. We therefore do not ask for consent: this is a measurement with no or minor impact on your privacy (Section 11.7a(3) Dutch Telecommunications Act).",
           },
         ],
       },
