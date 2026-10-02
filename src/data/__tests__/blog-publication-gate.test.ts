@@ -218,7 +218,7 @@ describe("maandeditie oktober 2026: creatine naast krachttraining na de vijftig"
   it("is gepubliceerd, gereviewd en gekoppeld aan bestaande evidence", () => {
     const post = getPublishedBlogPost(SLUG);
     expect(post).toBeDefined();
-    expect(post?.gepubliceerdOp).toBe("2026-10-01");
+    expect(post?.gepubliceerdOp).toBe("2026-10-02");
     const bronnen = post?.evidenceSlugs.map((slug) => {
       const study = studies.find((s) => s.slug === slug);
       return [study?.doi, study?.pmid];

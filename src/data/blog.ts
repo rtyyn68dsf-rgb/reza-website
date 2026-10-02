@@ -593,7 +593,7 @@ export const blogPosts: BlogPost[] = [
     review: {
       status: "gereviewd",
       reviewerNaam: "Roberto Djaló",
-      gereviewdOp: "2026-10-01",
+      gereviewdOp: "2026-10-02",
       evidenceGeverifieerd: true,
       vertalingenGeverifieerd: true,
       beperkingen: {
@@ -605,8 +605,8 @@ export const blogPosts: BlogPost[] = [
         en: "This article is intended solely as general educational information. It is not medical or nutritional advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor, pharmacist or other qualified healthcare professional before taking a supplement or starting strength training, especially if you have a kidney condition or other existing condition, take medication or experience symptoms during exertion.",
       },
     },
-    gepubliceerdOp: "2026-10-01",
-    laatstBijgewerktOp: "2026-10-01",
+    gepubliceerdOp: "2026-10-02",
+    laatstBijgewerktOp: "2026-10-02",
   },
 ];
 
