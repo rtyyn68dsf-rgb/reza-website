@@ -51,6 +51,9 @@ export const cookies: Tweetalig = {
           {
             p: "Hoe wij Google Analytics hebben ingesteld, staat in artikel 6 van de [privacyverklaring](/nl/privacy#statistieken).",
           },
+          {
+            p: "Daarnaast meet deze website bezoekersaantallen met Vercel Web Analytics. Dat gebeurt zonder cookies en zonder andere opslag op uw apparaat; een bezoek wordt herkend aan een tijdelijke, onomkeerbaar omgerekende code (een hash) die na 24 uur vervalt. Er wordt niets op uw apparaat opgeslagen en wij zien alleen totalen. Wij vragen hiervoor daarom geen toestemming: het gaat om een meting met geen of geringe gevolgen voor uw privacy (artikel 11.7a, derde lid, Telecommunicatiewet).",
+          },
         ],
       },
       {
@@ -118,6 +121,9 @@ export const cookies: Tweetalig = {
           },
           {
             p: "How we configured Google Analytics is described in section 6 of the [privacy statement](/en/privacy#statistieken).",
+          },
+          {
+            p: "In addition, this website measures visitor numbers with Vercel Web Analytics. This happens without cookies and without any other storage on your device; a visit is recognised by a temporary, irreversibly converted code (a hash) that expires after 24 hours. Nothing is stored on your device and we only see totals. We therefore do not ask for consent: this is a measurement with no or minor impact on your privacy (Section 11.7a(3) Dutch Telecommunications Act).",
           },
         ],
       },
