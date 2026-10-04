@@ -63,7 +63,7 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 283; // 02-10-2026: +6 creatine-oktoberblog (publicatiepoort). 01-10-2026: +6 Lead Desk-doorzetting. 25-09-2026: +10 tests oktoberblog (minimale dosis, inline links, aanvullende bronnen, profiellink, absolute titel); +8 productie-hardening (5 headers/CSP, 3 JARVIS-uitschakelaar); +13 bronlaag-validatie.
+const EXPECTED_TEST_COUNT = 284; // 04-10-2026: +1 formulierdoorzetting naar Lead Desk. 02-10-2026: +6 creatine-oktoberblog (publicatiepoort). 01-10-2026: +6 Lead Desk-doorzetting. 25-09-2026: +10 tests oktoberblog (minimale dosis, inline links, aanvullende bronnen, profiellink, absolute titel); +8 productie-hardening (5 headers/CSP, 3 JARVIS-uitschakelaar); +13 bronlaag-validatie.
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,
