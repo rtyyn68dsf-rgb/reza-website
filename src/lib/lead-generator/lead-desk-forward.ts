@@ -2,14 +2,15 @@ import "server-only";
 
 import { createHash } from "node:crypto";
 import type { Lead } from "@/lib/lead-generator/contract";
+import { buildLeadCreatedEvent, dispatchLeadCreatedEvent } from "./lead-event";
 
 /*
  * Doorzetten van een gevalideerde leadgenerator-inzending naar de REZA Lead Desk.
  *
  * Plaats: src/lib/lead-generator/lead-desk-forward.ts in REZA-Legal én reza-website.
- * Aanroep: in src/app/api/internal/lead-generator/route.ts, direct NA een
- * geslaagde deliverLead() (interne Zoho-mail is de bestaande bron van waarheid
- * voor ontvangst; de Lead Desk wordt de operationele waarheid voor opvolging).
+ * Aanroep: alleen server-side, direct na een geslaagde interne bezorging. De
+ * Lead Desk is de centrale operationele bron voor opvolging; Zoho blijft een
+ * onafhankelijk aflevervangnet.
  *
  * Ontwerpkeuzes:
  * - Fail-soft: een storing in de Lead Desk blokkeert nooit de lead of de
@@ -19,6 +20,8 @@ import type { Lead } from "@/lib/lead-generator/contract";
  * - Dataminimalisatie: alleen naam, e-mail, profieltitel (alleen Legal),
  *   prioriteit, routehint, toestemming en attributie. Nooit antwoorden of scores.
  * - Geen PII in logs: alleen merk en een generieke code.
+ * - De browser praat nooit met n8n. Alleen na een geldig Lead Desk-bewijs gaat
+ *   een PII-vrij `lead.created.v1`-event server-to-server naar n8n.
  * - Geen service_role-sleutel op de websites: elk merk heeft een eigen
  *   ingest-token (LEAD_DESK_INGEST_TOKEN, Vercel "sensitive", alleen Production)
  *   dat uitsluitend leads voor dát merk kan aanleveren via
@@ -113,7 +116,15 @@ export async function forwardSubmissionToLeadDesk(
       console.error(`[lead-desk-forward] ${submission.brand} http_${res.status}`);
       return "failed";
     }
-    const body = (await res.json()) as { created?: boolean };
+    const body = (await res.json()) as { id?: string; created?: boolean; duplicate?: boolean };
+    if (body.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.id)) {
+      await dispatchLeadCreatedEvent(
+        buildLeadCreatedEvent(submission, body.id, body.created ? "created" : "duplicate"),
+        fetchImpl,
+      );
+    } else {
+      console.error(`[lead-desk-forward] ${submission.brand} invalid_receipt`);
+    }
     return body.created ? "forwarded" : "duplicate";
   } catch {
     console.error(`[lead-desk-forward] ${submission.brand} network_or_timeout`);
