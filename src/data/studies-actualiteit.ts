@@ -40,8 +40,72 @@ import type { Study } from "@/data/studies";
  * 2026, één publicatie:
  * - PMID 42797082 (koolhydraat-mondspoelen en prestatie, 90 trials)
  * Rapport: docs/actualiteit/2026-09-28-health-evidence.md.
+ *
+ * Ronde 05-10-2026 (GitHub Actions), scanvenster 28 september t/m
+ * 4 oktober 2026, één publicatie:
+ * - PMID 42816732 (koudwaterdompeling na inspanning, umbrella review
+ *   van 15 meta-analyses; eerste record over langetermijnadaptatie)
+ * Rapport: docs/actualiteit/2026-10-05-health-evidence.md.
  */
 export const studiesActualiteit: Study[] = [
+  {
+    slug: "koudwaterdompeling-herstel-adaptatie-umbrella-2026",
+    pillar: "herstel",
+    rating: "C",
+    authors:
+      "Berjisian E, Miraftabi H, Ihsan M, Homer KA, Kendall K, Roberts L, Abbiss C",
+    year: 2026,
+    journal: "Sports Medicine - Open 12(1):145",
+    doi: "10.1186/s40798-026-01116-8",
+    pmid: "42816732",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42816732/",
+    studyType: {
+      nl: "Umbrella review van systematische reviews met meta-analyse",
+      en: "Umbrella review of systematic reviews with meta-analysis",
+    },
+    topic: {
+      nl: "Koudwaterdompeling na inspanning: herstel van prestatie en trainingsadaptatie",
+      en: "Strategic Application of Post-exercise Cold-Water Immersion to Enhance Performance Recovery and Adaptation: An Umbrella Review of 15 Published Systematic Reviews with Meta-analysis",
+    },
+    summary: {
+      nl: "Deze umbrella review bundelt 15 meta-analyses, gepubliceerd tussen 2011 en 2025, met samen 161 unieke studies bij gezonde mensen. Na een koudwaterbad verbeterde het spiervermogen 24 uur na intensieve inspanning en 24 tot 48 uur na excentrische inspanning, en de sprongprestatie na 24 tot 48 uur, al was de sprongprestatie in de eerste uren juist verminderd. Spierpijn nam af tot 96 uur en creatinekinase was tussen 24 en 72 uur lager. Spierkracht verbeterde niet. Bij herhaald gebruik remde koudwaterdompeling de winst in kracht en spiermassa door krachttraining. Protocollen van 10 tot 15 minuten bij 10 tot 15 of 5 tot 10 °C leken het meest effectief.",
+      en: "This umbrella review pools 15 meta-analyses published between 2011 and 2025, covering 161 unique studies in healthy people. After cold-water immersion, muscular power improved at 24 h after high-intensity exercise and at 24-48 h after eccentric exercise, and jump performance at 24-48 h, although jump performance was impaired in the first hours. Muscle soreness was reduced up to 96 h and creatine kinase was lower between 24 and 72 h. Muscular strength did not improve. With chronic use, cold-water immersion impaired strength and hypertrophic gains from resistance training. Protocols of 10-15 min at 10-15 or 5-10 °C appeared most effective.",
+    },
+    practice: {
+      nl: "De bibliotheek bevatte al drie meta-analyses over koudwaterdompeling en kortetermijnherstel; dit is de eerste bron die het langetermijneffect op krachttraining meeneemt. Voor wie traint om kracht en spiermassa op te bouwen of te behouden, is een koudwaterbad na elke krachtsessie dus geen neutrale gewoonte. REZA ziet het hooguit als middel voor momenten waarop snel herstel voor een volgende inspanning belangrijker is dan de trainingsprikkel, niet als vast onderdeel na elke training.",
+      en: "The library already held three meta-analyses on cold-water immersion and short-term recovery; this is the first source that covers the long-term effect on resistance training. For people training to build or maintain strength and muscle, a cold bath after every strength session is therefore not a neutral habit. REZA sees it at most as a tool for moments when quick recovery for the next effort matters more than the training stimulus, not as a fixed part of every session.",
+    },
+    limitation: {
+      nl: "De methodologische kwaliteit van de opgenomen reviews was laag tot kritiek laag en de zekerheid van het bewijs laag tot zeer laag, vooral door inconsistentie en onnauwkeurigheid. Het abstract geeft geen effectgroottes en geen aparte uitkomsten per leeftijdsgroep.",
+      en: "Methodological quality of the included reviews was low to critically low and certainty of evidence was low to very low, mainly due to inconsistency and imprecision. The abstract gives no effect sizes and no separate outcomes by age group.",
+    },
+    plainTitle: {
+      nl: "Helpt een koudwaterbad na het sporten, en wat doet het met krachttraining?",
+      en: "Does a cold-water bath after exercise help, and what does it do to strength training?",
+    },
+    verdict: {
+      nl: "Deels: minder spierpijn tot 96 uur en beter spiervermogen na 24 uur, maar geen betere spierkracht, en bij herhaald gebruik minder winst in kracht en spiermassa.",
+      en: "Partly: less muscle soreness up to 96 h and better muscular power after 24 h, but no better muscular strength, and with chronic use smaller gains in strength and muscle mass.",
+    },
+    forWhom: {
+      nl: "Gezonde mensen, in de onderliggende studies vooral sporters. Het abstract noemt geen aparte uitkomsten voor 40- tot 70-jarigen.",
+      en: "Healthy people, mostly athletes in the underlying studies. The abstract reports no separate outcomes for people aged 40 to 70.",
+    },
+    scale: {
+      nl: "15 meta-analyses met samen 161 unieke studies.",
+      en: "15 meta-analyses covering 161 unique studies.",
+    },
+    caveat: {
+      nl: "Het bewijs is van lage tot zeer lage zekerheid en de onderliggende reviews zijn van lage kwaliteit. De voordelen hangen af van de uitkomst en het moment van meten; voor duurprestatie was er alleen direct na het bad een verbetering en geen later voordeel.",
+      en: "The evidence is of low to very low certainty and the underlying reviews are of low quality. The benefits depend on the outcome and timing of measurement; endurance performance improved only immediately after immersion, with no later benefit.",
+    },
+    lastUpdated: "2026-10-05",
+    relatedStudies: [
+      "koudwaterdompeling-versus-passief-herstel-prestatie",
+      "koudwaterdompeling-herstel-fysieke-prestatie-herzien",
+      "koudwaterdompeling-vergelijking-herstelmethoden",
+    ],
+  },
   {
     slug: "koolhydraat-mondspoelen-prestatie-2026",
     pillar: "prestatie",

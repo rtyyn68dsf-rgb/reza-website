@@ -18,7 +18,8 @@ describe("JARVIS Data Access Layer", () => {
     const all = getAllStudies();
     // studies60 (60) + studies100 (92 after TASK-HEALTH-007 deduplication) + 12 uit PR #2 + 3 uit de actualiteitenronde = 167; 23-09-2026 twee ingetrokken = 165 total
     // 28-09-2026: + 1 uit de ronde van 28-09-2026 = 168
-    expect(all.length).toBe(168);
+    // 05-10-2026: + 1 uit de ronde van 05-10-2026 = 169
+    expect(all.length).toBe(169);
   });
 
   it("getStudy should resolve a known slug", () => {
