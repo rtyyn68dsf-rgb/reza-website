@@ -9,6 +9,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
+import { Science } from "@/components/home/Science";
 
 export async function generateMetadata({
   params,
@@ -80,6 +81,12 @@ export default async function Werkwijze({ params }: { params: Promise<{ locale: 
           </ol>
         </Container>
       </Section>
+
+      {/*
+       * "Van onderzoek naar uw dinsdagavond" stond tot 6 oktober 2026 op de
+       * homepage; sindsdien hier, bij de uitleg van de werkwijze.
+       */}
+      <Science dictionary={dictionary} />
 
       <Section rhythm="tight" className="!pt-0">
         <Container width="article">
