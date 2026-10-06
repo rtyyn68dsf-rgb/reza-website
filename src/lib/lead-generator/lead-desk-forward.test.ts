@@ -38,6 +38,8 @@ describe("forwardToLeadDesk", () => {
     delete process.env.LEAD_DESK_URL;
     delete process.env.LEAD_DESK_PUBLISHABLE_KEY;
     delete process.env.LEAD_DESK_INGEST_TOKEN;
+    delete process.env.N8N_LEAD_EVENT_URL;
+    delete process.env.N8N_LEAD_EVENT_SECRET;
     vi.restoreAllMocks();
   });
 
@@ -123,5 +125,35 @@ describe("forwardToLeadDesk", () => {
     const logged = log.mock.calls.flat().join(" ");
     expect(logged).not.toContain("proef@example.com");
     expect(logged).not.toContain("Proef");
+  });
+
+  it("stuurt een nieuwe e-mailduplicaat niet met een niet-canonieke correlatie naar n8n", async () => {
+    process.env.N8N_LEAD_EVENT_URL = "https://automation.example.com/webhook/reza-lead-events-v1";
+    process.env.N8N_LEAD_EVENT_SECRET = "s".repeat(64);
+    const f = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      id: "123e4567-e89b-42d3-a456-426614174000",
+      created: false,
+      duplicate: true,
+    }), { status: 200 }));
+
+    expect(await forwardToLeadDesk(baseLead, f as unknown as typeof fetch)).toBe("duplicate");
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+
+  it("kan een idempotente herhaling met dezelfde sessie veilig opnieuw aanbieden aan n8n", async () => {
+    process.env.N8N_LEAD_EVENT_URL = "https://automation.example.com/webhook/reza-lead-events-v1";
+    process.env.N8N_LEAD_EVENT_SECRET = "s".repeat(64);
+    const f = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        id: "123e4567-e89b-42d3-a456-426614174000",
+        created: false,
+        idempotent: true,
+      }), { status: 200 }))
+      .mockResolvedValueOnce(new Response("{}", { status: 200 }));
+
+    expect(await forwardToLeadDesk(baseLead, f as unknown as typeof fetch)).toBe("duplicate");
+    expect(f).toHaveBeenCalledTimes(2);
+    const [, eventRequest] = f.mock.calls[1] as [string, RequestInit];
+    expect((eventRequest.headers as Record<string, string>)["X-Correlation-ID"]).toBe(baseLead.sessionId);
   });
 });

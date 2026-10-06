@@ -116,13 +116,22 @@ export async function forwardSubmissionToLeadDesk(
       console.error(`[lead-desk-forward] ${submission.brand} http_${res.status}`);
       return "failed";
     }
-    const body = (await res.json()) as { id?: string; created?: boolean; duplicate?: boolean };
-    if (body.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.id)) {
+    const body = (await res.json()) as {
+      id?: string;
+      created?: boolean;
+      duplicate?: boolean;
+      idempotent?: boolean;
+    };
+    if (
+      body.id
+      && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.id)
+      && (body.created === true || body.idempotent === true)
+    ) {
       await dispatchLeadCreatedEvent(
         buildLeadCreatedEvent(submission, body.id, body.created ? "created" : "duplicate"),
         fetchImpl,
       );
-    } else {
+    } else if (!body.duplicate) {
       console.error(`[lead-desk-forward] ${submission.brand} invalid_receipt`);
     }
     return body.created ? "forwarded" : "duplicate";
