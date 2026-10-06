@@ -39,6 +39,9 @@ export async function submitContactForm(
   }
 
   const rawInterest = String(formData.get("interest") ?? "").trim();
+  // Proefles-variant van het formulier (6 oktober 2026): alleen een
+  // markering in het bericht aan REZA, verder exact dezelfde route.
+  const isTrialRequest = String(formData.get("request") ?? "") === "proefles";
 
   const values = {
     name: String(formData.get("name") ?? "").trim(),
@@ -71,7 +74,9 @@ export async function submitContactForm(
       email: values.email,
       phone: values.phone || undefined,
       interest: interestLabel,
-      message: values.message,
+      message: isTrialRequest
+        ? `${locale === "en" ? "Free trial session request" : "Aanvraag gratis proefles"}\n\n${values.message}`
+        : values.message,
     };
     await deliverContactSubmission(submission);
     await forwardSubmissionToLeadDesk({

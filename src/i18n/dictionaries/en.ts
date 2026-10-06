@@ -30,7 +30,21 @@ export const en: Dictionary = {
     blog: "Blog",
     contact: "Contact",
     privacy: "Privacy Policy",
-    cta: "Book an introduction",
+    cta: "Book your free trial session",
+    kennisbank: "Knowledge base",
+    strengthLogShort: "Strength Log",
+    menu: {
+      overRezaPage: "Why REZA",
+      evidenceLibrary: "Evidence library",
+      descriptions: {
+        overReza: "Who is behind it and why it is so precise",
+        begeleiding: "One-on-one or one-on-two, five pillars in one plan",
+        werkwijze: "How a programme unfolds, step by step",
+        onderzoeken: "Public library of research, in plain language",
+        blog: "Articles on training, nutrition and recovery",
+        maaltijdbriefing: "Log your nutrition with a photo",
+      },
+    },
   },
   footer: {
     tagline: "Personal, science-based coaching for strength, health and performance.",
@@ -58,8 +72,9 @@ export const en: Dictionary = {
       title: "Getting stronger in a way",
       titleAccent: "that fits your life.",
       lead: "Personal coaching in strength, nutrition and recovery. Your programme follows your body, your schedule and what you want to be able to do in daily life.",
-      ctaPrimary: "Book an introduction",
+      ctaPrimary: "Book your free trial session",
       ctaSecondary: "See the approach",
+      profileLink: "Not sure yet? Take the 4-minute check",
     },
     forWho: {
       eyebrow: "Who we work with",
@@ -157,6 +172,51 @@ export const en: Dictionary = {
       ],
       ctaLabel: "See the full approach",
     },
+    trial: {
+      eyebrow: "Free trial session",
+      title: "How your trial session works",
+      lead: "One 60-minute appointment, free and without obligation. You experience for yourself how coaching at REZA works, before you commit to anything.",
+      steps: [
+        {
+          title: "Sign up",
+          description: "Use the form to tell us who you are and what you want to achieve. Roberto will contact you personally to agree on a time.",
+        },
+        {
+          title: "Short intake",
+          description: "We start with your goal, your week and your body's history, so the training fits from the first set.",
+        },
+        {
+          title: "Train together",
+          description: "Then we train. Technique, load and corrections, just as they happen in a real session.",
+        },
+      ],
+      facts: [
+        { label: "Duration", value: "60 minutes, including intake" },
+        { label: "Location", value: "Stadsring 201, Amersfoort" },
+        { label: "Together", value: "Feel free to bring a partner, friend or family member" },
+        { label: "Cost", value: "Free, without obligation" },
+      ],
+      ctaLabel: "Book your free trial session",
+    },
+    kennis: {
+      eyebrow: "Knowledge base",
+      title: "Evidence-based, and open for anyone to read",
+      lead: "What is in your programme can be traced back to research. We keep those sources public, explained in plain language.",
+      items: [
+        {
+          title: "Evidence library",
+          description: "For each study: what was researched, how strong the evidence is and what it means in practice.",
+          linkLabel: "See the evidence library",
+        },
+        {
+          title: "Blog",
+          description: "Practical context alongside the library, written from the coaching itself.",
+          linkLabel: "Read the articles",
+        },
+      ],
+      profileTitle: "Performance Profile",
+      profileDescription: "Find out in 4 minutes which factor is currently limiting your progress.",
+    },
     achterReza: {
       eyebrow: "Behind REZA",
       title: "Why this coaching is so precise",
@@ -174,22 +234,22 @@ export const en: Dictionary = {
       linkLabel: "Read more about REZA",
     },
     cta: {
-      title: "Start with a conversation",
-      lead: "An introduction costs nothing and commits you to nothing. We discuss where you stand now, what you want to achieve, and whether REZA is the right choice for that. If it isn't, we'll say so.",
-      ctaPrimary: "Book an introduction",
+      title: "Book your free trial session",
+      lead: "A trial session costs nothing and commits you to nothing. We discuss where you stand now, train together and see whether REZA is the right choice for you. If it isn't, we'll say so.",
+      ctaPrimary: "Book your free trial session",
       ctaSecondary: "See the research",
     },
   },
   contact: {
     meta: {
-      title: "Book an introduction | REZA Health & Performance",
+      title: "Book your free trial session | REZA Health & Performance",
       description:
-        "A short, no-obligation conversation about your situation and goal. We will also tell you honestly if REZA is not the right choice for you.",
+        "A free 60-minute trial session in Amersfoort: a short intake and training together. We will also tell you honestly if REZA is not the right choice for you.",
     },
     hero: {
-      eyebrow: "Contact",
-      title: "An introduction starts with a conversation",
-      lead: "Tell us briefly who you are and what you're working towards. We'll get in touch personally to find a time that works for you.",
+      eyebrow: "Free trial session",
+      title: "Book your free trial session",
+      lead: "Tell us briefly who you are and what you're working towards. We'll get in touch personally to find a time that works for you. Have a different question? You can ask it here too.",
     },
     reassurance: {
       title: "What to expect",
@@ -199,8 +259,8 @@ export const en: Dictionary = {
           description: "You'll hear from Roberto himself, not an automated system. We'll agree together on a time that suits you.",
         },
         {
-          title: "A short, no-obligation conversation",
-          description: "We'll discuss your situation, your goal, and what it takes to get there.",
+          title: "60 minutes, free and without obligation",
+          description: "A short intake about your situation and goal, then we train together. At the Stadsring in Amersfoort, and you are welcome to bring someone along.",
         },
         {
           title: "No sales pitch",
@@ -229,6 +289,18 @@ export const en: Dictionary = {
       consent:
         "I have read the privacy statement and understand that REZA Health & Performance uses my details to contact me about this message.",
       submit: "Send message",
+      trial: {
+        interest: "Who are you training with?",
+        interestPlaceholder: "Make a choice",
+        interestOptions: {
+          pt1op1: "On my own (one-on-one)",
+          pt1op2: "With someone else (one-on-two)",
+        },
+        message: "What do you want to achieve?",
+        messagePlaceholder: "A few sentences is enough. For example: getting stronger, getting rid of a recurring complaint, or being able to do what you used to.",
+        submit: "Book my free trial session",
+        successTitle: "Thank you, your trial session request has been received.",
+      },
       submitting: "Sending…",
       successTitle: "Your message has been sent.",
       successBody: "We'll get in touch with you personally to agree on a time.",
@@ -288,7 +360,7 @@ export const en: Dictionary = {
     slot: {
       body: "The best way to judge whether this fits you is to look at the approach. It sets out, step by step, what happens from the first conversation onwards.",
       ctaPrimary: "See the approach",
-      ctaSecondary: "Book an introduction",
+      ctaSecondary: "Book your free trial session",
     },
   },
   begeleiding: {
@@ -367,8 +439,8 @@ export const en: Dictionary = {
         },
       ],
     },
-    closing: "What matters most to you here depends on where you stand right now. That's exactly what we work out during an introduction.",
-    cta: "Book an introduction",
+    closing: "What matters most to you here depends on where you stand right now. That's exactly what we work out during a free trial session.",
+    cta: "Book your free trial session",
     ctaSecondary: "See the approach",
     microcopy: "We discuss rates in the conversation itself, once it's clear which coaching fits you.",
   },
@@ -429,11 +501,11 @@ export const en: Dictionary = {
     expect: {
       title: "What to expect",
       body: [
-        "The first conversation is free of commitment and costs you nothing. You don't need to prepare anything, though it helps if you know what your week looks like on average.",
+        "Your first appointment is a free 60-minute trial session: a short intake, then we train together. No obligation. You don't need to prepare anything, though it helps if you know what your week looks like on average.",
         "If it turns out REZA isn't the right choice for you, you'll hear that in that conversation. Someone who thrives mainly in a group is in the wrong place here, and it's better to establish that upfront.",
       ],
     },
-    ctaPrimary: "Book an introduction",
+    ctaPrimary: "Book your free trial session",
     ctaSecondary: "See the research",
   },
   onderzoeken: {
@@ -566,7 +638,7 @@ export const en: Dictionary = {
     closing:
       "This library isn't an appendix. Its contents determine how programmes are built and where the limits sit on what we're willing to promise. Where the evidence is strong, the approach is definite. Where it's thin, we leave room for the idea that it could be different.",
     ctaPrimary: "See the five pillars",
-    ctaSecondary: "Book an introduction",
+    ctaSecondary: "Book your free trial session",
   },
   strengthLog: {
     eyebrow: "REZA Strength Log",
@@ -588,8 +660,8 @@ export const en: Dictionary = {
         ],
       },
     ],
-    closing: "Want to know how Strength Log fits into your programme? Bring it up during an introduction.",
-    ctaPrimary: "Discuss this in an introduction",
+    closing: "Want to know how Strength Log fits into your programme? Bring it up during your free trial session.",
+    ctaPrimary: "Discuss this in your free trial session",
     ctaSecondary: "See the approach",
   },
   appLaunch: {
@@ -602,7 +674,7 @@ export const en: Dictionary = {
     platformLabel: "Platforms",
     platformValue: "iOS and Android, in preparation",
     disclaimer: "There is nothing to download yet and you cannot sign in yet. What you see here is a preview of the sign-in screen, not a working app.",
-    ctaPrimary: "Book an introduction",
+    ctaPrimary: "Book your free trial session",
     ctaSecondary: "Read about Strength Log",
     screen: {
       portal: "Coaching",
@@ -660,9 +732,9 @@ export const en: Dictionary = {
       body: "The weekly pattern, your coach's response, and the link with your training and recovery are part of the coaching — available once you're a client, not in this demo.",
     },
     cta: {
-      title: "Discuss this in an introduction",
+      title: "Discuss this in your free trial session",
       lead: "Want to know how the Meal Briefing fits into your programme?",
-      ctaPrimary: "Book an introduction",
+      ctaPrimary: "Book your free trial session",
       ctaSecondary: "See the approach",
     },
   },

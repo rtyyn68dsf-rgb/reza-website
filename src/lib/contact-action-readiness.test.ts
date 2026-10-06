@@ -102,6 +102,16 @@ describe("contact action readiness", () => {
     }));
   });
 
+  it("marks a free trial request in the message to REZA, via the same delivery route", async () => {
+    deliverContactSubmission.mockResolvedValue(undefined);
+    const result = await submitContactForm("nl", initialContactFormState, validForm({ request: "proefles" }));
+    expect(result.status).toBe("success");
+    expect(deliverContactSubmission).toHaveBeenCalledWith(
+      expect.objectContaining({ message: "Aanvraag gratis proefles\n\nPrivacy marker message content." }),
+    );
+    expect(forwardSubmissionToLeadDesk).toHaveBeenCalledWith(expect.objectContaining({ sourceKind: "health_contact" }));
+  });
+
   it("reports honestly when only the visitor confirmation fails", async () => {
     deliverContactSubmission.mockResolvedValue(undefined);
     confirmContactSubmission.mockResolvedValueOnce(false);

@@ -5,8 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PerformanceMatrix } from "@/components/home/PerformanceMatrix";
 import Link from "next/link";
-import { PERFORMANCE_PROFILE } from "@/lib/performance-profile";
-import { PerformanceProfileButton } from "@/components/performance-profile/PerformanceProfileCta";
+import { performanceProfileUrl } from "@/lib/performance-profile";
 
 /*
  * Hero — Concept 1: The Private Atelier (14-08-2026-pivot, richtlijn
@@ -56,36 +55,34 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
               </li>
             ))}
           </ul>
+          {/*
+            * 6 oktober 2026: één hoofdactie, de gratis proefles. De knop
+            * springt naar het formulier onderaan deze pagina. Het
+            * Performance Profile is een rustige tekstlink voor wie nog
+            * twijfelt (alleen NL; er is geen Engelse versie van het profiel).
+            */}
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <Button href="#proefles" variant="primary" size="lg" data-cta="primary" data-cta-surface="hero">
+              {hero.ctaPrimary}
+            </Button>
+          </div>
           {locale === "nl" ? (
-            <>
-              {/*
-                * 24-09-2026: persoonlijke kennismaking primair, het
-                * Performance Profile als rustige tweede route voor wie nog
-                * twijfelt; "Bekijk hoe het werkt" wordt een tekstlink, zodat
-                * er geen drie concurrerende knoppen staan.
-                */}
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <Button href={`/${locale}/contact`} variant="primary" size="lg">
-                  {hero.ctaPrimary}
-                </Button>
-                <PerformanceProfileButton placement="hero" />
-              </div>
-              <p className="mt-4 max-w-xl text-sm text-muted-foreground">
-                {PERFORMANCE_PROFILE.support}{" "}
-                <Link href={`/${locale}/werkwijze`} className="text-link">
-                  {hero.ctaSecondary}
-                </Link>
-              </p>
-            </>
+            <p className="mt-5 max-w-xl text-sm text-muted-foreground">
+              <a
+                href={performanceProfileUrl("hero")}
+                className="text-link"
+                data-cta="secondary"
+                data-cta-surface="hero"
+              >
+                {hero.profileLink}
+              </a>
+            </p>
           ) : (
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <Button href={`/${locale}/contact`} variant="primary" size="lg">
-                {hero.ctaPrimary}
-              </Button>
-              <Button href={`/${locale}/werkwijze`} variant="ghost" size="lg" className="sm:ml-2 sm:self-center">
+            <p className="mt-5 max-w-xl text-sm text-muted-foreground">
+              <Link href={`/${locale}/werkwijze`} className="text-link">
                 {hero.ctaSecondary}
-              </Button>
-            </div>
+              </Link>
+            </p>
           )}
         </div>
 
