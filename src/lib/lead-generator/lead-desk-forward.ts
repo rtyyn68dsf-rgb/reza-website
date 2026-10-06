@@ -1,14 +1,16 @@
 import "server-only";
 
+import { createHash } from "node:crypto";
 import type { Lead } from "@/lib/lead-generator/contract";
+import { buildLeadCreatedEvent, dispatchLeadCreatedEvent } from "./lead-event";
 
 /*
  * Doorzetten van een gevalideerde leadgenerator-inzending naar de REZA Lead Desk.
  *
  * Plaats: src/lib/lead-generator/lead-desk-forward.ts in REZA-Legal én reza-website.
- * Aanroep: in src/app/api/internal/lead-generator/route.ts, direct NA een
- * geslaagde deliverLead() (interne Zoho-mail is de bestaande bron van waarheid
- * voor ontvangst; de Lead Desk wordt de operationele waarheid voor opvolging).
+ * Aanroep: alleen server-side, direct na een geslaagde interne bezorging. De
+ * Lead Desk is de centrale operationele bron voor opvolging; Zoho blijft een
+ * onafhankelijk aflevervangnet.
  *
  * Ontwerpkeuzes:
  * - Fail-soft: een storing in de Lead Desk blokkeert nooit de lead of de
@@ -18,6 +20,8 @@ import type { Lead } from "@/lib/lead-generator/contract";
  * - Dataminimalisatie: alleen naam, e-mail, profieltitel (alleen Legal),
  *   prioriteit, routehint, toestemming en attributie. Nooit antwoorden of scores.
  * - Geen PII in logs: alleen merk en een generieke code.
+ * - De browser praat nooit met n8n. Alleen na een geldig Lead Desk-bewijs gaat
+ *   een PII-vrij `lead.created.v1`-event server-to-server naar n8n.
  * - Geen service_role-sleutel op de websites: elk merk heeft een eigen
  *   ingest-token (LEAD_DESK_INGEST_TOKEN, Vercel "sensitive", alleen Production)
  *   dat uitsluitend leads voor dát merk kan aanleveren via
@@ -30,28 +34,70 @@ const TIMEOUT_MS = 5_000;
 
 export type ForwardResult = "forwarded" | "duplicate" | "skipped_not_configured" | "failed";
 
-export async function forwardToLeadDesk(lead: Lead, fetchImpl: typeof fetch = fetch): Promise<ForwardResult> {
+export type LeadDeskSourceKind =
+  | "reality_scan"
+  | "performance_profile"
+  | "legal_intake"
+  | "legal_contact"
+  | "health_contact";
+
+export type LeadDeskSubmission = {
+  brand: "legal" | "health";
+  name: string;
+  email: string;
+  sessionId: string;
+  submittedAt: string;
+  sourceKind: LeadDeskSourceKind;
+  organization?: string;
+  phone?: string;
+  profileTitle?: string;
+  intentPriority?: "high" | "standard" | "nurture";
+  routeHint?: string;
+  lawfulBasis: "toestemming" | "precontractueel" | "gerechtvaardigd_belang";
+  consentVersion: string;
+  marketingOptIn?: boolean;
+  attribution?: Record<string, string>;
+};
+
+/**
+ * Stabiele, niet-terugrekenbare referentie voor een formulierinzending.
+ * De Lead Desk gebruikt dit alleen voor idempotentie; de ruwe invoer verlaat
+ * deze functie niet.
+ */
+export function formSubmissionSessionId(parts: string[]): string {
+  return `form_${createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 40)}`;
+}
+
+export async function forwardSubmissionToLeadDesk(
+  submission: LeadDeskSubmission,
+  fetchImpl: typeof fetch = fetch,
+): Promise<ForwardResult> {
   const base = process.env.LEAD_DESK_URL;
   const key = process.env.LEAD_DESK_PUBLISHABLE_KEY;
   const token = process.env.LEAD_DESK_INGEST_TOKEN;
-  if (!base || !key || !token || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base)) return "skipped_not_configured";
+  if (!base || !key || !token || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base)) {
+    return "skipped_not_configured";
+  }
 
   const payload = {
-    business_unit: lead.brand,
-    name: lead.name,
-    email: lead.email,
-    session_id: lead.sessionId,
-    submitted_at: lead.submittedAt,
-    // Health: geen profieltitel doorsturen (kan gezondheidsinformatie bevatten).
-    profile_title: lead.brand === "legal" ? lead.profile.title : undefined,
-    intent_priority: lead.intent.priority,
-    route_hint: lead.intent.routeHint,
+    business_unit: submission.brand,
+    name: submission.name,
+    email: submission.email,
+    organization: submission.organization,
+    phone: submission.phone,
+    session_id: submission.sessionId,
+    submitted_at: submission.submittedAt,
+    source_kind: submission.sourceKind,
+    profile_title: submission.brand === "legal" ? submission.profileTitle : undefined,
+    intent_priority: submission.intentPriority,
+    route_hint: submission.routeHint,
+    lawful_basis: submission.lawfulBasis,
     consent: {
       privacyAccepted: true,
-      marketingOptIn: lead.consent.marketingOptIn,
-      version: lead.consent.version,
+      marketingOptIn: submission.marketingOptIn ?? false,
+      version: submission.consentVersion,
     },
-    attribution: lead.attribution,
+    attribution: submission.attribution ?? {},
   };
 
   const controller = new AbortController();
@@ -67,15 +113,41 @@ export async function forwardToLeadDesk(lead: Lead, fetchImpl: typeof fetch = fe
       signal: controller.signal,
     });
     if (!res.ok) {
-      console.error(`[lead-desk-forward] ${lead.brand} http_${res.status}`);
+      console.error(`[lead-desk-forward] ${submission.brand} http_${res.status}`);
       return "failed";
     }
-    const body = (await res.json()) as { created?: boolean };
+    const body = (await res.json()) as { id?: string; created?: boolean; duplicate?: boolean };
+    if (body.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.id)) {
+      await dispatchLeadCreatedEvent(
+        buildLeadCreatedEvent(submission, body.id, body.created ? "created" : "duplicate"),
+        fetchImpl,
+      );
+    } else {
+      console.error(`[lead-desk-forward] ${submission.brand} invalid_receipt`);
+    }
     return body.created ? "forwarded" : "duplicate";
   } catch {
-    console.error(`[lead-desk-forward] ${lead.brand} network_or_timeout`);
+    console.error(`[lead-desk-forward] ${submission.brand} network_or_timeout`);
     return "failed";
   } finally {
     clearTimeout(timer);
   }
+}
+
+export async function forwardToLeadDesk(lead: Lead, fetchImpl: typeof fetch = fetch): Promise<ForwardResult> {
+  return forwardSubmissionToLeadDesk({
+    brand: lead.brand,
+    name: lead.name,
+    email: lead.email,
+    sessionId: lead.sessionId,
+    submittedAt: lead.submittedAt,
+    sourceKind: lead.brand === "legal" ? "reality_scan" : "performance_profile",
+    profileTitle: lead.profile.title,
+    intentPriority: lead.intent.priority,
+    routeHint: lead.intent.routeHint,
+    lawfulBasis: "toestemming",
+    consentVersion: lead.consent.version,
+    marketingOptIn: lead.consent.marketingOptIn,
+    attribution: lead.attribution,
+  }, fetchImpl);
 }

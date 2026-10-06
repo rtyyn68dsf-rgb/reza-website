@@ -3,7 +3,8 @@ import type { Tweetalig } from "./types";
 /*
  * Privacyverklaring REZA Health & Performance, versie 2.0 (24-09-2026).
  * Feitelijke basis gecontroleerd tegen code en productie op 24-09-2026:
- * contactformulier via server action en Zoho SMTP (geen database) met
+ * contactformulier via server action en Zoho SMTP; minimale contactgegevens
+ * ook in de REZA Lead Desk (Supabase) met
  * ontvangstbevestiging; GA4 G-WK1556JN37 alleen na toestemming, cookies
  * 13 maanden; keuze in localStorage; lettertypen lokaal (next/font/local);
  * serverfuncties in Frankfurt (vercel.json); geen accounts, geen uploads
@@ -22,8 +23,8 @@ export const privacy: Tweetalig = {
       "REZA Health & Performance gaat zorgvuldig om met uw persoonsgegevens, en in het bijzonder met gegevens over uw gezondheid. In deze verklaring leest u welke gegevens wij verwerken, waarom, op welke grondslag, hoe lang wij ze bewaren, met wie wij ze delen en welke rechten u heeft.",
       "Wij verkopen geen gegevens, maken geen advertentieprofielen en gebruiken uw gegevens niet voor andere doelen dan hieronder staan.",
     ],
-    versie: "2.3",
-    bijgewerkt: "2 oktober 2026",
+    versie: "2.4",
+    bijgewerkt: "4 oktober 2026",
     secties: [
       {
         id: "wie-wij-zijn",
@@ -86,7 +87,7 @@ export const privacy: Tweetalig = {
             p: "Vult u het contactformulier in, dan versturen wij de ingevulde gegevens per e-mail naar REZA Health & Performance. U ontvangt daarna een korte ontvangstbevestiging op het e-mailadres dat u opgaf. Die bevestiging bevat uw ingevulde bericht bewust niet, zodat niemand via ons formulier berichten met eigen inhoud naar anderen kan laten sturen.",
           },
           {
-            p: "De website slaat uw bericht niet op in een database; het staat alleen in onze zakelijke mailbox. Om misbruik te beperken, houdt de server uw IP-adres kort in het werkgeheugen bij om het aantal berichten per tien minuten te begrenzen. Dat IP-adres wordt niet opgeslagen en verdwijnt uiterlijk na tien minuten.",
+            p: "Uw volledige bericht staat alleen in onze zakelijke mailbox. Voor tijdige opvolging slaan wij in onze afgeschermde Lead Desk uitsluitend uw naam, e-mailadres, eventueel telefoonnummer, interesse en de herkomst en het tijdstip van uw aanvraag op. Uw berichttekst gaat niet naar de Lead Desk. Om misbruik te beperken, houdt de server uw IP-adres kort in het werkgeheugen bij om het aantal berichten per tien minuten te begrenzen. Dat IP-adres wordt niet opgeslagen en verdwijnt uiterlijk na tien minuten.",
           },
           {
             let: "Deel in het formulier bij voorkeur geen medische details. Die bespreken wij liever persoonlijk, bij de intake, waar wij u ook om uw toestemming vragen (zie artikel 6).",
@@ -119,7 +120,7 @@ export const privacy: Tweetalig = {
             p: "Doel: u de aangevraagde uitslag toesturen en u persoonlijk kunnen opvolgen met een passende kennismaking. Omdat een profieluitkomst iets kan zeggen over bijvoorbeeld uw herstel of slaap, vragen wij daarvoor uw uitdrukkelijke toestemming (art. 6 lid 1 sub a en art. 9 lid 2 sub a AVG). U kunt die toestemming altijd intrekken via [info@rezahealthandperformance.nl](mailto:info@rezahealthandperformance.nl); wij verwijderen uw gegevens dan.",
           },
           {
-            p: "Het profiel stuurt deze gegevens via een beveiligde server-naar-serverkoppeling naar onze zakelijke mailbox bij Zoho. U ontvangt daarna een eenmalige bevestiging met uw uitkomst; dat is geen nieuwsbrief. Er is geen aparte database. Om dubbele verzending te voorkomen, houdt de server een referentie van uw sessie maximaal een uur in het werkgeheugen bij.",
+            p: "Het profiel stuurt deze gegevens via een beveiligde server-naar-serverkoppeling naar onze zakelijke mailbox bij Zoho. U ontvangt daarna een eenmalige bevestiging met uw uitkomst; dat is geen nieuwsbrief. Voor opvolging bewaart onze afgeschermde Lead Desk alleen uw naam, e-mailadres, gekozen begeleidingsvorm en timing, brongegevens, sessiereferentie en toestemmingskeuzes. Uw losse antwoorden, scores en vrije tekst worden daar niet opgeslagen.",
           },
           {
             p: "Berichten over relevante inzichten en aanbod ontvangt u alleen als u daarvoor het aparte, optionele vakje aanvinkt. Die keuze staat los van uw uitslag en kunt u op elk moment intrekken.",
@@ -203,6 +204,7 @@ export const privacy: Tweetalig = {
               rijen: [
                 ["Zoho Corporation B.V. (Utrecht)", "Zakelijke e-mail, verzending van het contactformulier en van de uitkomst van het Performance Profile", "Datacenters van Zoho in de EU", "Niet van toepassing (verwerking in de EU)"],
                 ["Vercel Inc.", "Hosting van de website en het Performance Profile, serverfuncties, bezoekersstatistieken van de website en het profiel (zonder cookies)", "Serverfuncties in Frankfurt; wereldwijd leveringsnetwerk", "EU-VS Data Privacy Framework (adequaatheidsbesluit (EU) 2023/1795); Vercel is daaronder gecertificeerd"],
+                ["Supabase Inc.", "Afgeschermde Lead Desk voor opvolging van aanvragen", "Ierland (EU)", "Standaardcontractbepalingen (Uitvoeringsbesluit (EU) 2021/914) voor eventuele toegang vanuit de VS"],
                 ["Google Ireland Limited", "Websitestatistieken, alleen na uw toestemming", "EU en VS (Google LLC als subverwerker)", "EU-VS Data Privacy Framework (adequaatheidsbesluit (EU) 2023/1795); Google LLC is daaronder gecertificeerd"],
               ],
             },
@@ -276,7 +278,7 @@ export const privacy: Tweetalig = {
             p: "Onze begeleiding is gericht op volwassenen. Van jongeren onder de 16 jaar verwerken wij alleen gegevens met toestemming van een ouder of voogd (artikel 8 AVG en artikel 5 Uitvoeringswet AVG).",
           },
           {
-            p: "Wij passen deze verklaring aan wanneer onze diensten of de regelgeving veranderen; de versie en datum bovenaan laten zien wanneer dat voor het laatst is gebeurd. Versie 2.3 van 2 oktober 2026 corrigeert de beschrijving van die statistieken (locatie tot op stadsniveau, geen totalen maar geaggregeerde cijfers, verwijzing naar artikel 7). Versie 2.2 van 2 oktober 2026 voegt de cookieloze bezoekersstatistieken van Vercel voor de hele website toe (artikel 7). Versie 2.1 van 24 september 2026 voegt het Performance Profile toe (artikel 5). Versie 2.0 van 24 september 2026 vervangt versie 1 van 23 september 2026 en voegt onder meer de ontvangstbevestiging, de begeleiding en gezondheidsgegevens, de verwerkers en de bewaartermijnen toe.",
+            p: "Wij passen deze verklaring aan wanneer onze diensten of de regelgeving veranderen; de versie en datum bovenaan laten zien wanneer dat voor het laatst is gebeurd. Versie 2.4 van 4 oktober 2026 voegt toe dat minimale contact- en herkomstgegevens van het contactformulier en het Performance Profile in de afgeschermde Lead Desk worden bewaard voor opvolging; vrije tekst, losse antwoorden en scores worden daar niet opgeslagen. Versie 2.3 van 2 oktober 2026 corrigeert de beschrijving van die statistieken (locatie tot op stadsniveau, geen totalen maar geaggregeerde cijfers, verwijzing naar artikel 7). Versie 2.2 van 2 oktober 2026 voegt de cookieloze bezoekersstatistieken van Vercel voor de hele website toe (artikel 7). Versie 2.1 van 24 september 2026 voegt het Performance Profile toe (artikel 5). Versie 2.0 van 24 september 2026 vervangt versie 1 van 23 september 2026 en voegt onder meer de ontvangstbevestiging, de begeleiding en gezondheidsgegevens, de verwerkers en de bewaartermijnen toe.",
           },
         ],
       },
@@ -289,8 +291,8 @@ export const privacy: Tweetalig = {
       "REZA Health & Performance handles your personal data with care, and data about your health in particular. This statement explains which data we process, why, on what legal basis, how long we keep it, with whom we share it and what your rights are.",
       "We do not sell data, do not build advertising profiles and do not use your data for purposes other than those described below. This is a translation; if the Dutch and English versions differ, the [Dutch version](/nl/privacy) prevails.",
     ],
-    versie: "2.3",
-    bijgewerkt: "2 October 2026",
+    versie: "2.4",
+    bijgewerkt: "4 October 2026",
     secties: [
       {
         id: "wie-wij-zijn",
@@ -353,7 +355,7 @@ export const privacy: Tweetalig = {
             p: "When you submit the contact form, we send the details by email to REZA Health & Performance. You then receive a short confirmation at the address you entered. That confirmation deliberately does not include your message, so that nobody can use our form to send content of their own to others.",
           },
           {
-            p: "The website does not store your message in a database; it exists only in our business mailbox. To limit abuse, the server briefly keeps your IP address in memory to cap the number of messages per ten minutes. That IP address is not stored and disappears after ten minutes at the latest.",
+            p: "Your complete message exists only in our business mailbox. For timely follow-up, our restricted Lead Desk stores only your name, email address, optional phone number, interest, and the source and time of your request. Your message text is not sent to the Lead Desk. To limit abuse, the server briefly keeps your IP address in memory to cap the number of messages per ten minutes. That IP address is not stored and disappears after ten minutes at the latest.",
           },
           {
             let: "Please do not include medical details in the form. We prefer to discuss those in person at the intake, where we also ask for your consent (see section 6).",
@@ -386,7 +388,7 @@ export const privacy: Tweetalig = {
             p: "Purpose: sending you the result you requested and following up with a suitable introductory meeting. Because a profile outcome may say something about, for example, your recovery or sleep, we ask for your explicit consent (Art. 6(1)(a) and Art. 9(2)(a) GDPR). You can withdraw that consent at any time via [info@rezahealthandperformance.nl](mailto:info@rezahealthandperformance.nl); we will then delete your data.",
           },
           {
-            p: "The profile sends this data through a secure server-to-server connection to our business mailbox at Zoho. You then receive a one-off confirmation with your outcome; this is not a newsletter. There is no separate database. To prevent duplicate sending, the server keeps a reference to your session in memory for at most one hour.",
+            p: "The profile sends this data through a secure server-to-server connection to our business mailbox at Zoho. You then receive a one-off confirmation with your outcome; this is not a newsletter. For follow-up, our restricted Lead Desk stores only your name, email address, chosen coaching format and timing, source data, session reference and consent choices. Your individual answers, scores and free text are not stored there.",
           },
           {
             p: "You only receive messages about relevant insights and offers if you tick the separate, optional box. That choice is independent of your result and can be withdrawn at any time.",
@@ -470,6 +472,7 @@ export const privacy: Tweetalig = {
               rijen: [
                 ["Zoho Corporation B.V. (Utrecht)", "Business email, sending the contact form and the Performance Profile outcome", "Zoho data centres in the EU", "Not applicable (processing in the EU)"],
                 ["Vercel Inc.", "Hosting of the website and the Performance Profile, server functions, visitor statistics for the website and the profile (without cookies)", "Server functions in Frankfurt; global delivery network", "EU-US Data Privacy Framework (adequacy decision (EU) 2023/1795); Vercel is certified"],
+                ["Supabase Inc.", "Restricted Lead Desk for following up requests", "Ireland (EU)", "Standard Contractual Clauses (Commission Implementing Decision (EU) 2021/914) for any access from the US"],
                 ["Google Ireland Limited", "Website analytics, only with your consent", "EU and US (Google LLC as sub-processor)", "EU-US Data Privacy Framework (adequacy decision (EU) 2023/1795); Google LLC is certified"],
               ],
             },
@@ -543,7 +546,7 @@ export const privacy: Tweetalig = {
             p: "Our coaching is aimed at adults. We only process data of young people under 16 with the consent of a parent or guardian (Article 8 GDPR and Article 5 of the Dutch GDPR Implementation Act).",
           },
           {
-            p: "We update this statement when our services or the law change; the version and date at the top show when that last happened. Version 2.3 of 2 October 2026 corrects the description of those statistics (location down to city level, aggregated figures rather than totals, reference to section 7). Version 2.2 of 2 October 2026 adds cookieless Vercel visitor statistics for the whole website (section 7). Version 2.1 of 24 September 2026 adds the Performance Profile (section 5). Version 2.0 of 24 September 2026 replaces version 1 of 23 September 2026 and adds, among other things, the confirmation email, coaching and health data, processors and retention periods.",
+            p: "We update this statement when our services or the law change; the version and date at the top show when that last happened. Version 2.4 of 4 October 2026 adds that minimum contact and source details from the contact form and Performance Profile are kept in the restricted Lead Desk for follow-up; free text, individual answers and scores are not stored there. Version 2.3 of 2 October 2026 corrects the description of those statistics (location down to city level, aggregated figures rather than totals, reference to section 7). Version 2.2 of 2 October 2026 adds cookieless Vercel visitor statistics for the whole website (section 7). Version 2.1 of 24 September 2026 adds the Performance Profile (section 5). Version 2.0 of 24 September 2026 replaces version 1 of 23 September 2026 and adds, among other things, the confirmation email, coaching and health data, processors and retention periods.",
           },
         ],
       },

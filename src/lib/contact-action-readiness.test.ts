@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { deliverContactSubmission, confirmContactSubmission, isRateLimited } = vi.hoisted(() => ({
+const { deliverContactSubmission, confirmContactSubmission, forwardSubmissionToLeadDesk, isRateLimited } = vi.hoisted(() => ({
   deliverContactSubmission: vi.fn(),
   confirmContactSubmission: vi.fn(async () => true),
+  forwardSubmissionToLeadDesk: vi.fn(async () => "forwarded"),
   isRateLimited: vi.fn(),
 }));
 
@@ -16,6 +17,10 @@ vi.mock("@/lib/contact-inbox", () => ({
   confirmContactSubmission,
 }));
 vi.mock("@/lib/rate-limit", () => ({ isRateLimited }));
+vi.mock("@/lib/lead-generator/lead-desk-forward", () => ({
+  formSubmissionSessionId: vi.fn(() => "form_123"),
+  forwardSubmissionToLeadDesk,
+}));
 
 import { submitContactForm } from "@/app/[locale]/contact/actions";
 import { initialContactFormState } from "@/lib/contact-form-state";
@@ -37,6 +42,7 @@ function validForm(overrides: Record<string, string> = {}) {
 
 beforeEach(() => {
   deliverContactSubmission.mockReset();
+  forwardSubmissionToLeadDesk.mockClear();
   isRateLimited.mockReset();
   isRateLimited.mockReturnValue(false);
 });
@@ -87,6 +93,13 @@ describe("contact action readiness", () => {
       expect.objectContaining({ email: "privacy-marker@example.test" }),
       "nl",
     );
+    expect(forwardSubmissionToLeadDesk).toHaveBeenCalledWith(expect.objectContaining({
+      brand: "health",
+      email: "privacy-marker@example.test",
+      phone: "+31 6 12345678",
+      sourceKind: "health_contact",
+      lawfulBasis: "precontractueel",
+    }));
   });
 
   it("reports honestly when only the visitor confirmation fails", async () => {

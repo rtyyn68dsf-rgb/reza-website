@@ -8,6 +8,10 @@ import { MailerNotConfiguredError } from "@/lib/mailer";
 import { ContactDeliveryTimeoutError, confirmContactSubmission, deliverContactSubmission } from "@/lib/contact-inbox";
 import { isInterestKey, validateContactForm } from "@/lib/contact-validation";
 import type { ContactFormState } from "@/lib/contact-form-state";
+import {
+  formSubmissionSessionId,
+  forwardSubmissionToLeadDesk,
+} from "@/lib/lead-generator/lead-desk-forward";
 
 /**
  * Server action achter het contactformulier. Bewust hier (i.p.v. een
@@ -70,6 +74,22 @@ export async function submitContactForm(
       message: values.message,
     };
     await deliverContactSubmission(submission);
+    await forwardSubmissionToLeadDesk({
+      brand: "health",
+      name: submission.name,
+      email: submission.email,
+      phone: submission.phone,
+      sessionId: formSubmissionSessionId([
+        submission.email.trim().toLowerCase(),
+        submission.message.trim(),
+      ]),
+      submittedAt: new Date().toISOString(),
+      sourceKind: "health_contact",
+      intentPriority: "standard",
+      routeHint: isInterestKey(rawInterest) ? rawInterest : "contact",
+      lawfulBasis: "precontractueel",
+      consentVersion: "2.4",
+    });
     const confirmed = await confirmContactSubmission(submission, locale === "en" ? "en" : "nl");
     return { status: "success", errors: {}, confirmed };
   } catch (error) {
