@@ -1,0 +1,13 @@
+﻿Bestand/bron,Workflow,ID,Execution,Scenario,Tijd NL,Conclusie,Beperking
+n8n-MCP: search_workflows (inventaris),alle,28,n.v.t.,Live-inventaris,2026-10-08 04:2x,28 workflows; 9 actief,Geen schermafbeelding
+n8n-MCP: execution 153 (data),Wekelijkse ketenbewaking,Hwv3S6E69sos4sM9,153,Happy path Health+Legal,2026-10-08 04:18:42,"Beide merken processed, cleanup compleet",Handmatig gestart
+n8n-MCP: execution 156 (data),Telegram-cockpit,rezaTelegramCk23,156,Telegram aflevering,2026-10-08 04:18:44,"Provider ok:true, message_id 27",Geen schermafbeelding van Telegram
+n8n-MCP: execution 152 (data),Central Error Handler,fQK0I1VCENGfFGF6,152,Alarmproef 2026-10-07,2026-10-07 19:03:43,"Redactie ok, SMTP 250, Discord 401",Oudere handlerversie
+n8n-MCP: execution 157,ClientFlow,BDumtB0HHljbtifg,157,Validatie fout/consent tekst,2026-10-08 04:34:58,"400-route, consent false",Manual-run
+n8n-MCP: execution 158,CommerceFlow,wyz3fo7YYxoZF8DJ,158,Tenant-injectie,2026-10-08 04:35:00,400-route,Manual-run
+n8n-MCP: execution 159,CommerceFlow,wyz3fo7YYxoZF8DJ,159,Ontbrekend/consent,2026-10-08 04:35:02,"400-route, capturedAt null",Manual-run
+n8n-MCP: execution 160,SchedulerFlow,hhudgrQgy06lGbN2,160,Tijdvenster omgekeerd,2026-10-08 04:35:05,400-route,Manual-run
+Supabase SQL: tellingen na run 153 en opruiming,Lead Desk,uonupliafkotbsxdaxpc,153,Cleanup + restdata,2026-10-08,"0 synthetische resten; 2 echte leads, 13 taken",Alleen aantallen; geen PII gelezen
+Supabase SQL: functiedefinities ld_*,Lead Desk,uonupliafkotbsxdaxpc,n.v.t.,"Tokencontrole, reviewer, monitoring",2026-10-08,Wrappers valideren token; blinde vlek in monitoring,"Code gelezen, niet uitgevoerd"
+n8n-MCP: get_workflow_details (9 workflows),diverse,zie inventaris,n.v.t.,Instellingen en nodes,2026-10-08,Settings ontbreken op 3 flows,MCP-weergave; UI-bevestiging nodig
+screenshots/ (leeg),alle,n.v.t.,n.v.t.,Canvas/settings/executions,n.v.t.,Niet gemaakt,Geen browser in sessie
