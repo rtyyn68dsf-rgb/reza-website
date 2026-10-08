@@ -1,0 +1,21 @@
+﻿Bestand/bron,Workflow,ID,Execution,Scenario (testnummers),Tijd NL,Conclusie,Beperking
+n8n-MCP: search_workflows (inventaris),alle,28 workflows,n.v.t.,T01 · Live-inventaris,2026-10-08 04:2x,28 workflows; 9 actief,Geen schermafbeelding
+n8n-MCP: execution 153 (data),Wekelijkse ketenbewaking,Hwv3S6E69sos4sM9,153,"T05, T07, T47 · Happy path Health+Legal",2026-10-08 04:18:42,"Beide merken processed, cleanup compleet",Handmatig gestart
+n8n-MCP: execution 156 (data),Telegram-cockpit,rezaTelegramCk23,156,T06 · Telegram-aflevering,2026-10-08 04:18:44,"Provider ok:true, message_id 27",Geen screenshot van Telegram
+"n8n-MCP: execution 127 (nodedata, nu gelezen)",Telegram-cockpit,rezaTelegramCk23,127,"T49, T39 · Agenda-evenement na goedkeuring",2026-09-26 19:07-19:09,"Google Agenda HTTP 200, evenement confirmed, daarna Telegram-bevestiging",Oudere run; verwijdering testevenement niet vastgelegd
+"n8n-MCP: executions 144 en 156 (nodedata, nu gelezen)",Telegram-cockpit,rezaTelegramCk23,"144, 156",T49 · Agenda-tak,2026-10-06 / 2026-10-08,Agenda-node niet uitgevoerd (tak 'niet in agenda'),Bevestigt dat 156 géén agenda-evenement maakte
+n8n-MCP: execution 152 (data),Central Error Handler,fQK0I1VCENGfFGF6,152,T17-T19 · Alarmproef 2026-10-07,2026-10-07 19:03:43,"Redactie ok, SMTP 250, Discord 401",Oudere handlerversie
+n8n-MCP: executions 157-160,Client/Commerce/Scheduler,BDumt... / wyz3... / hhud...,157-160,T09-T12 · Invoervalidatie,2026-10-08 04:34-04:35,400-route zonder backend-call,Manual-runs; geen HTTP-status
+"n8n-MCP: search_workflow_executions (SchedulerFlow, nu gelezen)",SchedulerFlow,hhudgrQgy06lGbN2,160,T39 · Enige opgeslagen run,2026-10-08,Alleen manual-run 160; geen eerdere runs bewaard,Verklaart waarom geen end-to-end bewijs voor de huidige SchedulerFlow bestaat
+Supabase SQL: tellingen na run 153 en opruiming,Lead Desk,uonupliafkotbsxdaxpc,153,T07 · Cleanup,2026-10-08,"0 resten; 2 echte leads, 13 taken",Alleen aantallen; geen PII gelezen
+Supabase SQL: functiedefinities ld_*,Lead Desk,uonupliafkotbsxdaxpc,n.v.t.,"T22, T23, T08 · Token, reviewer, monitoring",2026-10-08,Wrappers valideren token; blinde vlek in monitoring,"Code gelezen, niet uitgevoerd"
+n8n-MCP: get_workflow_details (9 workflows),diverse,zie inventaris,n.v.t.,"T20, T21 · Instellingen en nodes",2026-10-08,Settings ontbreken op 3 flows,MCP-weergave; UI-bevestiging nodig
+HTTP-metingen n8n-webhooks (Roberto),Client/Commerce/Scheduler/Service,zie T16,n.v.t.,T16 · Auth,2026-10-08,403 'Authorization data is wrong!' zonder en (ClientFlow) met foute auth,Door Roberto aangeleverd; niet door Claude herhaald; webhookpad niet vastgelegd
+HTTP-metingen leadpagina's en lead-API (Roberto),Legal- en Health-site,n.v.t.,n.v.t.,T42-T45 · Pagina's en API-guards,2026-10-08,200; 403 zonder Origin; 415 text/plain; 400 ongeldige payload,Geen geldige lead ingestuurd
+SQL-test Legal-SLA (Roberto),Lead Desk,uonupliafkotbsxdaxpc,n.v.t.,"T30, T31, T46 · 24 uur, idempotentie, cleanup",2026-10-08,"24,000 uur; 1 taak; changed=false; cleanup 0",Door Roberto aangeleverd; geen n8n-execution
+screenshots/06-mcp-workflows-exposed.jpg,MCP-lijst,n.v.t.,n.v.t.,"T35, T50, T51",2026-10-08,Vijf flows zichtbaar; tweede ClientFlow-rij; 8 van 10 zonder beschrijving,Verkleinde kopie 2000x1168
+screenshots/02-commerceflow-live-canvas.jpg,CommerceFlow,wyz3fo7YYxoZF8DJ,n.v.t.,T50,2026-10-08,Published; twee ingangen; foutpaden met alarmnodes,"Canvas = constructie, geen uitvoering"
+screenshots/03-schedulerflow-live-canvas.jpg,SchedulerFlow,hhudgrQgy06lGbN2,n.v.t.,T50,2026-10-08,Published; twee ingangen; Google Agenda-leesnodes; 403-pad reviewer,"Canvas = constructie, geen uitvoering"
+screenshots/04-serviceflow-live-canvas.jpg,ServiceFlow,7PenxoFhGuG2Pnkj,n.v.t.,T50,2026-10-08,Published; echte backend-POST; 400- en alarmpad,"Canvas = constructie, geen uitvoering"
+screenshots/05-telegram-cockpit-live-canvas.jpg,Telegram-cockpit,rezaTelegramCk23,n.v.t.,"T50, T49",2026-10-08,"Published; vraag, beslissing, bronactie, agenda, bevestiging, verlopen-pad","Canvas = constructie, geen uitvoering"
+"screenshots/01, 07, 08 (genoemd door Roberto)","ClientFlow, Legal-pagina, Health-pagina",n.v.t.,n.v.t.,"T42, T50",2026-10-08,Door Claude niet ontvangen en niet beoordeeld,Staan niet in deze sessie of repo
