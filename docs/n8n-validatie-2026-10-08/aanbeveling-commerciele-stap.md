@@ -1,33 +1,32 @@
-# Aanbeveling eerstvolgende commerciële stap (update 4)
+# Aanbeveling eerstvolgende commerciële stap (update 5)
 
-**Betalende klant: nog niet. Begeleide gratis pilot: ja, onder vier voorwaarden.**
+**Betalende klant: nog niet. Begeleide gratis pilot: ja, onder vijf voorwaarden.**
 
-Wat sinds update 2 is veranderd: alarmketen bewezen (execution 168), live instellingen op de drie flows, hash/status/notificatie in de backends (code, 487 tests door Claude gedraaid, rooktest ClientFlow), configuratiegrens, legacy uit MCP, bewakingsregel gerepareerd. Wat blijft: live negatieve paden, Telegram-reviewer, productie op een open PR, en de gebundelde externe test.
+Wat sinds update 4 is bewezen: 44 lokale runtime-tests op de PR 16-backends in productiemodus slagen (opstartguard, hash/revisie, 409, notificatiestatus incl. herstart, zelfgoedkeuring, opruiming, idempotentie, consent, case-match). Daarbij is een echt defect gevonden en opgelost: de backends behandelden ontbrekende consent als opt-in. De fix zit in `pr16-consent-hardening.patch` en is nog niet uitgerold.
 
 ## Voorwaarden voor de pilot (één Health-lead, Roberto beoordeelt elke goedkeuring)
 
-1. **PR 16 naar main** (B15), zodat de volgende uitrol de hardening niet terugdraait.
-2. **Pakket A en B hieronder uitgevoerd en groen.** Zonder externe berichten.
-3. **Pakket 1 en 2 uitgevoerd en groen**, met expliciete toestemming (berichten).
-4. **Roberto is de enige reviewer** zolang de Telegram-cockpit de vaste reviewer gebruikt (B16), en de maandagse Telegram-test is bekend (B8).
+1. **Patch toepassen en PR 16 naar main** (B15, B17). Eén uitrol, daarna `npm run test:hardening-local` en de rooktest.
+2. **De vijf flows weer in MCP** (B18) of bevestigen dat ze bewust uit staan. Daarna voert Claude de validatietests T10, T11, T13-T15 uit zonder externe effecten.
+3. **Pakket B (auth, geen berichten)** uitgevoerd en groen.
+4. **Pakket 1 en 2 (echte formulieren)** met expliciete toestemming, groen.
+5. **Roberto is de enige reviewer** zolang de Telegram-cockpit een vaste reviewer gebruikt (B16), en de maandagse Telegram-test is bekend (B8).
 
 ## Voorwaarden voor de eerste betalende klant
 
-Pilot zonder onverklaard alarm gedurende een week, plus B3, B4, B5 en B16 met live negatieve bewijzen, en het draaiboek uit sectie 24.
+Pilot zonder onverklaard alarm gedurende een week, B16 opgelost, de live write-back van de notificatiestatus gemeten (T61), en het draaiboek uit sectie 24.
 
-## Testpakketten (nog niets uitgevoerd in deze ronde)
+## Testpakketten (in deze ronde niet uitgevoerd tegen productie)
 
 | Pakket | Doel | E-mail | Telegram | Agenda | Wie |
 |---|---|---|---|---|---|
-| A Intern, geen berichten | Gewijzigd voorstel -> `approval_proposal_changed`; tweede beslissing -> 409; mismatch -> `approval_case_mismatch`; onbevoegde reviewer geweigerd; T10/T11 hertest | 0 | 0 | 0 | Codex/Roberto (productiebackends); T10/T11 kan Claude zodra de n8n-koppeling verbonden is |
-| B Auth, geen berichten | Ontbrekende/foute sleutel op Router, Telegram-cockpit, beslissingswebhooks en op Commerce/Scheduler/Service | 0 | 0 | 0 | Roberto of Codex |
-| 1 Health via echte pagina | T37 en keten tot ClientFlow, opruiming | 2 | 2 | 0 | na toestemming |
+| A Lokaal (gedaan) | 44 runtime-tests op PR 16-code | 0 | 0 | 0 | Claude, herhaalbaar met `npm run test:hardening-local` |
+| A2 n8n-validatie | T10, T11, T13, T14, T15 met gepinde nodes | 0 | 0 | 0 | Claude, zodra de flows in MCP staan (B18) |
+| B Auth, geen berichten | Ontbrekende/foute sleutel op Router, Telegram-cockpit, beslissingswebhooks, Commerce/Scheduler/Service | 0 | 0 | 0 | Roberto of Codex (directe aanroepen naar productie zijn aan Claude geweigerd) |
+| 1 Health via echte pagina | T37, keten tot ClientFlow, opruiming | 2 | 2 | 0 | na toestemming |
 | 2 Legal via echte pagina | T38, T47: 24u via router met execution | 2 | 0 | 0 | na toestemming |
 | 3 Zelfde Legal-event 2x | T31 router-idempotentie | 0 | 0 | 0 | na toestemming |
-| 5 Commerce-actie + Scheduler-afspraak | T24, B4 write-back, B11 live | 0 | 4 | 0 | na toestemming |
-| 5b Agenda-evenement (optioneel) | alleen als een nieuwe agenda-run nodig is; het bestaande bewijs (execution 127) is niet herhaald | 0 | 0 | 1 (testagenda, daarna verwijderen) | alleen op nieuw expliciet verzoek |
-| **Totaal externe berichten** | | **4** | **6** | **0-1** | |
+| 5 Commerce-actie + Scheduler-afspraak | T24, T61 write-back, B4 live | 0 | 4 | 0 | na toestemming |
+| **Totaal externe berichten** | | **4** | **6** | **0** | |
 
-Aantallen komen uit de code van de interne leadroute en de Telegram-cockpit; de publieke `/api/leads`-route staat niet in de gelezen repository, dus het aantal klantmails daar is niet geverifieerd. Discord: 0 (bewust uit). De wekelijkse ketentest stuurt daarnaast elke maandag 07:30 1 Telegram-bericht (B8).
-
-Telegram- en agendatests zijn in deze ronde niet herhaald.
+Telegram- en agendatests zijn niet herhaald. Aantallen komen uit de code van de interne leadroute en de Telegram-cockpit; de publieke `/api/leads`-route staat niet in de gelezen repository.
