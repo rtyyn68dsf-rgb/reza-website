@@ -1,0 +1,47 @@
+{
+ "checks": [
+  [
+   "ok",
+   "Alarm per e-mail",
+   "Werkt: laatste gecontroleerde proef geslaagd"
+  ],
+  [
+   "ok",
+   "Goedkeuring via Telegram",
+   "Berichten komen aan en wachten op een mens"
+  ],
+  [
+   "idle",
+   "Goedkeuring via het web",
+   "Gepland: dezelfde poort als Telegram, één beslissing per voorstel. In deze demo gesimuleerd"
+  ],
+  [
+   "ok",
+   "Opruiming testgegevens",
+   "Geen restanten gevonden bij de laatste controle"
+  ],
+  [
+   "idle",
+   "Alarm via een tweede kanaal",
+   "Nog niet ingericht: bewust één kanaal"
+  ]
+ ],
+ "principles": [
+  [
+   "Eén poort",
+   "Telegram en web gaan door dezelfde controle. De tweede klik wordt geweigerd."
+  ],
+  [
+   "Voorstel vastgezet",
+   "Wijzigt het voorstel na jouw blik, dan moet je opnieuw beoordelen."
+  ],
+  [
+   "Bevoegdheid vooraf",
+   "Alleen een actief bevoegde beoordelaar kan beslissen."
+  ],
+  [
+   "Geen stille acties",
+   "Wat niet gebeurd is, staat er ook bij."
+  ]
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "pack": {
+  "id": "service",
+  "label": "Installatie",
+  "audience": "Installatiebedrijf",
+  "noun": "melding",
+  "headline": "Welke melding wacht op jou?",
+  "lead": "De agent neemt storingen en aanvragen aan, haalt de feiten op en stelt een afspraak voor. Een monteur kiezen of beloven doet hij nooit zelf."
+ },
+ "items": [
+  {
+   "id": "s1",
+   "state": "waiting",
+   "title": "Afspraak voorstel: cv-storing (spoed)",
+   "who": "Melding A. (telefoon, vastgelegd door de agent)",
+   "since": "07:48",
+   "expires": "over 3 uur",
+   "risk": "Afspraak bij klant"
+  },
+  {
+   "id": "s2",
+   "state": "agent",
+   "title": "Ontbrekende feiten worden opgevraagd",
+   "who": "Melding B. (website)",
+   "since": "08:20",
+   "expires": "",
+   "risk": ""
+  },
+  {
+   "id": "s3",
+   "state": "done",
+   "title": "Afspraak bevestigd: warmtepompcontrole",
+   "who": "Melding C. (website)",
+   "since": "gisteren 11:10",
+   "expires": "",
+   "risk": "Afspraak bij klant"
+  }
+ ],
+ "decisions": {
+  "s1": {
+   "request": "De cv-ketel geeft sinds vanochtend een storingscode en het huis koelt af.",
+   "proposal": [
+    [
+     "Soort",
+     "Cv-storing, spoed"
+    ],
+    [
+     "Moment",
+     "Vandaag tussen 13:00 en 15:00"
+    ],
+    [
+     "Benodigd",
+     "Ketelmonteur met standaard onderdelen"
+    ]
+   ],
+   "consequence": [
+    "Afspraak komt in de planning",
+    "Jij ziet de bevestiging in Telegram"
+   ],
+   "untouched": [
+    "Er is nog geen monteur toegewezen",
+    "Er is nog niets naar de klant beloofd"
+   ],
+   "safety": [
+    [
+     true,
+     "Toestemming voor contact vastgelegd",
+     "Alleen letterlijke toestemming telt"
+    ],
+    [
+     true,
+     "Feiten compleet genoeg",
+     "Storingscode en adres bekend"
+    ],
+    [
+     true,
+     "Planning gecontroleerd",
+     "Tijdvak beschikbaar"
+    ],
+    [
+     true,
+     "Jij bent bevoegd",
+     "Eigenaar, actief bevoegd voor dit systeem"
+    ]
+   ],
+   "version": {
+    "n": 1,
+    "fp": "2c90ae…b710"
+   },
+   "steps": [
+    {
+     "key": "auth",
+     "label": "Beoordelaar bevoegd gecontroleerd"
+    },
+    {
+     "key": "decide",
+     "label": "Beslissing vastgelegd"
+    },
+    {
+     "key": "backend",
+     "label": "Afspraak geboekt in het systeem"
+    },
+    {
+     "key": "agenda",
+     "label": "Afspraak in de agenda gezet"
+    },
+    {
+     "key": "confirm",
+     "label": "Bevestiging naar jou in Telegram"
+    }
+   ],
+   "amend": {
+    "slot": "Vandaag tussen 15:00 en 17:00"
+   }
+  }
+ },
+ "trace": {
+  "s1": [
+   [
+    "07:48",
+    "Melding vastgelegd"
+   ],
+   [
+    "07:48",
+    "Toestemming voor contact vastgelegd"
+   ],
+   [
+    "07:49",
+    "Feiten gecontroleerd: storingscode en adres aanwezig"
+   ],
+   [
+    "07:50",
+    "Afspraak voorgesteld"
+   ],
+   [
+    "07:50",
+    "Wacht op jouw beslissing. Niets is beloofd"
+   ]
+  ],
+  "s2": [
+   [
+    "08:20",
+    "Melding ontvangen via de website"
+   ],
+   [
+    "08:20",
+    "Ontbrekende feiten opgevraagd: adres, type installatie"
+   ]
+  ],
+  "s3": [
+   [
+    "gisteren 11:10",
+    "Melding ontvangen"
+   ],
+   [
+    "gisteren 11:30",
+    "Afspraak voorgesteld"
+   ],
+   [
+    "gisteren 12:00",
+    "Goedgekeurd door de eigenaar"
+   ],
+   [
+    "gisteren 12:00",
+    "Afspraak geboekt en bevestigd"
+   ]
+  ]
+ },
+ "never": [
+  "Zelf een monteur toewijzen of een tijd beloven",
+  "Een afspraak bij een klant wijzigen zonder beslissing",
+  "Spoed of veiligheid inschatten zonder mens",
+  "Een offerte of prijs toezeggen"
+ ]
+}

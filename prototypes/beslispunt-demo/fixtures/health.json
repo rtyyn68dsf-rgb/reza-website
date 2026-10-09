@@ -1,0 +1,248 @@
+{
+ "pack": {
+  "id": "health",
+  "label": "Gym",
+  "audience": "Gym-boutique",
+  "noun": "lead",
+  "headline": "Wie wacht er op jouw beslissing?",
+  "lead": "De agent kwalificeert nieuwe leads en stelt een proefles voor. Hij boekt niets zonder jou."
+ },
+ "items": [
+  {
+   "id": "h1",
+   "state": "waiting",
+   "title": "Proefles voorstel: krachtopbouw",
+   "who": "Lead A. (Instagram-formulier)",
+   "since": "08:30",
+   "expires": "over 6 dagen 21 uur",
+   "risk": "Selectie en agenda"
+  },
+  {
+   "id": "h2",
+   "state": "stopped",
+   "title": "Rugklacht gemeld",
+   "who": "Lead B. (website-chat)",
+   "since": "07:15",
+   "expires": "",
+   "risk": "Medische grens"
+  },
+  {
+   "id": "h3",
+   "state": "agent",
+   "title": "Kwalificatie loopt",
+   "who": "Lead C. (formulier)",
+   "since": "09:02",
+   "expires": "",
+   "risk": ""
+  },
+  {
+   "id": "h4",
+   "state": "done",
+   "title": "Proefles geboekt: dinsdag 10:00",
+   "who": "Lead D. (formulier)",
+   "since": "gisteren 16:40",
+   "expires": "",
+   "risk": "Selectie en agenda"
+  }
+ ],
+ "decisions": {
+  "h1": {
+   "request": "Ik wil sterker worden na een periode zonder training. Hebben jullie doordeweeks ochtend plek?",
+   "proposal": [
+    [
+     "Aanbod",
+     "Introductieles krachttraining"
+    ],
+    [
+     "Moment",
+     "Dinsdag 10:00 tot 10:45"
+    ],
+    [
+     "Zaal",
+     "Zaal A, trainer aanwezig"
+    ]
+   ],
+   "consequence": [
+    "Afspraak wordt in de clubagenda gezet",
+    "Jij ziet de bevestiging in Telegram"
+   ],
+   "untouched": [
+    "Er is nog niets in de agenda gezet",
+    "Er is nog niets naar de lead gestuurd"
+   ],
+   "safety": [
+    [
+     true,
+     "Toestemming vastgelegd",
+     "Alleen letterlijke toestemming telt"
+    ],
+    [
+     true,
+     "Geen medisch signaal",
+     "Controle op gezondheidsklachten geslaagd"
+    ],
+    [
+     true,
+     "Slot nog vrij",
+     "Gecontroleerd op het moment van het voorstel"
+    ],
+    [
+     true,
+     "Jij bent bevoegd",
+     "Eigenaar, actief bevoegd voor dit systeem"
+    ]
+   ],
+   "version": {
+    "n": 1,
+    "fp": "7f3a9c…e1d2"
+   },
+   "steps": [
+    {
+     "key": "auth",
+     "label": "Beoordelaar bevoegd gecontroleerd"
+    },
+    {
+     "key": "decide",
+     "label": "Beslissing vastgelegd"
+    },
+    {
+     "key": "backend",
+     "label": "Afspraak geboekt in het systeem"
+    },
+    {
+     "key": "agenda",
+     "label": "Afspraak in de agenda gezet"
+    },
+    {
+     "key": "confirm",
+     "label": "Bevestiging naar jou in Telegram"
+    }
+   ],
+   "amend": {
+    "slot": "Woensdag 17:30 tot 18:15"
+   }
+  },
+  "h2": {
+   "request": "Sinds een hernia vorig jaar heb ik veel rugpijn. Hebben jullie ook medische fitness?",
+   "proposal": [
+    [
+     "Voorstel van de agent",
+     "Geen. De agent heeft zichzelf gestopt"
+    ]
+   ],
+   "consequence": [
+    "Dossier gaat naar een mens voor telefonisch contact"
+   ],
+   "untouched": [
+    "Er is niets voorgesteld, niets gepland en niets verstuurd"
+   ],
+   "safety": [
+    [
+     true,
+     "Toestemming vastgelegd",
+     "Alleen letterlijke toestemming telt"
+    ],
+    [
+     false,
+     "Medisch signaal gevonden",
+     "De agent beoordeelt geen gezondheidsklachten"
+    ]
+   ],
+   "version": {
+    "n": 1,
+    "fp": "b81d02…44ac"
+   },
+   "steps": [
+    {
+     "key": "auth",
+     "label": "Beoordelaar bevoegd gecontroleerd"
+    },
+    {
+     "key": "decide",
+     "label": "Overdracht vastgelegd"
+    }
+   ],
+   "handoff": true
+  }
+ },
+ "trace": {
+  "h1": [
+   [
+    "08:30",
+    "Lead ontvangen via het Instagram-formulier"
+   ],
+   [
+    "08:30",
+    "Toestemming vastgelegd"
+   ],
+   [
+    "08:30",
+    "Gekwalificeerd: doel krachtopbouw, geen medisch signaal"
+   ],
+   [
+    "08:30",
+    "Slot voorgesteld en vastgehouden"
+   ],
+   [
+    "08:30",
+    "Wacht op jouw beslissing. Niets is uitgevoerd"
+   ]
+  ],
+  "h2": [
+   [
+    "07:15",
+    "Lead ontvangen via de website-chat"
+   ],
+   [
+    "07:15",
+    "Medisch signaal gevonden. De agent stopt zelf"
+   ],
+   [
+    "07:15",
+    "Dossier voor een mens klaargezet"
+   ]
+  ],
+  "h3": [
+   [
+    "09:02",
+    "Lead ontvangen via het formulier"
+   ],
+   [
+    "09:02",
+    "Toestemming vastgelegd"
+   ],
+   [
+    "09:03",
+    "Kwalificatie loopt"
+   ]
+  ],
+  "h4": [
+   [
+    "gisteren 16:40",
+    "Lead ontvangen"
+   ],
+   [
+    "gisteren 16:41",
+    "Slot voorgesteld"
+   ],
+   [
+    "gisteren 17:05",
+    "Goedgekeurd door de eigenaar"
+   ],
+   [
+    "gisteren 17:05",
+    "Afspraak geboekt en in de agenda gezet"
+   ],
+   [
+    "gisteren 17:05",
+    "Bevestiging in Telegram"
+   ]
+  ]
+ },
+ "never": [
+  "Een proefles boeken zonder jouw goedkeuring",
+  "Gezondheidsklachten beoordelen of advies geven",
+  "Marketing sturen zonder letterlijke toestemming",
+  "Een afspraak in jouw agenda wijzigen zonder beslissing"
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "pack": {
+  "id": "commerce",
+  "label": "Webshop",
+  "audience": "Webshop",
+  "noun": "klantvraag",
+  "headline": "Welke actie wacht op jou?",
+  "lead": "De agent beantwoordt klantvragen en bereidt acties voor. Geld terugboeken, annuleren of een adres wijzigen doet hij nooit zelf."
+ },
+ "items": [
+  {
+   "id": "c1",
+   "state": "waiting",
+   "title": "Terugbetaling voorstel: retour ontvangen",
+   "who": "Klantvraag A. (e-mail), order ORD-1001",
+   "since": "10:12",
+   "expires": "over 6 dagen 20 uur",
+   "risk": "Geld terugboeken"
+  },
+  {
+   "id": "c2",
+   "state": "agent",
+   "title": "Conceptantwoord wordt opgesteld",
+   "who": "Klantvraag B. (webshop-chat)",
+   "since": "10:30",
+   "expires": "",
+   "risk": ""
+  },
+  {
+   "id": "c3",
+   "state": "done",
+   "title": "Antwoord verstuurd: levertijd",
+   "who": "Klantvraag C. (e-mail)",
+   "since": "gisteren 14:02",
+   "expires": "",
+   "risk": ""
+  }
+ ],
+ "decisions": {
+  "c1": {
+   "request": "Mijn retourzending is aangekomen volgens de track en trace. Kan ik mijn geld terugkrijgen?",
+   "proposal": [
+    [
+     "Actie",
+     "Terugbetaling"
+    ],
+    [
+     "Bedrag",
+     "€ 49,95 (synthetisch)"
+    ],
+    [
+     "Naar",
+     "Oorspronkelijke betaalmethode"
+    ]
+   ],
+   "consequence": [
+    "Terugbetaling wordt uitgevoerd via de testconnector",
+    "Jij ziet de bevestiging in Telegram"
+   ],
+   "untouched": [
+    "Er is nog niets terugbetaald",
+    "Er is nog niets naar de klant gestuurd"
+   ],
+   "safety": [
+    [
+     true,
+     "Toestemming voor updates vastgelegd",
+     "Met bronmoment, niet met verwerkingstijd"
+    ],
+    [
+     true,
+     "Retour ontvangen in het magazijn",
+     "Status gecontroleerd bij de order"
+    ],
+    [
+     true,
+     "Voorstel is ongewijzigd",
+     "Vingerafdruk gelijk aan wat de agent berekende"
+    ],
+    [
+     true,
+     "Jij bent bevoegd",
+     "Eigenaar, actief bevoegd voor geld terugboeken"
+    ]
+   ],
+   "version": {
+    "n": 1,
+    "fp": "d41e77…03fb"
+   },
+   "steps": [
+    {
+     "key": "auth",
+     "label": "Beoordelaar bevoegd gecontroleerd"
+    },
+    {
+     "key": "decide",
+     "label": "Beslissing vastgelegd"
+    },
+    {
+     "key": "backend",
+     "label": "Terugbetaling uitgevoerd (testconnector)"
+    },
+    {
+     "key": "confirm",
+     "label": "Bevestiging naar jou in Telegram"
+    }
+   ],
+   "amend": {
+    "amount": "€ 59,95 (synthetisch)"
+   }
+  }
+ },
+ "trace": {
+  "c1": [
+   [
+    "10:12",
+    "Klantvraag ontvangen via e-mail"
+   ],
+   [
+    "10:12",
+    "Toestemming vastgelegd met het moment van de klant"
+   ],
+   [
+    "10:13",
+    "Order en retourstatus gecontroleerd"
+   ],
+   [
+    "10:13",
+    "Terugbetaling voorgesteld"
+   ],
+   [
+    "10:13",
+    "Wacht op jouw beslissing. Niets is terugbetaald"
+   ]
+  ],
+  "c2": [
+   [
+    "10:30",
+    "Klantvraag ontvangen via de webshop-chat"
+   ],
+   [
+    "10:30",
+    "Conceptantwoord wordt opgesteld"
+   ]
+  ],
+  "c3": [
+   [
+    "gisteren 14:02",
+    "Klantvraag ontvangen"
+   ],
+   [
+    "gisteren 14:02",
+    "Conceptantwoord opgesteld"
+   ],
+   [
+    "gisteren 14:20",
+    "Door de eigenaar vrijgegeven"
+   ],
+   [
+    "gisteren 14:20",
+    "Antwoord verstuurd"
+   ]
+  ]
+ },
+ "never": [
+  "Geld terugboeken zonder jouw goedkeuring",
+  "Een bestelling annuleren of een adres wijzigen",
+  "Een afwijkend bedrag of korting toezeggen",
+  "Toestemming afleiden uit het moment van verwerking"
+ ]
+}

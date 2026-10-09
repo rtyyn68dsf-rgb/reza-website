@@ -1,0 +1,53 @@
+/* REZA Beslispunt — ontwerptokens. Contrasten zijn gemeten (zie README). */
+:root {
+  color-scheme: light dark;
+  --bg: #f5f4ef;
+  --surface: #ffffff;
+  --surface-2: #eeece4;
+  --ink: #13201e;
+  --ink-muted: #46554f;
+  --line: #d6d3c7;
+  --accent: #0a6657;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcf1ea;
+  --wait: #7a4a00;
+  --wait-soft: #fff0d0;
+  --stop: #9b2218;
+  --stop-soft: #fde5e2;
+  --ok: #0d5a47;
+  --ok-soft: #dcf1ea;
+  --focus: #1b46c9;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 1px 2px rgb(19 32 30 / 8%), 0 6px 18px rgb(19 32 30 / 6%);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --gap: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1413;
+    --surface: #151f1d;
+    --surface-2: #1c2927;
+    --ink: #e9f1ef;
+    --ink-muted: #a9bbb6;
+    --line: #2b3b38;
+    --accent: #45c9b0;
+    --accent-ink: #04201a;
+    --accent-soft: #123830;
+    --wait: #f2c46d;
+    --wait-soft: #35290e;
+    --stop: #ff9d93;
+    --stop-soft: #3d1815;
+    --ok: #6fdcc0;
+    --ok-soft: #123830;
+    --focus: #8fb0ff;
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%);
+  }
+}

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Losse statische prototypes (geen onderdeel van de Next.js-site).
+    "prototypes/**",
   ]),
 ]);
 
