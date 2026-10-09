@@ -1,4 +1,4 @@
-# Aanbeveling eerstvolgende commerciële stap (update 6, 9 oktober 2026)
+# Aanbeveling eerstvolgende commerciële stap (update 7, 9 oktober 2026)
 
 **Begeleide gratis pilot: GO, zodra twee dingen zijn vastgelegd. Betalende klant: nog niet.**
 
@@ -9,7 +9,7 @@
 
 ## Voorwaarden voor de pilot (één Health-lead, Roberto beoordeelt elke goedkeuring)
 
-1. **Menselijke eindcontrole vastgelegd (T68):** Roberto tikt zelf op één wachtende goedkeuring; callback in n8n, autorisatiestap en zichtbare agenda-mutatie worden vastgelegd. Handleiding: `eindcontrole-telegram-agenda.md`. Claude bedient de knop niet.
+1. **Menselijke eindcontrole (T68): uitgevoerd en door Roberto gemeld** (uitvoering 217, bevoegde Telegram-goedkeuring, backend geboekt, agenda-evenement bevestigd). Nog vast te leggen: tijdstip en evenement-ID. Claude heeft de klik niet bediend en de uitvoering niet zelf uitgelezen.
 2. **E-mailontvangst bevestigd (T70):** vier berichten uit de twee formulierruns (twee intern, twee bevestiging).
 3. Roberto is de enige reviewer en kent de maandagse Telegram-test (B8).
 

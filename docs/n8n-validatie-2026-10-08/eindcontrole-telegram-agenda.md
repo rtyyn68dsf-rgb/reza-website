@@ -1,6 +1,6 @@
 # Menselijke eindcontrole: Telegram-goedkeuring -> callback -> agenda
 
-**Status: nog niet uitgevoerd (T68, B19).** Alleen Roberto met directe bediening. Claude klikt de knop niet en zet deze rij niet op groen zonder het bewijs hieronder.
+**Status: uitgevoerd en gemeld door Roberto (T68, B19, uitvoering 217).** Onderstaande tabel dient om tijdstip, reviewer en evenement-ID aan te vullen. Claude heeft de klik niet bediend.
 
 ## Welke goedkeuring kiezen
 
@@ -31,4 +31,4 @@ Kies de wachtende **SchedulerFlow-goedkeuring (n8n-uitvoering 200)**. Reden (afl
 | Testevenement verwijderd (ja/nee) | |
 | Resultaat (geslaagd / mislukt, met reden) | |
 
-Geef de ingevulde tabel terug; dan werk ik T68, T22, T59, T61, T39, B4, B16 en B19 bij op basis van dat bewijs. Bij een mislukking noteer ik die als bevinding.
+Geef de ingevulde tabel terug; dan vul ik T68 aan en werk ik T22, T61 en B4 bij op basis van dat bewijs.
