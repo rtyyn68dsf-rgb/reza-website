@@ -8,4 +8,4 @@ export async function load(name) {
   }
   return structuredClone(cache.get(name));
 }
-export const PACKS = [["health", "Gym"], ["service", "Installatie"], ["commerce", "Webshop"]];
+export const PACKS = [["health", "Gym"], ["service", "Installatie"], ["commerce", "Webshop"], ["warehouse", "Magazijn"]];

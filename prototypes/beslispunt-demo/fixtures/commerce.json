@@ -85,7 +85,7 @@
    ],
    "version": {
     "n": 1,
-    "fp": "d41e77…03fb"
+    "fp": "ca922e…0fc8"
    },
    "steps": [
     {
@@ -106,7 +106,13 @@
     }
    ],
    "amend": {
-    "amount": "€ 59,95 (synthetisch)"
+    "amount": "€ 59,95 (synthetisch)",
+    "fp": "6bbc8c…138c"
+   },
+   "approval": {
+    "id": "881834bb",
+    "revision": 1,
+    "source": "lokaal, ApprovalGate"
    }
   }
  },

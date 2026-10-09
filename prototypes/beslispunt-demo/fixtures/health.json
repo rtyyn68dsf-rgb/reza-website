@@ -94,7 +94,7 @@
    ],
    "version": {
     "n": 1,
-    "fp": "7f3a9c…e1d2"
+    "fp": "578d72…ad9e"
    },
    "steps": [
     {
@@ -119,7 +119,13 @@
     }
    ],
    "amend": {
-    "slot": "Woensdag 17:30 tot 18:15"
+    "slot": "Woensdag 17:30 tot 18:15",
+    "fp": "4ffeb2…1d19"
+   },
+   "approval": {
+    "id": "6a0bcb20",
+    "revision": 1,
+    "source": "lokaal, ApprovalGate"
    }
   },
   "h2": {
@@ -150,7 +156,7 @@
    ],
    "version": {
     "n": 1,
-    "fp": "b81d02…44ac"
+    "fp": "3d2822…7160"
    },
    "steps": [
     {
@@ -162,7 +168,12 @@
      "label": "Overdracht vastgelegd"
     }
    ],
-   "handoff": true
+   "handoff": true,
+   "approval": {
+    "id": "5a916967",
+    "revision": 1,
+    "source": "lokaal, ApprovalGate"
+   }
   }
  },
  "trace": {

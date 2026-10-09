@@ -85,7 +85,7 @@
    ],
    "version": {
     "n": 1,
-    "fp": "2c90ae…b710"
+    "fp": "f70798…4d04"
    },
    "steps": [
     {
@@ -110,7 +110,13 @@
     }
    ],
    "amend": {
-    "slot": "Vandaag tussen 15:00 en 17:00"
+    "slot": "Vandaag tussen 15:00 en 17:00",
+    "fp": "57e9d4…d704"
+   },
+   "approval": {
+    "id": "2e90b66d",
+    "revision": 1,
+    "source": "lokaal, ApprovalGate"
    }
   }
  },

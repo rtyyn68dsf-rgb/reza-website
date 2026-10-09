@@ -28,3 +28,10 @@ python3 -m http.server 4173   # in deze map
 2. De beslissing loopt door dezelfde poort als Telegram: één beslissing per voorstel, tweede klik 409, voorstel-hash, `ld_authorize_reviewer`.
 3. Verwijder de demo-regie en de simulatie; uitvoerstappen komen uit `GET /approvals/:id`.
 4. Plaats in de repo `reza_ai_solutions` onder `apps/desk/ui/` zodra `AGENTS.md` ronde 8 geldt (zie `AGENTS-ronde-8-voorstel.md`).
+
+
+## Update: Magazijn en huisstijl
+
+- **Magazijn** (vierde pakket, WarehouseFlow): wachtrij met vijf open beslissingen (PO goedkeuren, onbekende uitkomst `OUTCOME_UNKNOWN`, voorraadcorrectie, bijna verlopen batch met overdracht aan CommerceFlow, retour van ServiceFlow), schermen *Voorraad* (bestelpunt, FEFO/THT) en *Inkoop* (statusverloop, vaste regels vs. AI-hulp vs. jij beslist, overdrachten). Vorm gebaseerd op Oscars beschrijving; de JSON-exports volgen. Synthetische gegevens.
+- **Huisstijl**: `css/brand.css` + `fonts/` komen uit de website (The Private Atelier, altijd donker, goud #c2a675). `node tools/sync-brand.mjs --check` faalt bij drift t.o.v. `src/app/globals.css`; `--write` neemt waarden over. Hergebruik in lead desk en werkbank door `brand.css` + `fonts/` te kopiëren.
+- **Open beslissingen zijn echt berekend**: `node tools/seed-fixtures.mjs <pad naar reza_ai_solutions>` laat elk voorstel door de echte `ApprovalGate` lopen (SHA-256-vingerafdruk), bewijst dat een gewijzigd voorstel wordt geweigerd (`approval_proposal_changed`) en dat dubbel beslissen wordt geweigerd (`approval_already_decided`). Dit draait lokaal; er is niets naar productie, Telegram of agenda gestuurd. De Beslispunt kan productie pas lezen zodra de BFF (`apps/desk-api`) bestaat.

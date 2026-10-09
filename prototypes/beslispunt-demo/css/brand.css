@@ -1,0 +1,111 @@
+/*
+ * REZA huisstijl — "The Private Atelier". GEDEELDE laag: tokens, fonts, korrel, koppen.
+ * Bron van waarheid: reza-website/src/app/globals.css (niet DESIGN.md, die loopt achter).
+ * Niet hier aanpassen: wijzig de website en draai `node tools/sync-brand.mjs --check`.
+ * Hergebruik in lead desk / werkbank: kopieer css/brand.css + fonts/ en laad deze laag eerst.
+ * Altijd donker (geen light-mode), één accent (champagnegoud), geen inline styles (strikte CSP).
+ */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/playfair-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  /* BRAND-TOKENS-START (gesynchroniseerd met website globals.css) */
+  --background: #0e1013;
+  --foreground: #f5f4f0;
+  --surface: #15181d;
+  --surface-elevated: #1d2128;
+  --muted-foreground: #c2c5cc;
+  --subtle-foreground: #7e8490;
+  --gold: #c2a675;
+  --sage: #8a9a86;
+  --steel: #9ea8b6;
+  --gold-border: #c2a675;
+  --gold-hairline: rgb(194 166 117 / 22%);
+  --border: rgb(255 255 255 / 7%);
+  --divider: rgb(255 255 255 / 7%);
+  --border-strong: rgb(255 255 255 / 36%);
+  --error: #e2665c;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 160ms;
+  --duration-base: 200ms;
+  --radius-control: 10px;
+  --radius-surface: 16px;
+  /* BRAND-TOKENS-END */
+  --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: clamp(1.5rem, 1.4rem + 0.5vw, 1.75rem);
+  --text-3xl: clamp(1.875rem, 1.65rem + 1.1vw, 2.375rem);
+}
+
+body {
+  position: relative;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 78% 8%, rgb(138 154 134 / 7%), transparent 28rem),
+    radial-gradient(circle at 4% 48%, rgb(158 168 182 / 4%), transparent 30rem);
+  background-attachment: fixed;
+}
+
+/* Filmkorrel (identiek aan de website; data:-SVG valt onder img-src data:) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
+  body::before { opacity: 0.025; }
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+/* Eyebrow: klein, getrackt label boven een kop */
+.eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
