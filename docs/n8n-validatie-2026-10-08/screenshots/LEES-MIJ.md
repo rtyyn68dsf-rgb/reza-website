@@ -13,7 +13,7 @@ Gemaakt door Roberto in zijn Chrome-sessie uit de live omgevingen. In deze map s
 | 07 | 07-legal-leadpagina.jpg | Legal Reality Scan (HTTP 200) | Nee, niet ontvangen door Claude |
 | 08 | 08-health-leadpagina.jpg | Health Performance Profile (HTTP 200) | Nee, niet ontvangen door Claude |
 
-Beelden 01, 07 en 08 zijn door Claude niet gezien en niet beoordeeld. Voeg ze met deze bestandsnamen toe als ze in het pakket voor Oscar moeten.
+Beelden 01, 07 en 08 zijn door Claude niet gezien en niet beoordeeld. Voeg ze met deze bestandsnamen toe als ze in het pakket voor de partner moeten.
 
 ## Bewijsgrens
 

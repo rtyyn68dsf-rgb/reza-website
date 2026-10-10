@@ -6,7 +6,7 @@
   "noun": "magazijnmelding",
   "headline": "Welke voorraad- of inkoopactie wacht op jou?",
   "lead": "WarehouseFlow beheert voorraad, reserveringen en inkoopconcepten. Een order definitief maken, voorraad boven de grens corrigeren of opnieuw bestellen bij onduidelijkheid doet hij nooit zelf.",
-  "source": "Vorm gebaseerd op de beschrijving van WarehouseFlow. De JSON-exports volgen; tot dan zijn dit synthetische gegevens."
+  "source": "Statussen en regels volgen de WarehouseFlow-proof of concept (geverifieerd, 60 tests). Synthetische gegevens; de inkoopgoedkeuring en de voorraadcorrectie zijn gestempeld door de echte WarehouseFlow-brug."
  },
  "items": [
   {
@@ -217,7 +217,7 @@
   {
    "id": "PO-2026-0412",
    "supplier": "NutriSource BV",
-   "status": "IN_REVIEW",
+   "status": "AWAITING_APPROVAL",
    "version": 2,
    "lines": "52 × Whey isolaat 2 kg",
    "total": "€ 1.318,40",
@@ -237,7 +237,7 @@
   {
    "id": "PO-2026-0413",
    "supplier": "NutriSource BV",
-   "status": "CONCEPT",
+   "status": "DRAFT",
    "version": 1,
    "lines": "36 × Omega-3 90 caps",
    "total": "€ 411,12",
@@ -247,7 +247,7 @@
   {
    "id": "PO-2026-0405",
    "supplier": "ActiveGear NL",
-   "status": "PARTIAL_DELIVERY",
+   "status": "PARTIALLY_RECEIVED",
    "version": 1,
    "lines": "25 van 40 × Foamroller ontvangen",
    "total": "€ 560,00",
@@ -266,23 +266,24 @@
   }
  ],
  "poFlow": [
-  "CONCEPT",
-  "IN_REVIEW",
+  "DRAFT",
+  "AWAITING_APPROVAL",
   "APPROVED",
+  "SENDING",
   "SENT",
-  "CONFIRMED",
   "RECEIVED"
  ],
  "poLabel": {
-  "CONCEPT": "Concept",
-  "IN_REVIEW": "Wacht op goedkeuring",
-  "APPROVED": "Goedgekeurd",
-  "SENT": "Verstuurd",
-  "CONFIRMED": "Bevestigd door leverancier",
+  "DRAFT": "Concept",
+  "AWAITING_APPROVAL": "Wacht op goedkeuring",
+  "APPROVED": "Goedgekeurd, nog niet verstuurd",
+  "SENDING": "Wordt verstuurd",
+  "SENT": "Verstuurd en bevestigd door leverancier",
   "RECEIVED": "Ontvangen",
-  "PARTIAL_DELIVERY": "Deels ontvangen",
+  "PARTIALLY_RECEIVED": "Deels ontvangen",
   "OUTCOME_UNKNOWN": "Uitkomst onbekend",
-  "REJECTED": "Afgewezen"
+  "REJECTED": "Afgewezen",
+  "CANCELLED": "Geannuleerd"
  },
  "handoffs": [
   {
@@ -319,9 +320,8 @@
     ]
    ],
    "consequence": [
-    "De order wordt definitief in exact deze versie (2)",
-    "De order gaat naar de leverancier via de testconnector",
-    "De voorraad toont de order als onderweg"
+    "De order wordt goedgekeurd in exact deze versie (2)",
+    "Verzenden naar de leverancier is een aparte stap, daarna pas telt de voorraad de order als onderweg"
    ],
    "untouched": [
     "Er is nog niets besteld",
@@ -368,6 +368,9 @@
     "n": 2,
     "fp": "f7f048…beaf"
    },
+   "bridge": {
+    "kind": "purchase_order_approval"
+   },
    "amend": {
     "index": 2,
     "entry": [
@@ -393,11 +396,11 @@
       },
       {
        "key": "s0",
-       "label": "Order definitief gemaakt (exacte versie 2)"
+       "label": "Order goedgekeurd (exacte versie 2, vingerafdruk vastgelegd)"
       },
       {
        "key": "s1",
-       "label": "Order naar leverancier (testconnector)"
+       "label": "Nog niets verstuurd: verzenden is een aparte stap"
       },
       {
        "key": "s2",
@@ -407,11 +410,7 @@
      "effects": {
       "po": [
        "PO-2026-0412",
-       "SENT"
-      ],
-      "stock": [
-       "WH-PRO-2K",
-       "ordered"
+       "APPROVED"
       ]
      }
     },
@@ -443,9 +442,10 @@
     }
    ],
    "approval": {
-    "id": "b777c53f",
+    "id": "wf-9603a630",
+    "kind": "purchase_order_approval",
     "revision": 2,
-    "source": "lokaal, ApprovalGate"
+    "source": "WarehouseFlow-brug, lokaal"
    }
   },
   "w2": {
@@ -462,7 +462,7 @@
     ],
     [
      "De agent doet",
-     "Niets. Nooit stilzwijgend opnieuw bestellen"
+     "Niets. Eerst een statuscontrole bij de leverancier; nooit stilzwijgend opnieuw bestellen"
     ]
    ],
    "consequence": [
@@ -502,8 +502,7 @@
     }
    ],
    "version": {
-    "n": 1,
-    "fp": "c1b19c…2ea1"
+    "n": 1
    },
    "choices": [
     {
@@ -522,17 +521,21 @@
       },
       {
        "key": "s0",
-       "label": "Order gemarkeerd als verstuurd en bevestigd"
+       "label": "Statuscontrole bij leverancier: order gevonden"
       },
       {
        "key": "s1",
+       "label": "Order gemarkeerd als verstuurd en bevestigd"
+      },
+      {
+       "key": "s2",
        "label": "Voorraad toont order als onderweg"
       }
      ],
      "effects": {
       "po": [
        "PO-2026-0409",
-       "CONFIRMED"
+       "SENT"
       ],
       "stock": [
        "WH-BAR-12",
@@ -563,10 +566,10 @@
     },
     {
      "id": "resend",
-     "label": "Niet ontvangen: opnieuw versturen",
+     "label": "Leverancier bevestigt: niet ontvangen. Terug naar goedgekeurd",
      "kind": "danger",
      "needsReason": true,
-     "done": "opnieuw verstuurd",
+     "done": "terug naar goedgekeurd",
      "steps": [
       {
        "key": "auth",
@@ -578,26 +581,25 @@
       },
       {
        "key": "s0",
-       "label": "Zelfde order opnieuw verstuurd met zelfde order-ID"
+       "label": "Statuscontrole bij leverancier: order niet gevonden"
       },
       {
        "key": "s1",
+       "label": "Order terug op goedgekeurd; opnieuw versturen kan veilig met dezelfde transmissie-ID"
+      },
+      {
+       "key": "s2",
        "label": "Bevestiging naar jou in Telegram"
       }
      ],
      "effects": {
       "po": [
        "PO-2026-0409",
-       "SENT"
+       "APPROVED"
       ]
      }
     }
-   ],
-   "approval": {
-    "id": "5cb40d4d",
-    "revision": 1,
-    "source": "lokaal, ApprovalGate"
-   }
+   ]
   },
   "w3": {
    "requestLabel": "Wat het systeem zag",
@@ -655,6 +657,9 @@
    "version": {
     "n": 1,
     "fp": "798fc4…bbe9"
+   },
+   "bridge": {
+    "kind": "count_review"
    },
    "amend": {
     "index": 3,
@@ -722,9 +727,10 @@
     }
    ],
    "approval": {
-    "id": "b5d22787",
+    "id": "wf-28eee4fe",
+    "kind": "count_review",
     "revision": 1,
-    "source": "lokaal, ApprovalGate"
+    "source": "WarehouseFlow-brug, lokaal"
    }
   },
   "w4": {
@@ -776,8 +782,7 @@
     }
    ],
    "version": {
-    "n": 1,
-    "fp": "6bf9fa…f9b3"
+    "n": 1
    },
    "choices": [
     {
@@ -866,12 +871,7 @@
      ],
      "effects": {}
     }
-   ],
-   "approval": {
-    "id": "359b3be9",
-    "revision": 1,
-    "source": "lokaal, ApprovalGate"
-   }
+   ]
   },
   "w5": {
    "requestLabel": "Wat het systeem zag",
@@ -917,8 +917,7 @@
    ],
    "ai": [],
    "version": {
-    "n": 1,
-    "fp": "93f886…6cbc"
+    "n": 1
    },
    "choices": [
     {
@@ -986,12 +985,7 @@
       ]
      }
     }
-   ],
-   "approval": {
-    "id": "d6f99717",
-    "revision": 1,
-    "source": "lokaal, ApprovalGate"
-   }
+   ]
   }
  },
  "trace": {

@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-// Bouwt fixtures/warehouse.json en stempt alle voorstellen met een ECHTE vingerafdruk uit de
-// ApprovalGate van reza_ai_solutions (SHA-256 over het canonieke voorstel). Draait lokaal, geen netwerk.
+// Stempt de voorstellen van Gym, Installatie en Webshop voorstellen met een ECHTE vingerafdruk uit de
+// ApprovalGate van reza_ai_solutions (drie pakketten; het Magazijn wordt door seed-warehouse-bridge.mjs gestempeld) (SHA-256 over het canonieke voorstel). Draait lokaal, geen netwerk.
 //   node tools/seed-fixtures.mjs <pad/naar/reza_ai_solutions>
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, resolve } from "node:path";
-import { warehouse } from "./warehouse.data.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const backend = resolve(process.argv[2] || "../../../../reza_ai_solutions");
@@ -14,7 +13,7 @@ const fx = (n) => resolve(here, `../fixtures/${n}.json`);
 const short = (h) => `${h.slice(0, 6)}…${h.slice(-4)}`;
 const TENANT = "demo-tenant";
 
-const packs = { health: JSON.parse(readFileSync(fx("health"), "utf8")), service: JSON.parse(readFileSync(fx("service"), "utf8")), commerce: JSON.parse(readFileSync(fx("commerce"), "utf8")), warehouse: structuredClone(warehouse) };
+const packs = { health: JSON.parse(readFileSync(fx("health"), "utf8")), service: JSON.parse(readFileSync(fx("service"), "utf8")), commerce: JSON.parse(readFileSync(fx("commerce"), "utf8")) };
 const amended = (dec) => {
   const p = structuredClone(dec.proposal);
   if (dec.amend?.entry) p[dec.amend.index] = dec.amend.entry;

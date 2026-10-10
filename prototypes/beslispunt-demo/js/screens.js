@@ -172,8 +172,8 @@ export function stock(root) {
     })));
 }
 
-const POFLOW = ["CONCEPT", "IN_REVIEW", "APPROVED", "SENT", "CONFIRMED", "RECEIVED"];
-const POK = { RECEIVED: "ok", CONFIRMED: "ok", SENT: "ok", APPROVED: "ok", IN_REVIEW: "wait", CONCEPT: "idle", PARTIAL_DELIVERY: "wait", OUTCOME_UNKNOWN: "stop", REJECTED: "idle" };
+const POFLOW = ["DRAFT", "AWAITING_APPROVAL", "APPROVED", "SENDING", "SENT", "RECEIVED"];
+const POK = { RECEIVED: "ok", SENT: "ok", SENDING: "wait", APPROVED: "ok", AWAITING_APPROVAL: "wait", DRAFT: "idle", PARTIALLY_RECEIVED: "wait", OUTCOME_UNKNOWN: "stop", REJECTED: "idle", CANCELLED: "idle" };
 
 export function purchasing(root) {
   const p = state.pack, labels = p.poLabel;

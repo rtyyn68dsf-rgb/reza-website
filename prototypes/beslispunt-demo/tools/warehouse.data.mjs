@@ -1,5 +1,6 @@
-// Bron voor fixtures/warehouse.json. Vorm gebaseerd op Oscars beschrijving van WarehouseFlow;
-// de JSON-exports (15 Data Tables, mocks) volgen. Alle namen, aantallen en bedragen zijn synthetisch.
+// Bron voor fixtures/warehouse.json. Statussen en regels volgen de WarehouseFlow-engine (DRAFT, AWAITING_APPROVAL,
+// APPROVED, SENDING, SENT, OUTCOME_UNKNOWN, PARTIALLY_RECEIVED, REJECTED); beslispunten w1 en w3 worden door
+// tools/seed-warehouse-bridge.mjs gestempeld door de echte REZA WarehouseFlow-brug. Alle namen, aantallen en bedragen zijn synthetisch.
 const T = (t, x) => [t, x];
 const base = ["Beoordelaar bevoegd gecontroleerd", "Beslissing vastgelegd"].map((label, i) => ({ key: ["auth", "decide"][i], label }));
 const steps = (...more) => [...base, ...more.map((label, i) => ({ key: `s${i}`, label }))];
@@ -9,7 +10,7 @@ export const warehouse = {
     id: "warehouse", label: "Magazijn", audience: "Magazijn en inkoop", noun: "magazijnmelding",
     headline: "Welke voorraad- of inkoopactie wacht op jou?",
     lead: "WarehouseFlow beheert voorraad, reserveringen en inkoopconcepten. Een order definitief maken, voorraad boven de grens corrigeren of opnieuw bestellen bij onduidelijkheid doet hij nooit zelf.",
-    source: "Vorm gebaseerd op de beschrijving van WarehouseFlow. De JSON-exports volgen; tot dan zijn dit synthetische gegevens."
+    source: "Statussen en regels volgen de WarehouseFlow-proof of concept (geverifieerd, 60 tests). Synthetische gegevens; de inkoopgoedkeuring en de voorraadcorrectie zijn gestempeld door de echte WarehouseFlow-brug."
   },
   items: [
     { id: "w1", state: "waiting", title: "Inkooporder PO-2026-0412 goedkeuren (Whey isolaat 2 kg)", who: "Bestelpunt onderschreden · concept versie 2", since: "08:40", expires: "vandaag 17:00 (levertijd 3 dagen)", risk: "Geld vastleggen bij leverancier (€ 1.318,40)" },
@@ -35,16 +36,16 @@ export const warehouse = {
     { sku: "WH-MAT-YOGA", name: "Yogamat", onHand: 24, reserved: 3, reorder: 10, target: 40, expiry: "", supplier: "ActiveGear NL", status: "ok", item: "" }
   ],
   pos: [
-    { id: "PO-2026-0412", supplier: "NutriSource BV", status: "IN_REVIEW", version: 2, lines: "52 × Whey isolaat 2 kg", total: "€ 1.318,40", item: "w1", note: "Concept door WarehouseFlow (bestelpunt). Wacht op goedkeuring van exact deze versie." },
+    { id: "PO-2026-0412", supplier: "NutriSource BV", status: "AWAITING_APPROVAL", version: 2, lines: "52 × Whey isolaat 2 kg", total: "€ 1.318,40", item: "w1", note: "Concept door WarehouseFlow (bestelpunt). Wacht op goedkeuring van exact deze versie." },
     { id: "PO-2026-0409", supplier: "FitFood Wholesale", status: "OUTCOME_UNKNOWN", version: 1, lines: "6 × Eiwitreep doos 12", total: "€ 214,20", item: "w2", note: "Mogelijk verstuurd. De agent bestelt niet opnieuw." },
-    { id: "PO-2026-0413", supplier: "NutriSource BV", status: "CONCEPT", version: 1, lines: "36 × Omega-3 90 caps", total: "€ 411,12", item: "w6", note: "Bewaard. Niets verstuurd door storing in de inkoopkoppeling." },
-    { id: "PO-2026-0405", supplier: "ActiveGear NL", status: "PARTIAL_DELIVERY", version: 1, lines: "25 van 40 × Foamroller ontvangen", total: "€ 560,00", item: "w7", note: "Restant van 15 staat op nabestelling bij de leverancier." },
+    { id: "PO-2026-0413", supplier: "NutriSource BV", status: "DRAFT", version: 1, lines: "36 × Omega-3 90 caps", total: "€ 411,12", item: "w6", note: "Bewaard. Niets verstuurd door storing in de inkoopkoppeling." },
+    { id: "PO-2026-0405", supplier: "ActiveGear NL", status: "PARTIALLY_RECEIVED", version: 1, lines: "25 van 40 × Foamroller ontvangen", total: "€ 560,00", item: "w7", note: "Restant van 15 staat op nabestelling bij de leverancier." },
     { id: "PO-2026-0401", supplier: "NutriSource BV", status: "RECEIVED", version: 1, lines: "30 × Creatine 500 g", total: "€ 462,00", item: "", note: "Volledig ontvangen en op voorraad." }
   ],
-  poFlow: ["CONCEPT", "IN_REVIEW", "APPROVED", "SENT", "CONFIRMED", "RECEIVED"],
+  poFlow: ["DRAFT", "AWAITING_APPROVAL", "APPROVED", "SENDING", "SENT", "RECEIVED"],
   poLabel: {
-    CONCEPT: "Concept", IN_REVIEW: "Wacht op goedkeuring", APPROVED: "Goedgekeurd", SENT: "Verstuurd", CONFIRMED: "Bevestigd door leverancier",
-    RECEIVED: "Ontvangen", PARTIAL_DELIVERY: "Deels ontvangen", OUTCOME_UNKNOWN: "Uitkomst onbekend", REJECTED: "Afgewezen"
+    DRAFT: "Concept", AWAITING_APPROVAL: "Wacht op goedkeuring", APPROVED: "Goedgekeurd, nog niet verstuurd", SENDING: "Wordt verstuurd", SENT: "Verstuurd en bevestigd door leverancier",
+    RECEIVED: "Ontvangen", PARTIALLY_RECEIVED: "Deels ontvangen", OUTCOME_UNKNOWN: "Uitkomst onbekend", REJECTED: "Afgewezen", CANCELLED: "Geannuleerd"
   },
   handoffs: [
     { to: "CommerceFlow", what: "Beschikbare voorraad per artikel voor de webshop, reserveringen bij orders, en batches die met korting moeten.", note: "WarehouseFlow meldt; CommerceFlow beslist over prijs, actie en publicatie." },
@@ -55,7 +56,7 @@ export const warehouse = {
       requestLabel: "Wat het systeem zag",
       request: "Beschikbaar 8 stuks (14 op voorraad − 6 gereserveerd), bestelpunt 20. Geen open inkooporder voor dit artikel.",
       proposal: [["Leverancier", "NutriSource BV (toegestaan)"], ["Regels", "52 × Whey isolaat 2 kg à € 24,00"], ["Totaal", "€ 1.318,40 incl. transport"], ["Levering", "verwacht 14 okt 2026"]],
-      consequence: ["De order wordt definitief in exact deze versie (2)", "De order gaat naar de leverancier via de testconnector", "De voorraad toont de order als onderweg"],
+      consequence: ["De order wordt goedgekeurd in exact deze versie (2)", "Verzenden naar de leverancier is een aparte stap, daarna pas telt de voorraad de order als onderweg"],
       untouched: ["Er is nog niets besteld", "De leverancier heeft nog niets ontvangen"],
       safety: [
         [true, "Leverancier staat op de toegestane lijst", "NutriSource BV, goedgekeurd sinds feb 2026"],
@@ -69,16 +70,17 @@ export const warehouse = {
         { what: "Verschil uitgelegd", text: "De prijs is 2,6% hoger door de nieuwe offerte van 6 okt. Dit is uitleg, geen controle." }
       ],
       version: { n: 2 },
+      bridge: { kind: "purchase_order_approval", sourceRef: "PO-2026-0412" },
       amend: { index: 2, entry: ["Totaal", "€ 1.371,20 incl. transport (nieuwe offerte)"] },
       choices: [
-        { id: "approve", label: "Order goedkeuren (versie 2)", kind: "primary", done: "goedgekeurd", steps: steps("Order definitief gemaakt (exacte versie 2)", "Order naar leverancier (testconnector)", "Bevestiging naar jou in Telegram"), effects: { po: ["PO-2026-0412", "SENT"], stock: ["WH-PRO-2K", "ordered"] } },
+        { id: "approve", label: "Order goedkeuren (versie 2)", kind: "primary", done: "goedgekeurd", steps: steps("Order goedgekeurd (exacte versie 2, vingerafdruk vastgelegd)", "Nog niets verstuurd: verzenden is een aparte stap", "Bevestiging naar jou in Telegram"), effects: { po: ["PO-2026-0412", "APPROVED"] } },
         { id: "reject", label: "Afwijzen", kind: "danger", needsReason: true, done: "afgewezen", steps: steps(), effects: { po: ["PO-2026-0412", "REJECTED"] }, untouched: ["Er is niets besteld en de leverancier weet van niets"] }
       ]
     },
     w2: {
       requestLabel: "Wat het systeem zag",
       request: "09:41 verzending naar FitFood liep op een time-out. 10:05 antwoordde de leverancier: “Bedankt, we kijken ernaar.” Geen ordernummer, geen bevestiging.",
-      proposal: [["Order", "PO-2026-0409 · 6 × Eiwitreep doos 12"], ["Status", "OUTCOME_UNKNOWN (mogelijk verstuurd)"], ["De agent doet", "Niets. Nooit stilzwijgend opnieuw bestellen"]],
+      proposal: [["Order", "PO-2026-0409 · 6 × Eiwitreep doos 12"], ["Status", "OUTCOME_UNKNOWN (mogelijk verstuurd)"], ["De agent doet", "Niets. Eerst een statuscontrole bij de leverancier; nooit stilzwijgend opnieuw bestellen"]],
       consequence: ["Jij kiest wat de agent met deze order mag doen", "Zonder jouw keuze blijft de order zoals hij is"],
       untouched: ["Er is geen tweede verzending gedaan", "De voorraad rekent deze order nog niet als onderweg"],
       safety: [
@@ -90,9 +92,9 @@ export const warehouse = {
       ai: [{ what: "Antwoord geduid", text: "Het bericht lijkt een ontvangstbevestiging zonder toezegging. Dit is een lezing van de tekst, geen bewijs dat de order is aangenomen." }],
       version: { n: 1 },
       choices: [
-        { id: "confirmed", label: "Leverancier bevestigde: markeer als besteld", kind: "primary", done: "bevestigd besteld", steps: steps("Order gemarkeerd als verstuurd en bevestigd", "Voorraad toont order als onderweg"), effects: { po: ["PO-2026-0409", "CONFIRMED"], stock: ["WH-BAR-12", "ordered"] } },
+        { id: "confirmed", label: "Leverancier bevestigde: markeer als besteld", kind: "primary", done: "bevestigd besteld", steps: steps("Statuscontrole bij leverancier: order gevonden", "Order gemarkeerd als verstuurd en bevestigd", "Voorraad toont order als onderweg"), effects: { po: ["PO-2026-0409", "SENT"], stock: ["WH-BAR-12", "ordered"] } },
         { id: "ask", label: "Eerst navragen bij leverancier", kind: "neutral", done: "navraag klaargezet", steps: steps("Navraagbericht klaargezet (nog niet verstuurd)"), effects: {} },
-        { id: "resend", label: "Niet ontvangen: opnieuw versturen", kind: "danger", needsReason: true, done: "opnieuw verstuurd", steps: steps("Zelfde order opnieuw verstuurd met zelfde order-ID", "Bevestiging naar jou in Telegram"), effects: { po: ["PO-2026-0409", "SENT"] } }
+        { id: "resend", label: "Leverancier bevestigt: niet ontvangen. Terug naar goedgekeurd", kind: "danger", needsReason: true, done: "terug naar goedgekeurd", steps: steps("Statuscontrole bij leverancier: order niet gevonden", "Order terug op goedgekeurd; opnieuw versturen kan veilig met dezelfde transmissie-ID", "Bevestiging naar jou in Telegram"), effects: { po: ["PO-2026-0409", "APPROVED"] } }
       ]
     },
     w3: {
@@ -109,6 +111,7 @@ export const warehouse = {
       ],
       ai: [],
       version: { n: 1 },
+      bridge: { kind: "count_review", sourceRef: "COUNT-ZONE-B-0412" },
       amend: { index: 3, entry: ["Correctie", "−8 stuks (hertelling gaf 49)"] },
       choices: [
         { id: "book", label: "Correctie boeken (−6)", kind: "primary", done: "gecorrigeerd", steps: steps("Voorraad gecorrigeerd naar 51", "Webshop-beschikbaarheid bijgewerkt via CommerceFlow"), effects: { qty: ["WH-BND-RED", 51], stock: ["WH-BND-RED", "ok"] } },
