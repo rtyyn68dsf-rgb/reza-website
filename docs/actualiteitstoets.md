@@ -28,8 +28,31 @@ zeven gate-velden, hier staat wie wat wanneer doet en wat er gebeurt als de auto
 | 1e van de maand 05:00 UTC | Workflow `Maandblog`: concept-PR met de nieuwe editie | automatisch |
 | Week voor de maand | Onderwerp voor de volgende editie als concept klaar | sessie |
 
+## Waar je ziet wat er te reviewen is
+
+Alles wat op review van Roberto wacht, heeft het GitHub-label **`te-reviewen`**. De workflows zetten het
+automatisch op elke concept-PR (`bot/actualiteit-*` en `bot/blog-*`); een sessie zet het op andere PR's met
+een concept of beslispunt. Daarnaast:
+
+1. **Telegram en e-mail (aanbevolen).** Na elke ronde en na elke maandblog stuurt de laatste workflowstap
+   een bericht via de n8n-workflow "REZA Rolberichten": uitkomst, concept-PR, een lijst "Wacht op jou" met
+   links, en bij een mislukte beoordeling de actie (API-tegoed controleren). Urgent (iets mis, of er wacht
+   iets) komt direct op Telegram; "niets nieuws en niets wacht" komt alleen per e-mail. Dubbele meldingen
+   worden door n8n tegengehouden (`notice_key`).
+2. **Eén lijst in GitHub:** <https://github.com/pulls?q=is%3Aopen+is%3Apr+label%3Ate-reviewen+user%3Artyyn68dsf-rgb>
+   (toont beide repositories; als favoriet op het bureaublad te zetten).
+3. **Het weekmelding-issue** blijft de volledige vastlegging (scan, kosten, rapport).
+
+**Eenmalig instellen (door Roberto):** in beide repositories het GitHub-geheim `REZA_ROLBERICHT_KEY` zetten
+op de waarde van de header `X-REZA-Key` van het webhook (n8n-credential "REZA AI Solutions Webhook Auth").
+Zonder dat geheim blijft de workflow gewoon draaien en staat er in de run alleen de waarschuwing
+"REZA_ROLBERICHT_KEY ontbreekt". Het meldscript is `scripts/actualiteit/meld-telegram.mjs`; met
+`node scripts/actualiteit/meld-telegram.mjs --dry-run` ziet u de payload zonder iets te versturen.
+Alleen de rol `roberto` heeft in n8n een ontvanger; een andere rol vraagt een besluit en een regel in de workflow.
+
 ## Maandagcontrole (5 minuten)
 
+0. Kwam er vanochtend een Telegram-bericht? Zo niet (en staat het geheim wel), dan is de run niet tot de laatste stap gekomen.
 1. Weekmelding-issue ("Actualiteitsronde: weekmeldingen" in Legal, hetzelfde in Health): staat er een
    reactie van vandaag, en staat er **"niet volledig afgerond"** of **"API-kosten $0.00"**? Dan is de
    beoordeling niet gelopen.

@@ -171,11 +171,12 @@ jobs:
             echo
             echo "</details>"
           } > "$body"
+          gh label create te-reviewen --color D93F0B --description "Wacht op review van Roberto" --force >/dev/null 2>&1 || true
           if [ "$(gh pr view "$branch" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
-            gh pr edit "$branch" --body-file "$body"
+            gh pr edit "$branch" --body-file "$body" --add-label te-reviewen
             url=$(gh pr view "$branch" --json url -q .url)
           else
-            url=$(gh pr create --draft --base main --head "$branch" \
+            url=$(gh pr create --draft --base main --head "$branch" --label te-reviewen \
               --title "Actualiteitsronde $BANK $datum — VEREIST $REVIEW REVIEW" \
               --body-file "$body")
           fi
@@ -228,6 +229,26 @@ jobs:
             nr="${url##*/}"
           fi
           gh issue comment "$nr" --body-file "$melding"
+
+      - name: Telegram-melding
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOORT: actualiteit
+          NAAM: ${{ env.BANK }}
+          UITKOMST: ${{ steps.scan.outputs.uitkomst || 'FAILED' }}
+          CLAUDE: ${{ steps.claude.outcome }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          WACHT_BESTAND: ${{ runner.temp }}/wacht.tsv
+          REZA_ROLBERICHT_KEY: ${{ secrets.REZA_ROLBERICHT_KEY }}
+        run: |
+          gh pr list --state open --label te-reviewen --json title,url \
+            -q '.[] | "\(.title)\t\(.url)"' > "$WACHT_BESTAND" 2>/dev/null || : > "$WACHT_BESTAND"
+          node scripts/actualiteit/meld-telegram.mjs
 
       - name: Rood bij onvolledige ronde
         if: steps.scan.outputs.uitkomst == 'PARTIAL' || steps.scan.outputs.uitkomst == 'FAILED' || steps.scan.outputs.uitkomst == '' || steps.claude.outcome == 'failure'
