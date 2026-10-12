@@ -728,7 +728,24 @@ export const blogPosts: BlogPost[] = [
     ],
     profielCtaUrl:
       "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_zwaar_of_licht",
-    status: "draft",
+    status: "review",
+    // Eindredactie akkoord 12-10-2026. Publicatie op 2 november 2026: dan status "published", gepubliceerdOp en
+    // laatstBijgewerktOp invullen en de twee controles hieronder afvinken na vergelijking met de PubMed-abstracts.
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-10-12",
+      evidenceGeverifieerd: false,
+      vertalingenGeverifieerd: false,
+      beperkingen: {
+        nl: "De onderzoeken gingen over volwassenen die krachttraining deden en geven groepsgemiddelden; de bibliotheekrecords noemen geen aparte uitkomsten voor mensen van 40 tot 70 jaar. In de vergelijkingen tussen lichte en zware gewichten liepen alle sets tot spierfalen. Het artikel schrijft geen persoonlijke belasting, aantal herhalingen of tempo voor.",
+        en: "The studies involved adults who did strength training and report group averages; the library records report no separate results for people aged 40 to 70. In the comparisons between light and heavy weights all sets were taken to muscular failure. The article does not prescribe a personal load, number of repetitions or tempo.",
+      },
+      medischeDisclaimer: {
+        nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch- of trainingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Raadpleeg een arts of fysiotherapeut voordat u uw belasting aanpast of met krachttraining begint, zeker bij gewrichts- of rugklachten, een blessure, een hart- of vaatziekte, een te hoge bloeddruk of medicatiegebruik.",
+        en: "This article is intended solely as general educational information. It is not medical or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor or physiotherapist before changing your loading or starting strength training, especially if you have joint or back complaints, an injury, a heart or vascular condition, high blood pressure or take medication.",
+      },
+    },
     geplandVoor: "2026-11-02",
   },
 ];
