@@ -47,10 +47,12 @@ describe("medische blogpublicatiepoort", () => {
   }
 
   it("publiceert precies zes tweetalige, gereviewde artikelen en houdt het novemberconcept achter de poort", () => {
-    // 11-10-2026: zes gepubliceerde artikelen plus het novemberconcept (status draft).
+    // 12-10-2026: zes gepubliceerde artikelen plus het novemberartikel, klaargezet (status review, akkoord eindredactie).
     expect(blogPosts).toHaveLength(7);
-    expect(draftBlogPosts).toHaveLength(1);
-    expect(draftBlogPosts[0].slug).toBe("zwaar-of-licht-krachttraining-spiergroei");
+    expect(draftBlogPosts).toHaveLength(0);
+    expect(blogPosts.filter((post) => post.status === "review").map((post) => post.slug)).toEqual([
+      "zwaar-of-licht-krachttraining-spiergroei",
+    ]);
     expect(publishedBlogPosts).toHaveLength(6);
 
     for (const post of publishedBlogPosts) {
@@ -308,16 +310,25 @@ describe("artikeltekst: tussenkoppen en inline links", () => {
   });
 });
 
-describe("novemberconcept 2026: zwaar of licht tillen (draft)", () => {
+describe("novemberartikel 2026: zwaar of licht tillen (klaargezet, nog niet gepubliceerd)", () => {
   const SLUG = "zwaar-of-licht-krachttraining-spiergroei";
   const post = blogPosts.find((p) => p.slug === SLUG);
 
-  it("blijft een draft: niet publiek, niet in de sitemap en niet in generateStaticParams", () => {
-    expect(post?.status).toBe("draft");
+  it("blijft klaargezet: niet publiek, niet in de sitemap en niet in generateStaticParams", () => {
+    expect(post?.status).toBe("review");
     expect(post && passesBlogPublicationGate(post)).toBe(false);
     expect(getPublishedBlogPost(SLUG)).toBeUndefined();
     expect(generateStaticParams().some((param) => param.slug === SLUG)).toBe(false);
     expect(sitemap().some((entry) => entry.url.includes(SLUG))).toBe(false);
+  });
+
+  it("legt het akkoord van de eindredactie vast, maar vinkt de evidence- en vertaalcontrole pas af bij publicatie", () => {
+    if (!post || post.status !== "review") throw new Error("artikel niet in review");
+    expect(post.review?.reviewerNaam).toBe("Roberto Djaló");
+    expect(post.review?.gereviewdOp).toBe("2026-10-12");
+    expect(post.review?.evidenceGeverifieerd).toBe(false);
+    expect(post.review?.vertalingenGeverifieerd).toBe(false);
+    expect(post.geplandVoor).toBe("2026-11-02");
   });
 
   it("noemt alleen evidence uit de bibliotheek en heeft NL en EN voor elke alinea", () => {
