@@ -23,7 +23,8 @@ describe("Evidence Library Integrity", () => {
       // 23-09-2026: twee records uit studies100 ingetrokken (onverifieerbaar record en een dubbele opname van Grgic 2022); zie docs/actualiteit/2026-09-23-health-evidence.md.
       // + 2 uit de inhaalronde van 23-09-2026 = 167
       // + 1 uit de ronde van 28-09-2026 = 168
-      expect(studies).toHaveLength(168);
+      // + 1 uit de ronde van 05-10-2026 = 169
+      expect(studies).toHaveLength(169);
     });
 
     it("should have no duplicate slugs", () => {
@@ -153,7 +154,7 @@ describe("Evidence Library Integrity", () => {
       expect(missing.map((s) => s.slug)).toEqual([]);
     });
 
-    it("de sitemap verwijst naar precies 168 unieke studie-detailroutes per taal", () => {
+    it("de sitemap verwijst naar precies 169 unieke studie-detailroutes per taal", () => {
       const urls = sitemap().map((entry) => entry.url);
       expect(new Set(urls).size).toBe(urls.length);
       const nlStudy = urls.filter((u) =>
@@ -162,8 +163,8 @@ describe("Evidence Library Integrity", () => {
       const enStudy = urls.filter((u) =>
         u.startsWith("https://rezahealthandperformance.nl/en/onderzoeken/"),
       );
-      expect(nlStudy).toHaveLength(168);
-      expect(enStudy).toHaveLength(168);
+      expect(nlStudy).toHaveLength(169);
+      expect(enStudy).toHaveLength(169);
 
       const slugs = studies.map((s) => s.slug).sort();
       const nlSlugs = nlStudy.map((u) => u.split("/onderzoeken/")[1]).sort();
