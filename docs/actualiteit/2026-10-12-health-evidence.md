@@ -11,20 +11,20 @@
 PubMed en doi.org zijn vanuit de sessie niet bereikbaar (netwerkbeleid). Een datumgefilterde scan sinds 5 oktober was daarom
 niet mogelijk. Er is geen nieuw onderzoek beoordeeld en er is niets op titel afgewezen of opgenomen. De scan van maandag
 19 oktober (die loopt vanaf de laatste geslaagde geplande ronde) dekt het venster 5 tot en met 18 oktober, zodra het API-tegoed
-is hersteld. Tot die tijd geldt de stand van [PR #77](https://github.com/rtyyn68dsf-rgb/reza-website/pull/77) van 5 oktober.
+is hersteld. De ronde van 5 oktober ([PR #77](https://github.com/rtyyn68dsf-rgb/reza-website/pull/77)) is op 12 oktober gemerged, zie paragraaf 2.
 
-## 2. Open: PR #77 (koudwaterdompeling) en het CONFLICT
+## 2. PR #77 (koudwaterdompeling): besloten en gemerged op 12 oktober
 
-Uitkomst per onderwerp, ongewijzigd ten opzichte van het rapport van 11 oktober:
+Uitkomst per onderwerp:
 
 | Onderwerp | Status |
 | --- | --- |
-| Koudwaterdompeling, umbrella review (PMID 42816732) | NEW EVIDENCE in PR #77, rating C, wacht op medische review |
-| Spiervermogen na koudwaterdompeling (Choo 2022, PMID 36862831) | CONFLICT, niet opgelost; beslissing eindredactie nodig |
+| Koudwaterdompeling, umbrella review (PMID 42816732) | NEW EVIDENCE, rating C, gemerged met PR #77 |
+| Spiervermogen na koudwaterdompeling (Choo 2022, PMID 36862831) | CONFLICT besloten door Roberto Djaló (12-10): samenvatting genuanceerd naar "vermogen: wisselend", gemerged met PR #77 |
 | Cafeïne en herstel (PMID 42823978) | kandidaat, niet opgenomen |
 | Lopez 2021 (PMID 33433148) | te controleren op corrigendum (PMID 35029596) |
 
-PR #77 wordt niet gemerged zolang het CONFLICT niet is beslist en de abstractcijfers niet tegen PubMed zijn gelegd.
+PR #77 is op uitdrukkelijk verzoek van de eindredactie gemerged. Niet gedaan: de abstractcijfers van PMID 42816732 zijn in deze sessie niet opnieuw tegen PubMed gelegd (niet bereikbaar); ze stammen uit de lezing in de geplande run van 5 oktober. Dat blijft een controlepunt voor de medische review.
 
 ## 3. Novemberartikel: klaargezet, niet gepubliceerd
 
