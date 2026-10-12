@@ -46,9 +46,11 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("publiceert precies zes tweetalige, gereviewde artikelen", () => {
-    expect(blogPosts).toHaveLength(6);
-    expect(draftBlogPosts).toHaveLength(0);
+  it("publiceert precies zes tweetalige, gereviewde artikelen en houdt het novemberconcept achter de poort", () => {
+    // 11-10-2026: zes gepubliceerde artikelen plus het novemberconcept (status draft).
+    expect(blogPosts).toHaveLength(7);
+    expect(draftBlogPosts).toHaveLength(1);
+    expect(draftBlogPosts[0].slug).toBe("zwaar-of-licht-krachttraining-spiergroei");
     expect(publishedBlogPosts).toHaveLength(6);
 
     for (const post of publishedBlogPosts) {
@@ -303,5 +305,40 @@ describe("artikeltekst: tussenkoppen en inline links", () => {
         expect(renderInline(alinea.nl)).toEqual([alinea.nl]);
       }
     }
+  });
+});
+
+describe("novemberconcept 2026: zwaar of licht tillen (draft)", () => {
+  const SLUG = "zwaar-of-licht-krachttraining-spiergroei";
+  const post = blogPosts.find((p) => p.slug === SLUG);
+
+  it("blijft een draft: niet publiek, niet in de sitemap en niet in generateStaticParams", () => {
+    expect(post?.status).toBe("draft");
+    expect(post && passesBlogPublicationGate(post)).toBe(false);
+    expect(getPublishedBlogPost(SLUG)).toBeUndefined();
+    expect(generateStaticParams().some((param) => param.slug === SLUG)).toBe(false);
+    expect(sitemap().some((entry) => entry.url.includes(SLUG))).toBe(false);
+  });
+
+  it("noemt alleen evidence uit de bibliotheek en heeft NL en EN voor elke alinea", () => {
+    if (!post) throw new Error("concept ontbreekt");
+    const bestaand = new Set(studies.map((study) => study.slug));
+    expect(post.evidenceSlugs.length).toBeGreaterThan(0);
+    for (const slug of post.evidenceSlugs) expect(bestaand.has(slug), slug).toBe(true);
+    for (const alinea of post.inhoud) {
+      expect(alinea.nl.trim()).not.toBe("");
+      expect(alinea.en.trim()).not.toBe("");
+    }
+  });
+
+  it("gebruikt tussenkoppen, een profielcampagne alleen in het Nederlands en geen gedachtestreepjes of verboden opvulwoorden", () => {
+    if (!post) throw new Error("concept ontbreekt");
+    const tekst = post.inhoud.flatMap((alinea) => [alinea.nl, alinea.en]).join("\n");
+    expect(tekst).not.toMatch(/[—–]/);
+    expect(tekst).not.toMatch(/\b(cruciaal|baanbrekend|naadloos|essentieel|transformatief|robuust|gamechanger|ongekend)\b/i);
+    expect(post.inhoud.some((alinea) => isHeading(alinea.nl))).toBe(true);
+    expect(post.profielCtaUrl).toContain("utm_campaign=november_2026_zwaar_of_licht");
+    expect(post.inhoud.map((alinea) => alinea.nl).join("\n")).toContain(post.profielCtaUrl ?? "x");
+    expect(post.inhoud.map((alinea) => alinea.en).join("\n")).not.toContain("profiel.rezahealthandperformance.nl");
   });
 });
