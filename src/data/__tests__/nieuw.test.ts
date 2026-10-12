@@ -28,9 +28,11 @@ describe("NIEUW-markering", () => {
     }
   });
 
-  it("de ronde van 28 september markeert de nieuwe publicatie", () => {
+  it("de ronde van 12 oktober markeert de nieuwe publicatie en het herziene record", () => {
     const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug);
-    expect(slugs).toContain("koolhydraat-mondspoelen-prestatie-2026");
+    expect(slugs).toContain("koudwaterdompeling-herstel-adaptatie-umbrella-2026");
+    expect(slugs).toContain("koudwaterdompeling-herstel-fysieke-prestatie-herzien");
+    expect(slugs).not.toContain("koolhydraat-mondspoelen-prestatie-2026");
     expect(slugs).not.toContain("valpreventie-multifactoriele-interventies-cochrane-2026");
     expect(slugs).not.toContain("training-botgezondheid-onderarm-vrouwen-2026");
   });

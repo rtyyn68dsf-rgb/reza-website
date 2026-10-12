@@ -22,8 +22,9 @@ describe("REZA PR #2 studietoevoeging", () => {
     // 152 bestaande + 3 uit de actualiteitenronde = 155 buiten PR #2; totaal 167.
     // 23-09-2026: twee records uit studies100 ingetrokken (onverifieerbaar record en een dubbele opname van Grgic 2022); zie docs/actualiteit/2026-09-23-health-evidence.md.
     // 28-09-2026: + 1 uit de ronde van 28-09-2026 = 156 buiten PR #2; totaal 168.
-    expect(existing.length).toBe(156); // incl. 6 uit actualiteitenrondes
-    expect(studies).toHaveLength(168);
+    // 05-10-2026: + 1 uit de ronde van 05-10-2026 = 157 buiten PR #2; totaal 169.
+    expect(existing.length).toBe(157); // incl. 7 uit actualiteitenrondes
+    expect(studies).toHaveLength(169);
     expect(studiesRezaPr2).toHaveLength(12);
   });
 
@@ -98,7 +99,7 @@ describe("REZA PR #2 studietoevoeging", () => {
 
   it("the new studies should be reflected in the per-pillar counts", () => {
     const total = Object.values(studyCountByPillar).reduce((a, b) => a + b, 0);
-    expect(total).toBe(168);
+    expect(total).toBe(169);
   });
 
   it("the new studies should resolve via getStudyBySlug-style lookup", () => {
