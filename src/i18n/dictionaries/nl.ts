@@ -33,7 +33,26 @@ export const nl = {
     blog: "Blog",
     contact: "Contact",
     privacy: "Privacyverklaring",
-    cta: "Plan een kennismaking",
+    cta: "Plan uw gratis proefles",
+    /**
+     * Hoofdmenu in drie onderdelen (6 oktober 2026, opdracht Roberto): de
+     * zeven losse kopjes zijn samengebracht onder twee uitklapmenu's plus
+     * Strength Log. Elke pagina blijft bestaan en bereikbaar.
+     */
+    kennisbank: "Kennisbank",
+    strengthLogShort: "Strength Log",
+    menu: {
+      overRezaPage: "Waarom REZA",
+      evidenceLibrary: "Evidence library",
+      descriptions: {
+        overReza: "Wie erachter zit en waarom het zo precies gaat",
+        begeleiding: "1-op-1 of 1-op-2, vijf pijlers in één plan",
+        werkwijze: "Hoe een traject stap voor stap verloopt",
+        onderzoeken: "Openbare bibliotheek met onderzoek, in gewone taal",
+        blog: "Artikelen over training, voeding en herstel",
+        maaltijdbriefing: "Uw voeding vastleggen met een foto",
+      },
+    },
   },
   footer: {
     tagline: "Persoonlijke, wetenschappelijk onderbouwde begeleiding voor kracht, gezondheid en prestatie.",
@@ -66,15 +85,17 @@ export const nl = {
     meta: {
       title: "Persoonlijke kracht- en gezondheidsbegeleiding in Amersfoort | REZA",
       description:
-        "1-op-1 of 1-op-2 begeleiding in training, voeding en herstel. Een plan dat past bij uw lichaam, agenda en doelen. Start met een kennismaking.",
+        "1-op-1 of 1-op-2 begeleiding in training, voeding en herstel. Een plan dat past bij uw lichaam, agenda en doelen. Start met een gratis proefles.",
     },
     hero: {
       eyebrow: "REZA Health & Performance",
       title: "Sterker worden op een manier",
       titleAccent: "die in uw leven past.",
       lead: "Persoonlijke begeleiding in kracht, voeding en herstel. Uw programma volgt uw lichaam, uw agenda en wat u in het dagelijks leven wilt kunnen.",
-      ctaPrimary: "Plan een kennismaking",
+      ctaPrimary: "Plan uw gratis proefles",
       ctaSecondary: "Bekijk hoe het werkt",
+      /** Tekstlink onder de hoofdknop: het Performance Profile als rustige tweede route. */
+      profileLink: "Nog niet zeker? Doe de 4-minutencheck",
     },
     forWho: {
       eyebrow: "Voor wie",
@@ -174,6 +195,58 @@ export const nl = {
       ctaLabel: "Bekijk de volledige werkwijze",
     },
     /**
+     * Gratis proefles (6 oktober 2026): het aanbod op de homepage. Alleen
+     * feiten die Roberto heeft bevestigd: 60 minuten inclusief kort
+     * intakegesprek, op de Stadsring in Amersfoort, gratis, en iemand
+     * meenemen mag. Geen reactietermijn of andere beloftes verzonnen.
+     */
+    trial: {
+      eyebrow: "Gratis proefles",
+      title: "Zo verloopt uw proefles",
+      lead: "Eén afspraak van 60 minuten, gratis en vrijblijvend. U ervaart zelf hoe begeleiding bij REZA werkt, voordat u ergens aan vastzit.",
+      steps: [
+        {
+          title: "Aanmelden",
+          description: "Laat via het formulier weten wie u bent en wat u wilt bereiken. Roberto neemt persoonlijk contact op om een moment af te stemmen.",
+        },
+        {
+          title: "Kort intakegesprek",
+          description: "We beginnen met uw doel, uw week en wat uw lichaam aan geschiedenis heeft, zodat de training daarop aansluit.",
+        },
+        {
+          title: "Samen trainen",
+          description: "Daarna trainen we. Techniek, belasting en correcties zoals ze in een echte sessie gaan.",
+        },
+      ],
+      facts: [
+        { label: "Duur", value: "60 minuten, inclusief intake" },
+        { label: "Locatie", value: "Stadsring 201, Amersfoort" },
+        { label: "Samen", value: "Neem gerust een partner, vriend of familielid mee" },
+        { label: "Kosten", value: "Gratis en vrijblijvend" },
+      ],
+      ctaLabel: "Plan uw gratis proefles",
+    },
+    /** Kennisbank-teaser: één blok met de drie routes naar de inhoud. */
+    kennis: {
+      eyebrow: "Kennisbank",
+      title: "Onderbouwd, en voor iedereen te lezen",
+      lead: "Wat in uw programma staat, is terug te voeren op onderzoek. Die bronnen houden we openbaar bij, met uitleg in gewone taal.",
+      items: [
+        {
+          title: "Evidence library",
+          description: "Per studie wat er onderzocht is, hoe zwaar het bewijs weegt en wat het betekent voor de praktijk.",
+          linkLabel: "Bekijk de evidence library",
+        },
+        {
+          title: "Blog",
+          description: "Praktische duiding naast de bibliotheek, geschreven vanuit de begeleiding zelf.",
+          linkLabel: "Lees de artikelen",
+        },
+      ],
+      profileTitle: "Performance Profile",
+      profileDescription: "Ontdek in 4 minuten welke factor uw vooruitgang nu begrenst.",
+    },
+    /**
      * Voorheen "family" met de letterverklaring van de naam REZA — die
      * stond woordelijk ook al op Over REZA. Deze sectie vertelt nu het
      * verhaal achter de begeleiding (Roberto) in plaats van de naam voor
@@ -197,9 +270,9 @@ export const nl = {
       linkLabel: "Lees meer over REZA",
     },
     cta: {
-      title: "Begin met een gesprek",
-      lead: "Een kennismaking kost niets en verplicht u tot niets. We bespreken waar u nu staat, wat u wilt bereiken en of REZA daarvoor de juiste keuze is. Als dat niet zo is, zeggen we dat.",
-      ctaPrimary: "Plan een kennismaking",
+      title: "Plan uw gratis proefles",
+      lead: "Een proefles kost niets en verplicht u tot niets. We bespreken waar u nu staat, trainen samen en kijken of REZA de juiste keuze voor u is. Als dat niet zo is, zeggen we dat.",
+      ctaPrimary: "Plan uw gratis proefles",
       ctaSecondary: "Bekijk de onderzoeken",
     },
   },
@@ -211,14 +284,14 @@ export const nl = {
      * Toegevoegd 6 september 2026.
      */
     meta: {
-      title: "Plan een kennismaking | REZA Health & Performance",
+      title: "Plan uw gratis proefles | REZA Health & Performance",
       description:
-        "Een kort, vrijblijvend gesprek over uw situatie en doel. U hoort ook eerlijk als REZA niet de juiste keuze voor u is.",
+        "Een gratis proefles van 60 minuten in Amersfoort: kort intakegesprek en samen trainen. U hoort ook eerlijk als REZA niet de juiste keuze voor u is.",
     },
     hero: {
-      eyebrow: "Contact",
-      title: "Een kennismaking begint met een gesprek",
-      lead: "Vertel kort wie u bent en waar u naartoe wilt. We nemen persoonlijk contact op om een moment af te stemmen dat u uitkomt.",
+      eyebrow: "Gratis proefles",
+      title: "Plan uw gratis proefles",
+      lead: "Vertel kort wie u bent en waar u naartoe wilt. We nemen persoonlijk contact op om een moment af te stemmen dat u uitkomt. Heeft u een andere vraag? Ook die kunt u hier stellen.",
     },
     reassurance: {
       title: "Wat u kunt verwachten",
@@ -228,8 +301,8 @@ export const nl = {
           description: "U krijgt bericht van Roberto zelf, niet van een geautomatiseerd systeem. We stemmen samen een moment af dat u uitkomt.",
         },
         {
-          title: "Een kort, vrijblijvend gesprek",
-          description: "We bespreken uw situatie, uw doel en wat er nodig is om daar te komen.",
+          title: "60 minuten, gratis en vrijblijvend",
+          description: "Een kort intakegesprek over uw situatie en doel, daarna trainen we samen. Op de Stadsring in Amersfoort, en u mag gerust iemand meenemen.",
         },
         {
           title: "Geen verkooppraatje",
@@ -258,6 +331,23 @@ export const nl = {
       consent:
         "Ik heb de privacyverklaring gelezen en begrijp dat REZA Health & Performance mijn gegevens gebruikt om naar aanleiding van dit bericht contact met mij op te nemen.",
       submit: "Verstuur bericht",
+      /**
+       * Proefles-variant van hetzelfde formulier (homepage en /contact).
+       * Zelfde server action, validatie en aflevering; alleen de labels
+       * en de voorselectie verschillen.
+       */
+      trial: {
+        interest: "Met wie komt u trainen?",
+        interestPlaceholder: "Maak een keuze",
+        interestOptions: {
+          pt1op1: "Alleen (1-op-1)",
+          pt1op2: "Samen met iemand (1-op-2)",
+        },
+        message: "Wat wilt u bereiken?",
+        messagePlaceholder: "Een paar zinnen is genoeg. Bijvoorbeeld: sterker worden, van een terugkerende klacht af, of weer kunnen wat u vroeger kon.",
+        submit: "Plan mijn gratis proefles",
+        successTitle: "Dank u, uw aanvraag voor een proefles is binnen.",
+      },
       submitting: "Bezig met versturen…",
       successTitle: "Uw bericht is verstuurd.",
       successBody: "We nemen persoonlijk contact met u op om een moment af te stemmen.",
@@ -323,7 +413,7 @@ export const nl = {
     slot: {
       body: "De beste manier om te beoordelen of dit bij u past, is de werkwijze bekijken. Daar staat stap voor stap wat er gebeurt vanaf het eerste gesprek.",
       ctaPrimary: "Bekijk de werkwijze",
-      ctaSecondary: "Plan een kennismaking",
+      ctaSecondary: "Plan uw gratis proefles",
     },
   },
   begeleiding: {
@@ -418,8 +508,8 @@ export const nl = {
         },
       ],
     },
-    closing: "Wat hiervan voor u het belangrijkste is, hangt af van waar u nu staat. Dat is precies wat we in een kennismaking uitzoeken.",
-    cta: "Plan een kennismaking",
+    closing: "Wat hiervan voor u het belangrijkste is, hangt af van waar u nu staat. Dat is precies wat we in een gratis proefles uitzoeken.",
+    cta: "Plan uw gratis proefles",
     ctaSecondary: "Bekijk de werkwijze",
     microcopy: "Tarieven bespreken we in het gesprek, zodra duidelijk is welke begeleiding bij u past.",
   },
@@ -493,11 +583,11 @@ export const nl = {
     expect: {
       title: "Wat u kunt verwachten",
       body: [
-        "Het eerste gesprek is vrijblijvend en kost u niets. U hoeft niets voor te bereiden, al helpt het als u weet hoe uw week er gemiddeld uitziet.",
+        "De eerste afspraak is een gratis proefles van 60 minuten: een kort intakegesprek en daarna samen trainen. Vrijblijvend. U hoeft niets voor te bereiden, al helpt het als u weet hoe uw week er gemiddeld uitziet.",
         "Als blijkt dat REZA niet de juiste keuze voor u is, hoort u dat in dat gesprek. Iemand die vooral in een groep gedijt is hier op de verkeerde plek, en dat is beter om vooraf vast te stellen.",
       ],
     },
-    ctaPrimary: "Plan een kennismaking",
+    ctaPrimary: "Plan uw gratis proefles",
     ctaSecondary: "Bekijk de onderzoeken",
   },
   onderzoeken: {
@@ -655,7 +745,7 @@ export const nl = {
     closing:
       "Deze bibliotheek is geen bijlage. De inhoud bepaalt hoe programma's worden opgebouwd en waar de grenzen liggen van wat we durven beloven. Waar het bewijs sterk is, is de aanpak stellig. Waar het dun is, houden we ruimte voor het idee dat het anders kan liggen.",
     ctaPrimary: "Bekijk de vijf pijlers",
-    ctaSecondary: "Plan een kennismaking",
+    ctaSecondary: "Plan uw gratis proefles",
   },
   strengthLog: {
     eyebrow: "REZA Strength Log",
@@ -677,8 +767,8 @@ export const nl = {
         ],
       },
     ],
-    closing: "Wilt u weten hoe Strength Log in uw traject past? Neem het mee in een kennismaking.",
-    ctaPrimary: "Bespreek dit in een kennismaking",
+    closing: "Wilt u weten hoe Strength Log in uw traject past? Neem het mee in uw gratis proefles.",
+    ctaPrimary: "Bespreek dit in uw gratis proefles",
     ctaSecondary: "Bekijk de werkwijze",
   },
   /*
@@ -698,7 +788,7 @@ export const nl = {
     platformLabel: "Platformen",
     platformValue: "iOS en Android, in voorbereiding",
     disclaimer: "Er is nog niets te downloaden en er kan nog niet worden ingelogd. Wat u hier ziet is een vooruitblik op het inlogscherm, geen werkende app.",
-    ctaPrimary: "Plan een kennismaking",
+    ctaPrimary: "Plan uw gratis proefles",
     ctaSecondary: "Lees over Strength Log",
     screen: {
       portal: "Begeleiding",
@@ -765,9 +855,9 @@ export const nl = {
       body: "Het weekpatroon, de reactie van uw coach en de koppeling met uw training en herstel zijn onderdeel van de begeleiding en alleen beschikbaar voor klanten, niet in deze demo.",
     },
     cta: {
-      title: "Bespreek dit in een kennismaking",
+      title: "Bespreek dit in uw gratis proefles",
       lead: "Wilt u weten hoe de Maaltijdbriefing in uw traject past?",
-      ctaPrimary: "Plan een kennismaking",
+      ctaPrimary: "Plan uw gratis proefles",
       ctaSecondary: "Bekijk de werkwijze",
     },
   },
@@ -830,7 +920,7 @@ export const nl = {
     verantwoordelijkePrefix: "Verwerkingsverantwoordelijke in de zin van de AVG is",
     verantwoordelijkeKvkPrefix: "ingeschreven bij de Kamer van Koophandel onder nummer",
     formTitle: "Het contactformulier",
-    formBody: "Wat u via het contactformulier invult (naam, e-mailadres, eventueel telefoonnummer en uw bericht) wordt per e-mail naar REZA Health & Performance verstuurd en niet in een database op de website opgeslagen. Wij gebruiken het alleen om uw vraag te beantwoorden en een kennismaking voor te bereiden. Grondslag: maatregelen op uw verzoek voorafgaand aan een overeenkomst (artikel 6, lid 1, onder b, AVG). Deel in het formulier bij voorkeur geen medische details; die bespreken we liever persoonlijk. Berichten die niet tot begeleiding leiden, bewaren we niet langer dan nodig voor de afhandeling.",
+    formBody: "Wat u via het contactformulier invult wordt per e-mail naar REZA Health & Performance verstuurd. Alleen uw contactgegevens, interesse en de herkomst van uw aanvraag komen in onze afgeschermde Lead Desk voor opvolging; uw berichttekst niet. Wij gebruiken de gegevens alleen om uw vraag te beantwoorden en een kennismaking voor te bereiden. Grondslag: maatregelen op uw verzoek voorafgaand aan een overeenkomst (artikel 6, lid 1, onder b, AVG). Deel in het formulier bij voorkeur geen medische details; die bespreken we liever persoonlijk. Berichten die niet tot begeleiding leiden, bewaren we niet langer dan nodig voor de afhandeling.",
     noTrackingTitle: "Websitestatistieken (alleen met uw toestemming)",
     noTrackingBody: "Alleen als u daarvoor toestemming geeft, gebruikt deze website Google Analytics 4 om te meten hoe bezoekers de site gebruiken. Advertentiefuncties en Google-signalen staan uit; er worden geen advertentieprofielen gemaakt. Zonder toestemming wordt het script niet geladen en worden er geen statistiekcookies geplaatst. Grondslag: toestemming (artikel 6, lid 1, onder a, AVG). U kunt uw keuze op elk moment wijzigen of intrekken via \"Cookie-instellingen\" onderaan elke pagina.",
     hostingTitle: "Hosting en serverlogs",

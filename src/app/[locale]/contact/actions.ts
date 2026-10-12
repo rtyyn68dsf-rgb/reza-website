@@ -8,6 +8,10 @@ import { MailerNotConfiguredError } from "@/lib/mailer";
 import { ContactDeliveryTimeoutError, confirmContactSubmission, deliverContactSubmission } from "@/lib/contact-inbox";
 import { isInterestKey, validateContactForm } from "@/lib/contact-validation";
 import type { ContactFormState } from "@/lib/contact-form-state";
+import {
+  formSubmissionSessionId,
+  forwardSubmissionToLeadDesk,
+} from "@/lib/lead-generator/lead-desk-forward";
 
 /**
  * Server action achter het contactformulier. Bewust hier (i.p.v. een
@@ -35,6 +39,9 @@ export async function submitContactForm(
   }
 
   const rawInterest = String(formData.get("interest") ?? "").trim();
+  // Proefles-variant van het formulier (6 oktober 2026): alleen een
+  // markering in het bericht aan REZA, verder exact dezelfde route.
+  const isTrialRequest = String(formData.get("request") ?? "") === "proefles";
 
   const values = {
     name: String(formData.get("name") ?? "").trim(),
@@ -67,9 +74,27 @@ export async function submitContactForm(
       email: values.email,
       phone: values.phone || undefined,
       interest: interestLabel,
-      message: values.message,
+      message: isTrialRequest
+        ? `${locale === "en" ? "Free trial session request" : "Aanvraag gratis proefles"}\n\n${values.message}`
+        : values.message,
     };
     await deliverContactSubmission(submission);
+    await forwardSubmissionToLeadDesk({
+      brand: "health",
+      name: submission.name,
+      email: submission.email,
+      phone: submission.phone,
+      sessionId: formSubmissionSessionId([
+        submission.email.trim().toLowerCase(),
+        submission.message.trim(),
+      ]),
+      submittedAt: new Date().toISOString(),
+      sourceKind: "health_contact",
+      intentPriority: "standard",
+      routeHint: isInterestKey(rawInterest) ? rawInterest : "contact",
+      lawfulBasis: "precontractueel",
+      consentVersion: "2.4",
+    });
     const confirmed = await confirmContactSubmission(submission, locale === "en" ? "en" : "nl");
     return { status: "success", errors: {}, confirmed };
   } catch (error) {

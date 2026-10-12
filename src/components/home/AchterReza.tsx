@@ -11,8 +11,21 @@ import { Reveal } from "@/components/ui/Reveal";
  * Deze sectie vertelt nu het verhaal achter de begeleiding zelf; de
  * naamverklaring staat voortaan uitsluitend op Over REZA.
  */
-export function AchterReza({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
+export function AchterReza({
+  locale,
+  dictionary,
+  compact = false,
+}: {
+  locale: Locale;
+  dictionary: Dictionary;
+  /**
+   * Homepage (6 oktober 2026): alleen de eerste alinea, zonder de vijf
+   * waarden. Het volledige verhaal en de waarden staan op Over REZA.
+   */
+  compact?: boolean;
+}) {
   const { achterReza } = dictionary.home;
+  const paragraphs = compact ? achterReza.body.slice(0, 1) : achterReza.body;
 
   return (
     <section className="section-y">
@@ -27,13 +40,14 @@ export function AchterReza({ locale, dictionary }: { locale: Locale; dictionary:
           <Eyebrow>{achterReza.eyebrow}</Eyebrow>
           <h2 className="mt-3">{achterReza.title}</h2>
           <div className="mt-4 max-w-xl">
-            {achterReza.body.map((paragraph) => (
+            {paragraphs.map((paragraph) => (
               <p key={paragraph} className="text-lead mt-4 first:mt-0">
                 {paragraph}
               </p>
             ))}
           </div>
 
+          {compact ? null : (
           <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {achterReza.values.map((value, i) => (
               <div key={value.title} className="hairline pt-4">
@@ -41,6 +55,7 @@ export function AchterReza({ locale, dictionary }: { locale: Locale; dictionary:
               </div>
             ))}
           </dl>
+          )}
 
           <Button href={`/${locale}/over-reza`} variant="secondary" size="md" className="mt-8">
             {achterReza.linkLabel}

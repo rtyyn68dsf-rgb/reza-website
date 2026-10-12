@@ -5,7 +5,11 @@
 
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { forwardToLeadDesk } from "./lead-desk-forward";
+import {
+  formSubmissionSessionId,
+  forwardSubmissionToLeadDesk,
+  forwardToLeadDesk,
+} from "./lead-desk-forward";
 
 vi.mock("server-only", () => ({}));
 
@@ -34,6 +38,8 @@ describe("forwardToLeadDesk", () => {
     delete process.env.LEAD_DESK_URL;
     delete process.env.LEAD_DESK_PUBLISHABLE_KEY;
     delete process.env.LEAD_DESK_INGEST_TOKEN;
+    delete process.env.N8N_LEAD_EVENT_URL;
+    delete process.env.N8N_LEAD_EVENT_SECRET;
     vi.restoreAllMocks();
   });
 
@@ -57,10 +63,41 @@ describe("forwardToLeadDesk", () => {
     expect(body.p.answers).toBeUndefined();
     expect(body.p.scores).toBeUndefined();
     expect(body.p.business_unit).toBe("legal");
+    expect(body.p.source_kind).toBe("reality_scan");
     expect(body.p_token).toBe("t".repeat(64));
     const [url, init] = f.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("https://abcdefghijklmnop.supabase.co/rest/v1/rpc/ld_ingest_inbound_token");
     expect((init.headers as Record<string, string>).Authorization).toBeUndefined();
+  });
+
+  it("stuurt minimale formuliergegevens met een stabiele sessiereferentie door", async () => {
+    const f = vi.fn().mockResolvedValue(new Response(JSON.stringify({ created: true }), { status: 200 }));
+    const sessionId = formSubmissionSessionId(["contact", "proef@example.com", "Mijn vraag"]);
+    expect(sessionId).toMatch(/^form_[a-f0-9]{40}$/);
+    expect(formSubmissionSessionId(["contact", "proef@example.com", "Mijn vraag"])).toBe(sessionId);
+
+    expect(await forwardSubmissionToLeadDesk({
+      brand: "health",
+      name: "Proef Persoon",
+      email: "proef@example.com",
+      phone: "+31 6 12345678",
+      sessionId,
+      submittedAt: "2026-10-04T18:00:00Z",
+      sourceKind: "health_contact",
+      intentPriority: "standard",
+      routeHint: "one",
+      lawfulBasis: "precontractueel",
+      consentVersion: "2.4",
+    }, f as unknown as typeof fetch)).toBe("forwarded");
+
+    const body = JSON.parse((f.mock.calls[0][1] as RequestInit).body as string);
+    expect(body.p).toMatchObject({
+      phone: "+31 6 12345678",
+      session_id: sessionId,
+      source_kind: "health_contact",
+      lawful_basis: "precontractueel",
+    });
+    expect(body.p.message).toBeUndefined();
   });
 
   it("slaat over zonder ingest-token", async () => {
@@ -88,5 +125,35 @@ describe("forwardToLeadDesk", () => {
     const logged = log.mock.calls.flat().join(" ");
     expect(logged).not.toContain("proef@example.com");
     expect(logged).not.toContain("Proef");
+  });
+
+  it("stuurt een nieuwe e-mailduplicaat niet met een niet-canonieke correlatie naar n8n", async () => {
+    process.env.N8N_LEAD_EVENT_URL = "https://automation.example.com/webhook/reza-lead-events-v1";
+    process.env.N8N_LEAD_EVENT_SECRET = "s".repeat(64);
+    const f = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      id: "123e4567-e89b-42d3-a456-426614174000",
+      created: false,
+      duplicate: true,
+    }), { status: 200 }));
+
+    expect(await forwardToLeadDesk(baseLead, f as unknown as typeof fetch)).toBe("duplicate");
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+
+  it("kan een idempotente herhaling met dezelfde sessie veilig opnieuw aanbieden aan n8n", async () => {
+    process.env.N8N_LEAD_EVENT_URL = "https://automation.example.com/webhook/reza-lead-events-v1";
+    process.env.N8N_LEAD_EVENT_SECRET = "s".repeat(64);
+    const f = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        id: "123e4567-e89b-42d3-a456-426614174000",
+        created: false,
+        idempotent: true,
+      }), { status: 200 }))
+      .mockResolvedValueOnce(new Response("{}", { status: 200 }));
+
+    expect(await forwardToLeadDesk(baseLead, f as unknown as typeof fetch)).toBe("duplicate");
+    expect(f).toHaveBeenCalledTimes(2);
+    const [, eventRequest] = f.mock.calls[1] as [string, RequestInit];
+    expect((eventRequest.headers as Record<string, string>)["X-Correlation-ID"]).toBe(baseLead.sessionId);
   });
 });

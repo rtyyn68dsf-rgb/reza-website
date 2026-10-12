@@ -68,7 +68,7 @@ export default async function Contact({
           {vanProfiel ? (
             <p className="mt-6 max-w-lg border-l border-gold/40 pl-4 text-muted-foreground">
               Dank u voor het invullen van uw Performance Profile. Laat hieronder weten wanneer het u
-              uitkomt; wij nemen persoonlijk contact met u op voor een kennismaking. Uw uitslag hoeft u
+              uitkomt; wij nemen persoonlijk contact met u op om uw gratis proefles in te plannen. Uw uitslag hoeft u
               niet over te typen.
             </p>
           ) : null}
@@ -96,7 +96,12 @@ export default async function Contact({
 
         <Reveal delayMs={60}>
           <Card className="relative overflow-hidden">
-            <ContactForm locale={locale} dictionary={dictionary} defaultInterest={vanProfiel ? voorkeur : undefined} />
+            <ContactForm
+              locale={locale}
+              dictionary={dictionary}
+              variant="trial"
+              defaultInterest={vanProfiel ? voorkeur : undefined}
+            />
           </Card>
         </Reveal>
       </Container>

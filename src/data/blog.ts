@@ -608,6 +608,129 @@ export const blogPosts: BlogPost[] = [
     gepubliceerdOp: "2026-10-02",
     laatstBijgewerktOp: "2026-10-02",
   },
+  // ---- Novembereditie (concept, nog niet gereviewd): zwaar of licht tillen ----
+  {
+    slug: "zwaar-of-licht-krachttraining-spiergroei",
+    categorie: { nl: "Training", en: "Training" },
+    titel: {
+      nl: "Moet u zwaar tillen om spier op te bouwen?",
+      en: "Do you have to lift heavy to build muscle?",
+    },
+    samenvatting: {
+      nl: "Voor spiergroei maakt het gewicht minder uit dan vaak wordt gedacht, mits de sets echt vermoeiend zijn. Voor kracht blijft zwaarder tillen beter. Wat laten de meta-analyses zien, en wat zeggen ze niet?",
+      en: "For muscle growth the weight matters less than people often think, as long as the sets are truly tiring. For strength, heavier lifting stays better. What do the meta-analyses show, and what do they not say?",
+    },
+    auteur: {
+      naam: "Roberto",
+      rol: {
+        nl: "Oprichter, REZA Health & Performance",
+        en: "Founder, REZA Health & Performance",
+      },
+    },
+    seoTitle: {
+      nl: "Zwaar of licht tillen voor spiergroei? | REZA Health & Performance",
+      en: "Lifting heavy or light for muscle growth? | REZA Health & Performance",
+    },
+    seoDescription: {
+      nl: "Lichte en zware gewichten geven vergelijkbare spiergroei als de sets echt vermoeiend zijn; voor kracht wint zwaar. Wat het onderzoek laat zien en wat niet.",
+      en: "Light and heavy weights give comparable muscle growth when sets are truly tiring; for strength, heavy wins. What the research shows and what it does not.",
+    },
+    ogImage: "/og/reza-og-nl.png",
+    inhoud: [
+      {
+        nl: "Wie met krachttraining begint, hoort snel dat het zwaar moet. Wie last heeft van een schouder, knie of rug, hoort juist dat zware gewichten beter vermeden kunnen worden. Beide verhalen zijn te grof. De vraag is wat het gewicht doet voor spiergroei en wat voor kracht.",
+        en: "Start strength training and you soon hear that it has to be heavy. If you have a sore shoulder, knee or back, you hear the opposite: that heavy weights are best avoided. Both stories are too blunt. The question is what the weight does for muscle growth and what it does for strength.",
+      },
+      {
+        nl: "Het korte antwoord uit meta-analyses: voor spiergroei maakt het gewicht minder uit dan vaak wordt gedacht, zolang de sets echt vermoeiend zijn. Voor kracht blijft zwaarder tillen beter.",
+        en: "The short answer from meta-analyses: for muscle growth the weight matters less than people often think, as long as the sets are truly tiring. For strength, heavier lifting remains better.",
+      },
+      {
+        nl: "## Lichte en zware gewichten vergeleken",
+        en: "## Light and heavy weights compared",
+      },
+      {
+        nl: "Schoenfeld en collega's bundelden in 2017 eenentwintig studies bij volwassenen zonder bekende aandoeningen. Alle sets liepen tot spierfalen en de trainingsperiode duurde minstens zes weken. Met lichte gewichten groeiden de spieren vergelijkbaar met zware gewichten. De kracht nam wel meer toe met zware gewichten.",
+        en: "In 2017, Schoenfeld and colleagues pooled twenty-one studies in adults without known medical conditions. All sets were taken to muscular failure and the training period lasted at least six weeks. With light weights, muscles grew about as much as with heavy weights. Strength did increase more with heavy weights.",
+      },
+      {
+        nl: "Carvalho en collega's keken in 2022 naar studies waarin het totale trainingsvolume van de lichte en de zware groep gelijk was. Ook daar was de spiergroei vergelijkbaar en viel de krachtwinst gunstiger uit bij zwaardere belasting.",
+        en: "In 2022, Carvalho and colleagues looked at studies in which the total training volume of the light and heavy groups was matched. There too, muscle growth was comparable and strength gains favoured heavier loads.",
+      },
+      {
+        nl: "In 2021 schreven Schoenfeld en collega's een overzicht (geen systematische review) over de vraag welke belasting bij welk doel past. Hun conclusie: de bekende 'hypertrofiezone' van 8 tot 12 herhalingen is niet uniek optimaal. Spiergroei is over een breed scala aan belastingen te behalen, zolang de inspanning voldoende is. Voor maximale kracht blijft zware belasting beter.",
+        en: "In 2021, Schoenfeld and colleagues wrote an overview (not a systematic review) on which load suits which goal. Their conclusion: the familiar 'hypertrophy zone' of 8 to 12 repetitions is not uniquely optimal. Muscle growth can be achieved across a wide range of loads, as long as effort is sufficient. For maximal strength, heavy loads remain better.",
+      },
+      {
+        nl: "## Wat 'licht' in deze studies betekende",
+        en: "## What 'light' meant in these studies",
+      },
+      {
+        nl: "In de vergelijking van 2017 eindigde elke set bij spierfalen, het punt waarop de volgende herhaling niet meer lukt. Een lichte set was dus geen gemakkelijke set. De studies zetten niet 'zwaar en hard' tegenover 'licht en gemakkelijk', maar 'zwaar en hard' tegenover 'licht en hard'.",
+        en: "In the 2017 comparison every set ended at muscular failure, the point where the next repetition no longer works. A light set was therefore not an easy set. The studies did not compare 'heavy and hard' with 'light and easy', but 'heavy and hard' with 'light and hard'.",
+      },
+      {
+        nl: "Of iedere set zover moet gaan, is een aparte vraag. Daarover schreven we in [moet u tot spierfalen trainen](/nl/blog/trainen-tot-falen-of-niet). De review die we daar bespreken laat zien dat volledig falen niet in elke set nodig is om kracht of spiermassa op te bouwen. Hoe dicht u bij dat punt moet blijven, bepaalt dit artikel niet.",
+        en: "Whether every set has to go that far is a separate question. We covered it in [do you need to train to muscle failure](/en/blog/trainen-tot-falen-of-niet). The review we discuss there shows that going all the way to failure is not necessary in every set to build strength or muscle. How close to that point you should stay is not something this article decides.",
+      },
+      {
+        nl: "## En het tempo?",
+        en: "## And the tempo?",
+      },
+      {
+        nl: "Ook over het tempo bestaat een hardnekkig verhaal: langzaam tillen zou beter zijn voor spieren. Enes en collega's vergeleken veertien studies waarin een langzamer tempo (gemiddeld ongeveer 3,5 seconde per herhaling) werd afgezet tegen een sneller tempo (gemiddeld ongeveer 1 seconde), terwijl de overige trainingsvariabelen gelijk waren gehouden. Beide groepen groeiden vergelijkbaar. Het verschil was triviaal.",
+        en: "There is a persistent story about tempo too: lifting slowly is supposed to be better for muscle. Enes and colleagues compared fourteen studies in which a slower tempo (on average about 3.5 seconds per repetition) was set against a faster tempo (on average about 1 second), with all other training variables held constant. Both groups grew about equally. The difference was trivial.",
+      },
+      {
+        nl: "Rustig en gecontroleerd bewegen blijft in onze begeleiding staan, maar om andere redenen. Om spiergroei uit te lokken is het voorschrijven van een precies tempo niet nodig.",
+        en: "Controlled movement stays part of our coaching, but for other reasons. Prescribing a precise tempo is not needed to drive muscle growth.",
+      },
+      {
+        nl: "## Wat dit niet zegt",
+        en: "## What this does not say",
+      },
+      {
+        nl: "Alle genoemde onderzoeken gaan over volwassenen die krachttraining deden en geven groepsgemiddelden. De bibliotheekrecords noemen geen aparte uitkomsten voor mensen van 40 tot 70 jaar. Dat zware gewichten slecht zouden zijn, staat nergens, en dat lichte gewichten voor iedereen veilig zijn ook niet. Wie kracht als doel heeft, bijvoorbeeld om zwaardere dingen te kunnen tillen, komt met zwaardere belasting verder.",
+        en: "All of the studies mentioned involve adults who did strength training and report group averages. The library records report no separate results for people aged 40 to 70. Nothing in them says heavy weights are bad, and nothing says light weights are safe for everyone. If strength is your goal, for example to be able to lift heavier things, heavier loading takes you further.",
+      },
+      {
+        nl: "## Wat dit in de praktijk kan betekenen",
+        en: "## What this can mean in practice",
+      },
+      {
+        nl: "Voelen zware gewichten nu niet prettig aan door een schouder, knie of rug? Dan sluit dit onderzoek niet uit dat lichtere gewichten toch spiermassa opbouwen, mits de sets echt vermoeiend zijn. Voor kracht lijkt zwaarder tillen te blijven lonen. Een keuze tussen die twee hoeft u niet in één keer te maken: de belasting kan met uw doel meebewegen. Hoe u klein begint, leest u in ons artikel over [hoe weinig krachttraining genoeg is](/nl/blog/minimale-effectieve-dosis-krachttraining).",
+        en: "Do heavy weights feel uncomfortable right now because of a shoulder, knee or back? This research does not rule out that lighter weights still build muscle, as long as the sets are truly tiring. For strength, heavier lifting appears to keep paying off. You do not have to choose between the two once and for all: the load can move with your goal. How to start small is explained in our article on [how little strength training is enough](/en/blog/minimale-effectieve-dosis-krachttraining).",
+      },
+      {
+        nl: "Alle onderzoeken staan met hun beperkingen in onze Evidence Library, onder meer [lage versus hoge belasting](/nl/onderzoeken/lage-versus-hoge-belasting-kracht-hypertrofie-2017) en [repetitietempo en spiergroei](/nl/onderzoeken/repetitietempo-en-spiergroei-2026).",
+        en: "All of the studies, with their limitations, are in our Evidence Library, including [low versus high load](/en/onderzoeken/lage-versus-hoge-belasting-kracht-hypertrofie-2017) and [repetition tempo and muscle growth](/en/onderzoeken/repetitietempo-en-spiergroei-2026).",
+      },
+      {
+        nl: "## Wanneer u beter eerst overlegt",
+        en: "## When to check first",
+      },
+      {
+        nl: "Heeft u klachten aan gewrichten of rug, een blessure, een hart- of vaatziekte, een te hoge bloeddruk of gebruikt u medicatie? Overleg dan met uw arts of fysiotherapeut voordat u de belasting aanpast. Een uitkomst bij onderzochte groepen zegt niets over uw situatie.",
+        en: "Do you have joint or back complaints, an injury, a heart or vascular condition, high blood pressure, or do you take medication? Then talk to your doctor or physiotherapist before you change your loading. A result in the groups studied says nothing about your situation.",
+      },
+      {
+        nl: "Dit artikel is algemene uitleg. Persoonlijke coaching gaat verder: daar kijken we naar uw situatie, uw belastbaarheid en uw doelen, en wat voor u de volgende stap is. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_zwaar_of_licht). Dat kost ongeveer vier minuten en laat zien welke factor uw vooruitgang op dit moment het meest begrenst. U kunt ook lezen hoe onze [persoonlijke begeleiding](/nl/begeleiding) werkt.",
+        en: "This article is general education. Personal coaching goes further: there we look at your situation, your capacity and your goals, and at what the next step is for you. You can read how our [personal coaching](/en/begeleiding) works.",
+      },
+    ],
+    gerelateerdeSlugs: ["trainen-tot-falen-of-niet", "minimale-effectieve-dosis-krachttraining"],
+    evidenceSlugs: [
+      "lage-versus-hoge-belasting-kracht-hypertrofie-2017",
+      "hypertrofie-krachtwinst-gelijk-volume-belasting",
+      "belastingsadvies-herhalingscontinuum-herbeoordeling",
+      "repetitietempo-en-spiergroei-2026",
+      "trainen-tot-spierfalen-kracht-hypertrofie",
+    ],
+    profielCtaUrl:
+      "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_zwaar_of_licht",
+    status: "draft",
+    geplandVoor: "2026-11-02",
+  },
 ];
 
 const evidenceSlugs = new Set(studies.map((study) => study.slug));
