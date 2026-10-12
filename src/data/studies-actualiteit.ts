@@ -99,7 +99,7 @@ export const studiesActualiteit: Study[] = [
       nl: "Het bewijs is van lage tot zeer lage zekerheid en de onderliggende reviews zijn van lage kwaliteit. De voordelen hangen af van de uitkomst en het moment van meten; voor duurprestatie was er alleen direct na het bad een verbetering en geen later voordeel.",
       en: "The evidence is of low to very low certainty and the underlying reviews are of low quality. The benefits depend on the outcome and timing of measurement; endurance performance improved only immediately after immersion, with no later benefit.",
     },
-    lastUpdated: "2026-10-05",
+    lastUpdated: "2026-10-12",
     relatedStudies: [
       "koudwaterdompeling-versus-passief-herstel-prestatie",
       "koudwaterdompeling-herstel-fysieke-prestatie-herzien",

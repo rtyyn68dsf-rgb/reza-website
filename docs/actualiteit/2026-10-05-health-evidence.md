@@ -92,3 +92,11 @@ Niet opgenomen, maar mogelijk waardevol na lezing van de volledige tekst.
 ## Versie
 
 169 records. `npx tsc --noEmit` schoon; tests 283/283.
+
+## Besluit eindredactie 12-10-2026 (Roberto Djaló)
+
+- CONFLICT onder 2: gekozen voor de tweede optie. De samenvatting van Choo 2022 zegt nu: geen consistent voordeel voor kracht of sprintherstel, voor vermogen wisselend, met verwijzing naar de umbrella review van 2026 (mogelijk beter vermogen na 24 uur). Beoordeling B en overige velden ongewijzigd; `lastUpdated` 2026-10-12.
+- De abstractlezing van PMID 42816732 stamt uit de geplande run van 5 oktober; PubMed was in de sessie van 12 oktober niet bereikbaar en is daar niet opnieuw gelezen.
+- `LIBRARY_LAST_UPDATED` 2026-10-12 en `EVIDENCE_PUBLICATION_VERSION` 2026.10.12; het nieuwe record en het herziene Choo-record krijgen het NIEUW-label.
+- Kandidaat PMID 42823978 (cafeïne) blijft niet opgenomen.
+

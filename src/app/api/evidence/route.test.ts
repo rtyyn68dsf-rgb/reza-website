@@ -13,7 +13,7 @@ describe("GET /api/evidence", () => {
     expect(res.headers.get("Cache-Control")).toContain("public");
 
     const data = await res.json();
-    expect(data.publicationVersion).toBe("2026.09.23");
+    expect(data.publicationVersion).toBe("2026.10.12");
     expect(data.lastUpdated).toBe(LIBRARY_LAST_UPDATED);
     expect(data.totalCount).toBe(169);
     expect(data.filteredCount).toBe(169);
