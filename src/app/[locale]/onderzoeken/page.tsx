@@ -1,235 +1,173 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
-import { ResearchLibrary } from "@/components/research/ResearchLibrary";
-import { ResearchLibrarySkeleton } from "@/components/research/ResearchLibrarySkeleton";
-import {
-  studies,
-  toStudySummaries,
-  LIBRARY_LAST_UPDATED,
-  isNieuwInLaatsteRonde,
-} from "@/data/studies";
+import { studies, toStudySummaries, type Rating } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
+import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
+import { fill, getLibraryStats } from "@/lib/library-stats";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Chapter } from "@/components/ui/Chapter";
+import { CtaRow } from "@/components/ui/CtaRow";
+import { Folio, FolioRows } from "@/components/ui/Folio";
+import { PageIntro } from "@/components/ui/PageIntro";
+import { Spread } from "@/components/ui/Spread";
+import { EvidenceDistribution } from "@/components/system/EvidenceDistribution";
+import { ResearchLibrary } from "@/components/research/ResearchLibrary";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: Locale }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
-  const title = d.nav.onderzoeken;
-  const description = d.onderzoeken.heroIntro[0];
-  return {
-    title,
-    description,
-    alternates: buildAlternates(locale, "/onderzoeken"),
-    ...buildSocialCard({
-      locale,
-      path: "/onderzoeken",
-      title,
-      description,
-      siteName: d.meta.siteName,
-    }),
-  };
+  return buildPageMetadata({
+    locale,
+    path: "/onderzoeken",
+    title: d.onderzoeken.meta.title,
+    // Het aantal komt uit de data; stond hardgecodeerd als 167.
+    description: fill(d.onderzoeken.meta.description, { count: studies.length }),
+    siteName: d.meta.siteName,
+  });
 }
 
 /**
- * Onderzoeken / evidence library (sitemap-item 6). Content: content-pack/05
- * + content-pack/06 (audit 12-08-2026), uitgebreid op 13-08-2026 met 100
- * publicaties uit een aparte evidence-library-export (zie studies100.ts).
- * Data-driven: alle publicaties staan in src/data/studies.ts, hier alleen
- * gerenderd via <ResearchLibrary> (clientside zoeken, filteren, sorteren
- * en paginering — uitgebreid op 21-08-2026) en
- * <ResearchCard>, die elk doorlinkt naar een eigen detailpagina op
- * /onderzoeken/[slug]. Voorheen toonde deze pagina tien hardcoded studies
- * zonder filter of detailpagina (zie git-historie); dat was bewust
- * aangemerkt als vervolgwerk (content-pack/07, sectie F1, punt 4 en 8) en
- * is met de 12-08-wijziging voltooid.
+ * Onderzoeksbibliotheek (redesign 14-10-2026) — het onderscheidende
+ * merkmiddel. Opbouw: belofte en live stand (folio met aantal, datum, nieuw,
+ * verdeling A–D), dan de bibliotheek zelf (zoeken en filteren, eerste 25
+ * rijen in de statische HTML), daarna hoe wij beoordelen en de ratingschaal,
+ * en de medische disclaimer. Alle getallen komen uit src/data/studies.ts.
  */
-export default async function Onderzoeken({
-  params,
-}: {
-  params: Promise<{ locale: Locale }>;
-}) {
+export default async function Onderzoeken({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const dictionary = getDictionary(locale);
-  // Wat er in de laatste actualiteitenronde bij kwam; het getal komt uit de
-  // data, nooit uit de copy.
-  const nieuwCount = studies.filter(isNieuwInLaatsteRonde).length;
-  const rondeDatum = new Intl.DateTimeFormat(locale, {
-    dateStyle: "long",
-    timeZone: "UTC",
-  }).format(new Date(LIBRARY_LAST_UPDATED));
-  const { onderzoeken } = dictionary;
-
-  // TASK-HEALTH-004: transformeer volledige Study[] → locale-specifieke
-  // StudySummary[] server-side, zodat alleen de velden die ResearchCard
-  // gebruikt (single-locale) naar de client gaan. Het volledige
-  // Study-object blijft beschikbaar voor de detailpagina via getStudyBySlug.
+  const t = dictionary.onderzoeken;
+  const stats = getLibraryStats(locale);
+  const ratingLabels = Object.fromEntries(t.ratings.map((r) => [r.grade, r.label])) as Record<Rating, string>;
 
   return (
     <>
-      {/* Structured Data: BreadcrumbList (schema.org)
-          Home → Onderzoeken */}
       <JsonLd
         data={buildBreadcrumb([
-          {
-            name: dictionary.nav.home,
-            url: `https://rezahealthandperformance.nl/${locale}`,
-          },
+          { name: dictionary.nav.home, url: `https://rezahealthandperformance.nl/${locale}` },
           { name: dictionary.nav.onderzoeken },
         ])}
       />
-      <Section rhythm="tight">
-        <Container width="article">
-          <p className="text-sm text-muted-foreground">{onderzoeken.eyebrow}</p>
-          <h1 className="mt-3">{onderzoeken.title}</h1>
-          {onderzoeken.heroIntro.map((paragraph) => (
-            <p key={paragraph} className="text-lead mt-4">
-              {paragraph}
-            </p>
-          ))}
-        </Container>
-      </Section>
+      <PageIntro
+        label={t.eyebrow}
+        title={t.title}
+        lead={t.heroIntro[0]}
+        facts={[
+          { label: dictionary.facts.publicationsLabel, value: <span className="numerals">{stats.total}</span> },
+          { label: dictionary.facts.updatedLabel, value: stats.lastUpdated },
+        ]}
+      >
+        <p className="mt-4 measure text-fg-muted">{t.heroIntro[1]}</p>
+      </PageIntro>
 
-      <Section rhythm="tight" className="!pt-0">
-        <Container width="article">
-          <h2 className="!text-base">{onderzoeken.twoEntries.title}</h2>
-          <div className="mt-6 divide-y divide-divider border-y border-divider sm:grid sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            <div className="py-5 sm:pr-8">
-              <p className="font-medium text-foreground">
-                {onderzoeken.twoEntries.practical.label}
-              </p>
-              <p className="mt-2 text-muted-foreground">
-                {onderzoeken.twoEntries.practical.description}
-              </p>
+      <Chapter tight aria-label={t.library.folioTitle}>
+        <Spread>
+          <Folio title={t.library.folioTitle} status="fact" statusLabel={t.library.folioStatus} labelledBy="bibliotheek-stand">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+              <FolioRows
+                rows={[
+                  ...(stats.newCount > 0
+                    ? [
+                        {
+                          label: t.library.newLabel,
+                          value: (
+                            <>
+                              {fill(t.library.newValue, { count: stats.newCount, date: stats.lastUpdated })}{" "}
+                              {/* Gewone link (volledige navigatie): de bibliotheek leest de filterstand bij het laden. */}
+                              <a href={`/${locale}/onderzoeken?nieuw=ja#bibliotheek`} className="link">
+                                {t.library.newLink}
+                              </a>
+                            </>
+                          ),
+                        },
+                      ]
+                    : []),
+                ]}
+              />
+              <div className="grid content-start gap-6">
+                <EvidenceDistribution data={stats.byRating} labels={ratingLabels} caption={t.library.distributionLabel} />
+                <div>
+                  <p className="label">{t.library.pillarsLabel}</p>
+                  <ul className="mt-2 grid gap-x-6 gap-y-1 text-small min-[24rem]:grid-cols-2">
+                    {stats.byPillar.map((p) => (
+                      <li key={p.pillar} className="flex justify-between gap-3">
+                        <span className="text-fg-muted">{t.pillarLabels[p.pillar]}</span>
+                        <span className="numerals text-fg">{p.count}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
-            <div className="py-5 sm:pl-8">
-              <p className="font-medium text-foreground">
-                {onderzoeken.twoEntries.deep.label}
-              </p>
-              <p className="mt-2 text-muted-foreground">
-                {onderzoeken.twoEntries.deep.description}
-              </p>
+          </Folio>
+        </Spread>
+      </Chapter>
+
+      <Chapter ruled aria-labelledby="bibliotheek">
+        <Spread
+          margin={
+            <div>
+              <p className="label">{t.twoEntries.title}</p>
+              <div className="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+                {[t.twoEntries.practical, t.twoEntries.deep].map((entry) => (
+                  <div key={entry.label} className="border-l border-rule-strong pl-4">
+                    <p className="text-small font-semibold text-fg">{entry.label}</p>
+                    <p className="mt-1 text-small text-fg-muted">{entry.description}</p>
+                  </div>
+                ))}
+              </div>
             </div>
+          }
+        >
+          <h2 id="bibliotheek">{t.library.title}</h2>
+          <p className="mt-4 measure text-fg-muted">{t.library.lead.replace("{count}", String(stats.total))}</p>
+          <div className="mt-8">
+            <ResearchLibrary studies={toStudySummaries(studies, locale)} locale={locale} onderzoeken={t} />
           </div>
+        </Spread>
+      </Chapter>
 
-          <div className="hairline-fade mt-10" />
-
-          <h2 className="mt-10 !text-base">{onderzoeken.method.title}</h2>
-          {onderzoeken.method.body.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-muted-foreground">
-              {paragraph}
-            </p>
-          ))}
-
-          <div className="hairline-fade mt-10" />
-
-          <h2 className="mt-10 !text-base">{onderzoeken.ratingTitle}</h2>
-          <dl className="mt-6 grid gap-5 sm:grid-cols-2">
-            {onderzoeken.ratings.map((rating) => (
-              <div key={rating.grade} className="flex gap-4">
-                <dt className="shrink-0 font-display !text-3xl leading-none text-foreground">
-                  {rating.grade}
-                </dt>
+      <Chapter tone="sheet" aria-labelledby="beoordeling">
+        <Spread>
+          <div className="measure">
+            <h2 id="beoordeling">{t.method.title}</h2>
+            {t.method.body.map((paragraph, i) => (
+              <p key={paragraph} className={i === 0 ? "mt-5 text-lead text-fg" : "mt-5 text-fg-muted"}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          <h3 className="mt-14 text-h3">{t.ratingTitle}</h3>
+          <dl className="mt-6 grid gap-x-10 border-t border-rule sm:grid-cols-2">
+            {t.ratings.map((rating) => (
+              <div key={rating.grade} className="flex gap-5 border-b border-rule py-5">
+                <dt className="numerals w-8 shrink-0 font-display text-h2 leading-none text-fg">{rating.grade}</dt>
                 <dd>
-                  <p className="font-medium text-foreground">{rating.label}</p>
-                  <p className="mt-1 text-muted-foreground">
-                    {rating.description}
+                  <p className="font-semibold text-fg">
+                    {rating.label} <span className="numerals font-normal text-fg-subtle">· {stats.byRating.find((r) => r.grade === rating.grade)?.count ?? 0}</span>
                   </p>
+                  <p className="mt-1 text-small text-fg-muted">{rating.description}</p>
                 </dd>
               </div>
             ))}
           </dl>
-        </Container>
-      </Section>
+        </Spread>
+      </Chapter>
 
-      <Section rhythm="tight" className="!pt-0">
-        <Container width="wide">
-          <h2 className="mt-10 !text-base">{onderzoeken.library.title}</h2>
-          {/* Het aantal komt uit de data, niet uit de copy — zie de
-              toelichting bij `library.lead` in de dictionary. */}
-          <p className="mt-4 max-w-2xl text-muted-foreground">
-            {onderzoeken.library.lead.replace(
-              "{count}",
-              String(studies.length),
-            )}
-          </p>
-          {/* LIBRARY_LAST_UPDATED is een ISO-tijdstempel; die stond hier
-              onbewerkt op de pagina ("2026-08-21T00:00:00.000Z"). Per taal
-              geformatteerd leest hij als een datum in plaats van als data. */}
-          <p className="mt-2 text-sm text-subtle-foreground">
-            {onderzoeken.library.lastUpdatedLabel}:{" "}
-            {new Intl.DateTimeFormat(locale, {
-              dateStyle: "long",
-              timeZone: "UTC",
-            }).format(new Date(LIBRARY_LAST_UPDATED))}
-          </p>
-
-          {/* Wat er in de laatste ronde bij kwam. Dit is de reden dat een
-              bezoeker maandag terugkomt, dus het staat boven de lijst en
-              niet eronder. De link zet het filter in de bibliotheek aan. */}
-          {nieuwCount > 0 ? (
-            <p className="mt-6 border-l-2 border-gold pl-4 text-[0.9375rem]">
-              <span className="font-semibold uppercase tracking-[0.14em] text-gold">
-                {locale === "nl" ? "Nieuw" : "New"}
-              </span>
-              <span className="ml-3 text-foreground">
-                {locale === "nl"
-                  ? `${nieuwCount} ${nieuwCount === 1 ? "publicatie" : "publicaties"} toegevoegd op ${rondeDatum}.`
-                  : `${nieuwCount} ${nieuwCount === 1 ? "publication" : "publications"} added on ${rondeDatum}.`}
-              </span>{" "}
-              <Link
-                href={`/${locale}/onderzoeken?nieuw=ja`}
-                className="text-link"
-              >
-                {locale === "nl" ? "Bekijk wat er nieuw is" : "See what is new"}
-              </Link>
-            </p>
-          ) : null}
-
-          {/* <Suspense> is vereist omdat ResearchLibrary de filterstand uit
-              de querystring leest (useSearchParams). Zonder deze grens
-              weigert Next.js de pagina statisch te prerenderen. */}
-          <div className="mt-8">
-            <Suspense fallback={<ResearchLibrarySkeleton />}>
-              <ResearchLibrary
-                studies={toStudySummaries(studies, locale)}
-                locale={locale}
-                onderzoeken={onderzoeken}
-              />
-            </Suspense>
+      <Chapter aria-label={t.ctaPrimary}>
+        <Spread>
+          <div className="measure">
+            <p className="text-lead text-fg">{t.closing}</p>
+            <p className="mt-6 border-l-2 border-rule-strong pl-5 text-small text-fg-muted">{t.medicalDisclaimer}</p>
+            <CtaRow
+              className="mt-8"
+              surface="onderzoeken"
+              primary={{ href: `/${locale}/contact`, label: t.ctaPrimary }}
+              secondary={{ href: `/${locale}/begeleiding`, label: t.ctaSecondary }}
+            />
           </div>
-
-          <p className="mt-8 max-w-2xl text-muted-foreground">
-            {onderzoeken.closing}
-          </p>
-          <p className="mt-6 max-w-2xl border-t border-border pt-6 text-[0.9375rem] leading-relaxed text-muted-foreground">
-            {onderzoeken.medicalDisclaimer}
-          </p>
-        </Container>
-      </Section>
-
-      <Section rhythm="tight" className="!pt-0">
-        <Container
-          width="article"
-          className="flex flex-col justify-center gap-4 text-center sm:flex-row"
-        >
-          <Button href={`/${locale}/begeleiding`} variant="primary" size="lg">
-            {onderzoeken.ctaPrimary}
-          </Button>
-          <Button href={`/${locale}/contact`} variant="secondary" size="lg">
-            {onderzoeken.ctaSecondary}
-          </Button>
-        </Container>
-      </Section>
+        </Spread>
+      </Chapter>
     </>
   );
 }

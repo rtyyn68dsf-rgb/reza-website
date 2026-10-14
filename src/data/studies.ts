@@ -35,9 +35,10 @@ import { studiesActualiteit } from "@/data/studies-actualiteit";
 import { metLeeslaag } from "@/data/leeslaag";
 import type { Locale } from "@/i18n/config";
 
-export type Pillar =
-  "training" | "voeding" | "mentaal" | "prestatie" | "herstel";
-export type Rating = "A" | "B" | "C" | "D";
+import { pillarOrder, ratingOrder, type Pillar, type Rating } from "@/data/study-taxonomy";
+
+export { pillarOrder, ratingOrder };
+export type { Pillar, Rating };
 export type LocalizedText = { nl: string; en: string };
 
 export interface Study {
@@ -95,13 +96,6 @@ export interface Study {
   relatedStudies?: string[];
 }
 
-export const pillarOrder: Pillar[] = [
-  "training",
-  "voeding",
-  "mentaal",
-  "prestatie",
-  "herstel",
-];
 
 /** Eerste 60 publicaties (content-pack audit 12-08-2026). Zie studies100.ts voor de uitbreiding. */
 const studies60: Study[] = [
@@ -1861,8 +1855,6 @@ export function isNieuwInLaatsteRonde(study: Study): boolean {
   return study.lastUpdated === LAATSTE_RONDE;
 }
 
-/** Volgorde van bewijskracht-rating voor sortering (A = hoogste kwaliteit). */
-export const ratingOrder: Rating[] = ["A", "B", "C", "D"];
 
 /** Summary interface used by list views — only the fields that ResearchCard needs. */
 export interface StudySummary {

@@ -1,60 +1,100 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import { Container } from "@/components/ui/Container";
 import { company, companyAddressLine } from "@/data/company";
 import { ConsentSettingsLink } from "@/components/analytics/ConsentSettingsLink";
+import { Button } from "@/components/ui/Button";
 
+/**
+ * Footer (redesign 14-10-2026): het volledige REZA-logo, één rustige
+ * proefles-actie, drie linkgroepen en de vaste bedrijfsidentiteit uit
+ * `src/data/company.ts`. Alle links ≥44px hoog op aanraakschermen.
+ */
 export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const year = new Date().getFullYear();
+  const { nav, footer } = dictionary;
 
-  const links: Array<{ href: string; label: string }> = [
-    { href: `/${locale}/over-reza`, label: dictionary.nav.overReza },
-    { href: `/${locale}/begeleiding`, label: dictionary.nav.begeleiding },
-    { href: `/${locale}/werkwijze`, label: dictionary.nav.werkwijze },
-    { href: `/${locale}/onderzoeken`, label: dictionary.nav.onderzoeken },
-    { href: `/${locale}/strength-log`, label: dictionary.nav.strengthLog },
-    { href: `/${locale}/maaltijdbriefing`, label: dictionary.nav.maaltijdbriefing },
-    { href: `/${locale}/blog`, label: dictionary.nav.blog },
-    { href: `/${locale}/privacy`, label: dictionary.nav.privacy },
-    { href: `/${locale}/cookies`, label: locale === "en" ? "Cookie statement" : "Cookieverklaring" },
-    { href: `/${locale}/disclaimer`, label: "Disclaimer" },
-    { href: `/${locale}/contact`, label: dictionary.nav.contact },
+  const groups: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
+    {
+      title: footer.groups.practice,
+      links: [
+        { href: `/${locale}/begeleiding`, label: nav.begeleiding },
+        { href: `/${locale}/werkwijze`, label: nav.werkwijze },
+        { href: `/${locale}/over-reza`, label: nav.overReza },
+        { href: `/${locale}/contact`, label: nav.contact },
+      ],
+    },
+    {
+      title: footer.groups.knowledge,
+      links: [
+        { href: `/${locale}/onderzoeken`, label: nav.onderzoeken },
+        { href: `/${locale}/blog`, label: nav.blog },
+        { href: `/${locale}/maaltijdbriefing`, label: nav.maaltijdbriefing },
+        { href: `/${locale}/strength-log`, label: nav.strengthLog },
+      ],
+    },
+    {
+      title: footer.groups.legal,
+      links: [
+        { href: `/${locale}/privacy`, label: nav.privacy },
+        { href: `/${locale}/cookies`, label: nav.cookies },
+        { href: `/${locale}/disclaimer`, label: nav.disclaimer },
+      ],
+    },
   ];
 
   return (
-    <footer className="hairline mt-auto">
-      <Container width="wide" className="grid gap-10 py-14 sm:grid-cols-[1.4fr_1fr] sm:py-16">
-        <div>
-          <Image
-            src="/brand/reza-logo-nav.png"
-            alt={dictionary.meta.siteName}
-            width={48}
-            height={48}
-            className="h-11 w-11"
-          />
-          <p className="text-lead mt-4 max-w-sm !text-[0.9375rem]">{dictionary.footer.tagline}</p>
+    <footer className="mt-auto border-t border-rule bg-sheet">
+      <div className="page-wrap grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:py-20">
+        <div className="max-w-sm">
+          <Image src="/brand/reza-logo-nav.png" alt={dictionary.meta.siteName} width={112} height={112} className="h-20 w-20 sm:h-28 sm:w-28" />
+          <p className="mt-5 text-small text-fg-muted">{footer.tagline}</p>
+          <dl className="mt-6 text-small">
+            <dt className="label">{footer.locationLabel}</dt>
+            <dd className="mt-1 text-fg">{companyAddressLine}</dd>
+            <dt className="label mt-3">{dictionary.contact.emailLabel}</dt>
+            <dd className="mt-1">
+              <a href={`mailto:${dictionary.contact.email}`} className="link [overflow-wrap:anywhere]">
+                {dictionary.contact.email}
+              </a>
+            </dd>
+          </dl>
+          <Button href={`/${locale}/contact`} variant="secondary" className="mt-6" data-cta="primary" data-cta-surface="footer">
+            {nav.cta}
+          </Button>
         </div>
-        <nav className="grid grid-cols-2 gap-x-6 gap-y-3 sm:justify-items-end" aria-label={dictionary.a11y.footerNav}>
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-[0.9375rem] text-muted-foreground transition-colors duration-150 ease-out hover:text-gold"
-            >
-              {link.label}
-            </Link>
+        <nav aria-label={dictionary.a11y.footerNav} className="grid grid-cols-1 gap-x-6 gap-y-8 min-[25rem]:grid-cols-2 sm:grid-cols-3">
+          {groups.map((group) => (
+            <div key={group.title}>
+              <p className="label">{group.title}</p>
+              <ul className="mt-3">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="inline-flex min-h-11 items-center text-small text-fg-muted transition-colors duration-[160ms] [@media(hover:hover)_and_(pointer:fine)]:hover:text-fg"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+                {group.title === footer.groups.legal ? (
+                  <li>
+                    <ConsentSettingsLink
+                      label={nav.cookieSettings}
+                      className="inline-flex min-h-11 items-center text-small text-fg-muted underline decoration-rule-strong underline-offset-4 transition-colors duration-[160ms] [@media(hover:hover)_and_(pointer:fine)]:hover:text-fg"
+                    />
+                  </li>
+                ) : null}
+              </ul>
+            </div>
           ))}
         </nav>
-      </Container>
-      <Container width="wide" className="hairline pb-10 pt-6 text-[0.8125rem] text-subtle-foreground">
-        © {year} {company.name} · KvK {company.kvk} · {companyAddressLine}. {dictionary.footer.rights}{" "}
-        <ConsentSettingsLink
-          label={locale === "en" ? "Cookie settings" : "Cookie-instellingen"}
-          className="underline underline-offset-4 transition-colors duration-150 ease-out hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-        />
-      </Container>
+      </div>
+      <div className="page-wrap border-t border-rule py-6 text-meta text-fg-subtle">
+        © {year} {company.name} · {footer.kvkLabel} {company.kvk} · {companyAddressLine}. {footer.rights}
+      </div>
     </footer>
   );
 }

@@ -164,7 +164,7 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="interactive-motion flex h-12 w-12 items-center justify-center rounded-[var(--radius-control)] border border-gold-border bg-surface text-gold shadow-none hover:bg-gold/[0.08] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="transition-colors duration-[160ms] flex h-12 w-12 items-center justify-center rounded-[var(--radius-control)] border border-gold bg-raised text-gold hover:bg-gold/[0.08]"
           aria-label="Open JARVIS assistent"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -176,14 +176,14 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
 
       {/* Chat window */}
       {isOpen && (
-        <div className="flex h-96 w-80 flex-col rounded-[var(--radius-surface)] border border-border bg-surface text-foreground shadow-2xl">
+        <div className="flex h-96 w-80 flex-col rounded-[var(--radius-sheet)] border border-rule-strong bg-raised text-fg">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-divider px-4 py-3">
-            <span className="text-eyebrow !text-[0.6875rem] text-gold">JARVIS // EVIDENCE ASSISTANT</span>
+          <div className="flex items-center justify-between border-b border-rule px-4 py-3">
+            <span className="text-meta font-semibold text-gold">JARVIS // EVIDENCE ASSISTANT</span>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="interactive-motion rounded-[var(--radius-control)] text-subtle-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
+              className="transition-colors duration-[160ms] rounded-[var(--radius-control)] text-fg-subtle hover:text-fg"
               aria-label="Sluiten"
             >
               ✕
@@ -195,16 +195,16 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
             {messages.map((msg) => (
               <div key={msg.id}>
                 {msg.role === "system" ? (
-                  <div className="rounded-[var(--radius-control)] border border-border bg-background/60 px-3 py-2 text-xs text-muted-foreground">
+                  <div className="rounded-[var(--radius-control)] border border-rule-strong bg-background/60 px-3 py-2 text-small text-fg-muted">
                     {msg.content}
                   </div>
                 ) : msg.role === "user" ? (
-                  <div className="ml-auto max-w-[85%] rounded-[var(--radius-control)] border border-gold-hairline bg-gold/[0.08] px-3 py-2 text-xs text-foreground">
+                  <div className="ml-auto max-w-[85%] rounded-[var(--radius-control)] border border-gold/40 bg-gold/[0.08] px-3 py-2 text-small text-fg">
                     {msg.content}
                   </div>
                 ) : (
                   <div
-                    className="prose prose-sm max-w-[95%] rounded-[var(--radius-control)] border border-border bg-background/40 p-3 text-xs text-foreground [prose_a]:text-gold [prose_a]:underline"
+                    className="prose prose-sm max-w-[95%] rounded-[var(--radius-control)] border border-rule-strong bg-background/40 p-3 text-small text-fg [prose_a]:text-gold [prose_a]:underline"
                     dangerouslySetInnerHTML={{
                       __html: markdownToHtml(msg.content),
                     }}
@@ -214,7 +214,7 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
             ))}
 
             {isLoading && (
-              <div className="py-2 text-xs text-muted-foreground">
+              <div className="py-2 text-small text-fg-muted">
                 JARVIS raadpleegt de evidence library…
               </div>
             )}
@@ -227,7 +227,7 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
                     key={f.id}
                     type="button"
                     onClick={() => handleFaqClick(f.query)}
-                    className="interactive-motion rounded-[var(--radius-control)] border border-border bg-background/50 px-2.5 py-1 text-[0.6875rem] uppercase tracking-[0.04em] text-muted-foreground hover:border-gold-border hover:text-gold hover:bg-gold/[0.04] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
+                    className="transition-colors duration-[160ms] rounded-[var(--radius-control)] border border-rule-strong bg-background/50 px-2.5 py-1 text-meta text-fg-muted hover:border-gold hover:text-gold hover:bg-gold/[0.04]"
                   >
                     {f.label}
                   </button>
@@ -237,21 +237,21 @@ export function JarvisChatWidget({ locale, className }: JarvisChatWidgetProps) {
           </div>
 
           {/* Input */}
-          <form onSubmit={handleSubmit} className="flex gap-2 border-t border-divider p-3">
+          <form onSubmit={handleSubmit} className="flex gap-2 border-t border-rule p-3">
             <input
               ref={inputRef}
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Stel een wetenschappelijke vraag…"
-              className="flex-1 rounded-[var(--radius-control)] border border-border bg-background px-3 py-2 text-xs text-foreground placeholder:text-subtle-foreground focus-visible:border-gold-border focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
+              className="flex-1 rounded-[var(--radius-control)] border border-rule-strong bg-background px-3 py-2 text-small text-fg placeholder:text-fg-subtle focus-visible:border-gold"
               disabled={isLoading}
               maxLength={500}
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
-              className="interactive-motion flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] border border-gold-border bg-transparent text-gold hover:bg-gold/[0.08] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold disabled:opacity-40"
+              className="transition-colors duration-[160ms] flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] border border-gold bg-transparent text-gold hover:bg-gold/[0.08] disabled:opacity-40"
               aria-label="Versturen"
             >
               →

@@ -214,3 +214,34 @@ export function truncateForMeta(value: string, max = 155): string {
   const lastSpace = cut.lastIndexOf(" ");
   return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:]$/, "")}\u2026`;
 }
+
+/**
+ * Volledige paginametadata in één aanroep (redesign 14-10-2026). De
+ * woordenboeken hebben per pagina een eigen `meta.title`/`meta.description`,
+ * maar die werden tot nu toe niet gebruikt: pagina's toonden het menulabel als
+ * titel. Bevat de titel het merk al, dan wordt hij `absolute` gezet zodat het
+ * layout-template het merk niet nog eens toevoegt. De deelkaart (og/twitter)
+ * krijgt de titel altijd zonder " | merk": het merk staat al in `og:site_name`.
+ */
+export function buildPageMetadata({
+  locale,
+  path,
+  title,
+  description,
+  siteName,
+}: {
+  locale: Locale;
+  path: string;
+  title: string;
+  description: string;
+  siteName: string;
+}) {
+  const brandSuffix = ` | ${siteName}`;
+  const socialTitle = title.endsWith(brandSuffix) ? title.slice(0, -brandSuffix.length) : title;
+  return {
+    title: title.includes(siteName) ? { absolute: title } : title,
+    description,
+    alternates: buildAlternates(locale, path),
+    ...buildSocialCard({ locale, path, title: socialTitle, description, siteName }),
+  };
+}

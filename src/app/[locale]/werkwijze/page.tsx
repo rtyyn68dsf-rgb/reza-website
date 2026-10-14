@@ -1,122 +1,141 @@
 import type { Metadata } from "next";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
+import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
+import { fill } from "@/lib/library-stats";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Chapter } from "@/components/ui/Chapter";
+import { CtaRow } from "@/components/ui/CtaRow";
+import { PageIntro } from "@/components/ui/PageIntro";
+import { Spread } from "@/components/ui/Spread";
+import { LoopMark } from "@/components/system/LoopMark";
+import { MethodSteps } from "@/components/system/MethodSteps";
 import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
-import { Science } from "@/components/home/Science";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: Locale }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
-  const title = d.nav.werkwijze;
-  const description = d.werkwijze.lead;
-  return {
-    title,
-    description,
-    alternates: buildAlternates(locale, "/werkwijze"),
-    ...buildSocialCard({ locale, path: "/werkwijze", title, description, siteName: d.meta.siteName }),
-  };
+  return buildPageMetadata({ locale, path: "/werkwijze", title: d.werkwijze.meta.title, description: d.werkwijze.meta.description, siteName: d.meta.siteName });
 }
 
+const stepIds = ["intake", "analyse", "plan", "begeleiding", "meten", "bijsturen"];
+
 /**
- * Werkwijze (sitemap-item 4). Gebruikte voorheen bewust dezelfde zes
- * stappen als de homepage-teaser (`home.method.steps`) — de audit merkte
- * dat aan als duplicaat/dunne content (nulmeting §10, content-pack/04).
- * Deze pagina heeft nu een eigen, volledige tekst per stap
- * (`werkwijze.steps`, twee alinea's per stap) en een extra sectie "Wat u
- * kunt verwachten".
+ * Werkwijze (redesign 14-10-2026): eerst het overzicht — vier stappen op de
+ * maatlat, twee in de lus — en daarna per stap de volledige tekst met in de
+ * kantlijn waar in de volgorde u staat. Daarna "Van onderzoek naar uw
+ * dinsdagavond" en wat u bij de eerste afspraak kunt verwachten.
  */
 export default async function Werkwijze({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const dictionary = getDictionary(locale);
-  const { werkwijze } = dictionary;
+  const t = dictionary.werkwijze;
+  const science = dictionary.home.science;
 
   return (
     <>
-      {/* Structured Data: BreadcrumbList (schema.org) — Home → Werkwijze */}
       <JsonLd
         data={buildBreadcrumb([
           { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
           { name: dictionary.nav.werkwijze },
         ])}
       />
-      <Section rhythm="tight">
-        <Container width="article">
-          <Eyebrow>{werkwijze.eyebrow}</Eyebrow>
-          <h1 className="mt-3">{werkwijze.title}</h1>
-          <p className="text-lead mt-4">{werkwijze.lead}</p>
-        </Container>
-      </Section>
+      <PageIntro
+        label={t.eyebrow}
+        title={t.title}
+        lead={t.lead}
+        facts={[
+          { label: dictionary.facts.stepsLabel, value: dictionary.facts.stepsValue },
+          { label: dictionary.facts.firstStepLabel, value: dictionary.facts.firstStepValue },
+          { label: dictionary.facts.formLabel, value: dictionary.facts.formValue },
+        ]}
+      >
+        <MethodSteps
+          className="mt-10"
+          headingLevel="p"
+          steps={t.steps.map((step, i) => ({ title: step.title, href: `#${stepIds[i]}` }))}
+          onceLabel={t.onceLabel}
+          loopLabel={t.loopLabel}
+        />
+      </PageIntro>
 
-      <Section rhythm="tight" className="!pt-0">
-        <Container width="article">
-          {/*
-           * sr-only: zonder deze h2 sprong de documentstructuur van h1
-           * direct naar h3 (elke stap), een WCAG 2.4.6-riskante
-           * heading-level-skip. Geen visuele wijziging.
-           */}
-          <h2 className="sr-only">{werkwijze.stepsTitle}</h2>
-          <ol className="grid list-none gap-y-10 pl-0">
-            {werkwijze.steps.map((step, i) => (
-              <Reveal as="li" key={step.title} delayMs={i * 40} className="hairline pt-6">
-                <span className="text-gold text-eyebrow !text-[0.7rem]">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-2 !text-xl !normal-case !tracking-normal">{step.title}</h3>
-                {step.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="mt-3 max-w-prose text-muted-foreground">
-                    {paragraph}
-                  </p>
-                ))}
-              </Reveal>
+      <Chapter aria-label={t.stepsTitle}>
+        <ol className="grid gap-16">
+          {t.steps.map((step, i) => {
+            const inLoop = i >= 4;
+            return (
+              <li key={step.title} id={stepIds[i]} className="scroll-mt-24">
+                <Spread
+                  margin={
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 lg:block">
+                      <p className="numerals font-display text-h3 text-fg">{String(i + 1).padStart(2, "0")}</p>
+                      <p className="label lg:mt-2">{fill(t.stepLabel, { n: i + 1 })}</p>
+                      <p className={inLoop ? "flex items-center gap-1.5 text-meta text-gold lg:mt-1" : "text-meta text-fg-subtle lg:mt-1"}>
+                        {inLoop ? <LoopMark className="h-3.5 w-3.5" /> : null}
+                        {inLoop ? t.loopLabel : t.onceLabel}
+                      </p>
+                    </div>
+                  }
+                >
+                  <div className="measure rule-t pt-6 lg:border-t-0 lg:pt-0">
+                    <h2 className="text-h2">{step.title}</h2>
+                    {step.paragraphs.map((paragraph, j) => (
+                      <p key={paragraph} className={j === 0 ? "mt-5 text-lead text-fg" : "mt-5 text-fg-muted"}>
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                </Spread>
+              </li>
+            );
+          })}
+        </ol>
+      </Chapter>
+
+      <Chapter tone="sheet" aria-labelledby="dinsdagavond">
+        <Spread margin={<p className="label">{science.eyebrow}</p>}>
+          <h2 id="dinsdagavond" className="max-w-[18ch]">
+            {science.title}
+          </h2>
+          <p className="mt-5 measure text-fg-muted">{science.lead}</p>
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
+            {science.steps.map((step, i) => (
+              <li key={step.label} className="border-t border-rule-strong pt-4">
+                <p className="numerals text-small text-fg-subtle">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-1 text-h4">{step.label}</h3>
+                <p className="mt-2 text-small text-fg-muted">{step.description}</p>
+              </li>
             ))}
           </ol>
-        </Container>
-      </Section>
+        </Spread>
+      </Chapter>
 
-      {/*
-       * "Van onderzoek naar uw dinsdagavond" stond tot 6 oktober 2026 op de
-       * homepage; sindsdien hier, bij de uitleg van de werkwijze.
-       */}
-      <Science dictionary={dictionary} />
-
-      <Section rhythm="tight" className="!pt-0">
-        <Container width="article">
-          <h2 className="!text-2xl">{werkwijze.expect.title}</h2>
-          {werkwijze.expect.body.map((paragraph) => (
-            <p key={paragraph} className="mt-4 max-w-prose text-muted-foreground">
-              {paragraph}
-            </p>
-          ))}
-        </Container>
-      </Section>
+      <Chapter aria-labelledby="verwachten">
+        <Spread>
+          <div className="measure">
+            <h2 id="verwachten">{t.expect.title}</h2>
+            {t.expect.body.map((paragraph) => (
+              <p key={paragraph} className="mt-5 text-fg-muted">
+                {paragraph}
+              </p>
+            ))}
+            <CtaRow
+              className="mt-8"
+              surface="werkwijze"
+              primary={{ href: `/${locale}/contact`, label: t.ctaPrimary }}
+              secondary={{ href: `/${locale}/onderzoeken`, label: t.ctaSecondary }}
+            />
+          </div>
+        </Spread>
+      </Chapter>
 
       {locale === "nl" ? (
-        <Section rhythm="tight" className="!pt-0">
-          <Container width="article">
+        <Chapter tight>
+          <Spread>
             <PerformanceProfileCard placement="werkwijze_page" title="Weten waar u nu staat?" />
-          </Container>
-        </Section>
+          </Spread>
+        </Chapter>
       ) : null}
-
-      <Section rhythm="tight" className="!pt-0">
-        <Container width="article" className="flex flex-col justify-center gap-4 text-center sm:flex-row">
-          <Button href={`/${locale}/contact`} variant="primary" size="lg">
-            {werkwijze.ctaPrimary}
-          </Button>
-          <Button href={`/${locale}/onderzoeken`} variant="secondary" size="lg">
-            {werkwijze.ctaSecondary}
-          </Button>
-        </Container>
-      </Section>
     </>
   );
 }

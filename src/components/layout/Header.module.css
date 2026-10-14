@@ -1,42 +1,41 @@
+/*
+ * Menu-overgangen (DESIGN.md "Motion"): kort, alleen opacity en een kleine
+ * verschuiving, en bij prefers-reduced-motion zonder verschuiving.
+ */
 .panel {
-  transform: translateY(-8px);
-  opacity: 0;
-  transition:
-    transform 250ms var(--ease-out),
-    opacity 250ms var(--ease-out);
-  pointer-events: none;
-}
-.panel[data-open="true"] {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
+  animation: panel-in 200ms var(--ease-out);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .panel {
-    transition: opacity 200ms ease;
-    transform: none;
-  }
-}
-
-/* Uitklapmenu desktop (6 oktober 2026): korte, rustige fade bij openen. */
-.dropdown[data-open="true"] {
+.dropdown:not([hidden]) {
   animation: dropdown-in 160ms var(--ease-out);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 @keyframes dropdown-in {
   from {
     opacity: 0;
-    margin-top: -4px;
-  }
-  to {
-    opacity: 1;
-    margin-top: 0;
+    transform: translateY(-4px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dropdown[data-open="true"] {
-    animation: none;
+  .panel {
+    animation-name: fade-in;
+  }
+
+  .dropdown:not([hidden]) {
+    animation-name: fade-in;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
 }

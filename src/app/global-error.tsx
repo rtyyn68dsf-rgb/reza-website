@@ -1,41 +1,37 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { StatusPage } from "@/components/system/StatusPage";
 import { defaultLocale } from "@/i18n/config";
-import { nl } from "@/i18n/dictionaries/nl";
-import { playfairDisplay, plusJakarta } from "@/fonts";
+import { errorCopy } from "@/i18n/error-copy";
+import { newsreader, plusJakarta } from "@/fonts";
 import "./globals.css";
 
 /**
- * Root-level error boundary, buiten de `[locale]`-segment layout om —
- * zelfde reden als root `not-found.tsx`: dit vangt fouten in de root
- * layout zelf op, waar `[locale]/error.tsx` niet bij kan (dat zit ín de
- * boom die net gefaald is). Moet daarom zelf `<html>`/`<body>` renderen
- * en de merklettertypes uit `@/fonts` importeren. "use client" is verplicht voor
- * global-error.tsx — importeert daarom `nl` rechtstreeks i.p.v. de
- * `server-only`-afgeschermde `getDictionary()` (zie error.tsx).
+ * Root-level error boundary: vangt fouten in de root-layout zelf op. Moet zelf
+ * `<html>`/`<body>` renderen; "use client" is verplicht.
  */
 export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
-  const dictionary = nl;
-
+  const copy = errorCopy[defaultLocale];
   return (
-    <html lang={defaultLocale} className={`${plusJakarta.variable} ${playfairDisplay.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-background text-foreground">
+    <html lang={defaultLocale} className={`${plusJakarta.variable} ${newsreader.variable} h-full`}>
+      <body className="flex min-h-full flex-col bg-background text-fg">
         <main className="flex flex-1 flex-col">
-          <Container width="article" className="flex min-h-[70vh] flex-1 flex-col items-center justify-center text-center">
-            <Eyebrow>{dictionary.errorPage.title}</Eyebrow>
-            <p className="text-lead mt-4 max-w-md">{dictionary.errorPage.lead}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Button onClick={reset} variant="primary">
-                {dictionary.errorPage.retry}
-              </Button>
-              <Button href={`/${defaultLocale}`} variant="ghost">
-                {dictionary.errorPage.backHome}
-              </Button>
-            </div>
-          </Container>
+          <StatusPage
+            label={errorCopy.siteName}
+            title={copy.title}
+            lead={copy.lead}
+            actions={
+              <>
+                <Button type="button" onClick={reset}>
+                  {copy.retry}
+                </Button>
+                <Button href={`/${defaultLocale}`} variant="text" arrow>
+                  {copy.backHome}
+                </Button>
+              </>
+            }
+          />
         </main>
       </body>
     </html>
