@@ -7,6 +7,7 @@ import { pickHeaderDictionary } from "@/components/layout/header-dictionary";
 import { Footer } from "@/components/layout/Footer";
 import { AnalyticsConsent } from "@/components/analytics/AnalyticsConsent";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { buildAlternates, buildOrganizationJsonLd } from "@/lib/seo";
 import { newsreader, plusJakarta } from "@/fonts";
 import "../globals.css";
@@ -92,6 +93,7 @@ export default async function LocaleLayout({
           brand="health"
         />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
