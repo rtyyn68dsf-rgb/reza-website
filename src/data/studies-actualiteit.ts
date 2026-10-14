@@ -46,8 +46,73 @@ import type { Study } from "@/data/studies";
  * - PMID 42816732 (koudwaterdompeling na inspanning, umbrella review
  *   van 15 meta-analyses; eerste record over langetermijnadaptatie)
  * Rapport: docs/actualiteit/2026-10-05-health-evidence.md.
+ *
+ * Ronde 14-10-2026 (GitHub Actions), scanvenster 5 t/m 13 oktober
+ * 2026, één publicatie:
+ * - PMID 42867412 (ISSN position stand diëten voor gewichtsverlies;
+ *   opvolger van de position stand uit 2017 die al in de bibliotheek staat)
+ * Rapport: docs/actualiteit/2026-10-14-health-evidence.md.
  */
 export const studiesActualiteit: Study[] = [
+  {
+    slug: "issn-position-stand-dieten-gewichtsverlies-2026",
+    pillar: "voeding",
+    rating: "A",
+    authors:
+      "Aragon AA, Campbell BI, Schoenfeld BJ, Stout JR, Kalman D, Arciero PJ, Arent SM, Kreider RB, Taylor LW, Bannock L, Wildman REC, Kerksick CM, Antonio J",
+    year: 2026,
+    journal: "Journal of the International Society of Sports Nutrition 23(1):2740266",
+    doi: "10.1080/15502783.2026.2740266",
+    pmid: "42867412",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42867412/",
+    studyType: {
+      nl: "Position stand",
+      en: "Position stand",
+    },
+    topic: {
+      nl: "Diëten om lichaamsgewicht te verminderen: standpunt van de ISSN",
+      en: "International Society of Sports Nutrition position stand: diets for body weight reduction",
+    },
+    summary: {
+      nl: "De International Society of Sports Nutrition zet in 15 punten uiteen wat de literatuur zegt over diëten voor gewichtsverlies bij volwassenen die in het algemeen gezond, lichamelijk actief of sportief zijn. Zeer laagcalorische (<800 kcal per dag) en laagcalorische diëten (800-1200 kcal per dag) geven op korte termijn meer gewichtsverlies, maar geen voordeel op lange termijn ten opzichte van een gematigder tekort, en kunnen meer verlies van spiermassa geven. Intermitterend vasten verschilt niet van continue energiebeperking. De verhouding tussen koolhydraten en vet kan naar voorkeur worden gekozen; ketogene diëten verlagen de vetvrije massa vaak meer. Krachttraining en voldoende eiwit noemt de ISSN onmisbaar om spiermassa te behouden, ongeacht het dieet. Voor de algemene bevolking acht zij 1,2-1,6 g eiwit per kg lichaamsgewicht per dag passend.",
+      en: "The International Society of Sports Nutrition sets out in 15 points what the literature says about diets for weight loss in adults who are generally healthy, physically active or athletic. Very-low-energy (<800 kcal/day) and low-energy diets (800-1200 kcal/day) produce greater short-term weight loss, but no long-term advantage over less aggressive energy restriction, and may increase lean mass loss. Intermittent fasting does not differ from continuous energy restriction. The carbohydrate-fat proportion can be chosen by preference; ketogenic diets tend to decrease fat-free mass more. The ISSN calls resistance training and sufficient protein indispensable for preserving lean mass, regardless of diet type. For the general population it considers 1.2-1.6 g protein per kg body weight per day appropriate.",
+    },
+    practice: {
+      nl: "De bibliotheek had de position stand uit 2017; deze opvolger bevestigt de lijn dat geen dieettype universeel beter is en voegt een eiwitadvies per kg lichaamsgewicht voor de algemene bevolking toe. Voor REZA blijft de volgorde dezelfde: een tekort dat vol te houden is, krachttraining doorzetten en voldoende eiwit per dag. Welk dieet iemand daarvoor kiest, hangt af van voorkeur en wat haalbaar is. Bij medicatie of een aandoening hoort een dieet met een groot tekort bij de huisarts of diëtist.",
+      en: "The library held the 2017 position stand; this successor confirms that no diet type is universally superior and adds a protein recommendation per kg body weight for the general population. For REZA the order stays the same: a deficit that can be sustained, continued resistance training and sufficient daily protein. Which diet someone uses for that depends on preference and what is feasible. With medication or a medical condition, a diet with a large deficit belongs with the GP or dietitian.",
+    },
+    limitation: {
+      nl: "Een position stand is een kritische analyse van de literatuur door een vakvereniging, geen systematische review met meta-analyse; het abstract noemt geen zoekmethode, aantal studies of effectgroottes. Het stuk gaat over gezonde, actieve en sportieve volwassenen en gebruikt klinisch onderzoek bij overgewicht waar relevant. Uitdroging om snel gewicht te verliezen, medicatie (GLP-1-agonisten) en bariatrische chirurgie vallen erbuiten.",
+      en: "A position stand is a critical analysis of the literature by a professional society, not a systematic review with meta-analysis; the abstract reports no search method, number of studies or effect sizes. It covers healthy, active and athletic adults and draws on clinical research in people with overweight where relevant. Dehydration-based weight cutting, pharmacotherapy (GLP-1 receptor agonists) and bariatric surgery are outside its scope.",
+    },
+    plainTitle: {
+      nl: "Welk dieet werkt het best om af te vallen?",
+      en: "Which diet works best for losing weight?",
+    },
+    verdict: {
+      nl: "Geen enkel dieettype is duidelijk beter; wat telt is het tekort, met krachttraining en voldoende eiwit (voor de algemene bevolking 1,2-1,6 g per kg lichaamsgewicht per dag) om spiermassa te behouden.",
+      en: "No diet type is clearly superior; what counts is the deficit, with resistance training and sufficient protein (for the general population 1.2-1.6 g per kg body weight per day) to preserve lean mass.",
+    },
+    forWhom: {
+      nl: "Volwassenen die in het algemeen gezond, lichamelijk actief of sportief zijn. Het abstract noemt geen aparte aanbevelingen voor 40- tot 70-jarigen.",
+      en: "Adults who are generally healthy, physically active or athletic. The abstract gives no separate recommendations for people aged 40 to 70.",
+    },
+    scale: {
+      nl: "Standpunt in 15 punten, goedgekeurd door de onderzoekscommissie van de ISSN; het abstract noemt geen aantal studies.",
+      en: "Position in 15 points, approved by the ISSN Research Committee; the abstract reports no number of studies.",
+    },
+    caveat: {
+      nl: "Het gaat om een oordeel van deskundigen over de literatuur, niet om nieuw onderzoek. De hogere eiwitbereiken (1,6-2,2 en 1,9-3,2 g per kg) gelden voor mensen die krachttraining doen, de hoogste voor magere getrainde mensen in een energietekort.",
+      en: "This is an expert judgement of the literature, not new research. The higher protein ranges (1.6-2.2 and 1.9-3.2 g per kg) apply to people doing resistance training, the highest to lean trained people in an energy deficit.",
+    },
+    lastUpdated: "2026-10-14",
+    relatedStudies: [
+      "issn-position-stand-dieten-lichaamssamenstelling",
+      "intermitterend-vasten-krachttraining-lichaamssamenstelling",
+      "caloriebeperking-training-vetvrije-skeletspiermassa",
+      "krachttraining-kwalitatief-gewichtsverlies",
+    ],
+  },
   {
     slug: "koudwaterdompeling-herstel-adaptatie-umbrella-2026",
     pillar: "herstel",
