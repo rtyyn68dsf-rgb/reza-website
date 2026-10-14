@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import type { BlogPostPublished } from "@/data/blog";
-import { Card } from "@/components/ui/Card";
-import { Reveal } from "@/components/ui/Reveal";
+import { Button } from "@/components/ui/Button";
+import { StateMessage } from "@/components/ui/StateMessage";
+import { formatLongDate } from "@/lib/format-date";
 
 type BlogListProps = {
   posts: BlogPostPublished[];
@@ -15,60 +16,64 @@ type BlogListProps = {
 };
 
 /**
- * Zoek + categoriefilter voor de blogoverzichtpagina — zelfde
- * clientside-filterprincipe als ResearchLibrary.tsx, maar als kaartgrid
- * i.p.v. een bibliografische index (dit zijn artikelen, geen publicaties
- * met DOI/PMID). Toont een eerlijke lege staat zolang blogPosts leeg is.
+ * Redactionele index van de artikelen (redesign 14-10-2026): per regel datum,
+ * categorie, titel en samenvatting, nieuwste eerst. Zoeken en categoriefilter
+ * blijven; alle artikelen staan in de statische HTML (geen JS nodig om te lezen).
  */
 export function BlogList({ posts, locale, labels }: BlogListProps) {
   const [query, setQuery] = useState("");
   const [categorie, setCategorie] = useState(labels.filterAllLabel);
+  const searchId = useId();
+  const categoryId = useId();
 
+  const sorted = useMemo(() => [...posts].sort((a, b) => b.gepubliceerdOp.localeCompare(a.gepubliceerdOp)), [posts]);
   const categorieen = useMemo(
-    () => [labels.filterAllLabel, ...Array.from(new Set(posts.map((post) => post.categorie[locale])))],
-    [posts, locale, labels.filterAllLabel],
+    () => [labels.filterAllLabel, ...Array.from(new Set(sorted.map((post) => post.categorie[locale])))],
+    [sorted, locale, labels.filterAllLabel],
   );
 
   const gefilterd = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return posts.filter((post) => {
+    return sorted.filter((post) => {
       const matchtCategorie = categorie === labels.filterAllLabel || post.categorie[locale] === categorie;
-      const matchtQuery =
-        q.length === 0 ||
-        post.titel[locale].toLowerCase().includes(q) ||
-        post.samenvatting[locale].toLowerCase().includes(q);
+      const matchtQuery = q.length === 0 || post.titel[locale].toLowerCase().includes(q) || post.samenvatting[locale].toLowerCase().includes(q);
       return matchtCategorie && matchtQuery;
     });
-  }, [posts, query, categorie, locale, labels.filterAllLabel]);
+  }, [sorted, query, categorie, locale, labels.filterAllLabel]);
 
   if (posts.length === 0) {
     return (
-      <Card>
-        <p className="text-eyebrow">{labels.emptyState.title}</p>
-        <p className="mt-4 text-muted-foreground">{labels.emptyState.body}</p>
-      </Card>
+      <StateMessage kind="empty" title={labels.emptyState.title}>
+        <p>{labels.emptyState.body}</p>
+      </StateMessage>
     );
   }
 
   return (
     <div>
-      <div className="flex flex-wrap gap-4">
-        <label className="block flex-1 text-sm">
-          <span className="sr-only">{labels.searchPlaceholder}</span>
+      <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_16rem]">
+        <div>
+          <label htmlFor={searchId} className="label">
+            {labels.searchLabel}
+          </label>
           <input
+            id={searchId}
             type="search"
             placeholder={labels.searchPlaceholder}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="w-full rounded-[var(--radius-control)] border border-border-strong bg-surface px-4 py-3 text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
+            className="mt-1.5 block h-12 w-full rounded-[var(--radius-control)] border border-rule-strong bg-background px-4 text-[1.0625rem] text-fg placeholder:text-fg-subtle focus-visible:border-gold"
           />
-        </label>
-        <label className="block text-sm">
-          <span className="sr-only">{labels.filterAllLabel}</span>
+        </div>
+        <div>
+          <label htmlFor={categoryId} className="label">
+            {labels.categoryLabel}
+          </label>
           <select
+            id={categoryId}
             value={categorie}
             onChange={(event) => setCategorie(event.target.value)}
-            className="w-full rounded-[var(--radius-control)] border border-border-strong bg-surface px-4 py-3 text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold sm:w-64"
+            className="mt-1.5 block h-12 w-full cursor-pointer rounded-[var(--radius-control)] border border-rule-strong bg-background px-4 text-base text-fg focus-visible:border-gold"
           >
             {categorieen.map((c) => (
               <option key={c} value={c}>
@@ -76,41 +81,55 @@ export function BlogList({ posts, locale, labels }: BlogListProps) {
               </option>
             ))}
           </select>
-        </label>
+        </div>
       </div>
 
-      <p className="mt-4 text-[0.8125rem] text-subtle-foreground">
-        {gefilterd.length} {labels.countLabel} {posts.length}{" "}
+      <p className="mt-5 text-small text-fg-subtle" role="status" aria-live="polite">
+        <span className="numerals font-semibold text-fg">{gefilterd.length}</span> {labels.countLabel} {posts.length}{" "}
         {gefilterd.length === 1 ? labels.countSuffixSingular : labels.countSuffixPlural}
       </p>
 
-      <ul className="mt-6 grid gap-6 sm:grid-cols-2">
-        {gefilterd.map((post, i) => (
-          <Reveal key={post.slug} delayMs={Math.min(i, 6) * 60}>
-            <li>
-              <Link href={`/${locale}/blog/${post.slug}`} className="group block h-full">
-                <Card interactive className="h-full">
-                  <span className="text-eyebrow">{post.categorie[locale]}</span>
-                  <h3 className="mt-3 !text-lg !normal-case !tracking-normal text-foreground group-hover:text-gold">
+      {gefilterd.length === 0 ? (
+        <StateMessage
+          kind="empty"
+          className="mt-8"
+          title={labels.noResults}
+          action={
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => {
+                setQuery("");
+                setCategorie(labels.filterAllLabel);
+              }}
+            >
+              {labels.filterAllLabel}
+            </Button>
+          }
+        />
+      ) : (
+        <ul className="mt-6 border-t border-rule">
+          {gefilterd.map((post) => (
+            <li key={post.slug} className="border-b border-rule">
+              <Link href={`/${locale}/blog/${post.slug}`} className="group grid gap-x-10 gap-y-2 py-7 md:grid-cols-[11rem_minmax(0,1fr)]">
+                <p className="text-meta text-fg-subtle">
+                  <time dateTime={post.gepubliceerdOp}>{formatLongDate(post.gepubliceerdOp, locale)}</time>
+                  <span className="mt-0.5 block font-semibold text-fg-muted">{post.categorie[locale]}</span>
+                </p>
+                <div>
+                  <h2 className="text-h3 underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-[160ms] group-hover:decoration-rule-strong">
                     {post.titel[locale]}
-                  </h3>
-                  <p className="mt-3 text-[0.9375rem] text-muted-foreground">{post.samenvatting[locale]}</p>
-                  <p className="mt-4 text-[0.8125rem] text-subtle-foreground">
-                    {post.auteur.naam} ·{" "}
-                    {new Date(post.gepubliceerdOp).toLocaleDateString(locale === "nl" ? "nl-NL" : "en-GB", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
+                  </h2>
+                  <p className="mt-2 max-w-[62ch] text-fg-muted">{post.samenvatting[locale]}</p>
+                  <p className="mt-3 text-small font-semibold text-fg">
+                    {labels.readLabel} <span aria-hidden="true">→</span>
                   </p>
-                </Card>
+                </div>
               </Link>
             </li>
-          </Reveal>
-        ))}
-      </ul>
-
-      {gefilterd.length === 0 && <p className="mt-10 text-muted-foreground">{labels.noResults}</p>}
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

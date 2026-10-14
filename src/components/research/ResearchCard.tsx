@@ -1,110 +1,67 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import type { StudySummary } from "@/data/studies";
+import type { Rating, StudySummary } from "@/data/studies";
+import { cn } from "@/lib/cn";
 
 type ResearchCardProps = {
   study: StudySummary;
   locale: Locale;
   pillarLabel: string;
   labels: Dictionary["onderzoeken"]["studyLabels"];
+  newLabel: string;
   ratingLabel: string;
-  /** Stabiele catalogusindex (1-gebaseerd) in de ongefilterde lijst — blijft
-   * gelijk ongeacht welk pijlerfilter actief is, zoals bij een echte
-   * bibliografie-index. */
+  /** Stabiele catalogusindex (1-gebaseerd) in de ongefilterde lijst, zoals in een bibliografie. */
   index: number;
 };
 
+const ratingTone: Record<Rating, string> = {
+  A: "bg-evidence-a",
+  B: "bg-evidence-b",
+  C: "bg-evidence-c",
+  D: "bg-evidence-d",
+};
+
 /**
- * Eén rij in de bibliografische index (richtlijn sectie 4: "Present as a
- * bibliographical archive / index list rather than grid cards" —
- * 14-08-2026-pivot, zie DESIGN.md). Was een <Card>-grid-item; nu een
- * regel in een doorlopende lijst met drie kolommen — [ID/Jaar] |
- * [Titel & Onderwerp] | [Tijdschrift/Verificatie] — gescheiden door een
- * 1px onderrand i.p.v. een omkaderde kaart. Linkt door naar de
- * detailpagina, niet rechtstreeks naar de externe bron (die staat op de
- * detailpagina zelf) — één klikbaar element per rij, geen geneste links.
- *
- * Conclusie-eerst: onder de titel staat de kernbevinding (`summary`) op
- * elk formaat, zodat de bezoeker de uitkomst van een studie kan scannen
- * zonder eerst door te klikken. De bibliografische verificatie
- * (auteur · tijdschrift) blijft de rechterkolom.
+ * Eén rij in de bibliografische index (redesign 14-10-2026). Conclusie eerst:
+ * titel in gewone taal, oorspronkelijk onderwerp, de leesbare conclusie (of de
+ * samenvatting), en rechts auteur, tijdschrift en bewijskracht. De hele rij is
+ * één link naar de detailpagina; de externe bron staat daar.
  */
-export function ResearchCard({
-  study,
-  locale,
-  pillarLabel,
-  labels,
-  ratingLabel,
-  index,
-}: ResearchCardProps) {
-  // TASK-HEALTH-004: authorLine is server-side voorbereid in StudySummary
-  // (firstAuthor + hasMultipleAuthors). Hier alleen de locale-specifieke
-  // "e.a."/"et al."-suffix toevoegen bij meerdere auteurs.
-  const authorLine =
-    study.firstAuthor +
-    (study.hasMultipleAuthors ? (locale === "nl" ? " e.a." : " et al.") : "");
+export function ResearchCard({ study, locale, pillarLabel, labels, newLabel, ratingLabel, index }: ResearchCardProps) {
+  const authorLine = study.firstAuthor + (study.hasMultipleAuthors ? (locale === "nl" ? " e.a." : " et al.") : "");
   const journalLine = study.journal.split(/\s\d/)[0];
 
   return (
     <Link
       href={`/${locale}/onderzoeken/${study.slug}`}
-      className="interactive-motion grid grid-cols-[3.5rem_1fr] gap-x-4 gap-y-2 border-b border-divider py-6 hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset sm:grid-cols-[4.5rem_1fr_14rem] sm:gap-x-8"
+      className="group grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-4 gap-y-3 border-b border-rule py-6 transition-colors duration-[160ms] focus-visible:-outline-offset-2 md:grid-cols-[4.5rem_minmax(0,1fr)_14rem] md:gap-x-8 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sheet"
     >
-      {/* [ID / Jaar] */}
-      <div className="text-subtle-foreground">
-        <p className="text-[0.8125rem] tabular-nums text-muted-foreground">
-          {String(index).padStart(3, "0")}
-        </p>
-        <p className="mt-0.5 text-[0.75rem] tabular-nums">{study.year}</p>
+      <div className="numerals text-fg-subtle">
+        <p className="text-small text-fg-muted">{String(index).padStart(3, "0")}</p>
+        <p className="text-meta">{study.year}</p>
       </div>
 
-      {/* [Titel & Onderwerp] */}
       <div className="min-w-0">
-        <span className="text-[0.75rem] text-subtle-foreground">
-          {pillarLabel}
-        </span>
-        {/* Markering van de laatste actualiteitenronde. Goud is in de
-            ontwerpbasis voorbehouden aan de primaire actie en de actieve
-            staat; dit is de actieve staat van de bibliotheek zelf — wat er
-            deze week bij kwam — en blijft daarom één woord zonder kader. */}
-        {study.isNieuw ? (
-          <span className="ml-3 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gold">
-            {locale === "nl" ? "Nieuw" : "New"}
-          </span>
-        ) : null}
-        <h3 className="mt-1.5 !text-lg !normal-case !tracking-normal text-foreground">
+        <p className="flex flex-wrap items-center gap-x-3 text-meta text-fg-subtle">
+          <span>{pillarLabel}</span>
+          {study.isNieuw ? <span className="font-semibold text-gold">{newLabel}</span> : null}
+        </p>
+        <h3 className="mt-1.5 font-display text-h4 text-fg underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-[160ms] group-hover:decoration-rule-strong">
           {study.plainTitle || study.topic}
         </h3>
-        {study.plainTitle ? (
-          <p className="mt-1 text-[0.8125rem] leading-relaxed text-subtle-foreground">
-            {study.topic}
-          </p>
-        ) : null}
-        {/* Conclusie-eerst: leesbare uitkomst, met de bestaande samenvatting als terugval. */}
-        <p className="mt-3 line-clamp-2 text-[0.9375rem] text-muted-foreground sm:max-w-[52ch]">
-          {study.verdict || study.summary}
-        </p>
-        <p className="mt-2 text-[0.8125rem] text-subtle-foreground sm:hidden">
-          {authorLine} · {journalLine}
-        </p>
+        {study.plainTitle ? <p className="mt-1 text-meta text-fg-subtle">{study.topic}</p> : null}
+        <p className="mt-3 line-clamp-3 max-w-[60ch] text-small text-fg-muted md:line-clamp-2">{study.verdict || study.summary}</p>
       </div>
 
-      {/* [Tijdschrift / Verificatie] */}
-      <div className="col-span-2 flex items-start justify-between gap-4 sm:col-span-1 sm:flex-col sm:items-end sm:text-right">
-        <div className="hidden sm:block">
-          <p className="text-[0.8125rem] text-muted-foreground">{authorLine}</p>
-          <p className="mt-0.5 text-[0.8125rem] text-subtle-foreground">
-            {journalLine}
-          </p>
+      <div className="col-span-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-rule pt-3 md:col-span-1 md:flex-col md:items-end md:border-t-0 md:pt-0 md:text-right">
+        <div className="text-meta">
+          <p className="text-fg-muted">{authorLine}</p>
+          <p className="text-fg-subtle">{journalLine}</p>
         </div>
-        {/* Bewijsniveau als letter zonder kader (11-09-2026): een omrand
-            badge-blokje per rij gaf de lijst het template-uiterlijk. */}
-        <p
-          className="shrink-0 text-[0.8125rem] text-muted-foreground"
-          aria-label={`${labels.viewDetail}: ${study.rating} — ${ratingLabel}`}
-        >
-          <span className="font-semibold text-foreground">{study.rating}</span>
+        <p className="flex items-center gap-2 text-meta text-fg-muted" aria-label={`${labels.viewDetail}: ${study.rating} — ${ratingLabel}`}>
+          <span aria-hidden="true" className={cn("inline-block h-2.5 w-2.5", ratingTone[study.rating])} />
+          <span className="font-semibold text-fg">{study.rating}</span>
           {" — "}
           {ratingLabel}
         </p>

@@ -2,374 +2,296 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { Button } from "@/components/ui/Button";
-import { NavLogo } from "@/components/ui/AnimatedLogo";
+import { Logo } from "@/components/ui/Logo";
+import { company } from "@/data/company";
 import { cn } from "@/lib/cn";
 import styles from "./Header.module.css";
 
 type NavLink = { href: string; label: string; description?: string };
-type NavGroup = { id: string; label: string; items: NavLink[] };
-type NavEntry = NavGroup | (NavLink & { id: string });
 
-function isGroup(entry: NavEntry): entry is NavGroup {
-  return "items" in entry;
-}
-
-/** Klein pijltje naast een uitklapkop; draait mee als het menu open is. */
-function Chevron({ open }: { open: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 12 12"
-      className={cn("h-3 w-3 transition-transform duration-200 ease-out", open && "rotate-180")}
-    >
-      <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.25" />
-    </svg>
-  );
-}
-
+/**
+ * Header (redesign 14 oktober 2026).
+ *
+ * Desktop (≥1024px): de dienst eerst — Begeleiding, Werkwijze, Over REZA — en
+ * één uitklapmenu "Kennis & tools" met de bibliotheek, de artikelen en de twee
+ * tools. Rechts de taalwissel en de enige gouden knop: de gratis proefles,
+ * altijd naar /{locale}/contact.
+ *
+ * Mobiel: taalwissel en een knop met het woord "Menu" (niet alleen een
+ * icoon). Het menu is een volledig scherm onder de balk: scroll-lock op de
+ * pagina, de rest van de pagina `inert`, focus naar het eerste item, Tab blijft
+ * binnen het menu, Escape sluit en zet de focus terug op de knop.
+ */
 export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  /** Welk uitklapmenu (desktop) open staat; `null` = geen. */
-  const [openGroup, setOpenGroup] = useState<string | null>(null);
-  const navRef = useRef<HTMLElement>(null);
+  const nav = dictionary.nav;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const toolsRef = useRef<HTMLDivElement>(null);
+  const toolsButtonRef = useRef<HTMLButtonElement>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const panelId = useId();
+  const toolsPanelId = useId();
 
-  // Sluit menu's automatisch bij navigatie. State aanpassen tijdens render
-  // (React's aanbevolen patroon) i.p.v. in een effect, dat een onnodige
-  // cascaderende extra render zou geven.
+  // Bij navigatie sluiten (state tijdens render bijwerken, React-patroon voor afgeleide state).
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
-    setOpen(false);
-    setOpenGroup(null);
+    setMenuOpen(false);
+    setToolsOpen(false);
   }
 
-  /*
-   * Hoofdmenu in drie onderdelen (6 oktober 2026, opdracht Roberto): de
-   * zeven losse kopjes stonden naast elkaar en vroegen te veel van een
-   * eerste bezoek. Nu twee uitklapmenu's plus Strength Log, en één
-   * duidelijke knop. Elke pagina blijft bestaan en is bereikbaar; Blog
-   * staat voortaan ook weer in het hoofdmenu (onder Kennisbank).
-   */
-  const { menu } = dictionary.nav;
-  const entries: NavEntry[] = [
-    {
-      id: "over-reza",
-      label: dictionary.nav.overReza,
-      items: [
-        { href: `/${locale}/over-reza`, label: menu.overRezaPage, description: menu.descriptions.overReza },
-        { href: `/${locale}/begeleiding`, label: dictionary.nav.begeleiding, description: menu.descriptions.begeleiding },
-        { href: `/${locale}/werkwijze`, label: dictionary.nav.werkwijze, description: menu.descriptions.werkwijze },
-      ],
-    },
-    {
-      id: "kennisbank",
-      label: dictionary.nav.kennisbank,
-      items: [
-        { href: `/${locale}/onderzoeken`, label: menu.evidenceLibrary, description: menu.descriptions.onderzoeken },
-        { href: `/${locale}/blog`, label: dictionary.nav.blog, description: menu.descriptions.blog },
-        {
-          href: `/${locale}/maaltijdbriefing`,
-          label: dictionary.nav.maaltijdbriefing,
-          description: menu.descriptions.maaltijdbriefing,
-        },
-      ],
-    },
-    { id: "strength-log", href: `/${locale}/strength-log`, label: dictionary.nav.strengthLogShort },
+  const primary: NavLink[] = [
+    { href: `/${locale}/begeleiding`, label: nav.begeleiding, description: nav.menu.descriptions.begeleiding },
+    { href: `/${locale}/werkwijze`, label: nav.werkwijze, description: nav.menu.descriptions.werkwijze },
+    { href: `/${locale}/over-reza`, label: nav.overReza, description: nav.menu.descriptions.overReza },
+  ];
+  const tools: NavLink[] = [
+    { href: `/${locale}/onderzoeken`, label: nav.onderzoeken, description: nav.menu.descriptions.onderzoeken },
+    { href: `/${locale}/blog`, label: nav.blog, description: nav.menu.descriptions.blog },
+    { href: `/${locale}/maaltijdbriefing`, label: nav.maaltijdbriefing, description: nav.menu.descriptions.maaltijdbriefing },
+    { href: `/${locale}/strength-log`, label: nav.strengthLogShort, description: nav.menu.descriptions.strengthLog },
   ];
 
-  /*
-   * De knop rechtsboven: op de homepage springt hij naar het
-   * proefles-formulier onderaan dezelfde pagina (geen extra klik), elders
-   * naar /contact, waar hetzelfde formulier staat.
-   */
-  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
-  const ctaHref = isHome ? "#proefles" : `/${locale}/contact`;
-
+  const ctaHref = `/${locale}/contact`;
   const otherLocale: Locale = locale === "nl" ? "en" : "nl";
-  /*
-   * Alleen het localeprefix vervangen, niet de eerste voorkomende
-   * `/nl`/`/en` ergens in het pad. Een studie-slug die toevallig met de
-   * taalcode begint zou anders stukgaan.
-   */
-  const switchedPath = pathname.startsWith(`/${locale}`)
-    ? `/${otherLocale}${pathname.slice(locale.length + 1)}`
-    : `/${otherLocale}`;
-
-  /**
-   * Is deze link de huidige sectie? Exact match, of een subpad ervan
-   * (een studie-detailpagina hoort onder "Onderzoeken").
-   */
+  // Alleen het localeprefix vervangen; een slug die met "nl"/"en" begint blijft heel.
+  const switchedPath = pathname.startsWith(`/${locale}`) ? `/${otherLocale}${pathname.slice(locale.length + 1)}` : `/${otherLocale}`;
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const isGroupActive = (group: NavGroup) => group.items.some((item) => isActive(item.href));
+  const toolsActive = tools.some((item) => isActive(item.href));
 
-  // Escape sluit het mobiele menu en een open uitklapmenu.
+  const closeMenu = useCallback((returnFocus: boolean) => {
+    setMenuOpen(false);
+    if (returnFocus) requestAnimationFrame(() => menuButtonRef.current?.focus());
+  }, []);
+
+  // Mobiel menu: scroll-lock, inert achtergrond, focus naar binnen, focusval, Escape.
   useEffect(() => {
-    if (!open && !openGroup) return;
+    if (!menuOpen) return;
+    const background = [document.getElementById("main-content"), document.querySelector("footer")].filter(
+      (el): el is HTMLElement => el instanceof HTMLElement,
+    );
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    background.forEach((el) => el.setAttribute("inert", ""));
+
+    const focusables = () =>
+      Array.from(panelRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []);
+    focusables()[0]?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(false);
-        setOpenGroup(null);
+        event.preventDefault();
+        closeMenu(true);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = [menuButtonRef.current, ...focusables()].filter((el): el is HTMLElement => Boolean(el));
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open, openGroup]);
-
-  // Klik buiten de navigatie sluit een open uitklapmenu.
-  useEffect(() => {
-    if (!openGroup) return;
-    const onPointerDown = (event: PointerEvent) => {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) setOpenGroup(null);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      background.forEach((el) => el.removeAttribute("inert"));
+      document.removeEventListener("keydown", onKeyDown);
     };
+  }, [menuOpen, closeMenu]);
+
+  // Uitklapmenu desktop: Escape (focus terug), klik buiten.
+  useEffect(() => {
+    if (!toolsOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setToolsOpen(false);
+        toolsButtonRef.current?.focus();
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (toolsRef.current && !toolsRef.current.contains(event.target as Node)) setToolsOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [openGroup]);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [toolsOpen]);
 
-  useEffect(() => () => {
-    if (hoverTimer.current) clearTimeout(hoverTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    },
+    [],
+  );
 
-  /*
-   * Hover opent op apparaten met een muis; een korte vertraging bij het
-   * verlaten voorkomt dat het menu dichtklapt terwijl de cursor van de kop
-   * naar het paneel beweegt. Klikken en toetsenbord werken altijd.
-   */
-  const hoverOpen = (id: string) => (event: React.PointerEvent) => {
+  // Met de muis opent het uitklapmenu bij aanwijzen; klikken en toetsenbord werken altijd.
+  const onToolsEnter = (event: React.PointerEvent) => {
     if (event.pointerType !== "mouse") return;
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
-    setOpenGroup(id);
+    setToolsOpen(true);
   };
-  const hoverClose = (event: React.PointerEvent) => {
+  const onToolsLeave = (event: React.PointerEvent) => {
     if (event.pointerType !== "mouse") return;
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
-    hoverTimer.current = setTimeout(() => setOpenGroup(null), 150);
+    hoverTimer.current = setTimeout(() => setToolsOpen(false), 160);
   };
 
-  const topLinkClass = (active: boolean) =>
+  const topLink = (active: boolean) =>
     cn(
-      "relative inline-flex items-center gap-1.5 whitespace-nowrap py-2 text-[0.9375rem] transition-colors duration-150 ease-out",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-[var(--radius-control)]",
-      active
-        ? "text-foreground after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:bg-gold after:content-['']"
-        : "text-muted-foreground hover:text-foreground",
+      "relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-1 text-[0.9375rem] font-medium transition-colors duration-[160ms]",
+      active ? "text-fg" : "text-fg-muted [@media(hover:hover)_and_(pointer:fine)]:hover:text-fg",
+      active && "after:absolute after:inset-x-1 after:bottom-1.5 after:h-px after:bg-gold",
     );
 
   return (
-    /*
-     * Design foundation (11 september 2026): dekkende balk over de volle
-     * breedte, 72px hoog, één hairline eronder, sticky vanaf top-0. Met
-     * drie menu-onderdelen past de desktopnavigatie nu vanaf 1024px (lg).
-     */
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
-      <div className="mx-auto flex h-[72px] w-full max-w-[1280px] items-center justify-between gap-x-8 px-6 sm:px-8">
-        <NavLogo href={`/${locale}`} label={dictionary.meta.siteName} />
+    <header className="sticky top-0 z-50 border-b border-rule bg-background">
+      <div className="page-wrap flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
+        <Logo href={`/${locale}`} label={dictionary.meta.siteName} />
 
-        <nav ref={navRef} className="hidden items-center gap-x-8 lg:flex" aria-label={dictionary.a11y.mainNav}>
-          {entries.map((entry) => {
-            if (!isGroup(entry)) {
-              return (
-                <Link
-                  key={entry.id}
-                  href={entry.href}
-                  aria-current={isActive(entry.href) ? "page" : undefined}
-                  className={topLinkClass(isActive(entry.href))}
-                >
-                  {entry.label}
-                </Link>
-              );
-            }
-            const expanded = openGroup === entry.id;
-            const panelId = `nav-panel-${entry.id}`;
-            return (
-              <div
-                key={entry.id}
-                className="relative"
-                onPointerEnter={hoverOpen(entry.id)}
-                onPointerLeave={hoverClose}
-              >
-                <button
-                  type="button"
-                  className={topLinkClass(isGroupActive(entry) || expanded)}
-                  aria-expanded={expanded}
-                  aria-controls={panelId}
-                  data-nav-group={entry.id}
-                  onClick={() => setOpenGroup(expanded ? null : entry.id)}
-                >
-                  {entry.label}
-                  <Chevron open={expanded} />
-                </button>
-                <div
-                  id={panelId}
-                  className={cn(styles.dropdown, "absolute left-1/2 top-full z-50 w-[22rem] -translate-x-1/2 pt-3")}
-                  data-open={expanded}
-                  hidden={!expanded}
-                >
-                  <ul className="rounded-[4px] border border-border bg-surface p-2">
-                    {entry.items.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          aria-current={isActive(item.href) ? "page" : undefined}
-                          onClick={() => setOpenGroup(null)}
-                          className={cn(
-                            "block rounded-[var(--radius-control)] px-4 py-3 transition-colors duration-150 ease-out",
-                            "hover:bg-white/[0.03] focus-visible:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold",
-                          )}
-                        >
-                          <span
-                            className={cn(
-                              "block text-[0.9375rem] font-medium",
-                              isActive(item.href) ? "text-gold" : "text-foreground",
-                            )}
-                          >
-                            {item.label}
-                          </span>
-                          {item.description ? (
-                            <span className="mt-0.5 block text-[0.8125rem] leading-snug text-muted-foreground">
-                              {item.description}
-                            </span>
-                          ) : null}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            );
-          })}
+        <nav aria-label={dictionary.a11y.mainNav} className="hidden items-center gap-5 lg:flex xl:gap-7">
+          {primary.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={topLink(isActive(item.href))}>
+              {item.label}
+            </Link>
+          ))}
+          <div ref={toolsRef} className="relative" onPointerEnter={onToolsEnter} onPointerLeave={onToolsLeave}>
+            <button
+              ref={toolsButtonRef}
+              type="button"
+              className={topLink(toolsActive || toolsOpen)}
+              aria-expanded={toolsOpen}
+              aria-controls={toolsPanelId}
+              data-nav-group="tools"
+              onClick={() => setToolsOpen((open) => !open)}
+            >
+              {nav.toolsGroup}
+              <svg aria-hidden="true" viewBox="0 0 12 12" className={cn("h-3 w-3 transition-transform duration-[160ms]", toolsOpen && "rotate-180")}>
+                <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+              </svg>
+            </button>
+            <div id={toolsPanelId} hidden={!toolsOpen} className={cn(styles.dropdown, "absolute right-0 top-full z-50 w-[23rem] pt-2")}>
+              <ul className="rounded-[var(--radius-sheet)] border border-rule bg-raised py-2">
+                {tools.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      onClick={() => setToolsOpen(false)}
+                      className="block px-5 py-3 transition-colors duration-[160ms] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sheet focus-visible:bg-sheet"
+                    >
+                      <span className={cn("block text-[0.9375rem] font-semibold", isActive(item.href) ? "text-gold" : "text-fg")}>{item.label}</span>
+                      <span className="mt-0.5 block text-meta text-fg-subtle">{item.description}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-4 lg:flex">
           <Link
             href={switchedPath}
             hrefLang={otherLocale}
             lang={otherLocale}
             data-locale-switch="desktop"
-            className="text-sm font-medium text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground"
             aria-label={`${dictionary.footer.langSwitchLabel}: ${otherLocale.toUpperCase()}`}
+            className="inline-flex h-11 min-w-11 items-center justify-center text-[0.9375rem] font-semibold text-fg-muted transition-colors duration-[160ms] [@media(hover:hover)_and_(pointer:fine)]:hover:text-fg"
           >
             {otherLocale.toUpperCase()}
           </Link>
-          <Button href={ctaHref} variant="primary" size="sm" data-cta="primary" data-cta-surface="header">
-            {dictionary.nav.cta}
+          <Button href={ctaHref} data-cta="primary" data-cta-surface="header">
+            {nav.cta}
           </Button>
         </div>
 
-        <div className="flex items-center gap-3 lg:hidden">
+        <div className="-mr-2 flex items-center gap-1 lg:hidden">
           <Link
             href={switchedPath}
             hrefLang={otherLocale}
             lang={otherLocale}
             data-locale-switch="mobile"
-            className="inline-flex h-11 min-w-11 items-center justify-center rounded-[var(--radius-control)] px-2 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             aria-label={`${dictionary.footer.langSwitchLabel}: ${otherLocale.toUpperCase()}`}
+            className="inline-flex h-11 min-w-11 items-center justify-center text-[0.9375rem] font-semibold text-fg-muted"
           >
             {otherLocale.toUpperCase()}
           </Link>
           <button
+            ref={menuButtonRef}
             type="button"
-            onClick={() => setOpen((v) => !v)}
-            className="interactive-motion flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            aria-expanded={open}
-            aria-controls="mobile-nav-panel"
-            aria-label={open ? dictionary.a11y.closeMenu : dictionary.a11y.openMenu}
+            onClick={() => (menuOpen ? closeMenu(false) : setMenuOpen(true))}
+            aria-expanded={menuOpen}
+            aria-controls={panelId}
+            aria-label={menuOpen ? dictionary.a11y.closeMenu : dictionary.a11y.openMenu}
+            className="inline-flex h-11 items-center gap-2.5 px-2 text-[0.9375rem] font-semibold text-fg"
           >
-            <span className="relative block h-4 w-5">
-              <span
-                className={cn(
-                  "absolute left-0 top-0 h-px w-5 bg-current transition-transform duration-200 ease-out",
-                  open && "translate-y-2 rotate-45",
-                )}
-              />
-              <span
-                className={cn(
-                  "absolute left-0 top-2 h-px w-5 bg-current transition-opacity duration-200 ease-out",
-                  open && "opacity-0",
-                )}
-              />
-              <span
-                className={cn(
-                  "absolute left-0 top-4 h-px w-5 bg-current transition-transform duration-200 ease-out",
-                  open && "-translate-y-2 -rotate-45",
-                )}
-              />
+            <span aria-hidden="true">{menuOpen ? dictionary.a11y.closeLabel : dictionary.a11y.menuLabel}</span>
+            <span aria-hidden="true" className="relative block h-3 w-4">
+              <span className={cn("absolute left-0 top-0 h-px w-4 bg-current transition-transform duration-[200ms]", menuOpen && "translate-y-1.5 rotate-45")} />
+              <span className={cn("absolute left-0 top-3 h-px w-4 bg-current transition-transform duration-[200ms]", menuOpen && "-translate-y-1.5 -rotate-45")} />
             </span>
           </button>
         </div>
       </div>
 
-      <div
-        id="mobile-nav-panel"
-        className={cn(
-          styles.panel,
-          "absolute left-0 top-[72px] max-h-[calc(100dvh-72px)] w-full overflow-y-auto border-b border-divider bg-background px-6 py-6 sm:px-8 lg:hidden",
-        )}
-        data-open={open}
-        aria-hidden={!open}
-      >
-        {/*
-         * Mobiel: dezelfde drie onderdelen, met de groepsnaam als klein
-         * label erboven. De proefles-knop staat bovenaan, zodat hij zonder
-         * scrollen in beeld is.
-         */}
-        <Button
-          href={ctaHref}
-          variant="primary"
-          size="md"
-          className="w-full"
-          tabIndex={open ? 0 : -1}
-          onClick={() => setOpen(false)}
-          data-cta="primary"
-          data-cta-surface="mobile_menu"
+      {menuOpen ? (
+        <div
+          id={panelId}
+          ref={panelRef}
+          className={cn(styles.panel, "fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain border-t border-rule bg-background lg:hidden")}
         >
-          {dictionary.nav.cta}
-        </Button>
-        <nav className="mt-6 flex flex-col gap-6" aria-label={dictionary.a11y.mobileNav}>
-          {entries.map((entry) =>
-            isGroup(entry) ? (
-              <div key={entry.id}>
-                <p className="text-eyebrow !text-[0.7rem]">{entry.label}</p>
-                <ul className="mt-2 flex flex-col">
-                  {entry.items.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        tabIndex={open ? 0 : -1}
-                        aria-current={isActive(item.href) ? "page" : undefined}
-                        className={cn(
-                          "block rounded-[var(--radius-control)] py-2.5 text-base transition-colors duration-150 ease-out hover:text-gold",
-                          isActive(item.href) ? "text-gold" : "text-foreground",
-                        )}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <Link
-                key={entry.id}
-                href={entry.href}
-                tabIndex={open ? 0 : -1}
-                aria-current={isActive(entry.href) ? "page" : undefined}
-                className={cn(
-                  "border-t border-divider pt-5 text-base transition-colors duration-150 ease-out hover:text-gold",
-                  isActive(entry.href) ? "text-gold" : "text-foreground",
-                )}
-              >
-                {entry.label}
-              </Link>
-            ),
-          )}
-        </nav>
-      </div>
+          <nav aria-label={dictionary.a11y.mobileNav} className="page-wrap flex min-h-full flex-col pb-8 pt-5">
+            <Button href={ctaHref} size="lg" className="w-full" onClick={() => setMenuOpen(false)} data-cta="primary" data-cta-surface="mobile_menu">
+              {nav.cta}
+            </Button>
+            <ul className="mt-6 border-t border-rule">
+              {primary.map((item) => (
+                <li key={item.href} className="border-b border-rule">
+                  <Link
+                    href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className="flex min-h-14 flex-col justify-center py-3"
+                  >
+                    <span className={cn("font-display text-[1.375rem] leading-tight", isActive(item.href) ? "text-gold" : "text-fg")}>{item.label}</span>
+                    <span className="mt-0.5 text-meta text-fg-subtle">{item.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="label mt-8">{nav.toolsGroup}</p>
+            <ul className="mt-2">
+              {tools.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className={cn("flex min-h-12 items-center text-[1.0625rem]", isActive(item.href) ? "text-gold" : "text-fg")}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto pt-10 text-meta text-fg-subtle">
+              {company.street}, {company.city}
+            </p>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }

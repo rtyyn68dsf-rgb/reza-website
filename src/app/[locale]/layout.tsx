@@ -7,7 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { AnalyticsConsent } from "@/components/analytics/AnalyticsConsent";
 import { Analytics } from "@vercel/analytics/next";
 import { buildAlternates, buildOrganizationJsonLd } from "@/lib/seo";
-import { playfairDisplay, plusJakarta } from "@/fonts";
+import { newsreader, plusJakarta } from "@/fonts";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -61,8 +61,8 @@ export default async function LocaleLayout({
   const dictionary = getDictionary(typedLocale);
 
   return (
-    <html lang={locale} className={`${plusJakarta.variable} ${playfairDisplay.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-background text-foreground">
+    <html lang={locale} className={`${plusJakarta.variable} ${newsreader.variable} h-full`}>
+      <body className="flex min-h-full flex-col bg-background text-fg">
         {/* Site-brede Organization JSON-LD (Fase 5, technische
             inventarisatie 20-08-2026: "JSON-LD structured data" ontbrak
             sitebreed). Eén keer per pagina, in de layout i.p.v. per
@@ -76,14 +76,12 @@ export default async function LocaleLayout({
             zichtbaar bij focus (WCAG 2.4.1 "Bypass Blocks"). */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--radius-control)] focus:bg-gold focus:px-4 focus:py-2 focus:text-background focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-[var(--radius-control)] focus:bg-gold focus:px-5 focus:py-3 focus:font-semibold focus:text-background"
         >
           {dictionary.a11y.skipToContent}
         </a>
         <Header locale={typedLocale} dictionary={dictionary} />
-        {/* De header is sinds 11-09-2026 sticky en dekkend; de eerdere pt-[92px] compenseerde de zwevende glasbalk (richtlijn: navbar is fixed
-            i.p.v. sticky, dus neemt geen ruimte meer in de document flow in). */}
-        <main id="main-content" className="flex flex-1 flex-col">
+        <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col focus:outline-none">
           {children}
         </main>
         <Footer locale={typedLocale} dictionary={dictionary} />

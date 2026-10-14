@@ -1,34 +1,21 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Section } from "@/components/ui/Section";
 import { BlogList } from "@/components/blog/BlogList";
 import { publishedBlogPosts } from "@/data/blog";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildSocialCard } from "@/lib/seo";
+import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Chapter } from "@/components/ui/Chapter";
+import { PageIntro } from "@/components/ui/PageIntro";
+import { Spread } from "@/components/ui/Spread";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: Locale }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
-  return {
-    title: d.blog.meta.title,
-    description: d.blog.meta.description,
-    alternates: buildAlternates(locale, "/blog"),
-    ...buildSocialCard({
-      locale,
-      path: "/blog",
-      title: d.blog.meta.title,
-      description: d.blog.meta.description,
-      siteName: d.meta.siteName,
-    }),
-  };
+  return buildPageMetadata({ locale, path: "/blog", title: d.blog.meta.title, description: d.blog.meta.description, siteName: d.meta.siteName });
 }
 
+/** Artikelen (redesign 14-10-2026): redactionele index, nieuwste eerst. */
 export default async function Blog({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const dictionary = getDictionary(locale);
@@ -36,20 +23,20 @@ export default async function Blog({ params }: { params: Promise<{ locale: Local
 
   return (
     <>
-      <Section rhythm="tight">
-        <Container width="article">
-          <Eyebrow>{blog.hero.eyebrow}</Eyebrow>
-          <h1 className="mt-3">{blog.hero.title}</h1>
-          <p className="text-lead mt-4">{blog.hero.lead}</p>
-          <p className="mt-4 text-[0.8125rem] text-subtle-foreground">{blog.lastUpdated}</p>
-        </Container>
-      </Section>
-
-      <Section rhythm="tight" className="!pt-0">
-        <Container width="wide">
+      <JsonLd
+        data={buildBreadcrumb([
+          { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
+          { name: dictionary.nav.blog },
+        ])}
+      />
+      <PageIntro label={blog.hero.eyebrow} title={blog.hero.title} lead={blog.hero.lead}>
+        <p className="mt-4 text-meta text-fg-subtle">{blog.lastUpdated}</p>
+      </PageIntro>
+      <Chapter tight aria-label={blog.hero.title}>
+        <Spread>
           <BlogList posts={publishedBlogPosts} locale={locale} labels={blog} />
-        </Container>
-      </Section>
+        </Spread>
+      </Chapter>
     </>
   );
 }

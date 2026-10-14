@@ -19,6 +19,8 @@ declare global {
 
 const STORAGE_KEY = "reza_analytics_consent";
 const CONSENT_EVENT = "reza-analytics-consent";
+/** Wordt door het contactformulier uitgestuurd na een geslaagde verzending. */
+export const FORM_SUCCESS_EVENT = "reza-form-success";
 
 function subscribeToConsent(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -135,11 +137,18 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
   useEffect(() => {
     if (choice !== "granted") return;
     document.addEventListener("click", trackMeaningfulAction);
-    const onSubmit = () => window.gtag?.("event", "form_submit");
-    document.addEventListener("submit", onSubmit);
+    /*
+     * Conversie pas na een bevestigde verzending (redesign 14-10-2026). Was:
+     * `form_submit` bij élke submit, ook als de validatie faalde of de
+     * bezorging mislukte. ContactForm stuurt FORM_SUCCESS_EVENT alleen uit
+     * wanneer de server action `success` teruggeeft. Er gaan geen
+     * formuliergegevens mee, dus ook geen gezondheidsinformatie.
+     */
+    const onSuccess = () => window.gtag?.("event", "form_submit");
+    window.addEventListener(FORM_SUCCESS_EVENT, onSuccess);
     return () => {
       document.removeEventListener("click", trackMeaningfulAction);
-      document.removeEventListener("submit", onSubmit);
+      window.removeEventListener(FORM_SUCCESS_EVENT, onSuccess);
     };
   }, [choice]);
 
@@ -151,38 +160,34 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
 
   if (choice !== null) return null;
 
-  const accent =
-    brand === "legal"
-      ? "border-[#C5A059]/40 bg-[#061E14] text-white"
-      : "border-[#D4AF37]/40 bg-[#0B0C10] text-white";
+  /*
+   * Toestemmingsbalk in de huisstijl van dit merk (DESIGN.md): vlak vel,
+   * haarlijn, geen schaduw; knoppen ≥44px. "Toestaan" en "Weigeren" wegen
+   * visueel gelijk, zodat weigeren even makkelijk is als toestaan. `brand`
+   * blijft als prop bestaan voor compatibiliteit met de gedeelde component.
+   */
+  void brand;
+  const buttonClass =
+    "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] border border-rule-strong px-5 text-[0.9375rem] font-semibold text-fg transition-colors duration-[160ms] [@media(hover:hover)_and_(pointer:fine)]:hover:border-fg-muted";
 
   return (
     <aside
-      className={`fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-2xl rounded-2xl border p-5 shadow-2xl ${accent}`}
-      role="dialog"
+      className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-2xl rounded-[var(--radius-sheet)] border border-rule-strong bg-raised p-5 sm:inset-x-6 sm:bottom-6"
       aria-label={isEnglish ? "Analytics preferences" : "Analyticsvoorkeuren"}
     >
-      <p className="text-sm leading-6 text-white/85">
+      <p className="text-small text-fg-muted">
         {isEnglish
           ? "Only with your permission do we measure how this website is used, with Google Analytics. No advertising profiles."
           : "Alleen met uw toestemming meten wij het gebruik van deze website, met Google Analytics. Geen advertentieprofielen."}
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={() => decide("granted")}
-          className="rounded-xl bg-[#C5A059] px-4 py-2 text-sm font-semibold text-[#061E14]"
-        >
+        <button type="button" onClick={() => decide("granted")} className={buttonClass}>
           {isEnglish ? "Allow analytics" : "Statistieken toestaan"}
         </button>
-        <button
-          type="button"
-          onClick={() => decide("denied")}
-          className="rounded-xl border border-white/25 px-4 py-2 text-sm font-semibold text-white"
-        >
+        <button type="button" onClick={() => decide("denied")} className={buttonClass}>
           {isEnglish ? "Decline" : "Weigeren"}
         </button>
-        <a className="text-sm underline underline-offset-4" href={privacyHref}>
+        <a className="link inline-flex min-h-11 items-center text-[0.9375rem]" href={privacyHref}>
           {isEnglish ? "Privacy statement" : "Privacyverklaring"}
         </a>
       </div>

@@ -1,40 +1,25 @@
 import type { Metadata } from "next";
-import { Card } from "@/components/ui/Card";
-import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
-import { ContactForm } from "@/components/contact/ContactForm";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
+import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ContactForm } from "@/components/contact/ContactForm";
+import { Folio, FolioRows } from "@/components/ui/Folio";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: Locale }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
-  const title = d.nav.contact;
-  const description = d.contact.hero.lead;
-  return {
-    title,
-    description,
-    alternates: buildAlternates(locale, "/contact"),
-    ...buildSocialCard({ locale, path: "/contact", title, description, siteName: d.meta.siteName }),
-  };
+  return buildPageMetadata({ locale, path: "/contact", title: d.contact.meta.title, description: d.contact.meta.description, siteName: d.meta.siteName });
 }
 
 /**
- * Contact / kennismaking (sitemap-item 7, Notulen 10 augustus 2026).
- * Eerste van de zes overige sitemap-pagina's die van PageStub naar
- * echte inhoud gaat (Fase 5), en tegelijk het contactformulier zelf
- * (Fase 7: server-side validatie + koppeling aan een apart
- * REZA-e-mailaccount — zie ContactForm + app/[locale]/contact/actions.ts
- * + lib/mailer.ts voor de volledige flow en de bewuste "wacht op
- * Zoho"-tussenstand).
+ * Contact — de canonieke bestemming van elke "Plan uw gratis proefles"-knop
+ * (redesign 14-10-2026). Het formulier staat vooraan; ernaast (desktop) of
+ * eronder (mobiel) wat u kunt verwachten en de vaste feiten van de proefles.
+ * Duidelijk dat het een aanvraag is: Roberto stemt het moment persoonlijk af.
+ *
+ * `?bron=performance-profile` (alleen NL) toont een korte bedankregel;
+ * `?voorkeur=one|two` kiest alvast 1-op-1 of 1-op-2.
  */
 export default async function Contact({
   params,
@@ -45,66 +30,54 @@ export default async function Contact({
 }) {
   const { locale } = await params;
   const query = await searchParams;
-  // Bezoekers die vanuit de uitslag van het Performance Profile komen (24-09-2026).
   const vanProfiel = locale === "nl" && query.bron === "performance-profile";
   const voorkeur = query.voorkeur === "one" ? "pt1op1" : query.voorkeur === "two" ? "pt1op2" : undefined;
   const dictionary = getDictionary(locale);
   const { contact } = dictionary;
+  const { trial } = dictionary.home;
 
   return (
-    <Section>
-      {/* Structured Data: BreadcrumbList (schema.org) — Home → Contact */}
+    <>
       <JsonLd
         data={buildBreadcrumb([
           { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
           { name: dictionary.nav.contact },
         ])}
       />
-      <Container width="wide" className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-start">
-        <div>
-          <Eyebrow>{contact.hero.eyebrow}</Eyebrow>
-          <h1 className="mt-3 max-w-xl">{contact.hero.title}</h1>
-          <p className="text-lead mt-4 max-w-lg">{contact.hero.lead}</p>
-          {vanProfiel ? (
-            <p className="mt-6 max-w-lg border-l border-gold/40 pl-4 text-muted-foreground">
-              Dank u voor het invullen van uw Performance Profile. Laat hieronder weten wanneer het u
-              uitkomt; wij nemen persoonlijk contact met u op om uw gratis proefles in te plannen. Uw uitslag hoeft u
-              niet over te typen.
-            </p>
-          ) : null}
+      <div className="page-wrap pb-[var(--chapter-y)] pt-10 sm:pt-14 lg:pt-16">
+        <header className="max-w-[44rem]">
+          <p className="label">{contact.hero.eyebrow}</p>
+          <h1 className="mt-3">{contact.hero.title}</h1>
+          <p className="mt-5 text-lead text-fg-muted">{contact.hero.lead}</p>
+          <p className="mt-3 text-small text-fg-subtle">{contact.hero.requestNote}</p>
+          {vanProfiel ? <p className="mt-6 border-l-2 border-gold pl-5 text-fg">{contact.profileNotice}</p> : null}
+        </header>
 
-          <div className="hairline-fade mt-10" />
+        <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
+          <section aria-label={contact.hero.title} className="rounded-[var(--radius-sheet)] bg-sheet p-5 sm:p-8 lg:p-10">
+            <ContactForm locale={locale} dictionary={dictionary} variant="trial" defaultInterest={vanProfiel ? voorkeur : undefined} />
+          </section>
 
-          <Reveal className="mt-10">
-            {/*
-             * h2, niet h3: dit is de enige subkop op de pagina (h1 →
-             * h2), dus h3 zou hier een WCAG 2.4.6-riskante
-             * heading-level-skip zijn. Visuele grootte blijft gelijk
-             * via de className.
-             */}
-            <h2 className="!text-base">{contact.reassurance.title}</h2>
-            <ul className="mt-5 grid gap-5">
-              {contact.reassurance.points.map((point) => (
-                <li key={point.title}>
-                  <p className="font-medium text-foreground">{point.title}</p>
-                  <p className="mt-1 text-muted-foreground">{point.description}</p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <aside aria-labelledby="verwachting" className="grid content-start gap-10 lg:sticky lg:top-24 lg:self-start">
+            <div>
+              <h2 id="verwachting" className="text-h3">
+                {contact.reassurance.title}
+              </h2>
+              <ul className="mt-4 border-t border-rule">
+                {contact.reassurance.points.map((point) => (
+                  <li key={point.title} className="border-b border-rule py-4">
+                    <p className="font-semibold text-fg">{point.title}</p>
+                    <p className="mt-1 text-small text-fg-muted">{point.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Folio title={contact.factsTitle} status="fact" statusLabel={trial.factsStatus} labelledBy="proefles-kort">
+              <FolioRows rows={trial.facts.map((fact) => ({ label: fact.label, value: fact.value }))} />
+            </Folio>
+          </aside>
         </div>
-
-        <Reveal delayMs={60}>
-          <Card className="relative overflow-hidden">
-            <ContactForm
-              locale={locale}
-              dictionary={dictionary}
-              variant="trial"
-              defaultInterest={vanProfiel ? voorkeur : undefined}
-            />
-          </Card>
-        </Reveal>
-      </Container>
-    </Section>
+      </div>
+    </>
   );
 }

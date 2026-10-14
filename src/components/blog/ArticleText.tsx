@@ -39,8 +39,7 @@ export function renderInline(text: string): ReactNode[] {
     const start = match.index ?? 0;
     if (!isAllowedHref(href)) continue;
     if (start > last) nodes.push(text.slice(last, start));
-    const className =
-      "text-foreground underline underline-offset-4 transition-colors duration-150 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+    const className = "link";
     nodes.push(
       href.startsWith("/") ? (
         <Link key={`${start}-${href}`} href={href} className={className}>
@@ -65,17 +64,12 @@ export function extractLinks(text: string): { label: string; href: string }[] {
     .filter((link) => isAllowedHref(link.href));
 }
 
+/** Leesweergave: 68 tekens per regel, ruime alinea-afstand, tussenkoppen in Newsreader (zie `prose-reza`). */
 export function ArticleText({ alineas }: { alineas: string[] }) {
   return (
-    <div className="space-y-6 text-muted-foreground">
+    <div className="prose-reza">
       {alineas.map((alinea, i) =>
-        isHeading(alinea) ? (
-          <h2 key={i} className="!mt-12 !text-2xl text-foreground">
-            {headingText(alinea)}
-          </h2>
-        ) : (
-          <p key={i}>{renderInline(alinea)}</p>
-        ),
+        isHeading(alinea) ? <h2 key={i}>{headingText(alinea)}</h2> : <p key={i}>{renderInline(alinea)}</p>,
       )}
     </div>
   );

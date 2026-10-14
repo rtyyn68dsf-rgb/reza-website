@@ -1,118 +1,106 @@
 import type { Metadata } from "next";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
+import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Chapter } from "@/components/ui/Chapter";
+import { CtaRow } from "@/components/ui/CtaRow";
+import { PageIntro } from "@/components/ui/PageIntro";
+import { MarginNote, Spread } from "@/components/ui/Spread";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: Locale }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
-  const title = d.nav.overReza;
-  const description = d.overReza.heroIntro;
-  return {
-    title,
-    description,
-    alternates: buildAlternates(locale, "/over-reza"),
-    ...buildSocialCard({ locale, path: "/over-reza", title, description, siteName: d.meta.siteName }),
-  };
+  return buildPageMetadata({ locale, path: "/over-reza", title: d.overReza.meta.title, description: d.overReza.meta.description, siteName: d.meta.siteName });
 }
 
 /**
- * Over REZA (sitemap-item 2). Content: content-pack/03 (audit
- * 12-08-2026). Vervangt de vorige, circa 120 woorden tellende pagina —
- * de dunste van de site — door de achtergrond van Roberto, wat dat
- * betekent voor de begeleiding, de naam en de vijf waarden.
+ * Over REZA (redesign 14-10-2026): het menselijke verhaal als hoofdtekst, met
+ * in de kantlijn wat vaststaat (oprichter, achtergrond, vorm, locatie). Geen
+ * portret zolang er geen echte foto is; de pagina is typografisch compleet.
  */
 export default async function OverReza({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const dictionary = getDictionary(locale);
-  const { overReza } = dictionary;
+  const t = dictionary.overReza;
 
   return (
     <>
-      {/* Structured Data: BreadcrumbList (schema.org) — Home → Over REZA */}
       <JsonLd
         data={buildBreadcrumb([
           { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
           { name: dictionary.nav.overReza },
         ])}
       />
-      <Section rhythm="tight">
-        <Container width="article">
-          <Eyebrow>{overReza.eyebrow}</Eyebrow>
-          <h1 className="mt-3">{overReza.title}</h1>
-          <p className="text-lead mt-4">{overReza.heroIntro}</p>
-        </Container>
-      </Section>
+      <PageIntro label={t.eyebrow} title={t.title} lead={t.heroIntro} />
 
-      <Section rhythm="tight" className="!pt-0">
-        <Container width="article">
-          <h2 className="!text-2xl">{overReza.achtergrond.title}</h2>
-          {overReza.achtergrond.body.map((paragraph) => (
-            <p key={paragraph} className="mt-4 max-w-prose text-muted-foreground">
-              {paragraph}
-            </p>
-          ))}
-        </Container>
-      </Section>
-
-      <Section rhythm="tight" className="!pt-0">
-        <Container width="article">
-          <h2 className="!text-2xl">{overReza.watDatBetekent.title}</h2>
-          {overReza.watDatBetekent.body.map((paragraph) => (
-            <p key={paragraph} className="mt-4 max-w-prose text-muted-foreground">
-              {paragraph}
-            </p>
-          ))}
-        </Container>
-      </Section>
-
-      <Section rhythm="tight" className="!pt-0">
-        <Container width="article">
-          <h2 className="!text-2xl">{overReza.naam.title}</h2>
-          <p className="mt-4 max-w-prose text-muted-foreground">{overReza.naam.body}</p>
-        </Container>
-      </Section>
-
-      <Section rhythm="tight" className="!pt-0">
-        <Container width="wide">
-          <h3 className="!text-base">{overReza.values.title}</h3>
-          <ul className="mt-8 grid list-none gap-6 pl-0 sm:grid-cols-2 lg:grid-cols-5">
-            {overReza.values.items.map((value, i) => (
-              <Reveal as="li" key={value.title} delayMs={i * 50}>
-                <Card>
-                  <h4>{value.title}</h4>
-                  <p className="mt-2 text-muted-foreground">{value.description}</p>
-                </Card>
-              </Reveal>
+      <Chapter aria-labelledby="achtergrond">
+        <Spread
+          sticky
+          margin={
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+              {t.margin.map((item) => (
+                <MarginNote key={item.label} label={item.label}>
+                  <span className="text-fg">{item.value}</span>
+                </MarginNote>
+              ))}
+            </div>
+          }
+        >
+          <div className="measure">
+            <h2 id="achtergrond" className="text-h2">
+              {t.achtergrond.title}
+            </h2>
+            {t.achtergrond.body.map((paragraph) => (
+              <p key={paragraph} className="mt-5 text-fg-muted">
+                {paragraph}
+              </p>
             ))}
-          </ul>
-        </Container>
-      </Section>
 
-      <Section rhythm="tight" className="!pt-0">
-        <Container width="article" className="text-center">
-          <p className="text-lead">{overReza.slot.body}</p>
-          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-            <Button href={`/${locale}/werkwijze`} variant="primary" size="lg">
-              {overReza.slot.ctaPrimary}
-            </Button>
-            <Button href={`/${locale}/contact`} variant="secondary" size="lg">
-              {overReza.slot.ctaSecondary}
-            </Button>
+            <blockquote className="my-12 border-l-2 border-gold pl-6">
+              <p className="font-display text-h2 text-fg">{t.quote}</p>
+            </blockquote>
+
+            <h2 className="text-h2">{t.watDatBetekent.title}</h2>
+            {t.watDatBetekent.body.map((paragraph) => (
+              <p key={paragraph} className="mt-5 text-fg-muted">
+                {paragraph}
+              </p>
+            ))}
+
+            <h2 className="mt-14 text-h2">{t.naam.title}</h2>
+            <p className="mt-5 text-fg-muted">{t.naam.body}</p>
           </div>
-        </Container>
-      </Section>
+        </Spread>
+      </Chapter>
+
+      <Chapter ruled aria-labelledby="waarden">
+        <h2 id="waarden" className="max-w-[18ch]">
+          {t.values.title}
+        </h2>
+        <ul className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-x-0 lg:border-t lg:border-rule">
+          {t.values.items.map((value, i) => (
+            <li key={value.title} className={i > 0 ? "border-t border-rule py-6 lg:border-t-0 lg:border-l lg:px-6 lg:py-8" : "border-t border-rule py-6 lg:border-t-0 lg:py-8 lg:pr-6"}>
+              <h3 className="text-h4">{value.title}</h3>
+              <p className="mt-2 text-small text-fg-muted">{value.description}</p>
+            </li>
+          ))}
+        </ul>
+      </Chapter>
+
+      <Chapter tone="sheet" aria-label={t.slot.ctaPrimary}>
+        <Spread>
+          <div className="measure">
+            <p className="text-lead text-fg">{t.slot.body}</p>
+            <CtaRow
+              className="mt-8"
+              surface="over_reza"
+              primary={{ href: `/${locale}/contact`, label: t.slot.ctaPrimary }}
+              secondary={{ href: `/${locale}/werkwijze`, label: t.slot.ctaSecondary }}
+            />
+          </div>
+        </Spread>
+      </Chapter>
     </>
   );
 }
