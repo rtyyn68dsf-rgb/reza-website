@@ -40,7 +40,16 @@ export default async function Werkwijze({ params }: { params: Promise<{ locale: 
           { name: dictionary.nav.werkwijze },
         ])}
       />
-      <PageIntro label={t.eyebrow} title={t.title} lead={t.lead}>
+      <PageIntro
+        label={t.eyebrow}
+        title={t.title}
+        lead={t.lead}
+        facts={[
+          { label: dictionary.facts.stepsLabel, value: dictionary.facts.stepsValue },
+          { label: dictionary.facts.firstStepLabel, value: dictionary.facts.firstStepValue },
+          { label: dictionary.facts.formLabel, value: dictionary.facts.formValue },
+        ]}
+      >
         <MethodSteps
           className="mt-10"
           headingLevel="p"

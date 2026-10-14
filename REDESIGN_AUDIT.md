@@ -1,7 +1,8 @@
 # REDESIGN AUDIT — REZA Health & Performance
 
 Datum: 14 oktober 2026 · Branch: `claude/vibrant-allen-cdhn8e` (basis `main` @ `b527141`)
-Status: baseline, conflictregister en ontwerpbeslissing vóór implementatie. Niets gepubliceerd.
+Status: baseline, conflictregister en ontwerpbeslissing vóór implementatie. Niets gepubliceerd. Uitkomst en metingen
+na de implementatie: `REDESIGN_QA_REPORT.md`; samenvatting en index: `docs/redesign/README.md`.
 
 ## 1. Werkwijze en bronnen
 
@@ -27,6 +28,7 @@ Status: baseline, conflictregister en ontwerpbeslissing vóór implementatie. Ni
 | `npm run build` | geslaagd, 357+ statische routes |
 | Stack | Next.js 16.3.8, React 19.2.8, TypeScript 5, Tailwind 4, Vitest 4 |
 | Console | 2 meldingen per pagina, beide van `/_vercel/insights/script.js` (bestaat alleen op Vercel; lokaal artefact) |
+| Lighthouse mobiel (achteraf gemeten op een build van `b527141`, 11 routes) | Performance 93–96, A11y 91–100 (`/nl/blog` 91), Best Practices 96, SEO 100, LCP gesimuleerd 2,8–3,2 s, CLS 0. Vergelijking met de nieuwe versie in `REDESIGN_QA_REPORT.md` §5 |
 
 Gemeten met Playwright/Chromium op de productiebuild (`before/report.json` in de sessie):
 

@@ -220,7 +220,8 @@ export function truncateForMeta(value: string, max = 155): string {
  * woordenboeken hebben per pagina een eigen `meta.title`/`meta.description`,
  * maar die werden tot nu toe niet gebruikt: pagina's toonden het menulabel als
  * titel. Bevat de titel het merk al, dan wordt hij `absolute` gezet zodat het
- * layout-template het merk niet nog eens toevoegt.
+ * layout-template het merk niet nog eens toevoegt. De deelkaart (og/twitter)
+ * krijgt de titel altijd zonder " | merk": het merk staat al in `og:site_name`.
  */
 export function buildPageMetadata({
   locale,
@@ -235,10 +236,12 @@ export function buildPageMetadata({
   description: string;
   siteName: string;
 }) {
+  const brandSuffix = ` | ${siteName}`;
+  const socialTitle = title.endsWith(brandSuffix) ? title.slice(0, -brandSuffix.length) : title;
   return {
     title: title.includes(siteName) ? { absolute: title } : title,
     description,
     alternates: buildAlternates(locale, path),
-    ...buildSocialCard({ locale, path, title, description, siteName }),
+    ...buildSocialCard({ locale, path, title: socialTitle, description, siteName }),
   };
 }

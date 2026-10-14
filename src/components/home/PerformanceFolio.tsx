@@ -62,9 +62,9 @@ export function PerformanceFolio({ locale, dictionary }: { locale: Locale; dicti
         </ol>
       </div>
 
-      <div className="mt-5 grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-x-4 border-t border-rule pt-4">
+      <div className="mt-5 grid gap-x-4 gap-y-1 border-t border-rule pt-4 min-[22.5rem]:grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)]">
         <p className="label">{t.libraryLabel}</p>
-        <p className="numerals text-fg">{fill(t.libraryValue, { count: stats.total, date: stats.lastUpdated })}</p>
+        <p className="numerals text-fg">{fill(t.libraryValue, { count: stats.total, date: stats.lastUpdated.replace(/ /g, "\u00a0") })}</p>
       </div>
     </Folio>
   );

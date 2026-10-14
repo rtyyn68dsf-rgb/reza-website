@@ -29,7 +29,12 @@ export default async function Blog({ params }: { params: Promise<{ locale: Local
           { name: dictionary.nav.blog },
         ])}
       />
-      <PageIntro label={blog.hero.eyebrow} title={blog.hero.title} lead={blog.hero.lead}>
+      <PageIntro
+        label={blog.hero.eyebrow}
+        title={blog.hero.title}
+        lead={blog.hero.lead}
+        facts={[{ label: dictionary.facts.articlesLabel, value: <span className="numerals">{publishedBlogPosts.length}</span> }]}
+      >
         <p className="mt-4 text-meta text-fg-subtle">{blog.lastUpdated}</p>
       </PageIntro>
       <Chapter tight aria-label={blog.hero.title}>

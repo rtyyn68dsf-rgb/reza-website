@@ -48,7 +48,15 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
           { name: dictionary.nav.onderzoeken },
         ])}
       />
-      <PageIntro label={t.eyebrow} title={t.title} lead={t.heroIntro[0]}>
+      <PageIntro
+        label={t.eyebrow}
+        title={t.title}
+        lead={t.heroIntro[0]}
+        facts={[
+          { label: dictionary.facts.publicationsLabel, value: <span className="numerals">{stats.total}</span> },
+          { label: dictionary.facts.updatedLabel, value: stats.lastUpdated },
+        ]}
+      >
         <p className="mt-4 measure text-fg-muted">{t.heroIntro[1]}</p>
       </PageIntro>
 
@@ -58,8 +66,6 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
               <FolioRows
                 rows={[
-                  { label: t.library.countLabel, value: <span className="numerals">{stats.total}</span> },
-                  { label: t.library.lastUpdatedLabel, value: stats.lastUpdated },
                   ...(stats.newCount > 0
                     ? [
                         {
@@ -68,7 +74,7 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
                             <>
                               {fill(t.library.newValue, { count: stats.newCount, date: stats.lastUpdated })}{" "}
                               {/* Gewone link (volledige navigatie): de bibliotheek leest de filterstand bij het laden. */}
-                              <a href={`/${locale}/onderzoeken?nieuw=ja#bibliotheek`} className="link whitespace-nowrap">
+                              <a href={`/${locale}/onderzoeken?nieuw=ja#bibliotheek`} className="link">
                                 {t.library.newLink}
                               </a>
                             </>
@@ -82,7 +88,7 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
                 <EvidenceDistribution data={stats.byRating} labels={ratingLabels} caption={t.library.distributionLabel} />
                 <div>
                   <p className="label">{t.library.pillarsLabel}</p>
-                  <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1 text-small">
+                  <ul className="mt-2 grid gap-x-6 gap-y-1 text-small min-[24rem]:grid-cols-2">
                     {stats.byPillar.map((p) => (
                       <li key={p.pillar} className="flex justify-between gap-3">
                         <span className="text-fg-muted">{t.pillarLabels[p.pillar]}</span>

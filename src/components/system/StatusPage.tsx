@@ -13,7 +13,6 @@ export function StatusPage({ label, title, lead, actions }: { label: string; tit
         <p className="mt-5 text-lead text-fg-muted">{lead}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">{actions}</div>
       </div>
-      <div className="maatlat mt-16 text-rule-strong" aria-hidden="true" />
     </div>
   );
 }

@@ -8,8 +8,9 @@ import localFont from "next/font/local";
  * - Newsreader vervangt Playfair Display voor koppen. Playfair gaf het
  *   silhouet van mode en hotels en had mediaevale cijfers ("169" sprong op
  *   en neer); Newsreader is ontworpen voor lezen op scherm, heeft rechte
- *   cijfers en een optische-maat-as (`opsz` 6–72): rustig op 36px,
- *   verfijnd op 72px. Alleen de rechte stijl wordt geladen; cursieve koppen
+ *   cijfers. Alleen de rechte stijl en alleen de gewicht-as worden geladen
+ *   (58KB): het bestand mét optische-maat-as is 130KB en woog op mobiel
+ *   zichtbaar op de laadtijd (Lighthouse, 14-10-2026). Cursieve koppen
  *   bestaan in dit systeem niet.
  * - Plus Jakarta Sans blijft voor tekst en bediening (keuze van Roberto,
  *   11 augustus 2026), maar wordt niet meer in gewicht 300 gebruikt.
@@ -28,7 +29,7 @@ export const plusJakarta = localFont({
 });
 
 export const newsreader = localFont({
-  src: "./newsreader-latin-opsz-normal.woff2",
+  src: "./newsreader-latin-wght-normal.woff2",
   variable: "--font-newsreader",
   display: "swap",
   weight: "200 800",

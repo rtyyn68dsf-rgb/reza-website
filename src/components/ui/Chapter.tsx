@@ -20,13 +20,13 @@ export function Chapter({ tone = "canvas", ruled = false, tight = false, as: Tag
   return (
     <Tag
       className={cn(
-        tight ? "py-[calc(var(--chapter-y)*0.6)]" : "chapter",
+        tight ? "py-[calc(var(--chapter-y)*0.6)]" : ruled ? "pb-[var(--chapter-y)]" : "chapter",
         tone === "sheet" && "bg-sheet",
         className,
       )}
       {...props}
     >
-      <div className={cn("page-wrap", ruled && "rule-t pt-[calc(var(--chapter-y)*0.55)]")}>{children}</div>
+      <div className={cn("page-wrap", ruled && "rule-t pt-[calc(var(--chapter-y)*0.85)]")}>{children}</div>
     </Tag>
   );
 }

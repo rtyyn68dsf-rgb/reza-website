@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
-import type { Dictionary } from "@/i18n/dictionaries/nl";
+import type { HeaderDictionary } from "@/components/layout/header-dictionary";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { company } from "@/data/company";
@@ -26,7 +26,7 @@ type NavLink = { href: string; label: string; description?: string };
  * pagina, de rest van de pagina `inert`, focus naar het eerste item, Tab blijft
  * binnen het menu, Escape sluit en zet de focus terug op de knop.
  */
-export function Header({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
+export function Header({ locale, dictionary }: { locale: Locale; dictionary: HeaderDictionary }) {
   const pathname = usePathname();
   const nav = dictionary.nav;
   const [menuOpen, setMenuOpen] = useState(false);

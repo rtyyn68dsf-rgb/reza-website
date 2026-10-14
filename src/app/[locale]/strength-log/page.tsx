@@ -34,10 +34,10 @@ export default async function StrengthLog({ params }: { params: Promise<{ locale
           { name: dictionary.nav.strengthLog },
         ])}
       />
-      <PageIntro label={t.eyebrow} title={t.title} lead={t.lead} />
+      <PageIntro label={t.eyebrow} title={t.title} lead={t.lead} facts={[{ label: dictionary.facts.statusLabel, value: dictionary.home.tools.strength.status }]} />
 
       <Chapter aria-label={t.sections[0].title}>
-        <Spread sticky margin={<AppStatusFolio t={app} />} marginClassName="order-2 lg:order-none">
+        <Spread sticky divider={false} margin={<AppStatusFolio t={app} />} marginClassName="order-2 mt-8 lg:order-none lg:mt-0">
           <div className="measure">
             {t.sections.map((section, i) => (
               <section key={section.title} aria-labelledby={`sl-${i}`} className={i > 0 ? "mt-14" : undefined}>

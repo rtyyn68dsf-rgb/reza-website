@@ -1,4 +1,5 @@
 import type { Dictionary } from "./nl";
+import { errorCopy } from "../error-copy";
 
 /**
  * English content, launched simultaneously with Dutch (Roberto also
@@ -58,7 +59,7 @@ export const en: Dictionary = {
       legal: "Legal",
     },
     locationLabel: "Location",
-    kvkLabel: "Chamber of Commerce",
+    kvkLabel: "KvK",
   },
   a11y: {
     skipToContent: "Skip to main content",
@@ -73,6 +74,20 @@ export const en: Dictionary = {
     breadcrumb: "Breadcrumb",
     externalLink: "opens another website",
   },
+  facts: {
+    formLabel: "Format",
+    formValue: "One-on-one or one-on-two",
+    firstStepLabel: "First step",
+    firstStepValue: "Free 60-minute trial session",
+    locationLabel: "Location",
+    locationValue: "Stadsring 201, Amersfoort",
+    stepsLabel: "Structure",
+    stepsValue: "Six steps, the last two ongoing",
+    publicationsLabel: "Publications",
+    updatedLabel: "Updated",
+    articlesLabel: "Articles",
+    statusLabel: "Status",
+  },
   home: {
     meta: {
       title: "Personal training, one-on-one and one-on-two | REZA Health & Performance",
@@ -80,12 +95,13 @@ export const en: Dictionary = {
         "Individual coaching in strength, health and recovery. Five pillars, a personal plan and an approach you can question. One-on-one and one-on-two only.",
     },
     hero: {
-      kicker: "Personal coaching in Amersfoort",
+      kicker: "Personal coaching in Amersfoort, for adults with a full life",
       title: "Getting stronger in a way that fits your life.",
       lead: "Personal coaching in strength, nutrition and recovery, only one-on-one or in pairs. Your programme follows your body, your schedule and what you want to be able to do in daily life.",
       ctaPrimary: "Book your free trial session",
       ctaSecondary: "See the approach",
       facts: "60 minutes · free, without obligation · Stadsring 201, Amersfoort",
+      human: "Roberto Djaló, founder of REZA, will contact you personally.",
     },
     folio: {
       title: "Performance Folio",
@@ -181,11 +197,8 @@ export const en: Dictionary = {
       eyebrow: "The evidence",
       title: "Our sources are online, with links",
       lead: "REZA keeps a public library of the research behind the coaching. Each study lists what was studied, how strong the evidence is, and what it means in practice, including studies that show something other than expected, because those often say more than the ones that confirm the story.",
-      honesty: "Where the evidence is thin, you'll hear that too.",
       ctaLabel: "See the research library",
-      folioTitle: "Research library",
       folioStatus: "Live from the library",
-      countLabel: "Publications",
       updatedLabel: "Last updated",
       newLabel: "New in the latest round",
       distributionLabel: "Distribution by strength of evidence",
@@ -272,7 +285,6 @@ export const en: Dictionary = {
       facts: [
         { label: "Background", value: "Lawyer, and entrepreneur in sport" },
         { label: "Your request", value: "Roberto replies personally, not an automated system" },
-        { label: "Questions", value: "You can always ask why something is in your programme" },
       ],
       linkLabel: "Read more about REZA",
     },
@@ -298,6 +310,8 @@ export const en: Dictionary = {
     profileNotice:
       "Thank you for completing your Performance Profile. Let us know below when suits you; we will contact you personally to schedule your free trial session. There is no need to retype your results.",
     factsTitle: "The trial session at a glance",
+    emailLabel: "Prefer email?",
+    email: "info@rezahealthandperformance.nl",
     reassurance: {
       title: "What to expect",
       points: [
@@ -418,7 +432,6 @@ export const en: Dictionary = {
         { title: "Science", description: "Evidence-based, not assumed." },
       ],
     },
-    quote: "Where the evidence is thin, you'll hear that too.",
     slot: {
       body: "The best way to judge whether this fits you is to look at the approach. It sets out, step by step, what happens from the first conversation onwards. Or experience it straight away, in a free trial session.",
       ctaPrimary: "Book your free trial session",
@@ -630,13 +643,12 @@ export const en: Dictionary = {
       /** `{count}` is replaced at render time with the real number of studies. */
       lead: "The library is organised by the five pillars and holds {count} selected publications. This collection keeps growing: new research is added once it genuinely adds to or contradicts existing knowledge.",
       /** Index column headers (Concept 1 pivot, 14-08-2026). */
-      columnId: "No. / year",
+      columnId: "Year",
       columnTitle: "Study and conclusion",
       columnJournal: "Source and strength of evidence",
       lastUpdatedLabel: "Last updated",
       folioTitle: "State of the library",
       folioStatus: "Live from the data",
-      countLabel: "Publications",
       newLabel: "New",
       newValue: "{count} added on {date}",
       newLink: "See what is new",
@@ -911,10 +923,6 @@ export const en: Dictionary = {
     updatedLabel: "Last updated: September 23, 2026",
   },
   /** error.tsx / global-error.tsx (Fase 5, technical inventory 20-08-2026: missing — visitors saw Next.js' bare error screen on a runtime error). */
-  errorPage: {
-    title: "Something went wrong",
-    lead: "This page couldn't be loaded. Try again, or go back to the homepage.",
-    retry: "Try again",
-    backHome: "Back to home",
-  },
+  /** Bron: src/i18n/error-copy.ts (ook gebruikt door de client-foutgrenzen). */
+  errorPage: errorCopy.en,
 };

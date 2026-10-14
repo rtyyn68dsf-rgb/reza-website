@@ -1,325 +1,305 @@
 ---
-version: alpha
-name: REZA Health & Performance
+version: "2.0"
+name: REZA Health & Performance — Het Folio
 description: >
-  Huisstijl voor de REZA Health & Performance-website. Bron van waarheid
-  is src/app/globals.css; dit bestand documenteert diezelfde tokens
-  zodat mens en coding agent ze consistent kunnen toepassen zonder de
-  CSS te hoeven doorzoeken. Sinds 14-08-2026 (zie "Herziening
-  14-08-2026" hieronder) is dit systeem NIET MEER identiek aan de REZA
-  Strength Log-app (repo rtyyn68dsf-rgb/REZA-, src/styles.css) — de app
-  draait nog op de vorige (11-aug) tokenset. Behandel de twee als
-  tijdelijk uit sync totdat de app-pivot apart is uitgevoerd.
+  Canoniek ontwerpsysteem van rezahealthandperformance.nl sinds de redesign van
+  14 oktober 2026. Bron van waarheid in code is src/app/globals.css; dit bestand
+  beschrijft exact dezelfde waarden. Wie het een wijzigt, wijzigt het ander mee
+  in dezelfde commit. Er bestaat geen tweede of oud systeem naast dit systeem.
 colors:
-  gold: "#d4af37"
-  gold-border: "#d4af37"
-  gold-hairline: "rgba(212,175,55,0.12)"
-  background: "#0b0c0e"
-  surface: "#111317"
-  foreground: "#eaeaea"
-  muted: "#9a9a9a"
-  subtle: "#6e6e6e"
-  border: "rgba(255,255,255,0.08)"
-  divider: "rgba(255,255,255,0.08)"
+  canvas: "#100f0d"
+  sheet: "#181613"
+  sheet-raised: "#1f1d19"
+  bone: "#f1ece3"
+  bone-muted: "#c9c1b3"
+  bone-subtle: "#a39a8b"
+  gold: "#c8a46a"
+  gold-hover: "#d8bc84"
+  rule: "rgb(241 236 227 / 13%)"
+  rule-strong: "#7d7466"
   error: "#e2665c"
+  evidence-a: "#c8a46a"
+  evidence-b: "#a8895a"
+  evidence-c: "#8a7f6c"
+  evidence-d: "#706858"
 typography:
-  h1:
-    fontFamily: Playfair Display
-    fontStyle: normal
-    fontSize: 2.75rem
-    fontWeight: 500
-    lineHeight: 1.08
-    letterSpacing: -0.02em
-  h2:
-    fontFamily: Playfair Display
-    fontStyle: normal
-    fontSize: 1.875rem
-    fontWeight: 500
-    lineHeight: 1.08
-    letterSpacing: -0.02em
-  h3:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 1.5rem
-    fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: 0.14em
-  h4:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 1.3125rem
-    fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: 0.01em
-  body-md:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 1.0625rem
-    fontWeight: 300
-    lineHeight: 1.75
-    letterSpacing: 0.005em
-  lead:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 1.3125rem
-    fontWeight: 400
-    lineHeight: 1.5
-  label-caps:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 0.8125rem
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: 0.24em
+  families:
+    display: "Newsreader (variabel, wght 200–800, alleen normaal; self-hosted, SIL OFL)"
+    sans: "Plus Jakarta Sans (variabel, wght 200–800; gebruikt op 400, 500 en 600; self-hosted, SIL OFL)"
+  scale:
+    meta: "0.875rem / 1.5"
+    small: "0.9375rem / 1.6"
+    body: "clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem) / 1.65"
+    lead: "clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem) / 1.5"
+    h4: "clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem) / 1.3"
+    h3: "clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem) / 1.2"
+    h2: "clamp(1.75rem, 1.45rem + 1.4vw, 2.75rem) / 1.12"
+    h1: "clamp(2.125rem, 1.6rem + 2.4vw, 3.75rem) / 1.06"
+    display: "clamp(2.25rem, 1.55rem + 3.3vw, 4.75rem) / 1.02"
+    numeral: "clamp(3rem, 2.2rem + 4vw, 5.5rem) / 1"
 rounded:
-  control: 2px
-  surface: 4px
+  control: 4px
+  sheet: 2px
 spacing:
-  xs: 8px
-  sm: 16px
-  md: 24px
-  lg: 32px
-  xl: 80px
-  "2xl": 160px
+  gutter: "clamp(1.25rem, 0.7rem + 2.6vw, 3rem)"
+  chapter-y: "clamp(3rem, 1.6rem + 6vw, 7.5rem)"
+  wrap-max: 76rem
+  margin-col: 13.5rem
+  measure: 35em
+motion:
+  ease-out: "cubic-bezier(0.22, 1, 0.36, 1)"
+  dur-fast: 160ms
+  dur-base: 200ms
 components:
-  button-primary:
-    backgroundColor: transparent
-    borderColor: "{colors.gold-border}"
-    textColor: "{colors.foreground}"
-    rounded: "{rounded.control}"
-    padding: 16px
-  button-primary-hover:
-    backgroundColor: "rgba(212,175,55,0.08)"
-  button-secondary:
-    backgroundColor: transparent
-    borderColor: "{colors.gold-hairline}"
-    textColor: "{colors.gold}"
-    rounded: "{rounded.control}"
-  button-secondary-hover:
-    borderColor: "{colors.gold-border}"
-  button-ghost:
-    backgroundColor: transparent
-    textColor: "{colors.gold}"
-    underline: "expands on hover, 1px, 300ms"
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.foreground}"
-    rounded: "{rounded.surface}"
-    borderColor: "{colors.border}"
-  field:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.foreground}"
-    rounded: "{rounded.control}"
-  field-border:
-    backgroundColor: "{colors.border}"
-  divider:
-    backgroundColor: "{colors.divider}"
-  text-body:
-    textColor: "{colors.muted}"
-    typography: "{typography.body-md}"
-  text-caption:
-    textColor: "{colors.subtle}"
+  button-primary: { background: "{colors.gold}", text: "{colors.canvas}", hover: "{colors.gold-hover}", radius: "{rounded.control}", minHeight: 48px }
+  button-secondary: { background: transparent, border: "1px {colors.rule-strong}", text: "{colors.bone}", hover-border: "{colors.bone-muted}", radius: "{rounded.control}", minHeight: 48px }
+  button-text: { text: "{colors.bone}", underline: "1px {colors.rule-strong} → {colors.gold} bij hover", minHeight: 44px }
+  field: { background: "{colors.canvas}", border: "1px {colors.rule-strong}", focus-border: "{colors.gold}", fontSize: 17px, height: 52px, radius: "{rounded.control}" }
+  folio: { background: "{colors.sheet-raised}", top: maatlat, radius: "{rounded.sheet}" }
 ---
 
-## Herziening 14-08-2026 — Concept 1: "The Private Atelier"
+# Het Folio — ontwerpsysteem REZA Health & Performance
 
-Dit systeem is op 14-08-2026 bewust teruggedraaid van het warme,
-gradient/rounded-systeem hieronder in "Overview" beschreven, naar een
-vlakker, scherper, stiller editorial systeem — op expliciet verzoek,
-niet als ongeautoriseerde regressie. Dat verdient een aparte sectie
-omdat het letterlijk de dingen terugdraait die de 11-aug-2026-
-klantfeedback net had gecorrigeerd:
+**Onherkenbaar beter, onmiskenbaar REZA.** Het merk-DNA blijft: warm obsidiaan, beenwit en champagnegoud, het
+schild-logo, de naam en de waarden. Alles daaromheen is in oktober 2026 opnieuw opgebouwd rond één idee: **de site
+leest als het dossier dat REZA voor een cliënt bijhoudt.** Hoofdstukken met een kantlijn, feiten als rijen
+"label — waarde", een maatlat waar iets gemeten of gevolgd wordt, en een statusregel die altijd zegt wat voor soort
+informatie er staat.
 
-| | Vóór 14-08 (11-aug-systeem) | Na 14-08 (Concept 1) |
-|---|---|---|
-| Goud | Gradient (`primary-light → primary → primary-dark`) | 100% vlak mat goud (`#d4af37`), geen gradient |
-| Hoeken | 10px (knoppen) / 16px (kaarten) | 2px (knoppen) / 4px (kaarten) |
-| Kop-lettertype | Fraunces, met italic-accenten | Playfair Display, nooit italic |
-| Knop-/kaartdiepte | Binnenlicht + gouden gloed bij hover | Geen shadow/glow — alleen kleur-only randfeedback |
-| Sectie-ritme | `clamp(…, 112px)` | `clamp(…, 160px)` |
+Bron van waarheid: `src/app/globals.css`. Deze pagina en die CSS zijn één systeem. De motivatie voor de keuze
+(drie richtingen, één beslissing) staat in `REDESIGN_AUDIT.md`.
 
-Deze pivot is opnieuw geautoriseerd na expliciete bevestiging (zie
-sessienotitie 14-08-2026); zonder die bevestiging was dit teruggewezen
-als een regressie naar precies wat op 11-aug al werd afgekeurd.
-**Nog niet meegenomen: de REZA Strength Log-app** (repo
-`rtyyn68dsf-rgb/REZA-`) deelde tot deze pivot exact dezelfde tokens
-(zie "Overview" hieronder) — die app draait nu nog op de 11-aug-
-waarden. Behandel de twee merken als tijdelijk uit sync totdat iemand
-de app-pivot apart uitvoert en beide weer expliciet gelijktrekt.
+## 1. Kleur
 
-## Herziening 21-08-2026 — Gemini visuele audit
+| Token (CSS) | Tailwind | Waarde | Rol | Contrast op canvas / sheet / raised |
+| --- | --- | --- | --- | --- |
+| `--canvas` | `bg-background` | `#100f0d` | Basisvlak van elke pagina | – |
+| `--sheet` | `bg-sheet` | `#181613` | Het ene hoofdstuk dat moet opvallen, formuliervel | – |
+| `--sheet-raised` | `bg-raised` | `#1f1d19` | Performance Folio, dropdown, cookiebanner | – |
+| `--bone` | `text-fg` | `#f1ece3` | Koppen, primaire tekst | 16,3 / 15,4 / 14,3 |
+| `--bone-muted` | `text-fg-muted` | `#c9c1b3` | Lopende tekst, leads | 10,7 / 10,1 / 9,4 |
+| `--bone-subtle` | `text-fg-subtle` | `#a39a8b` | Labels, metadata | 6,9 / 6,5 / 6,1 |
+| `--gold` | `bg-gold`, `text-gold` | `#c8a46a` | Primaire actie, focus, actieve status | 8,2 / 7,7 / 7,2 |
+| `--gold-hover` | `bg-gold-hover` | `#d8bc84` | Hover van de primaire knop | 10,4 / 9,8 / 9,2 |
+| `--rule` | `border-rule` | `rgb(241 236 227 / 13%)` | Decoratieve haarlijnen tussen rijen en hoofdstukken | 1,4 (decoratief) |
+| `--rule-strong` | `border-rule-strong` | `#7d7466` | Randen van invoervelden en secundaire knoppen | 4,2 / 3,9 / 3,7 |
+| `--error` | `text-error`, `border-error` | `#e2665c` | Foutmeldingen | 5,7 / 5,4 / 5,0 |
 
-Op 21-08-2026 leverde Gemini (als Visual Excellence Agent) een visuele audit
-op (`REZA_HEALTH_WEBSITE_VISUAL_AUDIT.md`) die Concept 1 bevestigt maar vier
-gerichte verfijningen aandraagt — geen nieuwe richting, wel scherpere
-uitvoering van dezelfde "Private Atelier"-taal:
+Tekst op goud (primaire knop): `--canvas` op `--gold` = 8,2:1, op `--gold-hover` = 10,4:1.
 
-1. **Mobiele sectie-afstand:** de ondergrens van `--space-section-y` week af
-   van wat "Layout" hieronder al beschreef (`spacing.xl`–`spacing.2xl`) —
-   56px in plaats van de gedocumenteerde 80px. Op mobiel stond de
-   sectie-afstand daardoor te dicht bij de vaste interne kop→grid-afstand
-   (`mt-12`, 48px), wat als "compacte lijst" oogde. Ondergrens
-   gecorrigeerd naar 80px (`spacing.xl`), bovengrens (160px) ongewijzigd.
-   `--space-section-y-tight` evenredig meegeschaald (40px → 56px
-   ondergrens) omdat vrijwel elke binnenpagina uitsluitend dit "tight"-
-   ritme gebruikt.
-2. **h3-lineHeight:** verkleind van 1.15 naar 1.1 (zie `typography.h3`
-   hierboven) voor een compacter, editorial-serieuzer ritme t.o.v. de
-   Playfair-koppen ernaast. h4 blijft op 1.15.
-3. **Card-grid gap:** de drie `<Card>`-grids met de kleinste gap (`gap-5`,
-   20px — Pijlers, Vorm, Begeleidingsvorm) opgehoogd naar `gap-6`/`sm:gap-8`
-   zodat de negatieve ruimte tussen kaarten dezelfde schaal volgt als de
-   kaart z'n eigen binnenpadding (`p-6 sm:p-8`) in plaats van een losse
-   ad-hoc waarde — consistente "negatieve ruimte", zonder de grotere
-   index-lijst-gaps (ForWho/Method, bewust ander patroon per Do's/Don'ts
-   hieronder) aan te passen.
-4. **Filmkorrel op retina:** dekking van `body::before` verlaagd naar 2,5%
-   op high-density schermen (`min-resolution: 2dppx`), 3,5% blijft
-   ongewijzigd op standaardschermen — voorkomt dat de korrel op
-   scherpere schermen als ruis i.p.v. filmdiepte leest.
+Regels:
 
-Zie de audit zelf en `REZA_HEALTH_WEBSITE_HANDOFF.md` voor de volledige
-motivatie en het geraakte-bestanden-overzicht.
+- **Goud is een signaal, geen decoratie.** Massief goud alleen voor de gratis proefles (knop in header, hero,
+  hoofdstukken en verzendknop). Daarnaast mag goud als dunne lijn (aanhaling, "één plan" in het pijlerdiagram),
+  als statusvierkantje en als focusring. Nooit twee massief gouden vlakken in één viewport.
+- Geen tweede accentkleur. Geen gradients, geen gloed, geen transparante goudwassen.
+- De site is altijd donker (`color-scheme: dark`); er is geen lichte modus.
+- Randen van bedieningselementen gebruiken `rule-strong` (≥3:1, WCAG 1.4.11). `rule` is alleen voor
+  scheidingslijnen die geen functie dragen.
 
-## Overview
+### Datavisualisatie: bewijskracht A–D
 
-REZA Health & Performance is een premium 1-op-1/1-op-2 begeleidingsmerk
-op het gebied van kracht, gezondheid en prestatie — geen massaproductie
-van trainingsschema's. Concept 1: The Private Atelier vraagt om
-"discrete luxury, extreme restraint, editorial space" — zwart als basis
-(nooit vlak-plat — een zeer subtiele filmkorrel geeft het diepte),
-mat champagnegoud als enige accentkleur (nooit een gradient of gloed),
-en een combinatie van een stil editorial serif voor koppen (nooit
-cursief) met een rustig, humanistisch sans-serif voor body-tekst.
+| Token | Waarde | Betekenis | Contrast canvas / raised |
+| --- | --- | --- | --- |
+| `--evidence-a` | `#c8a46a` | A, hoog vertrouwen | 8,2 / 7,2 |
+| `--evidence-b` | `#a8895a` | B, redelijk vertrouwen | 5,8 / 5,1 |
+| `--evidence-c` | `#8a7f6c` | C, voorzichtig interpreteren | 4,9 / 4,3 |
+| `--evidence-d` | `#706858` | D, niet bruikbaar als basis | 3,5 / 3,1 |
 
-De website is bewust altijd donker (geen light/dark-toggle).
+Een reeks van goud naar neutraal: hoe sterker het bewijs, hoe meer goud. Elk segment haalt ≥3:1. Kleur is nooit de
+enige drager: aantallen en labels staan altijd als tekst naast de balk (`EvidenceDistribution`), percentages als
+schermlezertekst. Aantallen komen uit de data (`getLibraryStats`), nooit uit de kopij.
 
-> **Historie (vóór 14-08-2026):** de REZA Strength Log-app (repo
-> `rtyyn68dsf-rgb/REZA-`) deelde tot deze pivot exact dezelfde kleur-,
-> radius- en typografietokens; koppen bleven daar de getrackte
-> hoofdletter-labelstijl in plaats van het display-serif, en
-> interactieve feedback (bv. knop-hover) bleef minimaal omdat
-> gebruikers die elementen tientallen keren per dag zien (sets loggen)
-> in plaats van incidenteel (marketingpagina). Zie "Herziening
-> 14-08-2026" hierboven voor de huidige (uit-sync) status.
->
-> Directe klantfeedback (11 aug 2026) verving een eerdere, kille versie
-> van dit systeem — platte goudkleur, scherpe 2px-hoeken, een strak
-> geometrisch lettertype — door warmere waarden. De 14-08-pivot draait
-> dat bewust weer terug; zie git-geschiedenis van beide repo's voor de
-> volledige motivatie per wijziging.
+## 2. Typografie
 
-## Colors
+Twee families, beide self-hosted onder de SIL Open Font License (`src/fonts/`, licentiebestanden ernaast):
 
-- **Gold (#d4af37):** het enige accent, uitsluitend voor de
-  belangrijkste actie op een scherm — CTA-randen, actieve
-  navigatie-status, kernaccenten in het logo. Altijd 100% vlak (matte
-  only) — richtlijn verbiedt expliciet gradients en gloed-effecten.
-  Twee randtoepassingen van hetzelfde goud: `gold-border` (volle
-  dekking, zichtbare 1px-rand op primaire CTA's) en `gold-hairline`
-  (12%-dekking, bijna onzichtbaar, voor kaartranden en de subtielere
-  navigatie-CTA).
-- **Background (#0b0c0e) / Surface (#111317):** bijna-zwart canvas met
-  één stap lichtere kaartvlakken erbovenop — nooit een zuiver `#000`.
-- **Foreground (#eaeaea) / Muted (#9a9a9a) / Subtle (#6e6e6e):**
-  aflopende tekstnadruk — primaire tekst (been-wit, nooit zuiver wit),
-  body-tekst, terughoudende metadata/bijschriften.
-- **Border / Divider (beide `rgba(255,255,255,0.08)`):** terughoudende,
-  bijna onzichtbare scheidingen; contrast komt van typografie en
-  ruimte, niet van randen.
-- **Error (#e2665c):** een gedempte, warme koraalrood — bewust géén
-  felle alarmkleur, moet passen bij het zwart/goud-palet zonder als
-  tweede schreeuwerig accent naast goud te concurreren. Ongewijzigd
-  door de 14-08-pivot.
+- **Newsreader** (`--font-display`): koppen, het Performance Folio-kopje, aanhalingen, grote verhoudingscijfers.
+  Variabel bestand met alleen de gewichtas (58 kB); gebruikt op gewicht 400. **Nooit cursief**: er is geen
+  cursieve snit geladen, dus elke `italic` zou een nagebootste schuinstand opleveren.
+- **Plus Jakarta Sans** (`--font-sans`): lopende tekst, labels, bediening. Variabel bestand (27 kB). Gewicht 400
+  voor tekst, 500 voor de hoofdnavigatie en foutmeldingen, 600 voor labels, knoppen en korte nadruk. Gewicht 300
+  wordt niet meer gebruikt.
 
-Overmatig goud is een expliciete valkuil: één accent per view, niet
-meerdere naast elkaar. Geen tweede accentkleur naast goud toevoegen.
+| Rol | Tailwind | Grootte (360 → 1440px) | Regelhoogte | Familie |
+| --- | --- | --- | --- | --- |
+| Display (hero-h1) | `text-display-xl` | 36 → 76px | 1,02 | Newsreader, −0,018em |
+| H1 | `h1` / `text-h1` | 34 → 60px | 1,06 | Newsreader, −0,012em |
+| H2 | `h2` / `text-h2` | 28 → 44px | 1,12 | Newsreader |
+| H3 | `h3` / `text-h3` | 22 → 28px | 1,2 | Newsreader |
+| H4 | `h4` / `text-h4` | 19 → 22px | 1,3 | Newsreader, 0 |
+| Lead | `text-lead` | 19 → 23px | 1,5 | Plus Jakarta |
+| Body | `text-body` (standaard) | 17 → 18px | 1,65 | Plus Jakarta |
+| Small | `text-small` | 15px | 1,6 | Plus Jakarta |
+| Meta | `text-meta` | 14px | 1,5 | Plus Jakarta |
+| Label | `label` | 14px, 600, +0,01em | 1,45 | Plus Jakarta, `bone-subtle` |
+| Cijfer | `text-numeral` + `numerals` | 48 → 88px | 1 | Newsreader, tabelcijfers |
 
-## Typography
+Regels:
 
-Twee lettertypefamilies, elk met een duidelijke rol: **Playfair
-Display** (stil editorial serif, altijd normaal — nooit cursief) voor
-grote koppen op marketingcontent, en **Plus Jakarta Sans** (rondere,
-humanistische sans-serif, gewicht 300/400) voor al het overige —
-body-tekst, labels, UI-tekst.
+- **Geen tekst kleiner dan 14px**, ook geen labels. Geen getrackte hoofdletters, geen monospace als decoratie.
+  Enige uitzondering: de regel "Health & Performance" in het logo (`Logo.tsx`, 11px, licht gespatieerd). Die hoort
+  bij het beeldmerk en is geen lopende tekst; de naam staat ook in de paginatitel en de footer.
+- Regellengte voor lopende tekst: `measure` (35em, ±65–70 tekens). Leesweergave: `prose-reza` (zelfde breedte).
+- Koppen: `text-wrap: balance`; alinea's: `text-wrap: pretty`.
+- Vaste begrippen breken niet af: `noBreak()` (`src/lib/no-break.tsx`) houdt "1-op-1", "1-op-2", "1:1" bij elkaar.
+- Basisstijlen staan in `@layer base`, zodat een utility als `text-h3` op een `h2` altijd wint.
 
-- **H1/H2 (Playfair Display, gewicht 500, letter-spacing -0.02em):**
-  normale hoofdletters, geen all-caps, nooit cursief.
-- **H3/sub-headings/badges/index-labels (Plus Jakarta Sans, uppercase,
-  0.14–0.24em tracking, 10–12px):** de getrackte label-stijl,
-  gecombineerd met een groot Playfair Display-statement erboven —
-  klein/getrackt label + groot serif is het herkenbare
-  boetiekpatroon van dit merk.
-- **Body (Plus Jakarta Sans, 1.0625rem/1.75, gewicht 300–400):** ruime
-  regelafstand (verhoogd van 1.6 naar 1.75) voor moeiteloze
-  leesbaarheid op lange paragrafen.
-- **Label-caps (0.24em tracking):** kleine gouden eyebrow-labels boven
-  een kop (bv. "[ SYSTEM // REZA HEALTH & PERFORMANCE ]" in de hero).
+## 3. Ruimte, grid en maat
 
-## Layout
+| Token | Waarde | Gebruik |
+| --- | --- | --- |
+| `--gutter` | `clamp(1.25rem, 0.7rem + 2.6vw, 3rem)` | Zijmarge van `page-wrap` (20px op 390px) |
+| `--wrap-max` | `76rem` (1216px) | Maximale paginabreedte |
+| `--chapter-y` | `clamp(3rem, 1.6rem + 6vw, 7.5rem)` | Verticale ruimte per hoofdstuk (48 → 120px) |
+| `--margin-col` | `13.5rem` | Kantlijnkolom van een spread vanaf 1024px |
+| `measure` | `35em` | Maximale tekstbreedte |
 
-Fluid, editorial ritme in plaats van een strak grid: sectie-afstand
-schaalt via `clamp()` tussen `spacing.xl` (mobiel) en `spacing.2xl`
-(desktop, nu 160px — richtlijn vraagt 120–160px "maximum breathable
-space", was 112px) zodat het ritme nooit te krap of te overweldigend
-oogt. Twee containerbreedtes: leesbreedte voor tekst/formulieren,
-volledige sectiebreedte (max 1280px) voor grids/hero's. Content- en
-detailsecties gebruiken waar passend een asymmetrische kolomverdeling
-(bv. een smallere kolom met label/koptekst naast een bredere
-inhoudskolom) om een print-editoriale indruk te wekken.
+Opbouw van een pagina:
 
-## Elevation & Depth
+- **`Chapter`**: één hoofdstuk met vast ritme. `tone="sheet"` voor het ene hoofdstuk dat moet opvallen, `ruled`
+  voor een haarlijn erboven in plaats van een kader, `tight` voor een hoofdstuk dat direct op het vorige aansluit.
+- **`Spread`** (`spread`): kantlijn + hoofdkolom. Vanaf 1024px staat de kantlijn links (13,5rem), met optioneel
+  `sticky`. Daaronder staat de kantlijn boven de inhoud, afgesloten met een haarlijn (`divider`).
+- **`PageIntro`**: label, h1, lead en de feiten van de pagina. Op desktop staan de feiten in de kantlijn, op
+  mobiel als tweekoloms rij onder de lead.
+- Breekpunten (Tailwind-standaard): `sm` 640, `md` 768, `lg` 1024, `xl` 1280. De layout is getoetst op 320, 390,
+  430, 768, 1024, 1280 en 1440px en op 200% zoom.
 
-Geen drop-shadows, geen box-shadow-gloed — richtlijn 3 verbiedt dit
-expliciet ("STRICTLY PROHIBITED"). Diepte komt uitsluitend van (1) een
-zeer subtiele filmkorrel-textuur over de hele viewport (SVG-turbulence,
-3,5% dekking, `mix-blend-mode: overlay`) en (2) een zeer zachte,
-eenmalige gouden achtergrondwas (radial, 8% dekking) op hero-/
-sectieachtergronden — nooit gestapeld, nooit als schaduw/gloed op een
-individueel element (knop, kaart). Interactieve feedback is kleur-only:
-een randkleur die verschuift van hairline (12%) naar volle dekking, of
-een tekstkleur die naar goud gaat.
+## 4. Randen, radius en diepte
 
-## Shapes
+- `--radius-control: 4px` voor knoppen, velden, radio-opties en filterpillen. `--radius-sheet: 2px` voor vellen
+  (folio, formuliervel, dropdown). Geen pilvormen, geen ronde kaarten.
+- **Diepte komt van vlakken en lijnen, niet van schaduw.** Drie vlakken (canvas, sheet, raised) en twee lijnen
+  (rule, rule-strong). Geen `box-shadow`, geen `backdrop-filter`, geen filmkorrel, geen radial washes. Een test
+  (`visible-without-js.test.ts`) bewaakt dit in de CSS en in de componenten.
 
-Vlak en scherp (`rounded.control` = 2px op knoppen, formuliervelden en
-badges; `rounded.surface` = 4px op kaarten en het hero-beeldkader) —
-richtlijn verbiedt expliciet `rounded-full`/pil-vormen; alleen
-`rounded-sm`/`rounded-none`-achtige waarden zijn toegestaan. Dit is een
-bewuste terugkeer naar de scherpere hoeken die de 11-aug-feedback nog
-afkeurde (zie "Herziening 14-08-2026" hierboven) — vandaar dat dit
-bewust en herhaaldelijk als geautoriseerde pivot staat gedocumenteerd,
-niet als incidentele stijlkeuze van een los component.
+## 5. Motion
 
-## Components
+- Eén easing (`--ease-out`), twee duren: 160ms voor kleur en onderstreping, 200ms voor het mobiele menupaneel.
+- Alleen kleur, rand en onderstreping veranderen bij hover, en alleen bij een fijne aanwijzer
+  (`@media (hover: hover) and (pointer: fine)`). Geen lift, geen schaal, geen parallax.
+- **Inhoud is altijd zichtbaar zonder JavaScript.** Er bestaat geen scroll-reveal; de bibliotheek en de
+  artikellijst staan volledig in de statische HTML. Ook dit bewaakt `visible-without-js.test.ts`.
+- Menu en dropdown hebben een korte inkomst (200 / 160ms). Bij `prefers-reduced-motion: reduce` wordt dat een
+  korte fade zonder beweging en valt smooth scrolling weg.
 
-- **button-primary:** transparante achtergrond, 1px vlakke gouden rand
-  (`gold-border`), tekst in `foreground` (niet in goud). Hover
-  verschuift de achtergrond naar een nauwelijks zichtbare gouden was
-  (8% dekking) — geen kleurflip, geen gloed.
-- **button-secondary:** dezelfde vlakke stijl maar met een bijna
-  onzichtbare 12%-gouden hairline-rand (`gold-hairline`) en gouden
-  tekst — de subtielere variant, gebruikt in de navigatie-CTA. Hover
-  verdiept de rand naar volle dekking.
-- **button-ghost:** pure tekstknop in goud met een 1px onderlijn die
-  bij hover van 0 naar volle breedte schaalt (300ms) — geen statische
-  underline meer.
-- **card:** `surface`-achtergrond, `rounded.surface` (4px), hairline-
-  rand (`border`). `interactive`-kaarten verschuiven de rand naar
-  `gold-hairline` bij hover — geen lift, geen schaduw.
+## 6. Signatuur: Performance Folio, maatlat en statusregel
 
-## Do's and Don'ts
+**Het Performance Folio** (`Folio`, `FolioRows`) is het herkenbare element van het systeem: een vel in
+`sheet-raised` met een maatlat als bovenrand, een kop in Newsreader met een statusregel, en daaronder rijen
+"label — waarde". Op de homepage laat het de opbouw van elk traject zien (vijf pijlers die samenkomen in één plan,
+de zes stappen, de stand van de bibliotheek). Elders bevat het de vaste feiten van de proefles, de status van
+Strength Log en de demo van de Maaltijdbriefing.
 
-- Do: één primaire CTA (vlak goud) als belangrijkste actie per view.
-- Do: `prefers-reduced-motion` altijd respecteren — kleurfeedback
-  blijft staan, transform-beweging valt weg.
-- Do: bibliografische/data-lijsten (bv. de evidence library) als
-  index-lijst met kolomkoppen en 1px-scheidingslijnen presenteren,
-  niet als kaartgrid.
-- Don't: een tweede accentkleur naast goud toevoegen.
-- Don't: een gradient-vulling of box-shadow-gloed op knoppen/kaarten
-  terugzetten — richtlijn 3 verbiedt dit expliciet, ook al "oogt het
-  warmer".
-- Don't: `rounded-full`/pil-vormen, of het 10px/16px-afrondingsritme
-  van vóór 14-08 terugzetten zonder een even expliciete, opnieuw
-  geautoriseerde pivot als deze.
-- Don't: cursieve koppen (H1/H2) — accentwoorden krijgen alleen een
-  kleurwissel (goud), geen lettervorm-wissel.
-- Don't: deze tokens wijzigen zonder ook `src/app/globals.css` bij te
-  werken (en vice versa) — en zonder de app-pivot-status hierboven na
-  te kijken vóórdat je aanneemt dat de REZA-app dezelfde waarden heeft.
+- Een folio bevat alleen **feiten die vaststaan** (aanbod, data uit de bibliotheek, appstatus) of een **expliciet
+  gemarkeerd voorbeeld**. Nooit sfeer, nooit verzonnen meetwaarden of cliëntgegevens.
+- Maximaal één folio per viewport en geen herhaling van hetzelfde folio op één pagina.
+
+**De maatlat** (`maatlat`): een fijne lijn met maatstreepjes (kort per 8px, lang per 40px), als SVG-masker zodat
+hij de tekstkleur volgt. Alleen waar gemeten of gevolgd wordt: de bovenrand van een folio en de eenmalige stappen
+van de werkwijze.
+
+**De statusregel** (`StatusTag`) zegt wat voor informatie er staat:
+
+| Status | Vorm | Betekenis | Voorbeeld |
+| --- | --- | --- | --- |
+| `fact` | gevuld goud vierkant | vaststaand of live uit de data | "Live uit de bibliotheek" |
+| `example` | open vierkant | illustratie of demo, geen echte gegevens | Maaltijdbriefing-demo |
+| `pending` | half gevuld | in ontwikkeling of aangekondigd | Strength Log, lancering 1 januari 2027 |
+
+De betekenis staat altijd in de tekst; de vorm is een extra signaal.
+
+## 7. Componenten
+
+| Component | Bestand | Kern |
+| --- | --- | --- |
+| Knop | `ui/Button.tsx` | `primary` (goud, donkere tekst, alleen de proefles), `secondary` (rand `rule-strong`), `text` (onderstreept, optionele pijl). `md` ≥48px, `lg` 52px hoog. Externe href wordt een `<a>`. |
+| CTA-rij | `ui/CtaRow.tsx` | Primaire knop + secundaire tekstlink + notitie (16px). Draagt `data-cta` en `data-cta-surface` voor meting. |
+| Hoofdstuk | `ui/Chapter.tsx` | Zie §3. |
+| Spread / kantlijnnotitie | `ui/Spread.tsx` | Zie §3. `MarginNote` voor een korte notitie in de kantlijn. |
+| Pagina-intro | `ui/PageIntro.tsx` | Zie §3. |
+| Folio | `ui/Folio.tsx` | Zie §6. |
+| Statusregel | `ui/StatusTag.tsx` | Zie §6. |
+| Staat | `ui/StateMessage.tsx` | `empty`, `error`, `loading`: titel, uitleg en zo mogelijk een uitweg. |
+| Logo | `ui/Logo.tsx` | Schild (`/brand/reza-shield-120.png`) + "REZA" / "Health & Performance". |
+| Pijlerdiagram | `system/PillarSystem.tsx` | Vijf pijlers die met lijnen samenkomen in een gouden "één plan". HTML/CSS, schaalbaar. |
+| Werkwijze | `system/MethodSteps.tsx` | Stap 1–4 onder een maatlat ("eenmalig"), stap 5–6 in een doorlopend kader met lusicoon. |
+| Bewijsverdeling | `system/EvidenceDistribution.tsx` | Gestapelde balk A–D + legenda met aantallen. |
+| Statuspagina | `system/StatusPage.tsx` | 404, fout en globale fout: label, kop, uitleg, acties. |
+| Header en menu | `layout/Header.tsx` | Vast, 64/72px hoog. Desktop: Begeleiding, Werkwijze, Over REZA, dropdown "Kennis & tools", taalwissel, proeflesknop. Mobiel: paneel met proeflesknop bovenaan, scroll-lock, focusval, `inert` op de rest, Escape sluit en zet de focus terug. |
+| Footer | `layout/Footer.tsx` | Logo, regel, locatie, e-mail, secundaire proefleslink, drie navigatiegroepen (praktijk, kennis, juridisch + cookie-instellingen). |
+| Formulier | `contact/ContactForm.tsx` | Zie §8. |
+| Bibliotheek | `research/ResearchLibrary.tsx`, `ResearchCard.tsx` | Filterpillen per pijler met aantallen, schakelaars, sortering, actieve-filterchips, live telling. Rij per studie: jaar, pijler, titel in gewone taal, conclusie, auteur/tijdschrift, bewijskracht. Filterstand in de URL (`?pijler=`, `?nieuw=ja`). |
+| Artikelindex | `blog/BlogList.tsx` | Redactionele lijst: datum en categorie in de kantlijn, titel, samenvatting. Zoeken en categorie. |
+| Juridisch document | `legal/JuridischDocument.tsx` | Alleen vormgeving: spread met sticky inhoudsopgave. De tekst komt ongewijzigd uit `src/data/juridisch/`. |
+
+## 8. Formulieren
+
+- Velden: 17px tekst, 52px hoog, rand `rule-strong` (≥3:1), focus goud. Labels staan altijd boven het veld, nooit
+  alleen als placeholder.
+- Het proeflesformulier vraagt hooguit **drie verplichte inhoudsvelden** (naam, e-mail, bericht) plus de
+  bestaande toestemmingscheckbox. Telefoon en voorkeur zijn optioneel.
+- Validatie: fouten staan direct onder het veld (`aria-invalid`, `aria-describedby`); bij verzenden met fouten
+  krijgt een foutoverzicht met links naar de velden de focus.
+- Na verzenden krijgt de bevestiging de focus en staat er de echte volgende stap.
+- **Meting:** `form_submit` gaat pas naar analytics nadat de server de verzending heeft bevestigd
+  (`FORM_SUCCESS_EVENT`), en alleen met toestemming. Er gaan nooit formulierinhoud of gezondheidsgegevens mee.
+
+## 9. CTA-woordenboek
+
+Eén bestemming voor elke primaire actie: `/{locale}/contact`.
+
+| Situatie | NL | EN |
+| --- | --- | --- |
+| Primaire actie (header, hero, hoofdstukken, footer) | Plan uw gratis proefles | Book your free trial session |
+| Verzendknop proeflesformulier | Plan mijn gratis proefles | Book my free trial session |
+| Contextueel (onderzoek, Strength Log) | Bespreek dit in uw gratis proefles | Discuss this in your free trial session |
+| Secundair: hoe het werkt | Bekijk de werkwijze | See the approach |
+| Secundair: kennis | Lees de artikelen | Read the articles |
+
+Bij de primaire knop staat waar nodig de vaste feitenregel: *60 minuten · gratis en vrijblijvend · Stadsring 201,
+Amersfoort.*
+
+## 10. Fotografie
+
+- **Geen stockfoto's, geen AI-beelden, geen beelden die een cliënt, resultaat of locatie suggereren die niet
+  bestaat.** Tot er echte foto's zijn, is elk hoofdstuk typografisch compleet. Er staat geen lege fotoplek.
+- De opdracht voor de shoot staat in `docs/fotoshoot-brief.md`. Behandeling: natuurlijk of zacht zijlicht, warme
+  kleurtemperatuur, donkere achtergrond die op `--canvas` aansluit, geen filters, geen kunstmatige korrel.
+- Beelden komen in vellen met `--radius-sheet` en een vaste beeldverhouding (geen layoutverschuiving), via
+  `next/image` met expliciete afmetingen.
+
+## 11. Toegankelijkheid
+
+- Doel WCAG 2.2 AA. Eén focusstijl: 2px goud, 3px afstand.
+- Klikdoelen minimaal 44×44px voor navigatie, knoppen en tekstacties (ruim boven de 24×24 van WCAG 2.5.8).
+- Een skiplink naar `#main-content`; `main` krijgt focus bij gebruik ervan.
+- Taalwissel behoudt de pagina; `lang` op `html` volgt de locale.
+- Kleur is nooit de enige drager van betekenis (status, bewijskracht, fouten).
+
+## 12. Doen en niet doen
+
+**Doen**
+
+- Feiten laten zien als rijen "label — waarde" in plaats van als verkooptekst.
+- Getallen uit de data halen (`getLibraryStats`, `studies.length`), nooit in de kopij typen.
+- De statusregel gebruiken zodra iets een voorbeeld of aangekondigd is.
+- De u-vorm aanhouden in alle Nederlandse kopij.
+
+**Niet doen**
+
+- Een tweede accentkleur, gradient, schaduw, gloed, blur of filmkorrel toevoegen.
+- Cursieve koppen of getrackte hoofdletters terugbrengen.
+- Inhoud pas tonen na een scroll- of JS-animatie.
+- Een folio vullen met verzonnen meetwaarden, prijzen, testimonials of certificaten.
+- Massief goud gebruiken voor iets anders dan de gratis proefles.
+- Deze waarden wijzigen zonder `src/app/globals.css` in dezelfde commit mee te nemen.
+
+## Historie
+
+Dit systeem vervangt per 14 oktober 2026 het systeem "The Private Atelier" (14 augustus 2026, met verfijningen op
+21 augustus). Dat systeem gebruikte Playfair Display, `#d4af37` als goud, getrackte hoofdletterlabels, filmkorrel
+en een radiale goudwas. De volledige motivatie staat in `REDESIGN_AUDIT.md`; de oude waarden staan in de
+git-geschiedenis van dit bestand. De REZA Strength Log-app (repository `rtyyn68dsf-rgb/REZA-`) gebruikt nog een
+eigen, oudere tokenset en is bij deze redesign niet aangepast.

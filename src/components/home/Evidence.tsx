@@ -3,7 +3,7 @@ import type { Dictionary } from "@/i18n/dictionaries/nl";
 import type { Rating } from "@/data/studies";
 import { Button } from "@/components/ui/Button";
 import { Chapter } from "@/components/ui/Chapter";
-import { Folio, FolioRows } from "@/components/ui/Folio";
+import { StatusTag } from "@/components/ui/StatusTag";
 import { EvidenceDistribution } from "@/components/system/EvidenceDistribution";
 import { getLibraryStats } from "@/lib/library-stats";
 
@@ -21,26 +21,25 @@ export function Evidence({ locale, dictionary }: { locale: Locale; dictionary: D
     <Chapter ruled aria-labelledby="bewijs">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
         <div>
-          <p className="label">{t.eyebrow}</p>
-          <h2 id="bewijs" className="mt-3 max-w-[16ch]">
+          <h2 id="bewijs" className="max-w-[16ch]">
             {t.title}
           </h2>
-          <p className="mt-6 font-display text-h3 text-fg">{t.honesty}</p>
           <p className="mt-5 measure text-fg-muted">{t.lead}</p>
           <Button href={`/${locale}/onderzoeken`} variant="secondary" className="mt-7">
             {t.ctaLabel}
           </Button>
         </div>
-        <Folio title={t.folioTitle} status="fact" statusLabel={t.folioStatus} className="self-start" labelledBy="bibliotheek-stand">
-          <FolioRows
-            rows={[
-              { label: t.countLabel, value: <span className="numerals">{stats.total}</span> },
-              { label: t.updatedLabel, value: stats.lastUpdated },
-              ...(stats.newCount > 0 ? [{ label: t.newLabel, value: <span className="numerals">{stats.newCount}</span> }] : []),
-            ]}
-          />
-          <EvidenceDistribution className="mt-6" data={stats.byRating} labels={ratingLabels} caption={t.distributionLabel} />
-        </Folio>
+        {/* Revisieronde 2: geen tweede folio op de homepage; de verdeling is het bewijs, de stand staat al in het Performance Folio. */}
+        <div className="self-center">
+          <EvidenceDistribution data={stats.byRating} labels={ratingLabels} caption={t.distributionLabel} />
+          <div className="mt-5 border-t border-rule pt-4 text-small text-fg-muted">
+            <StatusTag status="fact">{t.folioStatus}</StatusTag>
+            <p className="mt-1">
+              {t.updatedLabel} <span className="whitespace-nowrap">{stats.lastUpdated}</span>
+              {stats.newCount > 0 ? ` · ${t.newLabel.toLowerCase()}: ${stats.newCount}` : ""}
+            </p>
+          </div>
+        </div>
       </div>
     </Chapter>
   );

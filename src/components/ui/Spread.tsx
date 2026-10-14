@@ -13,6 +13,7 @@ export function Spread({
   className,
   marginClassName,
   sticky = false,
+  divider = true,
 }: {
   margin?: ReactNode;
   children: ReactNode;
@@ -20,10 +21,16 @@ export function Spread({
   marginClassName?: string;
   /** Kantlijn blijft in beeld tijdens het lezen (alleen ≥1024px). */
   sticky?: boolean;
+  /** Haarlijn tussen kantlijn en tekst op mobiel (standaard aan). */
+  divider?: boolean;
 }) {
   return (
     <div className={cn("spread", className)}>
-      <div className={cn("min-w-0", sticky && "lg:sticky lg:top-24 lg:self-start", marginClassName)}>{margin}</div>
+      {margin ? (
+        <div className={cn("min-w-0", divider && "mb-4 border-b border-rule pb-6 lg:mb-0 lg:border-b-0 lg:pb-0", sticky && "lg:sticky lg:top-24 lg:self-start", marginClassName)}>{margin}</div>
+      ) : (
+        <div className="hidden lg:block" />
+      )}
       <div className="min-w-0">{children}</div>
     </div>
   );

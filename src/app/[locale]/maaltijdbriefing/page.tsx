@@ -35,11 +35,7 @@ export default async function Maaltijdbriefing({ params }: { params: Promise<{ l
           { name: dictionary.nav.maaltijdbriefing },
         ])}
       />
-      <PageIntro label={t.hero.eyebrow} title={t.hero.title} lead={t.hero.lead}>
-        <StatusTag status="example" className="mt-6">
-          {t.status}
-        </StatusTag>
-      </PageIntro>
+      <PageIntro label={t.hero.eyebrow} title={t.hero.title} lead={t.hero.lead} facts={[{ label: dictionary.facts.statusLabel, value: <StatusTag status="example">{t.status}</StatusTag> }]} />
 
       <Chapter aria-labelledby="hoe-het-werkt">
         <Spread>

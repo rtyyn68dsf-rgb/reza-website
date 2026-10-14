@@ -27,7 +27,7 @@ export function MethodSteps({
   const Title = headingLevel;
   const title = (step: Step) =>
     step.href ? (
-      <a href={step.href} className="link no-underline [@media(hover:hover)_and_(pointer:fine)]:hover:underline">
+      <a href={step.href} className="inline-flex min-h-11 items-center underline decoration-rule-strong underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-gold">
         {step.title}
       </a>
     ) : (

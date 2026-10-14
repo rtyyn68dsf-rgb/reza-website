@@ -124,7 +124,7 @@ export default async function BlogArtikel({ params }: { params: Promise<{ locale
             <h1 className="max-w-[22ch]">{post.titel[locale]}</h1>
             <p className="mt-5 measure text-lead text-fg-muted">{post.samenvatting[locale]}</p>
           </Spread>
-          <div className="maatlat mt-10 text-rule-strong" aria-hidden="true" />
+          <div className="mt-10 border-t border-rule" />
         </div>
       </header>
 

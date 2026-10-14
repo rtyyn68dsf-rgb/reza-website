@@ -46,19 +46,25 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
 
   return (
     <footer className="mt-auto border-t border-rule bg-sheet">
-      <div className="page-wrap grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:py-20">
+      <div className="page-wrap grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:py-20">
         <div className="max-w-sm">
-          <Image src="/brand/reza-logo-nav.png" alt={dictionary.meta.siteName} width={112} height={112} className="h-28 w-28" />
+          <Image src="/brand/reza-logo-nav.png" alt={dictionary.meta.siteName} width={112} height={112} className="h-20 w-20 sm:h-28 sm:w-28" />
           <p className="mt-5 text-small text-fg-muted">{footer.tagline}</p>
           <dl className="mt-6 text-small">
             <dt className="label">{footer.locationLabel}</dt>
             <dd className="mt-1 text-fg">{companyAddressLine}</dd>
+            <dt className="label mt-3">{dictionary.contact.emailLabel}</dt>
+            <dd className="mt-1">
+              <a href={`mailto:${dictionary.contact.email}`} className="link [overflow-wrap:anywhere]">
+                {dictionary.contact.email}
+              </a>
+            </dd>
           </dl>
           <Button href={`/${locale}/contact`} variant="secondary" className="mt-6" data-cta="primary" data-cta-surface="footer">
             {nav.cta}
           </Button>
         </div>
-        <nav aria-label={dictionary.a11y.footerNav} className="grid gap-10 sm:grid-cols-3">
+        <nav aria-label={dictionary.a11y.footerNav} className="grid grid-cols-1 gap-x-6 gap-y-8 min-[25rem]:grid-cols-2 sm:grid-cols-3">
           {groups.map((group) => (
             <div key={group.title}>
               <p className="label">{group.title}</p>

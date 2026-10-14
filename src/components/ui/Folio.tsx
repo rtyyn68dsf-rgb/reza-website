@@ -34,7 +34,7 @@ export function Folio({
       aria-labelledby={Tag === "div" ? undefined : headingId}
       className={cn("rounded-[var(--radius-sheet)] bg-raised text-small", className)}
     >
-      <div className="maatlat text-gold/70" aria-hidden="true" />
+      <div className="maatlat text-fg-subtle" aria-hidden="true" />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 pt-4 pb-3 sm:px-6">
         <p id={headingId} className="font-display text-[1.1875rem] leading-snug text-fg">
           {title}

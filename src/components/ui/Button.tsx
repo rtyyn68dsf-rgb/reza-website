@@ -28,8 +28,7 @@ const variants: Record<Variant, string> = {
   secondary:
     "rounded-[var(--radius-control)] border border-rule-strong text-fg [@media(hover:hover)_and_(pointer:fine)]:hover:border-fg-muted",
   text:
-    "min-h-11 justify-start px-0 font-semibold text-fg underline decoration-rule-strong decoration-1 underline-offset-[0.3em] " +
-    "[@media(hover:hover)_and_(pointer:fine)]:hover:decoration-gold",
+    "group min-h-11 justify-start px-0 font-semibold text-fg",
 };
 
 const sizes: Record<Size, string> = {
@@ -47,12 +46,20 @@ function classes(variant: Variant, size: Size, className?: string) {
 
 /** Interne of externe link met knopvorm; rendert als `<Link>` zodra `href` is gezet. */
 export function Button({ variant = "primary", size = "md", className, arrow, children, ...props }: ButtonProps) {
-  const content = (
-    <>
-      {children}
-      {arrow ? <span aria-hidden="true">→</span> : null}
-    </>
-  );
+  const content =
+    variant === "text" ? (
+      <>
+        <span className="underline decoration-rule-strong decoration-1 underline-offset-[0.3em] transition-[text-decoration-color] duration-[160ms] [@media(hover:hover)_and_(pointer:fine)]:group-hover:decoration-gold">
+          {children}
+        </span>
+        {arrow ? <span aria-hidden="true">→</span> : null}
+      </>
+    ) : (
+      <>
+        {children}
+        {arrow ? <span aria-hidden="true">→</span> : null}
+      </>
+    );
   if ("href" in props && props.href !== undefined) {
     const { href, ...rest } = props;
     const external = /^https?:\/\//.test(href);

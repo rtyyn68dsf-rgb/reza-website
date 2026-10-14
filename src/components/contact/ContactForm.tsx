@@ -58,7 +58,8 @@ export function ContactForm({
   variant = "trial",
 }: {
   locale: Locale;
-  dictionary: Dictionary;
+  /** Alleen `contact.form`: dit is een Client Component, dus alles wat hier binnenkomt gaat mee in de HTML. */
+  dictionary: { contact: Pick<Dictionary["contact"], "form"> };
   /** Voorselectie, bv. vanuit het Performance Profile (?voorkeur=one|two). */
   defaultInterest?: string;
   /** "trial" = aanvraag gratis proefles (standaard); "contact" = algemene vraag. */
@@ -173,7 +174,7 @@ export function ContactForm({
           <legend className="font-semibold text-fg">
             {labels.interest} <span className="font-normal text-fg-subtle">({form.optionalLabel})</span>
           </legend>
-          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <div className="mt-2 grid gap-2">
             {Object.entries(labels.options).map(([key, label]) => (
               <label key={key}
                 className="flex min-h-[3.25rem] cursor-pointer items-center gap-3 rounded-[var(--radius-control)] border border-rule-strong px-4 text-[1.0625rem] text-fg transition-colors duration-[160ms] has-[:checked]:border-gold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold">

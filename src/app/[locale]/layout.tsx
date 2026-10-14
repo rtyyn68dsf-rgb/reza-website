@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Header } from "@/components/layout/Header";
+import { pickHeaderDictionary } from "@/components/layout/header-dictionary";
 import { Footer } from "@/components/layout/Footer";
 import { AnalyticsConsent } from "@/components/analytics/AnalyticsConsent";
 import { Analytics } from "@vercel/analytics/next";
@@ -80,7 +81,7 @@ export default async function LocaleLayout({
         >
           {dictionary.a11y.skipToContent}
         </a>
-        <Header locale={typedLocale} dictionary={dictionary} />
+        <Header locale={typedLocale} dictionary={pickHeaderDictionary(dictionary)} />
         <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col focus:outline-none">
           {children}
         </main>

@@ -10,6 +10,7 @@ import { PageIntro } from "@/components/ui/PageIntro";
 import { Spread } from "@/components/ui/Spread";
 import { FormatPair } from "@/components/home/Format";
 import { PillarSystem } from "@/components/system/PillarSystem";
+import { noBreak } from "@/lib/no-break";
 import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -39,7 +40,16 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
           { name: dictionary.nav.begeleiding },
         ])}
       />
-      <PageIntro label={t.eyebrow} title={t.title} lead={t.lead}>
+      <PageIntro
+        label={t.eyebrow}
+        title={t.title}
+        lead={t.lead}
+        facts={[
+          { label: dictionary.facts.formLabel, value: dictionary.facts.formValue },
+          { label: dictionary.facts.firstStepLabel, value: dictionary.facts.firstStepValue },
+          { label: dictionary.facts.locationLabel, value: dictionary.facts.locationValue },
+        ]}
+      >
         <PillarSystem
           className="mt-10"
           size="lg"
@@ -115,7 +125,7 @@ export default async function Begeleiding({ params }: { params: Promise<{ locale
       <Chapter ruled aria-labelledby="vorm-kop">
         <Spread>
           <h2 id="vorm-kop" className="max-w-[16ch]">
-            {t.vorm.title}
+            {noBreak(t.vorm.title)}
           </h2>
           <p className="mt-5 measure text-fg-muted">{t.vorm.lead}</p>
           <FormatPair className="mt-10" items={t.vorm.items} />

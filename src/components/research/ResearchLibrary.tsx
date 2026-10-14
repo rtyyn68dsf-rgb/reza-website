@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import { pillarOrder, ratingOrder, type Pillar, type Rating, type StudySummary } from "@/data/studies";
+import { pillarOrder, ratingOrder, type Pillar, type Rating } from "@/data/study-taxonomy";
+import type { StudySummary } from "@/data/studies";
 import { ResearchCard } from "@/components/research/ResearchCard";
 import { Button } from "@/components/ui/Button";
 import { StateMessage } from "@/components/ui/StateMessage";
@@ -106,12 +107,6 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
       window.history.replaceState(null, "", next);
     }
   }, [hydratedFromUrl, query, pillar, rating, readableOnly, nieuwOnly, sort]);
-
-  const catalogIndex = useMemo(() => {
-    const map = new Map<string, number>();
-    studies.forEach((s, i) => map.set(s.slug, i + 1));
-    return map;
-  }, [studies]);
 
   const searchIndex = useMemo(() => {
     const map = new Map<string, string>();
@@ -315,7 +310,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
             <span className="text-right">{onderzoeken.library.columnJournal}</span>
           </div>
           <ul className="border-t border-rule md:border-t-0">
-            {shown.map((study, i) => (
+            {shown.map((study) => (
               <li key={study.slug}>
                 <ResearchCard
                   study={study}
@@ -324,7 +319,6 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
                   labels={onderzoeken.studyLabels}
                   newLabel={controls.newBadge}
                   ratingLabel={ratingLabelOf(study.rating)}
-                  index={catalogIndex.get(study.slug) ?? i + 1}
                 />
               </li>
             ))}

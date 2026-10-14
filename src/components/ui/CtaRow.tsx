@@ -33,7 +33,7 @@ export function CtaRow({
           </Button>
         ) : null}
       </div>
-      {note ? <p className="text-meta text-fg-subtle">{note}</p> : null}
+      {note ? <div className="text-base text-fg-muted">{note}</div> : null}
     </div>
   );
 }

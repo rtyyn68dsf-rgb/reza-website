@@ -58,6 +58,7 @@ const EXPECTED_FILES = [
   "src/lib/jarvis/__tests__/jarvis.personalization.test.ts",
   "src/lib/locale-content.test.ts",
   "src/lib/mailer-readiness.test.ts",
+  "src/lib/seo.test.ts",
   "src/lib/performance-profile.test.ts",
   "src/lib/production-policy.test.ts",
   "src/lib/story.test.ts",
@@ -65,7 +66,7 @@ const EXPECTED_FILES = [
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 300; // 14-10-2026 redesign: Reveal-test (3) vervangen door "inhoud zonder JavaScript" (3), +2 mobiel menu (focus, Escape, scroll-lock), +3 proeflesformulier (fouten, focus, conversie na succes). Header-menutest aangepast aan de nieuwe navigatie. 12-10-2026: +1 akkoord eindredactie novemberartikel (status review). 11-10-2026: +3 novemberconcept zwaar of licht (draft achter de poort). 06-10-2026: +2 hoofdmenu in drie onderdelen en proefles-markering. 06-10-2026: +2 regressies voor duplicate-correlation en veilige idempotente herhaling. 05-10-2026: +3 PII-vrije lead.created.v1-eventketen. 04-10-2026: +1 formulierdoorzetting naar Lead Desk. 02-10-2026: +6 creatine-oktoberblog (publicatiepoort). 01-10-2026: +6 Lead Desk-doorzetting. 25-09-2026: +10 tests oktoberblog (minimale dosis, inline links, aanvullende bronnen, profiellink, absolute titel); +8 productie-hardening (5 headers/CSP, 3 JARVIS-uitschakelaar); +13 bronlaag-validatie.
+const EXPECTED_TEST_COUNT = 304; // 14-10-2026 redesign, validatie: +2 paginametadata (merk niet dubbel, deelkaart zonder merk), +2 woordenboek buiten de clientbundel (foutteksten gelijk, geen waarde-import in Client Components). 14-10-2026 redesign: Reveal-test (3) vervangen door "inhoud zonder JavaScript" (3), +2 mobiel menu (focus, Escape, scroll-lock), +3 proeflesformulier (fouten, focus, conversie na succes). Header-menutest aangepast aan de nieuwe navigatie. 12-10-2026: +1 akkoord eindredactie novemberartikel (status review). 11-10-2026: +3 novemberconcept zwaar of licht (draft achter de poort). 06-10-2026: +2 hoofdmenu in drie onderdelen en proefles-markering. 06-10-2026: +2 regressies voor duplicate-correlation en veilige idempotente herhaling. 05-10-2026: +3 PII-vrije lead.created.v1-eventketen. 04-10-2026: +1 formulierdoorzetting naar Lead Desk. 02-10-2026: +6 creatine-oktoberblog (publicatiepoort). 01-10-2026: +6 Lead Desk-doorzetting. 25-09-2026: +10 tests oktoberblog (minimale dosis, inline links, aanvullende bronnen, profiellink, absolute titel); +8 productie-hardening (5 headers/CSP, 3 JARVIS-uitschakelaar); +13 bronlaag-validatie.
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,

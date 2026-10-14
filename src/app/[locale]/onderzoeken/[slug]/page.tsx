@@ -114,8 +114,11 @@ export default async function StudyDetail({ params }: { params: Promise<{ locale
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-fg-muted [overflow-wrap:anywhere]">
-                {study.topic[locale]}
+              {/* Laatste stap: de pijler (de titel staat direct eronder als H1; de JSON-LD noemt de volledige titel). */}
+              <li>
+                <Link href={`/${locale}/onderzoeken?pijler=${study.pillar}`} className="inline-flex min-h-11 items-center underline decoration-rule-strong underline-offset-4">
+                  {pillarLabel}
+                </Link>
               </li>
             </ol>
           </nav>
@@ -123,7 +126,7 @@ export default async function StudyDetail({ params }: { params: Promise<{ locale
           <Spread
             className="mt-6"
             margin={
-              <dl className="grid grid-cols-2 gap-4 text-small sm:grid-cols-4 lg:grid-cols-1 lg:pt-2">
+              <dl className="grid grid-cols-2 gap-4 text-small sm:grid-cols-3 lg:grid-cols-1 lg:pt-2">
                 <div>
                   <dt className="label">{t.detail.pillarLabel}</dt>
                   <dd className="mt-1 text-fg">{pillarLabel}</dd>
@@ -131,9 +134,11 @@ export default async function StudyDetail({ params }: { params: Promise<{ locale
                 {rating ? (
                   <div>
                     <dt className="label">{t.detail.ratingLabel}</dt>
-                    <dd className="mt-1 flex items-center gap-2 text-fg">
-                      <span aria-hidden="true" className={cn("inline-block h-2.5 w-2.5", ratingTone[study.rating])} />
-                      <span className="font-semibold">{study.rating}</span> · {rating.label}
+                    <dd className="mt-1 flex items-start gap-2 text-fg">
+                      <span aria-hidden="true" className={cn("mt-[0.5em] inline-block h-2.5 w-2.5 shrink-0", ratingTone[study.rating])} />
+                      <span>
+                        <span className="whitespace-nowrap font-semibold">{study.rating} ·</span> {rating.label}
+                      </span>
                     </dd>
                   </div>
                 ) : null}
@@ -174,7 +179,7 @@ export default async function StudyDetail({ params }: { params: Promise<{ locale
               </details>
             ) : null}
           </Spread>
-          <div className="maatlat mt-10 text-rule-strong" aria-hidden="true" />
+          <div className="mt-10 border-t border-rule" />
         </div>
       </header>
 

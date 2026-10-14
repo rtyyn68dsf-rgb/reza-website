@@ -35,15 +35,15 @@ export function EvidenceDistribution({
           d.count > 0 ? <span key={d.grade} className={cn("h-full", tone[d.grade])} style={{ flexGrow: d.count, flexBasis: 0, minWidth: 3 }} /> : null,
         )}
       </div>
-      <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
+      <dl className="mt-3 grid grid-cols-1 gap-y-1.5">
         {data.map((d) => (
-          <div key={d.grade} className="flex items-baseline gap-2 text-small">
-            <dt className="flex items-baseline gap-2 text-fg-muted">
-              <span aria-hidden="true" className={cn("inline-block h-2 w-2 translate-y-[-1px]", tone[d.grade])} />
+          <div key={d.grade} className="flex items-baseline justify-between gap-3 text-small">
+            <dt className="flex min-w-0 items-baseline gap-2 text-fg-muted">
+              <span aria-hidden="true" className={cn("inline-block h-2 w-2 shrink-0 self-center", tone[d.grade])} />
               <span className="font-semibold text-fg">{d.grade}</span>
               <span>{labels[d.grade]}</span>
             </dt>
-            <dd className="numerals ml-auto text-fg sm:ml-0">
+            <dd className="numerals shrink-0 text-fg">
               {d.count}
               <span className="sr-only"> ({Math.round((d.count / total) * 100)}%)</span>
             </dd>

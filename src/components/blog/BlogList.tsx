@@ -17,7 +17,7 @@ type BlogListProps = {
 
 /**
  * Redactionele index van de artikelen (redesign 14-10-2026): per regel datum,
- * categorie, titel en samenvatting, nieuwste eerst. Zoeken en categoriefilter
+ * categorie, auteur, titel en samenvatting, nieuwste eerst. Zoeken en categoriefilter
  * blijven; alle artikelen staan in de statische HTML (geen JS nodig om te lezen).
  */
 export function BlogList({ posts, locale, labels }: BlogListProps) {
@@ -69,18 +69,23 @@ export function BlogList({ posts, locale, labels }: BlogListProps) {
           <label htmlFor={categoryId} className="label">
             {labels.categoryLabel}
           </label>
-          <select
-            id={categoryId}
-            value={categorie}
-            onChange={(event) => setCategorie(event.target.value)}
-            className="mt-1.5 block h-12 w-full cursor-pointer rounded-[var(--radius-control)] border border-rule-strong bg-background px-4 text-base text-fg focus-visible:border-gold"
-          >
-            {categorieen.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
+          <div className="relative mt-1.5">
+            <select
+              id={categoryId}
+              value={categorie}
+              onChange={(event) => setCategorie(event.target.value)}
+              className="block h-12 w-full cursor-pointer appearance-none rounded-[var(--radius-control)] border border-rule-strong bg-background pl-4 pr-10 text-base text-fg focus-visible:border-gold"
+            >
+              {categorieen.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle">
+              <path d="M6 8.5l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
       </div>
 
@@ -115,6 +120,7 @@ export function BlogList({ posts, locale, labels }: BlogListProps) {
                 <p className="text-meta text-fg-subtle">
                   <time dateTime={post.gepubliceerdOp}>{formatLongDate(post.gepubliceerdOp, locale)}</time>
                   <span className="mt-0.5 block font-semibold text-fg-muted">{post.categorie[locale]}</span>
+                  <span className="block">{post.auteur.naam}</span>
                 </p>
                 <div>
                   <h2 className="text-h3 underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-[160ms] group-hover:decoration-rule-strong">

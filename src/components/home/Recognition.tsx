@@ -11,8 +11,7 @@ export function Recognition({ dictionary }: { dictionary: Dictionary }) {
     <Chapter ruled aria-labelledby="herkenning">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
         <div>
-          <p className="label">{forWho.eyebrow}</p>
-          <h2 id="herkenning" className="mt-3 max-w-[18ch]">
+          <h2 id="herkenning" className="max-w-[18ch]">
             {forWho.title}
           </h2>
           <p className="mt-5 measure text-fg-muted">{forWho.lead}</p>

@@ -1,3 +1,5 @@
+import { errorCopy } from "../error-copy";
+
 /**
  * Nederlandse content, primaire taal. Bron: content-pack van de "REZA
  * Health & Performance content audit" (opgeleverd 12 augustus 2026,
@@ -89,6 +91,24 @@ export const nl = {
     breadcrumb: "Kruimelpad",
     externalLink: "opent een andere website",
   },
+  /**
+   * Kantlijnfeiten voor binnenpagina's (revisieronde 2, 14-10-2026): de kantlijn
+   * draagt wat vaststaat, zodat hij geen lege kolom is. Alleen bevestigde feiten.
+   */
+  facts: {
+    formLabel: "Vorm",
+    formValue: "1-op-1 of 1-op-2",
+    firstStepLabel: "Eerste stap",
+    firstStepValue: "Gratis proefles van 60 minuten",
+    locationLabel: "Locatie",
+    locationValue: "Stadsring 201, Amersfoort",
+    stepsLabel: "Opbouw",
+    stepsValue: "Zes stappen, de laatste twee doorlopend",
+    publicationsLabel: "Publicaties",
+    updatedLabel: "Bijgewerkt",
+    articlesLabel: "Artikelen",
+    statusLabel: "Status",
+  },
   home: {
     /**
      * Eigen meta-titel/-beschrijving voor de homepage (voorheen hergebruikte
@@ -110,12 +130,14 @@ export const nl = {
      * staan pas verderop.
      */
     hero: {
-      kicker: "Persoonlijke begeleiding in Amersfoort",
+      kicker: "Persoonlijke begeleiding in Amersfoort, voor volwassenen met een vol leven",
       title: "Sterker worden op een manier die in uw leven past.",
       lead: "Persoonlijke begeleiding in kracht, voeding en herstel, alleen één-op-één of met z'n tweeën. Uw programma volgt uw lichaam, uw agenda en wat u in het dagelijks leven wilt kunnen.",
       ctaPrimary: "Plan uw gratis proefles",
       ctaSecondary: "Bekijk de werkwijze",
       facts: "60 minuten · gratis en vrijblijvend · Stadsring 201, Amersfoort",
+      /** Alleen wat vaststaat: Roberto reageert persoonlijk op elke aanvraag. */
+      human: "Roberto Djaló, oprichter van REZA, neemt persoonlijk contact met u op.",
     },
     /**
      * Het Performance Folio: de opbouw van elk traject op één vel. Bevat
@@ -222,11 +244,8 @@ export const nl = {
       eyebrow: "Onderbouwing",
       title: "Onze bronnen staan online, met link",
       lead: "REZA houdt een openbare bibliotheek bij van onderzoek dat de begeleiding onderbouwt. Per studie staat er wat er onderzocht is, hoe zwaar het bewijs weegt en wat het betekent voor de praktijk. Inclusief de studies die iets anders laten zien dan verwacht, want die zeggen vaak meer dan de bevestigende.",
-      honesty: "Waar het bewijs dun is, hoort u dat ook.",
       ctaLabel: "Bekijk de onderzoeksbibliotheek",
-      folioTitle: "Onderzoeksbibliotheek",
       folioStatus: "Live uit de bibliotheek",
-      countLabel: "Publicaties",
       updatedLabel: "Laatst bijgewerkt",
       newLabel: "Nieuw in de laatste ronde",
       distributionLabel: "Verdeling naar bewijskracht",
@@ -333,7 +352,6 @@ export const nl = {
       facts: [
         { label: "Achtergrond", value: "Jurist, en ondernemer in de sport" },
         { label: "Uw aanvraag", value: "Roberto reageert persoonlijk, niet een geautomatiseerd systeem" },
-        { label: "Vragen", value: "U mag altijd vragen waarom iets in uw programma staat" },
       ],
       linkLabel: "Lees meer over REZA",
     },
@@ -367,6 +385,9 @@ export const nl = {
     profileNotice:
       "Dank u voor het invullen van uw Performance Profile. Laat hieronder weten wanneer het u uitkomt; wij nemen persoonlijk contact met u op om uw gratis proefles in te plannen. Uw uitslag hoeft u niet over te typen.",
     factsTitle: "De proefles in het kort",
+    /** Openbaar contactadres (staat ook in de disclaimer). */
+    emailLabel: "Liever mailen?",
+    email: "info@rezahealthandperformance.nl",
     reassurance: {
       title: "Wat u kunt verwachten",
       points: [
@@ -501,7 +522,6 @@ export const nl = {
         { title: "Wetenschap", description: "Onderbouwd, niet aangenomen." },
       ],
     },
-    quote: "Waar het bewijs dun is, hoort u dat ook.",
     slot: {
       body: "De beste manier om te beoordelen of dit bij u past, is de werkwijze bekijken. Daar staat stap voor stap wat er gebeurt vanaf het eerste gesprek. Of u ervaart het meteen zelf, in een gratis proefles.",
       ctaPrimary: "Plan uw gratis proefles",
@@ -760,14 +780,13 @@ export const nl = {
        */
       lead: "De bibliotheek is ingedeeld naar de vijf pijlers en bevat {count} geselecteerde publicaties. Deze verzameling groeit: nieuw onderzoek wordt toegevoegd wanneer het de bestaande kennis daadwerkelijk aanvult of tegenspreekt.",
       /** Kolomkoppen van de bibliografische index (Concept 1-pivot, 14-08-2026). */
-      columnId: "Nr. / jaar",
+      columnId: "Jaar",
       columnTitle: "Onderzoek en conclusie",
       columnJournal: "Bron en bewijskracht",
       lastUpdatedLabel: "Laatst bijgewerkt",
       /** Bibliotheekfolio bovenaan de pagina; alle waarden komen uit de data. */
       folioTitle: "Stand van de bibliotheek",
       folioStatus: "Live uit de data",
-      countLabel: "Publicaties",
       newLabel: "Nieuw",
       newValue: "{count} toegevoegd op {date}",
       newLink: "Bekijk wat er nieuw is",
@@ -1070,12 +1089,8 @@ export const nl = {
     updatedLabel: "Laatst bijgewerkt: 23 september 2026",
   },
   /** error.tsx / global-error.tsx (Fase 5, technische inventarisatie 20-08-2026: ontbrak — bezoeker zag Next.js' kale foutscherm bij een runtime-fout). */
-  errorPage: {
-    title: "Er ging iets mis",
-    lead: "Deze pagina kon niet worden geladen. Probeer het opnieuw, of ga terug naar de homepage.",
-    retry: "Probeer opnieuw",
-    backHome: "Terug naar home",
-  },
+  /** Bron: src/i18n/error-copy.ts (ook gebruikt door de client-foutgrenzen). */
+  errorPage: errorCopy.nl,
 };
 
 /** Afgeleid van de NL-content, zodat `en.ts` structureel exact hetzelfde vorm moet volgen. */

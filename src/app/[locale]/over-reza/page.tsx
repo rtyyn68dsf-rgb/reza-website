@@ -57,11 +57,7 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
               </p>
             ))}
 
-            <blockquote className="my-12 border-l-2 border-gold pl-6">
-              <p className="font-display text-h2 text-fg">{t.quote}</p>
-            </blockquote>
-
-            <h2 className="text-h2">{t.watDatBetekent.title}</h2>
+            <h2 className="mt-14 text-h2">{t.watDatBetekent.title}</h2>
             {t.watDatBetekent.body.map((paragraph) => (
               <p key={paragraph} className="mt-5 text-fg-muted">
                 {paragraph}
@@ -75,17 +71,20 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
       </Chapter>
 
       <Chapter ruled aria-labelledby="waarden">
-        <h2 id="waarden" className="max-w-[18ch]">
-          {t.values.title}
-        </h2>
-        <ul className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-x-0 lg:border-t lg:border-rule">
-          {t.values.items.map((value, i) => (
-            <li key={value.title} className={i > 0 ? "border-t border-rule py-6 lg:border-t-0 lg:border-l lg:px-6 lg:py-8" : "border-t border-rule py-6 lg:border-t-0 lg:py-8 lg:pr-6"}>
-              <h3 className="text-h4">{value.title}</h3>
-              <p className="mt-2 text-small text-fg-muted">{value.description}</p>
-            </li>
-          ))}
-        </ul>
+        <Spread>
+          <h2 id="waarden" className="max-w-[18ch]">
+            {t.values.title}
+          </h2>
+          {/* Revisieronde 2: rijen in plaats van vijf identieke kolommen. */}
+          <dl className="mt-8 border-t border-rule">
+            {t.values.items.map((value) => (
+              <div key={value.title} className="grid gap-x-8 gap-y-1 border-b border-rule py-4 sm:grid-cols-[12rem_minmax(0,1fr)]">
+                <dt className="font-display text-h4 text-fg">{value.title}</dt>
+                <dd className="text-fg-muted">{value.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </Spread>
       </Chapter>
 
       <Chapter tone="sheet" aria-label={t.slot.ctaPrimary}>

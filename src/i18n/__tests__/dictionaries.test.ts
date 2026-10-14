@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { nl } from "@/i18n/dictionaries/nl";
 import { en } from "@/i18n/dictionaries/en";
 import { locales } from "@/i18n/config";
+import { errorCopy } from "@/i18n/error-copy";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 /**
  * De `Dictionary`-type dwingt af dat `en` dezelfde vorm heeft als `nl`,
@@ -54,6 +57,35 @@ describe("dictionaries", () => {
     for (const locale of locales) {
       expect(available[locale]).toBeDefined();
     }
+  });
+});
+
+/**
+ * Redesign 14-10-2026: het hele woordenboek zat via de foutgrenzen (Client
+ * Components) in de JavaScript van elke pagina, en via de header in de HTML.
+ * De foutschermen lezen nu `errorCopy`; deze tests houden dat zo.
+ */
+describe("woordenboek buiten de clientbundel", () => {
+  it("foutschermen gebruiken dezelfde teksten als de woordenboeken", () => {
+    expect(nl.errorPage).toEqual(errorCopy.nl);
+    expect(en.errorPage).toEqual(errorCopy.en);
+    expect(nl.meta.siteName).toBe(errorCopy.siteName);
+    expect(en.meta.siteName).toBe(errorCopy.siteName);
+  });
+
+  it("geen Client Component importeert een woordenboek als waarde", () => {
+    const files = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) return entry.name === "__tests__" ? [] : files(path);
+        return /\.(ts|tsx)$/.test(entry.name) && !entry.name.includes(".test.") ? [path] : [];
+      });
+    const valueImport = /^import\s+(?!type\b)[^;]*from\s+["'](@\/i18n\/dictionaries\/(nl|en)|@\/i18n\/get-dictionary)["']/m;
+    const offenders = files(join(process.cwd(), "src"))
+      .map((path) => ({ path, text: readFileSync(path, "utf8") }))
+      .filter(({ text }) => /^["']use client["']/.test(text.trimStart()) && valueImport.test(text))
+      .map(({ path }) => path);
+    expect(offenders).toEqual([]);
   });
 });
 

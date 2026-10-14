@@ -55,7 +55,7 @@ export default async function Contact({
 
         <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
           <section aria-label={contact.hero.title} className="rounded-[var(--radius-sheet)] bg-sheet p-5 sm:p-8 lg:p-10">
-            <ContactForm locale={locale} dictionary={dictionary} variant="trial" defaultInterest={vanProfiel ? voorkeur : undefined} />
+            <ContactForm locale={locale} dictionary={{ contact: { form: contact.form } }} variant="trial" defaultInterest={vanProfiel ? voorkeur : undefined} />
           </section>
 
           <aside aria-labelledby="verwachting" className="grid content-start gap-10 lg:sticky lg:top-24 lg:self-start">
@@ -75,6 +75,12 @@ export default async function Contact({
             <Folio title={contact.factsTitle} status="fact" statusLabel={trial.factsStatus} labelledBy="proefles-kort">
               <FolioRows rows={trial.facts.map((fact) => ({ label: fact.label, value: fact.value }))} />
             </Folio>
+            <p className="text-small text-fg-muted">
+              {contact.emailLabel}{" "}
+              <a href={`mailto:${contact.email}`} className="link inline-flex min-h-11 items-center [overflow-wrap:anywhere]">
+                {contact.email}
+              </a>
+            </p>
           </aside>
         </div>
       </div>

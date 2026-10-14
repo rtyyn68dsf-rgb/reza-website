@@ -27,8 +27,7 @@ export function Further({ locale, dictionary }: { locale: Locale; dictionary: Di
     <Chapter ruled aria-labelledby="verder">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
         <div>
-          <p className="label">{t.eyebrow}</p>
-          <h2 id="verder" className="mt-3 max-w-[14ch]">
+          <h2 id="verder" className="max-w-[14ch]">
             {t.title}
           </h2>
           <p className="mt-5 measure text-fg-muted">{t.lead}</p>
@@ -41,13 +40,13 @@ export function Further({ locale, dictionary }: { locale: Locale; dictionary: Di
                   <span className="font-display text-h4 text-fg">{item.title}</span>
                   <StatusTag status={item.statusKind}>{item.status}</StatusTag>
                 </span>
-                <span className="mt-2 block max-w-[54ch] text-small text-fg-muted">{item.description}</span>
+                {item.key === "profile" ? <span className="mt-2 block max-w-[54ch] text-small text-fg-muted">{item.description}</span> : null}
                 <span className="mt-3 inline-flex items-center gap-2 text-small font-semibold text-fg underline decoration-rule-strong underline-offset-4 group-hover:decoration-gold">
                   {item.linkLabel} <span aria-hidden="true">→</span>
                 </span>
               </>
             );
-            const className = "group block py-6";
+            const className = item.key === "profile" ? "group block py-6" : "group block py-4";
             return (
               <li key={item.key} className="border-b border-rule">
                 {item.external ? (

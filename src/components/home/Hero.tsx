@@ -24,7 +24,12 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
             surface="hero"
             primary={{ href: `/${locale}/contact`, label: hero.ctaPrimary }}
             secondary={{ href: `/${locale}/werkwijze`, label: hero.ctaSecondary }}
-            note={hero.facts}
+            note={
+              <>
+                <p>{hero.facts}</p>
+                <p className="mt-1 text-fg-subtle">{hero.human}</p>
+              </>
+            }
           />
         </div>
         <div className="lg:pt-3">

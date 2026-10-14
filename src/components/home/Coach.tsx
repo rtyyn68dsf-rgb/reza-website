@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import { Button } from "@/components/ui/Button";
+import { CtaRow } from "@/components/ui/CtaRow";
 import { Chapter } from "@/components/ui/Chapter";
 
 /**
@@ -41,9 +41,12 @@ export function Coach({ locale, dictionary }: { locale: Locale; dictionary: Dict
               ))}
             </dl>
           </div>
-          <Button href={`/${locale}/over-reza`} variant="text" arrow className="mt-6">
-            {t.linkLabel}
-          </Button>
+          <CtaRow
+            className="mt-8"
+            surface="coach"
+            primary={{ href: `/${locale}/contact`, label: dictionary.nav.cta }}
+            secondary={{ href: `/${locale}/over-reza`, label: t.linkLabel }}
+          />
         </div>
       </div>
     </Chapter>

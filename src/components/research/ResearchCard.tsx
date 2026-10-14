@@ -11,8 +11,6 @@ type ResearchCardProps = {
   labels: Dictionary["onderzoeken"]["studyLabels"];
   newLabel: string;
   ratingLabel: string;
-  /** Stabiele catalogusindex (1-gebaseerd) in de ongefilterde lijst, zoals in een bibliografie. */
-  index: number;
 };
 
 const ratingTone: Record<Rating, string> = {
@@ -28,7 +26,7 @@ const ratingTone: Record<Rating, string> = {
  * samenvatting), en rechts auteur, tijdschrift en bewijskracht. De hele rij is
  * één link naar de detailpagina; de externe bron staat daar.
  */
-export function ResearchCard({ study, locale, pillarLabel, labels, newLabel, ratingLabel, index }: ResearchCardProps) {
+export function ResearchCard({ study, locale, pillarLabel, labels, newLabel, ratingLabel }: ResearchCardProps) {
   const authorLine = study.firstAuthor + (study.hasMultipleAuthors ? (locale === "nl" ? " e.a." : " et al.") : "");
   const journalLine = study.journal.split(/\s\d/)[0];
 
@@ -37,10 +35,7 @@ export function ResearchCard({ study, locale, pillarLabel, labels, newLabel, rat
       href={`/${locale}/onderzoeken/${study.slug}`}
       className="group grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-4 gap-y-3 border-b border-rule py-6 transition-colors duration-[160ms] focus-visible:-outline-offset-2 md:grid-cols-[4.5rem_minmax(0,1fr)_14rem] md:gap-x-8 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sheet"
     >
-      <div className="numerals text-fg-subtle">
-        <p className="text-small text-fg-muted">{String(index).padStart(3, "0")}</p>
-        <p className="text-meta">{study.year}</p>
-      </div>
+      <p className="numerals text-small text-fg-muted">{study.year}</p>
 
       <div className="min-w-0">
         <p className="flex flex-wrap items-center gap-x-3 text-meta text-fg-subtle">

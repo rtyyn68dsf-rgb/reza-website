@@ -106,7 +106,7 @@ export function JuridischDocument({
           <Spread margin={<p className="label lg:pt-3">{doc.eyebrow}</p>}>
             <h1 className="max-w-[20ch]">{doc.titel}</h1>
             {doc.inleiding.map((a) => (
-              <p key={a} className="mt-5 measure text-lead text-fg-muted">
+              <p key={a} className="mt-5 measure text-lead text-fg-muted [overflow-wrap:anywhere]">
                 {metLinks(a)}
               </p>
             ))}
@@ -114,7 +114,7 @@ export function JuridischDocument({
               {labels.versie} {doc.versie} · {labels.bijgewerkt} {doc.bijgewerkt}
             </p>
           </Spread>
-          <div className="maatlat mt-10 text-rule-strong sm:mt-14" aria-hidden="true" />
+          <div className="mt-10 border-t border-rule sm:mt-14" />
         </div>
       </header>
       <section className="py-[calc(var(--chapter-y)*0.6)]">
@@ -126,7 +126,7 @@ export function JuridischDocument({
                 <h2 id="inhoud-kop" className="label">
                   {labels.inhoud}
                 </h2>
-                <ol className="mt-3 grid gap-0.5 border-l border-rule text-small">
+                <ol className="mt-3 grid gap-0.5 border-l border-rule text-small [overflow-wrap:anywhere]">
                   {doc.secties.map((s, i) => (
                     <li key={s.id}>
                       <a href={`#${s.id}`} className="-ml-px flex min-h-10 items-center border-l border-transparent py-1 pl-4 text-fg-muted [@media(hover:hover)_and_(pointer:fine)]:hover:border-gold [@media(hover:hover)_and_(pointer:fine)]:hover:text-fg">
@@ -138,7 +138,7 @@ export function JuridischDocument({
               </nav>
             }
           >
-            <div className="measure space-y-12">
+            <div className="measure space-y-12 [overflow-wrap:anywhere]">
               {doc.secties.map((s, i) => (
                 <section key={s.id} id={s.id} aria-labelledby={`${s.id}-kop`} className="scroll-mt-24 border-t border-rule pt-6 first:border-t-0 first:pt-0">
                   <h2 id={`${s.id}-kop`} className="text-h3">
