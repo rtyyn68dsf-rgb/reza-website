@@ -52,8 +52,71 @@ import type { Study } from "@/data/studies";
  * - PMID 42867412 (ISSN position stand diëten voor gewichtsverlies;
  *   opvolger van de position stand uit 2017 die al in de bibliotheek staat)
  * Rapport: docs/actualiteit/2026-10-14-health-evidence.md.
+ *
+ * Ronde 19-10-2026 (GitHub Actions), scanvenster 5 t/m 18 oktober
+ * 2026, één publicatie:
+ * - PMID 42871766 (training en ontstekingsmarkers bij ouderen en
+ *   chronisch zieken, umbrella review van 21 reviews; eerste record over
+ *   dit onderwerp)
+ * Rapport: docs/actualiteit/2026-10-19-health-evidence.md.
  */
 export const studiesActualiteit: Study[] = [
+  {
+    slug: "training-ontstekingsmarkers-ouderen-umbrella-2026",
+    pillar: "training",
+    rating: "C",
+    authors: "Chai G, Xue J, Xie B",
+    year: 2026,
+    journal: "Frontiers in Immunology 17:1931607",
+    doi: "10.3389/fimmu.2026.1931607",
+    pmid: "42871766",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42871766/",
+    studyType: {
+      nl: "Umbrella review van systematische reviews en meta-analyses",
+      en: "Umbrella review of systematic reviews and meta-analyses",
+    },
+    topic: {
+      nl: "Training en lichamelijke activiteit en ontstekingsmarkers in het bloed bij ouderen en volwassenen met een chronische ziekte",
+      en: "Effects of exercise and physical activity on circulating inflammaging- and immunosenescence-related biomarkers in older adults and adults with chronic diseases: an umbrella review",
+    },
+    summary: {
+      nl: "Deze umbrella review bundelt 21 reviews over training of lichamelijke activiteit en ontstekingsmarkers in het bloed bij ouderen en volwassenen met een chronische ziekte; 14 daarvan pasten volledig bij de onderzoeksvraag en bepaalden de conclusies. Training ging samen met kleine dalingen van TNF-alfa (puntschattingen −1,42 tot −0,05; in twee van de vijf reviews een significant effect) en CRP (−0,65 tot −0,47; twee van de drie). Voor IL-6 was het beeld wisselend (−0,81 tot +0,09; twee van de vijf). De verschillen tussen studies waren vaak groot (I² tot 94%). Volgens GRADE was de zekerheid voor elke marker zeer laag. Over markers van veroudering van het afweersysteem is nog vrijwel niets bekend.",
+      en: "This umbrella review pools 21 reviews on exercise or physical activity and circulating inflammatory biomarkers in older adults and adults with chronic diseases; 14 fully matched the research question and drove the conclusions. Exercise was associated with small reductions in TNF-alpha (point estimates −1.42 to −0.05; two of five confidence intervals excluding the null) and CRP (−0.65 to −0.47; two of three). IL-6 estimates were inconsistent (−0.81 to +0.09; two of five). Heterogeneity was frequently high (I² up to 94%). GRADE certainty was very low for every biomarker. Effects on immunosenescence markers remain an evidence gap.",
+    },
+    practice: {
+      nl: "De bibliotheek had nog geen bron over training en ontstekingswaarden. Het is een veelgehoord argument dat bewegen 'ontsteking remt'; dit onderzoek laat zien dat het bewijs daarvoor dun is. REZA gebruikt het daarom niet als reden om te trainen. De redenen blijven kracht, conditie en dagelijks functioneren, waarvoor het bewijs veel sterker is. Wie een verhoogde ontstekingswaarde heeft, bespreekt dat met de huisarts.",
+      en: "The library had no source yet on exercise and inflammatory markers. A common argument is that exercise 'reduces inflammation'; this research shows the evidence for that is thin. REZA therefore does not use it as a reason to train. The reasons remain strength, fitness and everyday function, for which the evidence is much stronger. Anyone with an elevated inflammatory marker discusses that with their GP.",
+    },
+    limitation: {
+      nl: "De methodologische kwaliteit (AMSTAR-2) was kritiek laag in 11 reviews, laag in negen en matig in één. Een gevoeligheidsanalyse zonder de reviews van kritiek lage kwaliteit verzwakte het signaal. Er is geen nieuwe meta-analyse gedaan; het is een gestructureerde beschrijving van de uitkomsten van de reviews. De onderzochte groepen lopen uiteen, met binnen de reviews over multiple sclerose veel overlap van dezelfde studies.",
+      en: "Methodological quality (AMSTAR-2) was critically low in 11 reviews, low in nine and moderate in one. A sensitivity analysis excluding critically low reviews attenuated the signal. No new meta-analysis was performed; this is a structured narrative synthesis of review-level estimates. Populations differ, with high primary-study overlap within the multiple sclerosis reviews.",
+    },
+    plainTitle: {
+      nl: "Verlaagt training de ontstekingswaarden in het bloed bij het ouder worden?",
+      en: "Does exercise lower inflammatory markers in the blood as we age?",
+    },
+    verdict: {
+      nl: "Mogelijk een beetje voor TNF-alfa en CRP, wisselend voor IL-6, en de zekerheid is voor elke marker zeer laag.",
+      en: "Possibly a little for TNF-alpha and CRP, inconsistent for IL-6, and certainty is very low for every marker.",
+    },
+    forWhom: {
+      nl: "Ouderen en volwassenen met een chronische ziekte. Het abstract noemt geen aparte uitkomsten voor 40- tot 70-jarigen.",
+      en: "Older adults and adults with chronic diseases. The abstract reports no separate outcomes for people aged 40 to 70.",
+    },
+    scale: {
+      nl: "21 reviews, waarvan 14 meetelden voor de conclusies.",
+      en: "21 reviews, of which 14 contributed to the conclusions.",
+    },
+    caveat: {
+      nl: "De auteurs schrijven zelf dat dit bewijs niet volstaat om training voor te schrijven om ontstekingswaarden te verlagen, en dat het niets verandert aan de beweegadviezen die op klinische en functionele uitkomsten zijn gebaseerd.",
+      en: "The authors state that this evidence alone is insufficient to justify prescribing exercise to lower inflammatory biomarkers, and that it does not alter physical-activity recommendations based on clinical and functional outcomes.",
+    },
+    lastUpdated: "2026-10-19",
+    relatedStudies: [
+      "progressieve-krachttraining-ouderen-fysiek-functioneren",
+      "dosis-respons-fysieke-activiteit-sterfte-ouderen",
+    ],
+  },
   {
     slug: "issn-position-stand-dieten-gewichtsverlies-2026",
     pillar: "voeding",

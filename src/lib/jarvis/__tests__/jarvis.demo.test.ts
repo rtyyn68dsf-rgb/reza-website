@@ -23,8 +23,9 @@ describe("JARVIS Integration Demo", () => {
     // 28-09-2026: + 1 uit de ronde van 28-09-2026 = 168
     // 05-10-2026: + 1 uit de ronde van 05-10-2026 = 169
     // 14-10-2026: + 1 uit de ronde van 14-10-2026 = 170
-    expect(all.length).toBe(170);
-    expect(studyCount).toBe(170);
+    // 19-10-2026: + 1 uit de ronde van 19-10-2026 = 171
+    expect(all.length).toBe(171);
+    expect(studyCount).toBe(171);
   });
 
   it("L2: Intelligence — matchAndRank", () => {
