@@ -88,3 +88,10 @@ Niet opgenomen, maar mogelijk waardevol na lezing van de volledige tekst of na e
 ## Versie
 
 171 records. `npx tsc --noEmit` schoon; tests 304/304. `npx eslint` kon in deze omgeving niet worden gedraaid (geen toestemming voor het commando); graag in de PR-controle meenemen.
+
+
+## Publicatiecontrole 19 oktober 2026
+
+Roberto heeft in de begeleidende Codex-sessie opdracht gegeven de gereedstaande actualiteitsrondes goed te keuren en zichtbaar te maken op de sites. Codex heeft de kernclaims van het nieuwe Chai-record vergeleken met het abstract, de methoden, resultaten en conclusie op de officiële publicatiepagina: https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2026.1931607/full . Aantallen, effectbereiken, AMSTAR-2-verdeling, zeer lage zekerheid en het ontbreken van een nieuwe meta-analyse komen overeen. De bestaande voorzichtige rating C blijft gehandhaafd; dit is een REZA-beoordeling en geen GRADE-classificatie.
+
+Publicatiemetadata en versieverwachting zijn bijgewerkt naar 19 oktober 2026 (2026.10.19). Het temperatuurconflict en de kandidaat over kwetsbaarheid zijn niet als nieuwe records opgenomen en het bestaande koudewateradvies is in deze PR niet gewijzigd. Deze beslispunten blijven open; dit publicatiebesluit geldt voor het gereedstaande Chai-record en het scanrapport.
