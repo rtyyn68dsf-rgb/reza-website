@@ -200,6 +200,11 @@ jobs:
           body="$RUNNER_TEMP/pr-body.md"
           extra=""
           [ "$STATUS" = "broncontrole_onvolledig" ] && extra=" — BRONCONTROLE ONVOLLEDIG"
+          # Deze PR bestaat nu: een volledig afgeronde beoordeling wacht dus op een menselijke beslissing.
+          if [ "$STATUS" = "beoordeling_volledig" ]; then
+            STATUS_LABEL="Wacht op menselijke beslissing"
+            STATUS_VERVOLGSTAP="Lees het rapport en de records in deze concept-PR en merge na akkoord. De publicatiecontrole meldt daarna of het live staat."
+          fi
           {
             echo "**VEREIST $REVIEW REVIEW vóór merge.** Automatische actualiteitsronde; niets hiervan is live."
             echo
