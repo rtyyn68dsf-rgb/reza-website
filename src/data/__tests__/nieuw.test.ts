@@ -28,16 +28,19 @@ describe("NIEUW-markering", () => {
     }
   });
 
-  it("de ronde van 19 oktober markeert alleen het nieuwe record over ontstekingsmarkers", () => {
-    const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug);
-    expect(slugs).toEqual(["training-ontstekingsmarkers-ouderen-umbrella-2026"]);
-    expect(slugs).not.toContain("koudwaterdompeling-herstel-adaptatie-umbrella-2026");
+  it("de ronde van 20 oktober markeert alleen de twee herziene records over koudwaterdompeling", () => {
+    const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug).sort();
+    expect(slugs).toEqual([
+      "koudwaterdompeling-herstel-adaptatie-umbrella-2026",
+      "koudwaterdompeling-versus-passief-herstel-prestatie",
+    ]);
+    // Het record van 19 oktober blijft opgenomen, maar is niet meer nieuw.
+    const chai = studies.find((s) => s.slug === "training-ontstekingsmarkers-ouderen-umbrella-2026");
+    expect(chai?.lastUpdated).toBe("2026-10-19");
+    expect(chai && isNieuwInLaatsteRonde(chai)).toBe(false);
     expect(slugs).not.toContain("koudwaterdompeling-herstel-fysieke-prestatie-herzien");
     expect(slugs).not.toContain("koolhydraat-mondspoelen-prestatie-2026");
-    expect(slugs).not.toContain("valpreventie-multifactoriele-interventies-cochrane-2026");
-    expect(slugs).not.toContain("training-botgezondheid-onderarm-vrouwen-2026");
   });
-
 
   it("een studie zonder lastUpdated is nooit nieuw", () => {
     const zonderDatum = studies.filter((s) => !s.lastUpdated);
