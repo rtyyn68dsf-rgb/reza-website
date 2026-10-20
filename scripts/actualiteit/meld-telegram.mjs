@@ -14,6 +14,7 @@
  *   NAAM              legal | health
  *   UITKOMST          (actualiteit) NOTHING_NEW | CANDIDATES | PARTIAL | FAILED
  *   CLAUDE            uitkomst van de beoordelings- of schrijfstap (success | failure | skipped | leeg)
+ *   STATUS, STATUS_LABEL, VERVOLGSTAP   rondestatus uit ronde-status.mjs (alleen actualiteit; zonder STATUS geldt het oude gedrag)
  *   PR_URL            concept-PR van deze run, indien er een is
  *   RUN_URL           link naar de run
  *   RUN_ID, RUN_ATTEMPT   voor de notice_key (dedupe in n8n)
@@ -24,6 +25,9 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { LABELS } from "./ronde-status.mjs";
+
+const PROBLEEM_STATUSSEN = new Set(["broncontrole_onvolledig", "mislukt", "publicatie_niet_bevestigd"]);
 
 export const STANDAARD_URL = "https://n8n-lvxm.srv1964443.hstgr.cloud/webhook/reza-rolbericht";
 const MAX_TELEGRAM = 1500; // grens van het webhook
@@ -42,7 +46,8 @@ export function leesWacht(pad) {
     .filter((item) => item.titel && item.url);
 }
 
-export function kop({ soort, uitkomst, claude, prUrl }) {
+export function kop({ soort, uitkomst, claude, prUrl, status }) {
+  if (soort !== "blog" && status && LABELS[status]) return LABELS[status];
   if (soort === "blog") {
     return prUrl && claude === "success" ? "Blog klaar voor review" : "Blog niet (volledig) gelukt";
   }
@@ -61,7 +66,8 @@ export function kop({ soort, uitkomst, claude, prUrl }) {
 }
 
 /** Is er iets mis dat vandaag aandacht vraagt? */
-export function isProbleem({ soort, uitkomst, claude }) {
+export function isProbleem({ soort, uitkomst, claude, status }) {
+  if (soort !== "blog" && status) return PROBLEEM_STATUSSEN.has(status) || claude === "failure";
   if (claude === "failure") return true;
   if (soort === "blog") return false;
   return !["NOTHING_NEW", "CANDIDATES"].includes(uitkomst);
@@ -73,10 +79,12 @@ export function bouwBericht(invoer) {
   const hoofd = kop(invoer);
   const probleem = isProbleem(invoer);
   const regels = [`${titel} ${naam.toUpperCase()} ${datum}`, hoofd];
-  if (invoer.claude === "failure") {
+  if (soort !== "blog" && invoer.status) {
+    if (invoer.vervolgstap) regels.push(`Vervolgstap: ${invoer.vervolgstap}`);
+  } else if (invoer.claude === "failure") {
     regels.push("De beoordeling is niet gelopen: controleer het API-tegoed en start de workflow opnieuw (docs/actualiteitstoets.md).");
   }
-  if (prUrl) regels.push(`Concept-PR: ${prUrl}`);
+  if (prUrl && !(invoer.vervolgstap || "").includes(prUrl)) regels.push(`Concept-PR: ${prUrl}`);
   if (wacht.length) {
     regels.push("", `Wacht op jou (${wacht.length}):`);
     for (const item of wacht) regels.push(`- ${item.titel}`, `  ${item.url}`);
@@ -106,6 +114,8 @@ function uitEnv(env) {
     datum: new Date().toISOString().slice(0, 10),
     uitkomst: env.UITKOMST || "FAILED",
     claude: env.CLAUDE || "",
+    status: env.STATUS || "",
+    vervolgstap: env.VERVOLGSTAP || "",
     prUrl: env.PR_URL || "",
     runUrl: env.RUN_URL || "",
     runId: env.RUN_ID || "0",

@@ -37,5 +37,9 @@ jobs:
         run: npx tsc --noEmit
       - name: Test
         run: npm test
+      - name: Actualiteitsketen (statuslogica, melding en bronnen ophalen)
+        run: |
+          node --test scripts/actualiteit/*.test.mjs
+          python3 -m unittest discover -s scripts/actualiteit -p 'test_*.py'
       - name: Dependency audit (productie-afhankelijkheden, high en hoger)
         run: npm audit --omit=dev --audit-level=high
