@@ -1,4 +1,4 @@
-// Draaien met: node --test scripts/actualiteit/
+// Draaien met: node --test scripts/actualiteit/*-test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { bepaalStatus, nieuweIdsUitDiff, LABELS } from "./ronde-status.mjs";
