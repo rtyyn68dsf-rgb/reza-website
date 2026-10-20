@@ -85,7 +85,12 @@ export async function controleer({ bank, repoDir = ".", basisUrl, fetchFn = fetc
     voeg("laatst bijgewerkt live", String(json?.lastUpdated || "").slice(0, 10) === bijgewerkt.slice(0, 10), `live ${json?.lastUpdated}, repository ${bijgewerkt}`);
     const map = join(repoDir, "docs/actualiteit");
     const rapporten = existsSync(map) ? readdirSync(map).filter((f) => f.endsWith("-health-evidence.md")).sort() : [];
-    const totaal = rapporten.length ? /## Versie\s+(\d+) records/.exec(lees(join(map, rapporten.at(-1))))?.[1] : null;
+    // Het nieuwste rapport met een regel "## Versie" en "<n> records" geldt; een rapport zonder recordwijziging mag die sectie ook hebben.
+    let totaal = null;
+    for (const rapport of [...rapporten].reverse()) {
+      totaal = /## Versie\s+(\d+) records/.exec(lees(join(map, rapport)))?.[1] ?? null;
+      if (totaal) break;
+    }
     if (totaal) voeg("totaal records live", json?.totalCount === Number(totaal), `live ${json?.totalCount}, rapport ${totaal}`);
     const pagina = await haal(fetchFn, `${basis}/nl`);
     voeg("homepage bereikbaar", pagina.status === 200, `HTTP ${pagina.status}`);
