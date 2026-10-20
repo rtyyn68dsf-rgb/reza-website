@@ -86,10 +86,15 @@ workflow `.github/workflows/actualiteit.yml`, elke maandag 05:00 UTC:
    ronde; ontdubbeld wordt tegen `main`, open `bot/actualiteit-*`-branches
    én eerdere rapporten in `docs/actualiteit/`, zodat wat eerder is gelezen
    niet terugkomt.
+1b. **Bronnen ophalen** (`scripts/actualiteit/haal-bronnen.py`, sinds 20 oktober 2026): de officiële bronteksten van nieuwe
+   signalen worden vooraf lokaal opgehaald; de beoordeling leest alleen die bestanden.
 2. **Beoordeling** door Claude (Opus 5.5, via de API, met een budgetplafond)
    volgens `scripts/actualiteit/opdracht.md`, alleen als er signalen zijn.
 3. **Concept-PR** `Actualiteitsronde <bank> <datum> — VEREIST JURIDISCHE/
    MEDISCHE REVIEW` met rapport en eventuele records. Merget nooit.
+3b. **Rondestatus** (`scripts/actualiteit/ronde-status.mjs`): scan geslaagd, broncontrole onvolledig, beoordeling volledig,
+   wacht op menselijke beslissing; na de merge `publicatiecontrole.yml`: gepubliceerd en live bevestigd. Zie
+   `docs/actualiteitstoets.md`.
 4. **Weekmelding** als reactie op het issue "Actualiteitsronde:
    weekmeldingen", ook bij niets nieuws en bij fouten. Een onvolledige ronde
    wordt rood en wordt de week erna ingehaald.

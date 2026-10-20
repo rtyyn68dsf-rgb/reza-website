@@ -28,6 +28,45 @@ zeven gate-velden, hier staat wie wat wanneer doet en wat er gebeurt als de auto
 | 1e van de maand 05:00 UTC | Workflow `Maandblog`: concept-PR met de nieuwe editie | automatisch |
 | Week voor de maand | Onderwerp voor de volgende editie als concept klaar | sessie |
 
+## Status van een ronde (sinds 20 oktober 2026)
+
+Een groene run zegt alleen dat de stappen zijn gelopen. De rondes van 14 en 19 oktober 2026 liepen groen terwijl de
+beoordeling de volledige brontekst niet kon ophalen en daardoor niets kon opnemen. Daarom heeft elke ronde nu een
+inhoudelijke status (`scripts/actualiteit/ronde-status.mjs`), te zien in de weekmelding, de concept-PR, de Telegram-melding
+en de samenvatting van de run:
+
+| Status | Betekent | Run | Vervolgstap |
+| --- | --- | --- | --- |
+| Scan geslaagd | De scan is gelopen; er is niets nieuws, of de signalen zijn (nog) niet beoordeeld | groen | Bij niet beoordeeld: workflow zonder "alleen scan" starten of handmatige ronde |
+| Broncontrole onvolledig | De beoordeling is gelopen, maar niet elke bron is volledig opgehaald of gelezen | **rood** | Niet publiceren; ontbrekende bronnen zelf lezen of de beoordeling opnieuw starten |
+| Beoordeling volledig afgerond | Alle bronnen volledig gelezen, niets om te reviewen | groen | Geen |
+| Wacht op menselijke beslissing | Beoordeling volledig; een concept-PR of beslispunt wacht op Roberto | groen | De directe PR-link in de melding openen, lezen, mergen |
+| Gepubliceerd en live bevestigd | Gemerged, productie-deployment gemeld en de echte site vergeleken met de repository | groen | Geen |
+| Publicatie niet bevestigd | Gemerged, maar de deployment of de live controle klopt niet | **rood** | Vercel controleren, zo nodig redeploy, zelf de site bekijken |
+| Ronde mislukt | De scan of de beoordeling zelf is mislukt | **rood** | API-tegoed, run en logs; workflow opnieuw starten |
+
+**Hoe "broncontrole" wordt vastgesteld.** Vóór de beoordeling haalt `scripts/actualiteit/haal-bronnen.py` de officiële
+bronteksten van alle nieuwe signalen lokaal op (Legal: de volledige XML van data.rechtspraak.nl; Health: het PubMed-abstract en,
+als de publicatie vrij toegankelijk is, de volledige tekst via Europe PMC), met SHA-256 per bron. Dat gebeurt in een eigen
+stap met een vaste lijst van hosts en zonder sleutels; de beoordeling zelf blijft afgeschermd en leest alleen lokale
+bestanden. De beoordeling schrijft `broncontrole.json` (per opgenomen, kandidaat of na lezing afgewezen uitspraak: gelezen op
+welk niveau). De ronde is "broncontrole onvolledig" als een bron niet kon worden opgehaald, als `broncontrole.json` ontbreekt,
+als een bron niet op het vereiste niveau is gelezen (Legal: volledige tekst; Health: abstract) of als de beoordeling een ECLI of
+PMID in `src/` heeft toegevoegd die niet als gelezen is gemeld. **Beperking:** het script ziet niet of het model de tekst
+werkelijk heeft gelezen; het controleert dat de bron lokaal beschikbaar was en dat de meldingen sluitend zijn.
+
+**Publicatiecontrole.** `.github/workflows/publicatiecontrole.yml` draait na elke merge naar `main` van een PR met
+"Actualiteitsronde" in de titel: wacht tot de productie-deployment van die commit is gemeld (waarschuwt na vijf minuten, faalt
+na twintig), vergelijkt daarna de echte productiesite met de repository (`scripts/actualiteit/live-check.mjs`: toetsdatum en
+aantal records en recordpagina's plus sitemap bij Legal; publicatieversie, laatst bijgewerkt en totaal bij Health) en meldt het
+resultaat in de weekmelding en op Telegram. Handmatig starten kan ook (Actions, Publicatiecontrole, Run workflow).
+
+**Les van 19 oktober 2026 (Health).** Na de merge van PR 88 startte de Git-deployment pas ruim twee minuten later (merge 18:16:43 UTC,
+deployment 18:18:40, en de CI-run op `main` kreeg ook pas om 18:18:35 een start: dus waarschijnlijk een vertraagd
+GitHub-push-event, niet een fout in Vercel); ondertussen werd handmatig een tweede productie-deployment van dezelfde commit
+gestart. Wacht dus tot de publicatiecontrole iets meldt voordat u handmatig deployt; start alleen een redeploy als de
+publicatiecontrole na twintig minuten "Publicatie niet bevestigd" meldt.
+
 ## Waar je ziet wat er te reviewen is
 
 Alles wat op review van Roberto wacht, heeft het GitHub-label **`te-reviewen`**. De workflows zetten het
@@ -52,6 +91,7 @@ Alleen de rol `roberto` heeft in n8n een ontvanger; een andere rol vraagt een be
 
 ## Maandagcontrole (5 minuten)
 
+0a. Staat de **status** van de ronde (weekmelding of Telegram) op "Wacht op menselijke beslissing" of "Beoordeling volledig afgerond"? Staat hij op "Broncontrole onvolledig" of "Ronde mislukt", dan is de ronde rood en is de inhoud niet betrouwbaar compleet: volg de vervolgstap in de melding. Een groene run alleen is geen bewijs.
 0. Kwam er vanochtend een Telegram-bericht? Zo niet (en staat het geheim wel), dan is de run niet tot de laatste stap gekomen.
 1. Weekmelding-issue ("Actualiteitsronde: weekmeldingen" in Legal, hetzelfde in Health): staat er een
    reactie van vandaag, en staat er **"niet volledig afgerond"** of **"API-kosten $0.00"**? Dan is de

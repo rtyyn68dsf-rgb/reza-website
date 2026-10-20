@@ -1,0 +1,147 @@
+# Publicatiecontrole: na de merge van een actualiteitsronde.
+#
+# Een merge of een geslaagde build is geen bewijs dat de wijziging live staat. Deze workflow
+# 1. wacht tot de productie-deployment van de merge-commit is gemeld (en slaat alarm als die niet start),
+# 2. controleert de echte productiesite tegen de repository (scripts/actualiteit/live-check.mjs),
+# 3. zet bij succes de status "Gepubliceerd en live bevestigd" in de weekmelding en in de Telegram-melding,
+#    en meldt bij falen "Publicatie niet bevestigd" met de vervolgstap en een rode run.
+# Aanleiding: na de merge van PR 88 in dit repository (19 oktober 2026) startte de Git-deployment pas ruim twee minuten later,
+# omdat GitHub het push-event vertraagd afleverde; er werd intussen handmatig een tweede deployment gestart.
+name: Publicatiecontrole
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/actualiteit/**"
+      - "src/data/studies*.ts"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: publicatiecontrole
+  cancel-in-progress: false
+
+env:
+  BANK: health
+  MELDING_ISSUE: "Actualiteitsronde: weekmeldingen"
+  EIGENAAR: rtyyn68dsf-rgb
+
+jobs:
+  controle:
+    # Alleen na een actualiteitsronde (titel van de PR staat in de merge-commit), of handmatig.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'Actualiteitsronde')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Wachten op de productie-deployment
+        id: deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: |
+          start=$(date +%s)
+          gewaarschuwd=0
+          while :; do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/deployments?sha=$SHA&environment=Production" -q '.[0].id // empty' 2>/dev/null || true)
+            if [ -n "$id" ]; then
+              state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" -q '.[0].state // empty' 2>/dev/null || true)
+              echo "Productie-deployment $id voor ${SHA:0:7}: ${state:-nog geen status}"
+              case "$state" in
+                success|inactive) echo "id=$id" >> "$GITHUB_OUTPUT"; exit 0 ;;
+                failure|error)
+                  echo "reden=de productie-deployment $id van ${SHA:0:7} is mislukt ($state)" >> "$GITHUB_OUTPUT"; exit 1 ;;
+              esac
+            else
+              echo "Nog geen productie-deployment gemeld voor ${SHA:0:7}."
+              if [ $(( $(date +%s) - start )) -gt 300 ] && [ "$gewaarschuwd" = 0 ]; then
+                echo "::warning::Vijf minuten na de merge is er nog geen productie-deployment gestart. Controleer de Git-koppeling in Vercel."
+                gewaarschuwd=1
+              fi
+            fi
+            if [ $(( $(date +%s) - start )) -gt 1200 ]; then
+              echo "reden=er is binnen 20 minuten geen geslaagde productie-deployment van ${SHA:0:7} gemeld" >> "$GITHUB_OUTPUT"; exit 1
+            fi
+            sleep 20
+          done
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Live-controle van de productiesite
+        id: live
+        run: |
+          # De CDN kan even oude inhoud serveren; tot 8 pogingen met 30 seconden ertussen.
+          for poging in 1 2 3 4 5 6 7 8; do
+            if node scripts/actualiteit/live-check.mjs > live.json; then
+              echo "Poging $poging: alles klopt."; cat live.json; exit 0
+            fi
+            echo "Poging $poging: niet alles klopt nog."; cat live.json
+            sleep 30
+          done
+          fouten=$(jq -r '[.controles[] | select(.ok|not) | "\(.naam) (\(.detail))"] | join("; ")' live.json)
+          echo "reden=de live controle klopt niet: $fouten" >> "$GITHUB_OUTPUT"
+          exit 1
+
+      - name: Melden dat het live staat
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOORT: actualiteit
+          NAAM: ${{ env.BANK }}
+          UITKOMST: CANDIDATES
+          CLAUDE: success
+          STATUS: gepubliceerd
+          DEPLOY_ID: ${{ steps.deploy.outputs.id }}
+          VERVOLGSTAP: "Niets te doen. Live bevestigd op de productiesite; de controles staan in de run."
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          REZA_ROLBERICHT_KEY: ${{ secrets.REZA_ROLBERICHT_KEY }}
+        run: |
+          {
+            echo "### Gepubliceerd en live bevestigd — $BANK, $(date -u +%F)"
+            echo
+            echo "@$EIGENAAR"
+            echo
+            echo "Commit ${GITHUB_SHA:0:7} staat live. Productie-deployment $DEPLOY_ID. Controles:"
+            echo
+            jq -r '.controles[] | "- " + (if .ok then "✓" else "✗" end) + " " + .naam + " (" + .detail + ")"' live.json
+            echo
+            echo "[Run]($RUN_URL)"
+          } > melding.md
+          nr=$(gh issue list --state open --search "\"$MELDING_ISSUE\" in:title" --json number,title -q ".[] | select(.title==\"$MELDING_ISSUE\") | .number" | head -1)
+          if [ -n "$nr" ]; then gh issue comment "$nr" --body-file melding.md; fi
+          gh pr list --state open --label te-reviewen --json title,url \
+            -q '.[] | "\(.title)\t\(.url)"' > "$RUNNER_TEMP/wacht.tsv" 2>/dev/null || : > "$RUNNER_TEMP/wacht.tsv"
+          WACHT_BESTAND="$RUNNER_TEMP/wacht.tsv" node scripts/actualiteit/meld-telegram.mjs || true
+
+      - name: Melden dat het niet bevestigd is
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOORT: actualiteit
+          NAAM: ${{ env.BANK }}
+          UITKOMST: CANDIDATES
+          CLAUDE: success
+          STATUS: publicatie_niet_bevestigd
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          REZA_ROLBERICHT_KEY: ${{ secrets.REZA_ROLBERICHT_KEY }}
+          REDEN: ${{ steps.deploy.outputs.reden || steps.live.outputs.reden || 'onbekend, zie de run' }}
+        run: |
+          export VERVOLGSTAP="Niet aannemen dat het live staat: $REDEN. Controleer de deployments in Vercel, start zo nodig een redeploy van main en kijk daarna zelf op de productiesite. Run: $RUN_URL"
+          gh pr list --state open --label te-reviewen --json title,url \
+            -q '.[] | "\(.title)\t\(.url)"' > "$RUNNER_TEMP/wacht.tsv" 2>/dev/null || : > "$RUNNER_TEMP/wacht.tsv"
+          WACHT_BESTAND="$RUNNER_TEMP/wacht.tsv" node scripts/actualiteit/meld-telegram.mjs || true
+          nr=$(gh issue list --state open --search "\"$MELDING_ISSUE\" in:title" --json number,title -q ".[] | select(.title==\"$MELDING_ISSUE\") | .number" | head -1)
+          if [ -n "$nr" ]; then gh issue comment "$nr" --body "### ❌ Publicatie niet bevestigd — $BANK, $(date -u +%F)"$'\n\n'"@$EIGENAAR"$'\n\n'"$VERVOLGSTAP"; fi

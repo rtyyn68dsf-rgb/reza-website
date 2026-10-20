@@ -3,7 +3,10 @@
 # 1. Scan (scripts/actualiteit/scan.py, geen API-kosten): PubMed
 #    sinds de laatste geslaagde ronde, ontdubbeld tegen
 #    de bank en eerdere rapporten.
-# 2. Alleen bij signalen: Claude beoordeelt tegen de primaire bron volgens
+# 1b. Bronnen ophalen (scripts/actualiteit/haal-bronnen.py): de officiële
+#    bronteksten van nieuwe signalen worden vooraf lokaal opgehaald, met een vaste
+#    lijst van hosts en zonder sleutels. De beoordeling leest alleen die bestanden.
+# 2. Alleen bij signalen: Claude beoordeelt tegen die lokale bronnen volgens
 #    docs/actualiteitenronde.md en scripts/actualiteit/opdracht.md.
 # 3. Alleen bij wijzigingen: concept-PR "VEREIST MEDISCHE REVIEW".
 #    Niets gaat live zonder review en merge door Roberto.
@@ -12,6 +15,11 @@
 #
 # Een mislukte of onvolledige scan maakt de run rood; de volgende ronde
 # begint dan bij de laatste geslaagde, zodat er geen week wegvalt.
+#
+# Groen betekent alleen dat de stappen zijn gelopen. De inhoudelijke status
+# (scripts/actualiteit/ronde-status.mjs) staat in de melding: scan geslaagd,
+# broncontrole onvolledig, beoordeling volledig, wacht op menselijke beslissing.
+# "Broncontrole onvolledig" en "mislukt" maken de run rood.
 name: Actualiteitsronde
 
 on:
@@ -94,6 +102,11 @@ jobs:
           fi
           cat "$SCAN/rapport.md" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Bronnen ophalen
+        id: bronnen
+        if: steps.scan.outputs.uitkomst == 'CANDIDATES' || steps.scan.outputs.uitkomst == 'PARTIAL'
+        run: python3 scripts/actualiteit/haal-bronnen.py --bank "$BANK" --scan "$SCAN"
+
       - name: Sleutel aanwezig?
         id: key
         env:
@@ -134,17 +147,43 @@ jobs:
             Bank: ${{ env.BANK }}. Rondedatum: ${{ steps.venster.outputs.datum }}.
             Scanvenster: ${{ steps.scan.outputs.van }} t/m ${{ steps.scan.outputs.tot }}.
             Scanresultaten: ${{ env.SCAN }}/ (rapport.md, run.json en één JSON per bron).
+            Officiële bronteksten staan lokaal in ${{ env.SCAN }}/bronnen/ (index.json en per bron .xml en .txt: het
+            PubMed-abstract en, als de publicatie vrij toegankelijk is, de volledige tekst). Lees die met Read; vraag
+            publicaties niet op met een webtool. Schrijf ${{ env.SCAN }}/broncontrole.json zoals beschreven in
+            scripts/actualiteit/opdracht.md (Oplevering).
           claude_args: >-
             --model claude-opus-5-5
             --max-turns 120
             --max-budget-usd ${{ env.MAX_BUDGET_USD }}
             --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(npx tsc --noEmit),Bash(npm run lint),Bash(npm test),Bash(npx vitest run:*),Bash(git diff:*),Bash(git status)"
 
+      - name: Rondestatus (inhoud)
+        id: status_inhoud
+        if: always()
+        env:
+          UITKOMST: ${{ steps.scan.outputs.uitkomst || 'FAILED' }}
+          CLAUDE: ${{ steps.claude.outcome }}
+          ALLEEN_SCAN: ${{ inputs.alleen_scan }}
+          SLEUTEL_ONTBREEKT: ${{ steps.key.outputs.skip == 'true' }}
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          # Vóór het committen van de concept-PR, zodat `git diff HEAD -- src` de toegevoegde records nog toont.
+          DENIALS=0
+          if [ -n "$EXEC_FILE" ] && [ -f "$EXEC_FILE" ]; then
+            DENIALS=$(jq -r '[.[] | select(.type=="result")] | last | .permission_denials_count // 0' "$EXEC_FILE" 2>/dev/null || echo 0)
+          fi
+          export DENIALS
+          node scripts/actualiteit/ronde-status.mjs
+
       - name: Concept-PR openen
         id: pr
         if: steps.claude.outcome == 'success' || steps.claude.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.status_inhoud.outputs.status }}
+          STATUS_LABEL: ${{ steps.status_inhoud.outputs.label }}
+          STATUS_REDENEN: ${{ steps.status_inhoud.outputs.redenen }}
+          STATUS_VERVOLGSTAP: ${{ steps.status_inhoud.outputs.vervolgstap }}
         run: |
           datum=$(date -u +%F)
           branch="bot/actualiteit-$BANK-$datum"
@@ -159,8 +198,19 @@ jobs:
           git commit -q -m "content(actualiteit): ronde $BANK $datum (ter review)"
           git push --force origin "$branch"
           body="$RUNNER_TEMP/pr-body.md"
+          extra=""
+          [ "$STATUS" = "broncontrole_onvolledig" ] && extra=" — BRONCONTROLE ONVOLLEDIG"
+          # Deze PR bestaat nu: een volledig afgeronde beoordeling wacht dus op een menselijke beslissing.
+          if [ "$STATUS" = "beoordeling_volledig" ]; then
+            STATUS_LABEL="Wacht op menselijke beslissing"
+            STATUS_VERVOLGSTAP="Lees het rapport en de records in deze concept-PR en merge na akkoord. De publicatiecontrole meldt daarna of het live staat."
+          fi
           {
             echo "**VEREIST $REVIEW REVIEW vóór merge.** Automatische actualiteitsronde; niets hiervan is live."
+            echo
+            echo "**Status: $STATUS_LABEL.** $STATUS_REDENEN"
+            echo
+            echo "**Vervolgstap:** $STATUS_VERVOLGSTAP"
             echo
             [ -f "$SCAN/weekmelding.md" ] && cat "$SCAN/weekmelding.md" && echo
             echo "Rapport met de zeven gate-velden per onderwerp: \`docs/actualiteit/\` in deze PR."
@@ -177,12 +227,33 @@ jobs:
             url=$(gh pr view "$branch" --json url -q .url)
           else
             url=$(gh pr create --draft --base main --head "$branch" --label te-reviewen \
-              --title "Actualiteitsronde $BANK $datum — VEREIST $REVIEW REVIEW" \
+              --title "Actualiteitsronde $BANK $datum — VEREIST $REVIEW REVIEW$extra" \
               --body-file "$body")
           fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
           # PR's van GITHUB_TOKEN starten zelf geen CI; workflow_dispatch wel.
           gh workflow run ci.yml --ref "$branch"
+
+      - name: Rondestatus (eind)
+        id: status_eind
+        if: always()
+        env:
+          UITKOMST: ${{ steps.scan.outputs.uitkomst || 'FAILED' }}
+          CLAUDE: ${{ steps.claude.outcome }}
+          ALLEEN_SCAN: ${{ inputs.alleen_scan }}
+          SLEUTEL_ONTBREEKT: ${{ steps.key.outputs.skip == 'true' }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          NIEUWE_IDS: ${{ steps.status_inhoud.outputs.nieuwe_ids }}
+          GH_TOKEN: ${{ github.token }}
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          DENIALS=0
+          if [ -n "$EXEC_FILE" ] && [ -f "$EXEC_FILE" ]; then
+            DENIALS=$(jq -r '[.[] | select(.type=="result")] | last | .permission_denials_count // 0' "$EXEC_FILE" 2>/dev/null || echo 0)
+          fi
+          WACHT_AANTAL=$(gh pr list --state open --label te-reviewen --json number -q 'length' 2>/dev/null || echo 0)
+          export DENIALS WACHT_AANTAL
+          node scripts/actualiteit/ronde-status.mjs
 
       - name: Weekmelding
         if: always()
@@ -192,6 +263,9 @@ jobs:
           CLAUDE: ${{ steps.claude.outcome }}
           PR_URL: ${{ steps.pr.outputs.url }}
           EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+          STATUS_LABEL: ${{ steps.status_eind.outputs.label }}
+          STATUS_REDENEN: ${{ steps.status_eind.outputs.redenen }}
+          STATUS_VERVOLGSTAP: ${{ steps.status_eind.outputs.vervolgstap }}
         run: |
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           kosten=""
@@ -204,12 +278,18 @@ jobs:
             PARTIAL) kop="⚠️ Scan onvolledig" ;;
             *) kop="❌ Ronde mislukt" ;;
           esac
+          [ -n "$STATUS_LABEL" ] && kop="$STATUS_LABEL"
           melding="$RUNNER_TEMP/melding.md"
           {
             echo "### $kop — $BANK, $(date -u +%F)"
             echo
             echo "@$EIGENAAR"
             echo
+            if [ -n "$STATUS_VERVOLGSTAP" ]; then
+              [ -n "$STATUS_REDENEN" ] && echo "**Status:** $STATUS_LABEL ($STATUS_REDENEN)" && echo
+              echo "**Vervolgstap:** $STATUS_VERVOLGSTAP"
+              echo
+            fi
             if [ -f "$SCAN/weekmelding.md" ]; then cat "$SCAN/weekmelding.md"; echo; fi
             if [ -n "$PR_URL" ]; then echo "**Ter review:** $PR_URL"; else echo "Geen concept-PR (geen inhoudelijke wijziging)."; fi
             [ "$CLAUDE" = "failure" ] && echo && echo "⚠️ De beoordeling is niet volledig afgerond (budget, beurten of fout); zie de run."
@@ -239,6 +319,8 @@ jobs:
           NAAM: ${{ env.BANK }}
           UITKOMST: ${{ steps.scan.outputs.uitkomst || 'FAILED' }}
           CLAUDE: ${{ steps.claude.outcome }}
+          STATUS: ${{ steps.status_eind.outputs.status }}
+          VERVOLGSTAP: ${{ steps.status_eind.outputs.vervolgstap }}
           PR_URL: ${{ steps.pr.outputs.url }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           RUN_ID: ${{ github.run_id }}
@@ -251,7 +333,10 @@ jobs:
           node scripts/actualiteit/meld-telegram.mjs
 
       - name: Rood bij onvolledige ronde
-        if: steps.scan.outputs.uitkomst == 'PARTIAL' || steps.scan.outputs.uitkomst == 'FAILED' || steps.scan.outputs.uitkomst == '' || steps.claude.outcome == 'failure'
+        if: always() && (steps.scan.outputs.uitkomst == 'PARTIAL' || steps.scan.outputs.uitkomst == 'FAILED' || steps.scan.outputs.uitkomst == '' || steps.claude.outcome == 'failure' || steps.status_eind.outputs.rood == 'true')
+        env:
+          STATUS_LABEL: ${{ steps.status_eind.outputs.label }}
+          STATUS_REDENEN: ${{ steps.status_eind.outputs.redenen }}
         run: |
-          echo "::error::Scan ${{ steps.scan.outputs.uitkomst || 'FAILED' }}, beoordeling ${{ steps.claude.outcome || 'niet gestart' }}; de volgende ronde begint bij de laatste geslaagde."
+          echo "::error::Status: ${STATUS_LABEL:-onbekend}. $STATUS_REDENEN. Scan ${{ steps.scan.outputs.uitkomst || 'FAILED' }}, beoordeling ${{ steps.claude.outcome || 'niet gestart' }}; een groene stap is geen volledige ronde. De volgende ronde begint bij de laatste geslaagde."
           exit 1
