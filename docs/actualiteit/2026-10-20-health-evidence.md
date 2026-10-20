@@ -112,3 +112,7 @@ Voorstel rating **C**: "beperkt, wisselend of moeilijk vertaalbaar bewijs; bruik
 - `koudwaterdompeling-herstel-adaptatie-umbrella-2026`: alleen het temperatuurpunt (zie §2.4), de overige kernclaims ongewijzigd.
 - Chai 2026 (PMID 42871766), reeds gepubliceerd op 19 oktober, is in deze ronde niet opnieuw gelezen; `lastUpdated` en rating ongewijzigd.
 - Geen record en geen `lastUpdated` gewijzigd in de PR met dit rapport. Er is geen reviewer, reviewdatum of akkoord namens Roberto ingevuld.
+
+## Versie
+
+171 records (ongewijzigd). Deze PR wijzigt geen record, `LIBRARY_LAST_UPDATED` of `EVIDENCE_PUBLICATION_VERSION`.
