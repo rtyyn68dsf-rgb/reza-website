@@ -7,7 +7,7 @@ import {
   deliverContactSubmission,
   resetContactInboxForTests,
 } from "@/lib/contact-inbox";
-import type { ContactSubmission, DeliveryReceipt } from "@/lib/mailer";
+import { buildConfirmationText, type ContactSubmission, type DeliveryReceipt } from "@/lib/mailer";
 
 const submission: ContactSubmission = {
   name: "Test Persoon",
@@ -84,5 +84,13 @@ describe("confirmContactSubmission", () => {
     expect(ok).toBe(false);
     expect(JSON.stringify(log.mock.calls)).not.toContain("a@example.test");
     log.mockRestore();
+  });
+});
+
+describe("ontvangstbevestiging", () => {
+  it("belooft de reactienorm van één werkdag (besluit Roberto 21-10-2026)", () => {
+    expect(buildConfirmationText(submission, "nl")).toContain("binnen één werkdag persoonlijk contact");
+    expect(buildConfirmationText(submission, "en")).toContain("within one working day");
+    expect(buildConfirmationText(submission, "nl")).not.toContain("zo snel mogelijk");
   });
 });

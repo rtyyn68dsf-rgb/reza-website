@@ -268,7 +268,7 @@ export const nl = {
      * Gratis proefles (6 oktober 2026): het aanbod op de homepage. Alleen
      * feiten die Roberto heeft bevestigd: 60 minuten inclusief kort
      * intakegesprek, op de Stadsring in Amersfoort, gratis, en iemand
-     * meenemen mag. Geen reactietermijn of andere beloftes verzonnen.
+     * meenemen mag. Reactietermijn: één werkdag (besluit Roberto 21-10-2026).
      */
     trial: {
       eyebrow: "Gratis proefles",
@@ -377,13 +377,13 @@ export const nl = {
     hero: {
       eyebrow: "Gratis proefles",
       title: "Plan uw gratis proefles",
-      lead: "Vertel kort wie u bent en waar u naartoe wilt. We nemen persoonlijk contact op om een moment af te stemmen dat u uitkomt. Heeft u een andere vraag? Ook die kunt u hier stellen.",
+      lead: "Vertel kort wie u bent en waar u naartoe wilt. We nemen binnen één werkdag persoonlijk contact op om een moment af te stemmen dat u uitkomt. Heeft u een andere vraag? Ook die kunt u hier stellen.",
       /** Geen realtime boeking: dit is een aanvraag, het moment wordt persoonlijk afgestemd. */
       requestNote: "U doet een aanvraag; u kiest hier nog geen datum of tijd.",
     },
     /** Getoond aan bezoekers die van de uitslag van het Performance Profile komen (?bron=performance-profile). */
     profileNotice:
-      "Dank u voor het invullen van uw Performance Profile. Laat hieronder weten wanneer het u uitkomt; wij nemen persoonlijk contact met u op om uw gratis proefles in te plannen. Uw uitslag hoeft u niet over te typen.",
+      "Dank u voor het invullen van uw Performance Profile. Laat hieronder weten wanneer het u uitkomt; wij nemen binnen één werkdag persoonlijk contact met u op om uw gratis proefles in te plannen. Uw uitslag hoeft u niet over te typen.",
     factsTitle: "De proefles in het kort",
     /** Openbaar contactadres (staat ook in de disclaimer). */
     emailLabel: "Liever mailen?",
@@ -450,11 +450,11 @@ export const nl = {
         messagePlaceholder: "Een paar zinnen is genoeg. Bijvoorbeeld: sterker worden, beter omgaan met een terugkerende klacht, of weer kunnen wat u vroeger kon.",
         submit: "Plan mijn gratis proefles",
         successTitle: "Dank u, uw aanvraag voor een proefles is binnen.",
-        successBody: "Roberto leest uw aanvraag en neemt persoonlijk contact met u op om een moment voor uw proefles af te stemmen. De proefles duurt 60 minuten en vindt plaats aan de Stadsring 201 in Amersfoort.",
+        successBody: "Roberto leest uw aanvraag en neemt binnen één werkdag persoonlijk contact met u op om een moment voor uw proefles af te stemmen. De proefles duurt 60 minuten en vindt plaats aan de Stadsring 201 in Amersfoort.",
       },
       submitting: "Bezig met versturen…",
       successTitle: "Uw bericht is verstuurd.",
-      successBody: "We nemen persoonlijk contact met u op om een moment af te stemmen.",
+      successBody: "We nemen binnen één werkdag persoonlijk contact met u op om een moment af te stemmen.",
       successNextLabel: "Wat er nu gebeurt",
       confirmationSent: "U ontvangt een ontvangstbevestiging per e-mail. Ziet u die niet, kijk dan ook in uw map met ongewenste e-mail.",
       confirmationFailed: "De automatische ontvangstbevestiging kon niet worden verstuurd, maar uw bericht is wel binnen.",
