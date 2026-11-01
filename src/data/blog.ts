@@ -608,7 +608,7 @@ export const blogPosts: BlogPost[] = [
     gepubliceerdOp: "2026-10-02",
     laatstBijgewerktOp: "2026-10-02",
   },
-  // ---- Novembereditie (concept, nog niet gereviewd): zwaar of licht tillen ----
+  // ---- November 2026 (maandeditie): Training — zwaar of licht tillen ----
   {
     slug: "zwaar-of-licht-krachttraining-spiergroei",
     categorie: { nl: "Training", en: "Training" },
@@ -654,12 +654,12 @@ export const blogPosts: BlogPost[] = [
         en: "In 2017, Schoenfeld and colleagues pooled twenty-one studies in adults without known medical conditions. All sets were taken to muscular failure and the training period lasted at least six weeks. With light weights, muscles grew about as much as with heavy weights. Strength did increase more with heavy weights.",
       },
       {
-        nl: "Carvalho en collega's keken in 2022 naar studies waarin het totale trainingsvolume van de lichte en de zware groep gelijk was. Ook daar was de spiergroei vergelijkbaar en viel de krachtwinst gunstiger uit bij zwaardere belasting.",
-        en: "In 2022, Carvalho and colleagues looked at studies in which the total training volume of the light and heavy groups was matched. There too, muscle growth was comparable and strength gains favoured heavier loads.",
+        nl: "Carvalho en collega's keken in 2022 naar studies waarin het trainingsvolume van de lichte en de zware groep gelijk was. Ook daar was de spiergroei vergelijkbaar, ongeacht het gewicht, en gaven de zwaarste belastingen de grootste krachtwinst.",
+        en: "In 2022, Carvalho and colleagues looked at studies in which the training volume of the light and heavy groups was matched. There too, muscle growth was similar regardless of the weight, and the heaviest loads produced the largest strength gains.",
       },
       {
-        nl: "In 2021 schreven Schoenfeld en collega's een overzicht (geen systematische review) over de vraag welke belasting bij welk doel past. Hun conclusie: de bekende 'hypertrofiezone' van 8 tot 12 herhalingen is niet uniek optimaal. Spiergroei is over een breed scala aan belastingen te behalen, zolang de inspanning voldoende is. Voor maximale kracht blijft zware belasting beter.",
-        en: "In 2021, Schoenfeld and colleagues wrote an overview (not a systematic review) on which load suits which goal. Their conclusion: the familiar 'hypertrophy zone' of 8 to 12 repetitions is not uniquely optimal. Muscle growth can be achieved across a wide range of loads, as long as effort is sufficient. For maximal strength, heavy loads remain better.",
+        nl: "Schoenfeld en collega's schreven in 2021 een overzichtsartikel, geen systematische review, over het oude schema waarin zware gewichten kracht opleveren, gemiddelde gewichten spiergroei en lichte gewichten uithoudingsvermogen. Volgens hen ondersteunt het onderzoek niet alle aannames van dat schema. Zij stellen voor dat spieren zich over een breed bereik aan belastingen kunnen aanpassen.",
+        en: "In 2021, Schoenfeld and colleagues published a review, not a systematic one, of the traditional model in which heavy weights build strength, moderate weights build muscle and light weights build endurance. In their view, the research does not support all of that model's assumptions. They propose that muscles can adapt across a wide range of loads.",
       },
       {
         nl: "## Wat 'licht' in deze studies betekende",
@@ -678,8 +678,8 @@ export const blogPosts: BlogPost[] = [
         en: "## And the tempo?",
       },
       {
-        nl: "Ook over het tempo bestaat een hardnekkig verhaal: langzaam tillen zou beter zijn voor spieren. Enes en collega's vergeleken veertien studies waarin een langzamer tempo (gemiddeld ongeveer 3,5 seconde per herhaling) werd afgezet tegen een sneller tempo (gemiddeld ongeveer 1 seconde), terwijl de overige trainingsvariabelen gelijk waren gehouden. Beide groepen groeiden vergelijkbaar. Het verschil was triviaal.",
-        en: "There is a persistent story about tempo too: lifting slowly is supposed to be better for muscle. Enes and colleagues compared fourteen studies in which a slower tempo (on average about 3.5 seconds per repetition) was set against a faster tempo (on average about 1 second), with all other training variables held constant. Both groups grew about equally. The difference was trivial.",
+        nl: "Ook over het tempo bestaat een hardnekkig verhaal: langzaam tillen zou beter zijn voor spieren. Enes en collega's bundelden veertien studies bij gezonde volwassenen waarin een langzamer tempo (gemiddeld ongeveer 3,5 seconde per herhaling) werd afgezet tegen een sneller tempo (gemiddeld ongeveer 1 seconde), terwijl de overige trainingsvariabelen gelijk waren gehouden. Beide groepen groeiden vergelijkbaar. Het verschil was triviaal en viel, als het al iets was, uit in het voordeel van het snellere tempo.",
+        en: "There is a persistent story about tempo too: lifting slowly is supposed to be better for muscle. Enes and colleagues pooled fourteen studies in healthy adults in which a slower tempo (on average about 3.5 seconds per repetition) was set against a faster tempo (on average about 1 second), with all other training variables held constant. Both groups grew about equally. The difference was trivial, and if anything it favoured the faster tempo.",
       },
       {
         nl: "Rustig en gecontroleerd bewegen blijft in onze begeleiding staan, maar om andere redenen. Om spiergroei uit te lokken is het voorschrijven van een precies tempo niet nodig.",
@@ -690,8 +690,8 @@ export const blogPosts: BlogPost[] = [
         en: "## What this does not say",
       },
       {
-        nl: "Alle genoemde onderzoeken gaan over volwassenen die krachttraining deden en geven groepsgemiddelden. De bibliotheekrecords noemen geen aparte uitkomsten voor mensen van 40 tot 70 jaar. Dat zware gewichten slecht zouden zijn, staat nergens, en dat lichte gewichten voor iedereen veilig zijn ook niet. Wie kracht als doel heeft, bijvoorbeeld om zwaardere dingen te kunnen tillen, komt met zwaardere belasting verder.",
-        en: "All of the studies mentioned involve adults who did strength training and report group averages. The library records report no separate results for people aged 40 to 70. Nothing in them says heavy weights are bad, and nothing says light weights are safe for everyone. If strength is your goal, for example to be able to lift heavier things, heavier loading takes you further.",
+        nl: "Alle genoemde onderzoeken gaan over volwassenen die krachttraining deden en geven groepsgemiddelden. De samenvattingen van deze studies noemen geen aparte uitkomsten voor mensen van 40 tot 70 jaar. Dat zware gewichten slecht zouden zijn, staat nergens, en dat lichte gewichten voor iedereen veilig zijn ook niet. Wie kracht als doel heeft, bijvoorbeeld om zwaardere dingen te kunnen tillen, komt met zwaardere belasting verder.",
+        en: "All of the studies mentioned involve adults who did strength training and report group averages. The abstracts of these studies report no separate results for people aged 40 to 70. Nothing in them says heavy weights are bad, and nothing says light weights are safe for everyone. If strength is your goal, for example to be able to lift heavier things, heavier loading takes you further.",
       },
       {
         nl: "## Wat dit in de praktijk kan betekenen",
@@ -728,25 +728,27 @@ export const blogPosts: BlogPost[] = [
     ],
     profielCtaUrl:
       "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_zwaar_of_licht",
-    status: "review",
-    // Eindredactie akkoord 12-10-2026. Publicatie op 2 november 2026: dan status "published", gepubliceerdOp en
-    // laatstBijgewerktOp invullen en de twee controles hieronder afvinken na vergelijking met de PubMed-abstracts.
+    status: "published",
+    // Novembereditie 2026. Eindredactie akkoord 12-10-2026 op het concept. Op 01-11-2026 elk getal vergeleken met de
+    // PubMed-abstracts; de alinea over Schoenfeld 2021 en de tempozin zijn daarop aangepast. De merge van de PR is het
+    // akkoord van Roberto op die gewijzigde tekst; daarom staat de reviewdatum op de publicatiedatum.
     review: {
       status: "gereviewd",
       reviewerNaam: "Roberto Djaló",
-      gereviewdOp: "2026-10-12",
-      evidenceGeverifieerd: false,
-      vertalingenGeverifieerd: false,
+      gereviewdOp: "2026-11-02",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
       beperkingen: {
-        nl: "De onderzoeken gingen over volwassenen die krachttraining deden en geven groepsgemiddelden; de bibliotheekrecords noemen geen aparte uitkomsten voor mensen van 40 tot 70 jaar. In de vergelijkingen tussen lichte en zware gewichten liepen alle sets tot spierfalen. Het artikel schrijft geen persoonlijke belasting, aantal herhalingen of tempo voor.",
-        en: "The studies involved adults who did strength training and report group averages; the library records report no separate results for people aged 40 to 70. In the comparisons between light and heavy weights all sets were taken to muscular failure. The article does not prescribe a personal load, number of repetitions or tempo.",
+        nl: "De onderzoeken gingen over volwassenen die krachttraining deden en geven groepsgemiddelden; de samenvattingen noemen geen aparte uitkomsten voor mensen van 40 tot 70 jaar. In de vergelijkingen tussen lichte en zware gewichten liepen alle sets tot spierfalen. Het artikel schrijft geen persoonlijke belasting, aantal herhalingen of tempo voor.",
+        en: "The studies involved adults who did strength training and report group averages; the abstracts report no separate results for people aged 40 to 70. In the comparisons between light and heavy weights all sets were taken to muscular failure. The article does not prescribe a personal load, number of repetitions or tempo.",
       },
       medischeDisclaimer: {
         nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch- of trainingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Raadpleeg een arts of fysiotherapeut voordat u uw belasting aanpast of met krachttraining begint, zeker bij gewrichts- of rugklachten, een blessure, een hart- of vaatziekte, een te hoge bloeddruk of medicatiegebruik.",
         en: "This article is intended solely as general educational information. It is not medical or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor or physiotherapist before changing your loading or starting strength training, especially if you have joint or back complaints, an injury, a heart or vascular condition, high blood pressure or take medication.",
       },
     },
-    geplandVoor: "2026-11-02",
+    gepubliceerdOp: "2026-11-02",
+    laatstBijgewerktOp: "2026-11-02",
   },
 ];
 
