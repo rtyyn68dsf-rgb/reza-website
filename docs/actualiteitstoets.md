@@ -40,7 +40,7 @@ en de samenvatting van de run:
 | Scan geslaagd | De scan is gelopen; er is niets nieuws, of de signalen zijn (nog) niet beoordeeld | groen | Bij niet beoordeeld: workflow zonder "alleen scan" starten of handmatige ronde |
 | Broncontrole onvolledig | De beoordeling is gelopen, maar niet elke bron is volledig opgehaald of gelezen | **rood** | Niet publiceren; ontbrekende bronnen zelf lezen of de beoordeling opnieuw starten |
 | Beoordeling volledig afgerond | Alle bronnen volledig gelezen, niets om te reviewen | groen | Geen |
-| Wacht op menselijke beslissing | Beoordeling volledig; een concept-PR of beslispunt wacht op Roberto | groen | De directe PR-link in de melding openen, lezen, mergen |
+| Wacht op menselijke beslissing | Beoordeling volledig; een concept-PR of beslispunt wacht op Roberto | groen | De Lezen-link in de melding openen, daarna via de Akkoord-link mergen |
 | Gepubliceerd en live bevestigd | Gemerged, productie-deployment gemeld en de echte site vergeleken met de repository | groen | Geen |
 | Publicatie niet bevestigd | Gemerged, maar de deployment of de live controle klopt niet | **rood** | Vercel controleren, zo nodig redeploy, zelf de site bekijken |
 | Ronde mislukt | De scan of de beoordeling zelf is mislukt | **rood** | API-tegoed, run en logs; workflow opnieuw starten |
@@ -74,10 +74,14 @@ automatisch op elke concept-PR (`bot/actualiteit-*` en `bot/blog-*`); een sessie
 een concept of beslispunt. Daarnaast:
 
 1. **Telegram en e-mail (aanbevolen).** Na elke ronde en na elke maandblog stuurt de laatste workflowstap
-   een bericht via de n8n-workflow "REZA Rolberichten": uitkomst, concept-PR, een lijst "Wacht op jou" met
-   links, en bij een mislukte beoordeling de actie (API-tegoed controleren). Urgent (iets mis, of er wacht
-   iets) komt direct op Telegram; "niets nieuws en niets wacht" komt alleen per e-mail. Dubbele meldingen
-   worden door n8n tegengehouden (`notice_key`).
+   een bericht via de n8n-workflow "REZA Rolberichten": uitkomst, een lijst "Wacht op jou", en bij een
+   mislukte beoordeling de actie (API-tegoed controleren). Per item staan er drie regels: **Lezen** (de
+   Vercel-preview, werkt zonder inloggen), **Let op** (de controlepunten uit de PR) en **Akkoord** (de
+   PR-link). De repositories zijn privé, dus PR- en run-links geven een 404 zonder GitHub-login, ook in de
+   browser van Telegram; `scripts/actualiteit/wachtlijst.mjs` zoekt daarom de preview op. Urgent (iets mis,
+   of er wacht iets) komt direct op Telegram; "niets nieuws en niets wacht" komt alleen per e-mail. Past de
+   lijst niet binnen de Telegram-grens, dan staat de rest in de e-mail. Dubbele meldingen worden door n8n
+   tegengehouden (`notice_key`).
 2. **Eén lijst in GitHub:** <https://github.com/pulls?q=is%3Aopen+is%3Apr+label%3Ate-reviewen+user%3Artyyn68dsf-rgb>
    (toont beide repositories; als favoriet op het bureaublad te zetten).
 3. **Het weekmelding-issue** blijft de volledige vastlegging (scan, kosten, rapport).
