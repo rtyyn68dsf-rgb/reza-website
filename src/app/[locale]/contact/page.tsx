@@ -3,8 +3,9 @@ import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ContactForm } from "@/components/contact/ContactForm";
-import { Folio, FolioRows } from "@/components/ui/Folio";
+import { Button } from "@/components/ui/Button";
+import { partnerUrl } from "@/data/partners";
+import { noBreak } from "@/lib/no-break";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -13,28 +14,27 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 }
 
 /**
- * Contact — de canonieke bestemming van elke "Plan uw gratis proefles"-knop
- * (redesign 14-10-2026). Het formulier staat vooraan; ernaast (desktop) of
- * eronder (mobiel) wat u kunt verwachten en de vaste feiten van de proefles.
- * Duidelijk dat het een aanvraag is: Roberto stemt het moment persoonlijk af.
+ * Contact (11-11-2026): geen formulier meer. Algemene vragen per e-mail;
+ * wie wil sporten onder begeleiding, kiest tussen de groepslessen (Open Air)
+ * en persoonlijke begeleiding bij REZA Fit.
  *
- * `?bron=performance-profile` (alleen NL) toont een korte bedankregel;
- * `?voorkeur=one|two` kiest alvast 1-op-1 of 1-op-2.
+ * `?bron=performance-profile` (alleen NL) blijft werken: de uitslag van het
+ * Performance Profile linkt hierheen. De bezoeker krijgt een bedankregel en
+ * dezelfde twee routes, zodat de uitslag een vervolg heeft.
  */
 export default async function Contact({
   params,
   searchParams,
 }: {
   params: Promise<{ locale: Locale }>;
-  searchParams: Promise<{ bron?: string | string[]; voorkeur?: string | string[] }>;
+  searchParams: Promise<{ bron?: string | string[] }>;
 }) {
   const { locale } = await params;
   const query = await searchParams;
   const vanProfiel = locale === "nl" && query.bron === "performance-profile";
-  const voorkeur = query.voorkeur === "one" ? "pt1op1" : query.voorkeur === "two" ? "pt1op2" : undefined;
   const dictionary = getDictionary(locale);
   const { contact } = dictionary;
-  const { trial } = dictionary.home;
+  const { routes } = contact;
 
   return (
     <>
@@ -48,41 +48,47 @@ export default async function Contact({
         <header className="max-w-[44rem]">
           <p className="label">{contact.hero.eyebrow}</p>
           <h1 className="mt-3">{contact.hero.title}</h1>
-          <p className="mt-5 text-lead text-fg-muted">{contact.hero.lead}</p>
-          <p className="mt-3 text-small text-fg-subtle">{contact.hero.requestNote}</p>
           {vanProfiel ? <p className="mt-6 border-l-2 border-gold pl-5 text-fg">{contact.profileNotice}</p> : null}
-        </header>
-
-        <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
-          <section aria-label={contact.hero.title} className="rounded-[var(--radius-sheet)] bg-sheet p-5 sm:p-8 lg:p-10">
-            <ContactForm locale={locale} dictionary={{ contact: { form: contact.form } }} variant="trial" defaultInterest={vanProfiel ? voorkeur : undefined} />
-          </section>
-
-          <aside aria-labelledby="verwachting" className="grid content-start gap-10 lg:sticky lg:top-24 lg:self-start">
-            <div>
-              <h2 id="verwachting" className="text-h3">
-                {contact.reassurance.title}
-              </h2>
-              <ul className="mt-4 border-t border-rule">
-                {contact.reassurance.points.map((point) => (
-                  <li key={point.title} className="border-b border-rule py-4">
-                    <p className="font-semibold text-fg">{point.title}</p>
-                    <p className="mt-1 text-small text-fg-muted">{point.description}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Folio title={contact.factsTitle} status="fact" statusLabel={trial.factsStatus} labelledBy="proefles-kort">
-              <FolioRows rows={trial.facts.map((fact) => ({ label: fact.label, value: fact.value }))} />
-            </Folio>
-            <p className="text-small text-fg-muted">
-              {contact.emailLabel}{" "}
-              <a href={`mailto:${contact.email}`} className="link inline-flex min-h-11 items-center [overflow-wrap:anywhere]">
+          <p className="mt-5 text-lead text-fg-muted">{contact.hero.lead}</p>
+          <dl className="mt-8 border-t border-rule pt-5">
+            <dt className="label">{contact.emailLabel}</dt>
+            <dd className="mt-1">
+              <a href={`mailto:${contact.email}`} className="link inline-flex min-h-11 items-center text-h4 [overflow-wrap:anywhere]">
                 {contact.email}
               </a>
-            </p>
-          </aside>
-        </div>
+            </dd>
+          </dl>
+        </header>
+
+        <section aria-labelledby="sporten" className="mt-14 border-t border-rule pt-10 lg:mt-20">
+          <h2 id="sporten" className="text-h3">
+            {routes.title}
+          </h2>
+          <p className="mt-3 max-w-[44rem] text-fg-muted">{contact.hero.note}</p>
+          <ul className="mt-8 grid gap-6 md:grid-cols-2">
+            <li className="rounded-[var(--radius-sheet)] bg-sheet p-6 sm:p-8">
+              <p className="font-display text-h4 text-fg">{routes.groups.title}</p>
+              <p className="mt-2 text-small text-fg-muted">{routes.groups.description}</p>
+              <Button href={`/${locale}/groepslessen`} variant="secondary" className="mt-6">
+                {routes.groups.linkLabel}
+              </Button>
+            </li>
+            <li className="rounded-[var(--radius-sheet)] bg-sheet p-6 sm:p-8">
+              <p className="font-display text-h4 text-fg">{noBreak(routes.personal.title)}</p>
+              <p className="mt-2 text-small text-fg-muted">{routes.personal.description}</p>
+              <Button
+                href={partnerUrl("rezaFit", vanProfiel ? "contact_profiel" : "contact")}
+                variant="secondary"
+                className="mt-6"
+                data-cta="secondary"
+                data-cta-surface="contact"
+              >
+                {routes.personal.linkLabel}
+                <span className="sr-only"> ({dictionary.a11y.externalLink})</span>
+              </Button>
+            </li>
+          </ul>
+        </section>
       </div>
     </>
   );

@@ -5,7 +5,7 @@ import { studies } from "@/data/studies";
 import { publishedBlogPosts } from "@/data/blog";
 import { locales } from "@/i18n/config";
 
-const PAGE_ROUTES = 12; // Home, over-reza, begeleiding, werkwijze, strength-log, maaltijdbriefing, onderzoeken, blog, contact, privacy, cookies, disclaimer
+const PAGE_ROUTES = 10; // Home, onderzoeken, blog, groepslessen, strength-tracker, over-reza, contact, privacy, cookies, disclaimer (11-11-2026: begeleiding, werkwijze, maaltijdbriefing vervallen)
 
 describe("sitemap", () => {
   const entries = sitemap();

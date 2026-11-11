@@ -9,8 +9,8 @@ type Size = "md" | "lg";
  * Knop (redesign 14-10-2026, DESIGN.md "Bediening"). Drie varianten:
  *
  * - primary: massief champagnegoud met donkere tekst. Uitsluitend voor de
- *   gratis proefles (en de verzendknop van dat formulier) — goud houdt zo zijn
- *   signaalwaarde.
+ *   primaire actie van een pagina (sinds 11-11-2026: de artikelen, of op
+ *   Groepslessen de locaties) — goud houdt zo zijn signaalwaarde.
  * - secondary: neutrale rand (≥3:1), voor de tweede route op een pagina.
  * - text: onderstreepte tekstlink met pijl, voor verdieping.
  *

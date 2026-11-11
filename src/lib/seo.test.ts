@@ -6,9 +6,9 @@ describe("buildPageMetadata", () => {
   const siteName = "REZA Health & Performance";
 
   it("zet een titel mét merk absoluut en geeft de deelkaart de titel zonder merk", () => {
-    const meta = buildPageMetadata({ locale: "nl", path: "/contact", title: `Plan uw gratis proefles | ${siteName}`, description: "d", siteName });
-    expect(meta.title).toEqual({ absolute: `Plan uw gratis proefles | ${siteName}` });
-    expect(meta.openGraph.title).toBe("Plan uw gratis proefles");
+    const meta = buildPageMetadata({ locale: "nl", path: "/contact", title: `Contact | ${siteName}`, description: "d", siteName });
+    expect(meta.title).toEqual({ absolute: `Contact | ${siteName}` });
+    expect(meta.openGraph.title).toBe("Contact");
     expect(meta.openGraph.siteName).toBe(siteName);
   });
 

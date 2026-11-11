@@ -7,19 +7,18 @@ import type { Locale } from "@/i18n/config";
 import type { HeaderDictionary } from "@/components/layout/header-dictionary";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
-import { company } from "@/data/company";
 import { cn } from "@/lib/cn";
 import styles from "./Header.module.css";
 
 type NavLink = { href: string; label: string; description?: string };
 
 /**
- * Header (redesign 14 oktober 2026).
+ * Header (koerswijziging 11 november 2026).
  *
- * Desktop (≥1024px): de dienst eerst — Begeleiding, Werkwijze, Over REZA — en
- * één uitklapmenu "Kennis & tools" met de bibliotheek, de artikelen en de twee
- * tools. Rechts de taalwissel en de enige gouden knop: de gratis proefles,
- * altijd naar /{locale}/contact.
+ * Desktop (≥1024px): vier menu-items — Onderzoeksbibliotheek, Strength
+ * Tracker, Groepslessen, Over REZA — zonder uitklapmenu. Rechts de taalwissel
+ * en de enige gouden knop: de artikelen, de eerste bestemming van de funnel
+ * (Instagram → artikel → bibliotheek).
  *
  * Mobiel: taalwissel en een knop met het woord "Menu" (niet alleen een
  * icoon). Het menu is een volledig scherm onder de balk: scroll-lock op de
@@ -30,41 +29,29 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
   const pathname = usePathname();
   const nav = dictionary.nav;
   const [menuOpen, setMenuOpen] = useState(false);
-  const [toolsOpen, setToolsOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const toolsRef = useRef<HTMLDivElement>(null);
-  const toolsButtonRef = useRef<HTMLButtonElement>(null);
-  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const panelId = useId();
-  const toolsPanelId = useId();
 
   // Bij navigatie sluiten (state tijdens render bijwerken, React-patroon voor afgeleide state).
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
     setMenuOpen(false);
-    setToolsOpen(false);
   }
 
   const primary: NavLink[] = [
-    { href: `/${locale}/begeleiding`, label: nav.begeleiding, description: nav.menu.descriptions.begeleiding },
-    { href: `/${locale}/werkwijze`, label: nav.werkwijze, description: nav.menu.descriptions.werkwijze },
+    { href: `/${locale}/onderzoeken`, label: nav.onderzoeken, description: nav.menu.descriptions.onderzoeken },
+    { href: `/${locale}/strength-tracker`, label: nav.strengthTracker, description: nav.menu.descriptions.strengthTracker },
+    { href: `/${locale}/groepslessen`, label: nav.groepslessen, description: nav.menu.descriptions.groepslessen },
     { href: `/${locale}/over-reza`, label: nav.overReza, description: nav.menu.descriptions.overReza },
   ];
-  const tools: NavLink[] = [
-    { href: `/${locale}/onderzoeken`, label: nav.onderzoeken, description: nav.menu.descriptions.onderzoeken },
-    { href: `/${locale}/blog`, label: nav.blog, description: nav.menu.descriptions.blog },
-    { href: `/${locale}/maaltijdbriefing`, label: nav.maaltijdbriefing, description: nav.menu.descriptions.maaltijdbriefing },
-    { href: `/${locale}/strength-log`, label: nav.strengthLogShort, description: nav.menu.descriptions.strengthLog },
-  ];
 
-  const ctaHref = `/${locale}/contact`;
+  const ctaHref = `/${locale}/blog`;
   const otherLocale: Locale = locale === "nl" ? "en" : "nl";
   // Alleen het localeprefix vervangen; een slug die met "nl"/"en" begint blijft heel.
   const switchedPath = pathname.startsWith(`/${locale}`) ? `/${otherLocale}${pathname.slice(locale.length + 1)}` : `/${otherLocale}`;
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const toolsActive = tools.some((item) => isActive(item.href));
 
   const closeMenu = useCallback((returnFocus: boolean) => {
     setMenuOpen(false);
@@ -111,45 +98,6 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
     };
   }, [menuOpen, closeMenu]);
 
-  // Uitklapmenu desktop: Escape (focus terug), klik buiten.
-  useEffect(() => {
-    if (!toolsOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setToolsOpen(false);
-        toolsButtonRef.current?.focus();
-      }
-    };
-    const onPointerDown = (event: PointerEvent) => {
-      if (toolsRef.current && !toolsRef.current.contains(event.target as Node)) setToolsOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, [toolsOpen]);
-
-  useEffect(
-    () => () => {
-      if (hoverTimer.current) clearTimeout(hoverTimer.current);
-    },
-    [],
-  );
-
-  // Met de muis opent het uitklapmenu bij aanwijzen; klikken en toetsenbord werken altijd.
-  const onToolsEnter = (event: React.PointerEvent) => {
-    if (event.pointerType !== "mouse") return;
-    if (hoverTimer.current) clearTimeout(hoverTimer.current);
-    setToolsOpen(true);
-  };
-  const onToolsLeave = (event: React.PointerEvent) => {
-    if (event.pointerType !== "mouse") return;
-    if (hoverTimer.current) clearTimeout(hoverTimer.current);
-    hoverTimer.current = setTimeout(() => setToolsOpen(false), 160);
-  };
-
   const topLink = (active: boolean) =>
     cn(
       "relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-1 text-[0.9375rem] font-medium transition-colors duration-[160ms]",
@@ -168,39 +116,6 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
               {item.label}
             </Link>
           ))}
-          <div ref={toolsRef} className="relative" onPointerEnter={onToolsEnter} onPointerLeave={onToolsLeave}>
-            <button
-              ref={toolsButtonRef}
-              type="button"
-              className={topLink(toolsActive || toolsOpen)}
-              aria-expanded={toolsOpen}
-              aria-controls={toolsPanelId}
-              data-nav-group="tools"
-              onClick={() => setToolsOpen((open) => !open)}
-            >
-              {nav.toolsGroup}
-              <svg aria-hidden="true" viewBox="0 0 12 12" className={cn("h-3 w-3 transition-transform duration-[160ms]", toolsOpen && "rotate-180")}>
-                <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
-              </svg>
-            </button>
-            <div id={toolsPanelId} hidden={!toolsOpen} className={cn(styles.dropdown, "absolute right-0 top-full z-50 w-[23rem] pt-2")}>
-              <ul className="rounded-[var(--radius-sheet)] border border-rule bg-raised py-2">
-                {tools.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      aria-current={isActive(item.href) ? "page" : undefined}
-                      onClick={() => setToolsOpen(false)}
-                      className="block px-5 py-3 transition-colors duration-[160ms] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-sheet focus-visible:bg-sheet"
-                    >
-                      <span className={cn("block text-[0.9375rem] font-semibold", isActive(item.href) ? "text-gold" : "text-fg")}>{item.label}</span>
-                      <span className="mt-0.5 block text-meta text-fg-subtle">{item.description}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </nav>
 
         <div className="hidden shrink-0 items-center gap-4 lg:flex">
@@ -272,23 +187,9 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
                 </li>
               ))}
             </ul>
-            <p className="label mt-8">{nav.toolsGroup}</p>
-            <ul className="mt-2">
-              {tools.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    className={cn("flex min-h-12 items-center text-[1.0625rem]", isActive(item.href) ? "text-gold" : "text-fg")}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-auto pt-10 text-meta text-fg-subtle">
-              {company.street}, {company.city}
-            </p>
+            <Link href={`/${locale}/contact`} className="mt-auto inline-flex min-h-11 items-center pt-10 text-meta text-fg-subtle">
+              {nav.contact}
+            </Link>
           </nav>
         </div>
       ) : null}

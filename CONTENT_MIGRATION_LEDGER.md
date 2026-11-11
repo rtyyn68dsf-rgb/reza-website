@@ -248,3 +248,20 @@ tijdelijk beïnvloeden; Roberto beslist of dit zo live gaat** (alternatief: alle
 - Tekst van de toestemmingsbalk en de toestemmingscheckbox van het formulier: identiek. De checkbox is nog steeds
   verplicht; alleen de vormgeving van het formulier is veranderd.
 - De server action `src/app/[locale]/contact/actions.ts` is ongewijzigd.
+
+## 12. Koerswijziging 11 november 2026 (besluit Roberto Djaló)
+
+REZA Health & Performance biedt geen 1-op-1- en 1-op-2-training meer. Waar de dienst-content is gebleven:
+
+| Onderdeel (vóór 11-11-2026) | Wat ermee gebeurde | Nieuwe locatie |
+| --- | --- | --- |
+| Homepage: herkenning, coach, 1-op-1/1-op-2, vijf pijlers, werkwijze, proefles | Verwijderd | Homepage: artikelen, bibliotheek, Strength Tracker, in het verschiet (2028), groepslessen/REZA Fit, Performance Profile |
+| Performance Folio (pijlers, stappen) | Vervangen | "Stand van REZA" (`HomeFolio`): bibliotheek, artikelen, app, groepslessen, 2028 |
+| `/begeleiding`, `/werkwijze` | Verwijderd, 308 naar `/groepslessen` | Formulering over spierversterkende activiteit (Momma e.a. 2022) hergebruikt op `/groepslessen` |
+| `/maaltijdbriefing` | Verwijderd, 308 naar `/` | Niet overgenomen (was onderdeel van de begeleiding) |
+| `/strength-log` | Hernoemd, 308 naar `/strength-tracker` | Zelfde verhaal, zonder coach-verwijzing; termijn zomer 2027 |
+| `/contact` met proeflesformulier | Formulier verwijderd | `/contact`: e-mail, groepslessen, REZA Fit |
+| Over REZA: "Wat u hiervan merkt", vorm, locatie | Herschreven | "Waar REZA nu aan werkt"; achtergrond, naam en waarden behouden |
+| Slotalinea drie gepubliceerde artikelen ("lees hoe onze persoonlijke begeleiding werkt") | Herschreven, link naar `/groepslessen` | `src/data/blog.ts` (oktober minimale dosis, oktober creatine, november zwaar of licht) |
+| Bibliotheek, artikelen, juridische pagina's | Inhoud ongewijzigd | Alleen de vervolgknoppen wijzen nu naar artikelen en groepslessen |
+

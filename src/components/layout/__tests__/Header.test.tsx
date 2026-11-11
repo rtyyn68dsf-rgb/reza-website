@@ -24,14 +24,14 @@ function localeSwitches(container: HTMLElement) {
 
 describe("Header localewissel", () => {
   it("toont desktop en mobiel permanent op een Nederlandse pagina", () => {
-    pathname = "/nl/begeleiding";
+    pathname = "/nl/groepslessen";
     const { container } = render(<Header locale="nl" dictionary={nl} />);
     const switches = localeSwitches(container);
 
     expect(switches.desktop?.textContent).toBe("EN");
     expect(switches.mobile?.textContent).toBe("EN");
-    expect(switches.desktop?.getAttribute("href")).toBe("/en/begeleiding");
-    expect(switches.mobile?.getAttribute("href")).toBe("/en/begeleiding");
+    expect(switches.desktop?.getAttribute("href")).toBe("/en/groepslessen");
+    expect(switches.mobile?.getAttribute("href")).toBe("/en/groepslessen");
   });
 
   it("toont desktop en mobiel permanent op een Engelse pagina", () => {
@@ -66,22 +66,22 @@ describe("Header localewissel", () => {
 });
 
 describe("Header hoofdmenu", () => {
-  it("zet de dienst bovenaan, bundelt kennis en tools, en houdt elke pagina bereikbaar", () => {
-    pathname = "/nl/werkwijze";
+  it("toont de kennis en de nieuwe koers, zonder dienst- of proeflespagina's (11-11-2026)", () => {
+    pathname = "/nl/onderzoeken";
     const { container } = render(<Header locale="nl" dictionary={nl} />);
-    const groups = container.querySelectorAll("[data-nav-group]");
-    expect([...groups].map((g) => g.textContent)).toEqual(["Kennis & tools"]);
+    expect(container.querySelectorAll("[data-nav-group]")).toHaveLength(0);
 
     const desktopNav = container.querySelector('nav[aria-label="Hoofdnavigatie"]');
     const hrefs = [...(desktopNav?.querySelectorAll("a") ?? [])].map((a) => a.getAttribute("href"));
-    expect(hrefs.slice(0, 3)).toEqual(["/nl/begeleiding", "/nl/werkwijze", "/nl/over-reza"]);
-    for (const path of ["over-reza", "begeleiding", "werkwijze", "onderzoeken", "blog", "maaltijdbriefing", "strength-log"]) {
-      expect(hrefs).toContain(`/nl/${path}`);
+    expect(hrefs).toEqual(["/nl/onderzoeken", "/nl/strength-tracker", "/nl/groepslessen", "/nl/over-reza"]);
+    expect(desktopNav?.querySelector('a[aria-current="page"]')?.getAttribute("href")).toBe("/nl/onderzoeken");
+    for (const path of ["begeleiding", "werkwijze", "maaltijdbriefing", "strength-log", "contact"]) {
+      expect(hrefs).not.toContain(`/nl/${path}`);
     }
 
     const cta = container.querySelector('[data-cta-surface="header"]');
-    expect(cta?.textContent).toBe("Plan uw gratis proefles");
-    expect(cta?.getAttribute("href")).toBe("/nl/contact");
+    expect(cta?.textContent).toBe("Lees de artikelen");
+    expect(cta?.getAttribute("href")).toBe("/nl/blog");
   });
 });
 
@@ -100,7 +100,8 @@ describe("Header mobiel menu", () => {
     expect(document.body.style.overflow).toBe("hidden");
     const mobileNav = screen.getByRole("navigation", { name: "Mobiele navigatie" });
     expect(mobileNav.contains(document.activeElement)).toBe(true);
-    expect(mobileNav.querySelector('[data-cta-surface="mobile_menu"]')?.getAttribute("href")).toBe("/nl/contact");
+    expect(mobileNav.querySelector('[data-cta-surface="mobile_menu"]')?.getAttribute("href")).toBe("/nl/blog");
+    expect(mobileNav.querySelector('a[href="/nl/contact"]')).not.toBeNull();
   });
 
   it("sluit met Escape en geeft de focus terug aan de menuknop", async () => {

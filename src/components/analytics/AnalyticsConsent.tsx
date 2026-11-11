@@ -19,8 +19,6 @@ declare global {
 
 const STORAGE_KEY = "reza_analytics_consent";
 const CONSENT_EVENT = "reza-analytics-consent";
-/** Wordt door het contactformulier uitgestuurd na een geslaagde verzending. */
-export const FORM_SUCCESS_EVENT = "reza-form-success";
 
 function subscribeToConsent(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -105,6 +103,9 @@ export function meaningfulActionEvent(href: string): string | null {
     return "performance_profile_start";
   }
   if (href.includes("/quickscan")) return "quickscan_start";
+  // Doorverwijzingen (11-11-2026), herkend aan de campagne uit src/data/partners.ts.
+  if (href.includes("utm_campaign=groepslessen")) return "group_class_referral";
+  if (href.includes("utm_campaign=persoonlijke_begeleiding")) return "personal_coaching_referral";
   if (href.includes("/contact") || href.startsWith("mailto:") || href.startsWith("tel:")) {
     return "contact_start";
   }
@@ -136,19 +137,10 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
 
   useEffect(() => {
     if (choice !== "granted") return;
+    // Sinds 11-11-2026 is er geen formulier meer; alleen klikken op betekenisvolle links tellen.
     document.addEventListener("click", trackMeaningfulAction);
-    /*
-     * Conversie pas na een bevestigde verzending (redesign 14-10-2026). Was:
-     * `form_submit` bij élke submit, ook als de validatie faalde of de
-     * bezorging mislukte. ContactForm stuurt FORM_SUCCESS_EVENT alleen uit
-     * wanneer de server action `success` teruggeeft. Er gaan geen
-     * formuliergegevens mee, dus ook geen gezondheidsinformatie.
-     */
-    const onSuccess = () => window.gtag?.("event", "form_submit");
-    window.addEventListener(FORM_SUCCESS_EVENT, onSuccess);
     return () => {
       document.removeEventListener("click", trackMeaningfulAction);
-      window.removeEventListener(FORM_SUCCESS_EVENT, onSuccess);
     };
   }, [choice]);
 

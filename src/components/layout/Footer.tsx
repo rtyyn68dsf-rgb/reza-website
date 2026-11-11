@@ -7,9 +7,10 @@ import { ConsentSettingsLink } from "@/components/analytics/ConsentSettingsLink"
 import { Button } from "@/components/ui/Button";
 
 /**
- * Footer (redesign 14-10-2026): het volledige REZA-logo, één rustige
- * proefles-actie, drie linkgroepen en de vaste bedrijfsidentiteit uit
- * `src/data/company.ts`. Alle links ≥44px hoog op aanraakschermen.
+ * Footer (11-11-2026): het volledige REZA-logo, één rustige actie naar de
+ * artikelen, drie linkgroepen (kennis, REZA, juridisch) en de vaste
+ * bedrijfsidentiteit uit `src/data/company.ts`. Alle links ≥44px hoog op
+ * aanraakschermen.
  */
 export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const year = new Date().getFullYear();
@@ -17,21 +18,19 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
 
   const groups: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
     {
-      title: footer.groups.practice,
+      title: footer.groups.knowledge,
       links: [
-        { href: `/${locale}/begeleiding`, label: nav.begeleiding },
-        { href: `/${locale}/werkwijze`, label: nav.werkwijze },
-        { href: `/${locale}/over-reza`, label: nav.overReza },
-        { href: `/${locale}/contact`, label: nav.contact },
+        { href: `/${locale}/blog`, label: nav.blog },
+        { href: `/${locale}/onderzoeken`, label: nav.onderzoeken },
       ],
     },
     {
-      title: footer.groups.knowledge,
+      title: footer.groups.reza,
       links: [
-        { href: `/${locale}/onderzoeken`, label: nav.onderzoeken },
-        { href: `/${locale}/blog`, label: nav.blog },
-        { href: `/${locale}/maaltijdbriefing`, label: nav.maaltijdbriefing },
-        { href: `/${locale}/strength-log`, label: nav.strengthLog },
+        { href: `/${locale}/strength-tracker`, label: nav.strengthTracker },
+        { href: `/${locale}/groepslessen`, label: nav.groepslessen },
+        { href: `/${locale}/over-reza`, label: nav.overReza },
+        { href: `/${locale}/contact`, label: nav.contact },
       ],
     },
     {
@@ -60,7 +59,7 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
               </a>
             </dd>
           </dl>
-          <Button href={`/${locale}/contact`} variant="secondary" className="mt-6" data-cta="primary" data-cta-surface="footer">
+          <Button href={`/${locale}/blog`} variant="secondary" className="mt-6" data-cta="primary" data-cta-surface="footer">
             {nav.cta}
           </Button>
         </div>

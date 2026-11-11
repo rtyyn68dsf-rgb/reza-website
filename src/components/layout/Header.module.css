@@ -6,10 +6,6 @@
   animation: panel-in 200ms var(--ease-out);
 }
 
-.dropdown:not([hidden]) {
-  animation: dropdown-in 160ms var(--ease-out);
-}
-
 @keyframes panel-in {
   from {
     opacity: 0;
@@ -17,19 +13,8 @@
   }
 }
 
-@keyframes dropdown-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .panel {
-    animation-name: fade-in;
-  }
-
-  .dropdown:not([hidden]) {
     animation-name: fade-in;
   }
 }

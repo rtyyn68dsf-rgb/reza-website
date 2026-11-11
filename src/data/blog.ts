@@ -423,8 +423,8 @@ export const blogPosts: BlogPost[] = [
         en: "You do not need to wait for an empty diary. Two fixed strength sessions a week are a good start. What comes next depends on your progress, your recovery and your goal. Sometimes more volume makes sense at that point, sometimes it does not.",
       },
       {
-        nl: "Dit artikel is algemene uitleg. Persoonlijke coaching gaat verder: daar kijken we naar uw situatie, uw belastbaarheid en uw doelen, en stemmen we de dosis daarop af. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=oktober_2026_minimale_dosis). Dat kost ongeveer vier minuten en laat zien welke factor uw vooruitgang op dit moment het meest begrenst. U kunt ook lezen hoe onze [persoonlijke begeleiding](/nl/begeleiding) werkt.",
-        en: "This article is general education. Personal coaching goes further: there we look at your situation, your capacity and your goals, and tailor the dose to them. You can read how our [personal coaching](/en/begeleiding) works.",
+        nl: "Dit artikel is algemene uitleg. Persoonlijke begeleiding gaat verder: daar wordt gekeken naar uw situatie, uw belastbaarheid en uw doelen, en wordt de dosis daarop afgestemd. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=oktober_2026_minimale_dosis). Dat kost ongeveer vier minuten en laat zien welke factor uw vooruitgang op dit moment het meest begrenst. Wilt u trainen onder begeleiding? Kijk dan bij de [groepslessen](/nl/groepslessen), of voor 1-op-1 en 1-op-2 bij REZA Fit.",
+        en: "This article is general education. Personal coaching goes further: it looks at your situation, your capacity and your goals, and tailors the dose to them. Would you like to train with a coach? See the [group classes](/en/groepslessen), or REZA Fit for one-on-one and one-on-two coaching.",
       },
     ],
     gerelateerdeSlugs: ["trainen-tot-falen-of-niet", "gewoontes-vormen-voor-consistentie"],
@@ -576,8 +576,8 @@ export const blogPosts: BlogPost[] = [
         en: "Creatine is not a substitute for training and not a shortcut to more muscle. If you train consistently and eat well, you might consider it as a small addition. Whether that makes sense for you depends on your goal, your health and what you already do.",
       },
       {
-        nl: "Dit artikel is algemene uitleg. Persoonlijke coaching gaat verder: daar kijken we naar uw situatie, uw belastbaarheid en uw doelen, en wat voor u de volgende stap is. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=oktober_2026_creatine). Dat kost ongeveer vier minuten en laat zien welke factor uw vooruitgang op dit moment het meest begrenst. U kunt ook lezen hoe onze [persoonlijke begeleiding](/nl/begeleiding) werkt.",
-        en: "This article is general education. Personal coaching goes further: there we look at your situation, your capacity and your goals, and at what the next step is for you. You can read how our [personal coaching](/en/begeleiding) works.",
+        nl: "Dit artikel is algemene uitleg. Persoonlijke begeleiding gaat verder: daar wordt gekeken naar uw situatie, uw belastbaarheid en uw doelen, en naar wat voor u de volgende stap is. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=oktober_2026_creatine). Dat kost ongeveer vier minuten en laat zien welke factor uw vooruitgang op dit moment het meest begrenst. Wilt u trainen onder begeleiding? Kijk dan bij de [groepslessen](/nl/groepslessen), of voor 1-op-1 en 1-op-2 bij REZA Fit.",
+        en: "This article is general education. Personal coaching goes further: it looks at your situation, your capacity and your goals, and at what the next step is for you. Would you like to train with a coach? See the [group classes](/en/groepslessen), or REZA Fit for one-on-one and one-on-two coaching.",
       },
     ],
     gerelateerdeSlugs: ["minimale-effectieve-dosis-krachttraining", "eiwitinname-hoeveelheid-timing"],
@@ -714,8 +714,8 @@ export const blogPosts: BlogPost[] = [
         en: "Do you have joint or back complaints, an injury, a heart or vascular condition, high blood pressure, or do you take medication? Then talk to your doctor or physiotherapist before you change your loading. A result in the groups studied says nothing about your situation.",
       },
       {
-        nl: "Dit artikel is algemene uitleg. Persoonlijke coaching gaat verder: daar kijken we naar uw situatie, uw belastbaarheid en uw doelen, en wat voor u de volgende stap is. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_zwaar_of_licht). Dat kost ongeveer vier minuten en laat zien welke factor uw vooruitgang op dit moment het meest begrenst. U kunt ook lezen hoe onze [persoonlijke begeleiding](/nl/begeleiding) werkt.",
-        en: "This article is general education. Personal coaching goes further: there we look at your situation, your capacity and your goals, and at what the next step is for you. You can read how our [personal coaching](/en/begeleiding) works.",
+        nl: "Dit artikel is algemene uitleg. Persoonlijke begeleiding gaat verder: daar wordt gekeken naar uw situatie, uw belastbaarheid en uw doelen, en naar wat voor u de volgende stap is. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_zwaar_of_licht). Dat kost ongeveer vier minuten en laat zien welke factor uw vooruitgang op dit moment het meest begrenst. Wilt u trainen onder begeleiding? Kijk dan bij de [groepslessen](/nl/groepslessen), of voor 1-op-1 en 1-op-2 bij REZA Fit.",
+        en: "This article is general education. Personal coaching goes further: it looks at your situation, your capacity and your goals, and at what the next step is for you. Would you like to train with a coach? See the [group classes](/en/groepslessen), or REZA Fit for one-on-one and one-on-two coaching.",
       },
     ],
     gerelateerdeSlugs: ["trainen-tot-falen-of-niet", "minimale-effectieve-dosis-krachttraining"],

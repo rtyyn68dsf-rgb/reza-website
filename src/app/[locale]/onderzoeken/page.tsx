@@ -162,8 +162,8 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
             <CtaRow
               className="mt-8"
               surface="onderzoeken"
-              primary={{ href: `/${locale}/contact`, label: t.ctaPrimary }}
-              secondary={{ href: `/${locale}/begeleiding`, label: t.ctaSecondary }}
+              primary={{ href: `/${locale}/blog`, label: t.ctaPrimary }}
+              secondary={{ href: `/${locale}/groepslessen`, label: t.ctaSecondary }}
             />
           </div>
         </Spread>

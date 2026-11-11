@@ -10,12 +10,26 @@ function sourceFiles(directory: string): string[] {
   });
 }
 
+/*
+ * Koerswijziging 11-11-2026 (besluit Roberto Djaló): REZA Health & Performance
+ * noemt voortaan bewust REZA AI Solutions (mede-ontwikkelaar van de Strength
+ * Tracker) en verwijst naar Open Air Baarn, Open Air Amersfoort en REZA Fit.
+ * Die namen zijn daarom uit de verboden lijst gehaald. De externe leadmerken
+ * blijven buiten de site, en de adressen van de doorverwijzingen staan op één
+ * plek (src/data/partners.ts).
+ */
 describe("publieke merkgrens", () => {
-  it("houdt AI Solutions en externe leadmerken buiten REZA Health", () => {
-    const publicSource = sourceFiles(join(process.cwd(), "src"))
-      .map((path) => readFileSync(path, "utf8"))
-      .join("\n");
+  const files = sourceFiles(join(process.cwd(), "src"));
 
-    expect(publicSource).not.toMatch(/REZA AI Solutions|ClientFlow|ServiceFlow|Open\s?Air/i);
+  it("houdt externe leadmerken buiten REZA Health", () => {
+    const publicSource = files.map((path) => readFileSync(path, "utf8")).join("\n");
+    expect(publicSource).not.toMatch(/ClientFlow|ServiceFlow/i);
+  });
+
+  it("zet de adressen van de doorverwijzingen alleen in src/data/partners.ts", () => {
+    const elders = files.filter(
+      (path) => !path.endsWith(join("data", "partners.ts")) && /openair(baarn|amersfoort)\.nl|rezafit\.nl/i.test(readFileSync(path, "utf8")),
+    );
+    expect(elders).toEqual([]);
   });
 });

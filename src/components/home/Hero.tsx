@@ -1,14 +1,13 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { CtaRow } from "@/components/ui/CtaRow";
-import { PerformanceFolio } from "@/components/home/PerformanceFolio";
+import { HomeFolio } from "@/components/home/HomeFolio";
 
 /**
- * Hero (redesign 14-10-2026). Binnen vijf seconden: wat (persoonlijke
- * begeleiding in kracht, voeding en herstel), hoe (alleen 1-op-1 of 1-op-2),
- * waar (Amersfoort) en de eerste stap (gratis proefles). Op 390×667 staat de
- * knop volledig in beeld; het Performance Folio volgt op mobiel daaronder en
- * staat op desktop ernaast.
+ * Hero (11-11-2026). Binnen vijf seconden: wat dit is (onderbouwde kennis
+ * over kracht, gezondheid en prestatie), dat het openbaar is en elke week
+ * groeit, en waar u begint: de artikelen, met de bibliotheek als tweede
+ * route. Het folio "Stand van REZA" staat op mobiel eronder, op desktop ernaast.
  */
 export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { hero } = dictionary.home;
@@ -22,8 +21,8 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
           <CtaRow
             className="mt-6 sm:mt-8"
             surface="hero"
-            primary={{ href: `/${locale}/contact`, label: hero.ctaPrimary }}
-            secondary={{ href: `/${locale}/werkwijze`, label: hero.ctaSecondary }}
+            primary={{ href: `/${locale}/blog`, label: hero.ctaPrimary }}
+            secondary={{ href: `/${locale}/onderzoeken`, label: hero.ctaSecondary }}
             note={
               <>
                 <p>{hero.facts}</p>
@@ -33,7 +32,7 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
           />
         </div>
         <div className="lg:pt-3">
-          <PerformanceFolio locale={locale} dictionary={dictionary} />
+          <HomeFolio locale={locale} dictionary={dictionary} />
         </div>
       </div>
     </section>

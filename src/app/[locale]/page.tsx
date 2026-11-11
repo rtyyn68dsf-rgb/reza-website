@@ -3,13 +3,13 @@ import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Chapter } from "@/components/ui/Chapter";
 import { Hero } from "@/components/home/Hero";
-import { Recognition } from "@/components/home/Recognition";
-import { Coach } from "@/components/home/Coach";
-import { FormatChapter, HowItWorks } from "@/components/home/HowItWorks";
+import { LatestArticles } from "@/components/home/LatestArticles";
 import { Evidence } from "@/components/home/Evidence";
-import { Further } from "@/components/home/Further";
-import { TrialChapter } from "@/components/home/TrialChapter";
+import { Groups } from "@/components/home/Groups";
+import { Ahead } from "@/components/home/Ahead";
+import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
 
 export async function generateMetadata({
   params,
@@ -30,17 +30,16 @@ export async function generateMetadata({
 }
 
 /**
- * Homepage (redesign 14 oktober 2026): acht hoofdstukken, één primaire actie.
+ * Homepage (koerswijziging 11 november 2026): informeren, inspireren,
+ * doorverwijzen. Geen dienst meer om te verkopen.
  *
- * 1 Hero met het Performance Folio → 2 Herkenning → 3 Wie u begeleidt →
- * 4 Alleen 1-op-1 en 1-op-2 → 5 Vijf pijlers en de werkwijze → 6 Het bewijs
- * (live bibliotheekstand) → 7 Verder in uw eigen tempo (profiel, artikelen,
- * tools) → 8 De proefles.
+ * 1 Hero met "Stand van REZA" → 2 Nieuwste artikelen (de funnel vanaf
+ * Instagram) → 3 De onderzoeksbibliotheek (live stand) → 4 Wat eraan komt:
+ * Strength Tracker (zomer 2027) en in het verschiet (2028) → 5 Samen sporten:
+ * groepslessen en REZA Fit → 6 Performance Profile (alleen NL).
  *
- * Alle primaire knoppen gaan naar /{locale}/contact; daar staat het enige
- * formulier. Verdieping staat op de binnenpagina's; zie
- * CONTENT_MIGRATION_LEDGER.md voor waar elk onderdeel van de vorige versie
- * terechtkwam.
+ * De gouden knop gaat naar de artikelen. Waar de vorige versie (1-op-1,
+ * proefles) terechtkwam: CONTENT_MIGRATION_LEDGER.md.
  */
 export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -50,13 +49,15 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
     <>
       <JsonLd data={buildBreadcrumb([{ name: dictionary.meta.siteName }])} />
       <Hero locale={locale} dictionary={dictionary} />
-      <Recognition dictionary={dictionary} />
-      <Coach locale={locale} dictionary={dictionary} />
-      <FormatChapter dictionary={dictionary} />
-      <HowItWorks locale={locale} dictionary={dictionary} />
+      <LatestArticles locale={locale} dictionary={dictionary} />
       <Evidence locale={locale} dictionary={dictionary} />
-      <Further locale={locale} dictionary={dictionary} />
-      <TrialChapter locale={locale} dictionary={dictionary} />
+      <Ahead locale={locale} dictionary={dictionary} />
+      <Groups locale={locale} dictionary={dictionary} />
+      {locale === "nl" ? (
+        <Chapter aria-label="Performance Profile">
+          <PerformanceProfileCard placement="home" className="max-w-[44rem]" />
+        </Chapter>
+      ) : null}
     </>
   );
 }
