@@ -539,7 +539,7 @@ export const nl = {
         title: "Wie eraan bouwt",
         body: [
           "REZA Health & Performance ontwikkelt de Strength Tracker samen met REZA Legal en REZA AI Solutions. De app wordt voorbereid voor iOS en Android en wordt verwacht in de zomer van 2027.",
-          "Tot die tijd is er niets te downloaden. Zodra er meer te melden is, staat het op deze pagina.",
+          "Tot die tijd is er niets te downloaden. Wilt u het bouwproces van dichtbij volgen? Zet uzelf op de wachtlijst, onderaan deze pagina.",
         ],
       },
     ],
@@ -576,6 +576,47 @@ export const nl = {
       forgot: "Wachtwoord vergeten?",
       available: "Verwacht in de zomer van 2027",
       preview: "Vooruitblik · nog niet in gebruik",
+    },
+  },
+  /**
+   * Wachtlijsten (11-11-2026): updates over het bouwproces van de Strength
+   * Tracker, en over de verrassing van 2028. Toestemming via een los, niet
+   * vooraf aangevinkt vakje; logica in src/lib/waitlist*.ts.
+   */
+  waitlist: {
+    firstNameLabel: "Voornaam",
+    optionalLabel: "optioneel",
+    emailLabel: "E-mailadres",
+    emailPlaceholder: "naam@voorbeeld.nl",
+    submitting: "Bezig met aanmelden…",
+    privacyNote: "We gebruiken uw e-mailadres alleen voor deze updates en delen het met niemand. Afmelden kan altijd, met één antwoord op een update.",
+    privacyLinkLabel: "Privacyverklaring",
+    successTitle: "U staat op de lijst.",
+    confirmationSent: "Er is een bevestiging onderweg naar uw inbox. Ziet u die niet, kijk dan ook bij ongewenste e-mail.",
+    confirmationFailed: "Uw aanmelding is binnen, maar de bevestigingsmail kon niet worden verstuurd.",
+    errors: {
+      required: "Vul uw e-mailadres in.",
+      invalidEmail: "Vul een geldig e-mailadres in.",
+      tooLong: "Dit veld is te lang.",
+      consent: "Vink het vakje aan als u de updates wilt ontvangen.",
+      rateLimited: "U heeft zich zojuist al aangemeld. Probeert u het later nog eens.",
+      sendFailed: "Aanmelden lukte nu niet. Probeer het later opnieuw, of mail naar info@rezahealthandperformance.nl.",
+    },
+    app: {
+      eyebrow: "Wachtlijst",
+      title: "Kijk mee terwijl we bouwen",
+      lead: "De Strength Tracker wordt gebouwd door REZA Health & Performance, samen met REZA Legal en REZA AI Solutions. Op de wachtlijst kijkt u mee achter de schermen: periodiek een update over nieuwe features, de keuzes die we maken en sneak peeks van wat eraan komt. En u hoort het als eerste wanneer de app live gaat.",
+      consent: "Ja, houd mij periodiek op de hoogte van de ontwikkeling van de REZA Strength Tracker.",
+      submit: "Zet mij op de wachtlijst",
+      successBody: "U krijgt periodiek een update over het bouwproces, en bericht zodra de app live gaat.",
+    },
+    horizon: {
+      eyebrow: "Wachtlijst",
+      title: "Als eerste weten wat er komt",
+      lead: "Wat er in 2028 gebeurt, houden we nog even voor ons. Behalve voor wie op de lijst staat: u hoort als eerste wat het wordt, waar en wanneer.",
+      consent: "Ja, houd mij op de hoogte van wat REZA Health & Performance voor 2028 voorbereidt.",
+      submit: "Houd mij op de hoogte",
+      successBody: "U hoort het als eerste zodra we er meer over kunnen vertellen.",
     },
   },
   /*
