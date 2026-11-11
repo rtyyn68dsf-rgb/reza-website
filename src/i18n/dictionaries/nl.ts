@@ -1,76 +1,68 @@
 import { errorCopy } from "../error-copy";
 
 /**
- * Nederlandse content, primaire taal. Bron: content-pack van de "REZA
- * Health & Performance content audit" (opgeleverd 12 augustus 2026,
- * Notion-project, gespiegeld in `content-pack/` in deze repo). Verwerkt
- * op [datum verwerking]: fixt de vier-versus-vijf-pijlerfout, koppelt de
- * Werkwijze-pagina los van de homepage-teaser, en vervangt de dunste
- * pagina's (Over REZA, Strength Log, Onderzoeken) door de nieuwe copy.
+ * Nederlandse content, primaire taal.
  *
- * Zeven feiten ontbraken in de brondocumenten (vestigingsplaats,
- * adresgegevens, duur van de kennismaking, reactietermijn, jaren
- * ondernemerschap, opleidingen, status van Strength Log). Die zijn hier
- * bewust niet verzonnen: zinnen die er specifiek om vroegen zijn
- * herschreven zodat ze zonder het ontbrekende feit alsnog volledig en
- * correct zijn, in plaats van een `[[placeholder]]` live te tonen. Zodra
- * Roberto deze gegevens aanlevert (zie content-pack/07, sectie E1) kunnen
- * de aangeduide regels verder aangescherpt worden.
- * Geen verzonnen prijzen, testimonials, keurmerken of onderzoeksclaims.
+ * Koerswijziging 11 november 2026 (besluit Roberto Djaló): REZA Health &
+ * Performance geeft geen 1-op-1- of 1-op-2-training meer. De site is een
+ * plek om te informeren, te inspireren en door te verwijzen:
+ * - kennis: de onderzoeksbibliotheek (wekelijks aangevuld) en de artikelen
+ *   (maandelijks), de bestemming van de Instagram-funnel;
+ * - de REZA Strength Tracker, in ontwikkeling met REZA Legal en REZA AI
+ *   Solutions, verwacht in de zomer van 2027;
+ * - in het verschiet (2028): indoor high performance training, bewust zonder
+ *   datum, naam of details;
+ * - wie wil sporten: groepslessen bij Open Air Baarn en Open Air Amersfoort,
+ *   persoonlijke begeleiding bij REZA Fit (adressen in src/data/partners.ts).
+ * Waar de dienst-copy van vóór 11-11-2026 terechtkwam: CONTENT_MIGRATION_LEDGER.md.
+ *
+ * Vaste regel: geen verzonnen prijzen, testimonials, keurmerken of
+ * onderzoeksclaims, en geen appfuncties of lanceerdetails die niet vaststaan.
  */
 export const nl = {
   meta: {
     siteName: "REZA Health & Performance",
     defaultDescription:
-      "Persoonlijke 1-op-1 en 1-op-2 begeleiding op het gebied van kracht, gezondheid en prestatie, voor uzelf en voor wie op u rekent.",
+      "Onderzoek en artikelen over kracht, gezondheid en prestatie, vertaald naar de praktijk en elke week aangevuld.",
   },
   /**
-   * Navigatie (redesign 14 oktober 2026). Eén naam per onderdeel: de
-   * onderzoeksbibliotheek heet overal "Onderzoeksbibliotheek" (was "Evidence
-   * library" én "Onderzoeken"), de blog heet "Artikelen". De dienst staat
-   * voortaan bovenaan: Begeleiding, Werkwijze en Over REZA zijn losse
-   * menu-items; bibliotheek, artikelen en de twee tools staan onder "Kennis &
-   * tools". Elke pagina blijft bereikbaar vanuit het hoofdmenu.
+   * Navigatie (11-11-2026). De artikelen zijn de eerste bestemming van de
+   * funnel en daarom de gouden knop; de bibliotheek, de app, de groepslessen
+   * en Over REZA staan als gewone menu-items. Elke pagina blijft bereikbaar
+   * vanuit het hoofdmenu.
    */
   nav: {
     home: "Home",
     overReza: "Over REZA",
-    begeleiding: "Begeleiding",
-    werkwijze: "Werkwijze",
-    strengthLog: "REZA Strength Log",
-    maaltijdbriefing: "Maaltijdbriefing",
     onderzoeken: "Onderzoeksbibliotheek",
     blog: "Artikelen",
+    strengthTracker: "Strength Tracker",
+    groepslessen: "Groepslessen",
     contact: "Contact",
     privacy: "Privacyverklaring",
     cookies: "Cookieverklaring",
     disclaimer: "Disclaimer",
     cookieSettings: "Cookie-instellingen",
-    cta: "Plan uw gratis proefles",
-    toolsGroup: "Kennis & tools",
-    strengthLogShort: "Strength Log",
+    cta: "Lees de artikelen",
     menu: {
       descriptions: {
-        overReza: "Wie u begeleidt en waarom het zo precies gaat",
-        begeleiding: "1-op-1 of 1-op-2, vijf pijlers in één plan",
-        werkwijze: "Hoe een traject stap voor stap verloopt",
         onderzoeken: "Openbare bibliotheek met onderzoek, in gewone taal",
-        blog: "Artikelen over training, voeding en herstel",
-        maaltijdbriefing: "Uw voeding vastleggen met een foto · demo",
-        strengthLog: "De trainingsapp · lancering 1 januari 2027",
+        strengthTracker: "De trainingsapp · verwacht in de zomer van 2027",
+        groepslessen: "Buiten sporten in Baarn en Amersfoort",
+        overReza: "Wie erachter zit en waar REZA naartoe gaat",
       },
     },
   },
   footer: {
-    tagline: "Persoonlijke, wetenschappelijk onderbouwde begeleiding voor kracht, gezondheid en prestatie.",
+    tagline: "Onderbouwde kennis over kracht, gezondheid en prestatie. Openbaar en elke week aangevuld.",
     rights: "Alle rechten voorbehouden.",
     langSwitchLabel: "Taal",
     groups: {
-      practice: "Begeleiding",
-      knowledge: "Kennis & tools",
+      knowledge: "Kennis",
+      reza: "REZA",
       legal: "Juridisch",
     },
-    locationLabel: "Locatie",
+    locationLabel: "Vestiging",
     kvkLabel: "KvK",
   },
   a11y: {
@@ -91,421 +83,162 @@ export const nl = {
     breadcrumb: "Kruimelpad",
     externalLink: "opent een andere website",
   },
-  /**
-   * Kantlijnfeiten voor binnenpagina's (revisieronde 2, 14-10-2026): de kantlijn
-   * draagt wat vaststaat, zodat hij geen lege kolom is. Alleen bevestigde feiten.
-   */
+  /** Kantlijnfeiten voor binnenpagina's: alleen wat vaststaat. */
   facts: {
     formLabel: "Vorm",
-    formValue: "1-op-1 of 1-op-2",
-    firstStepLabel: "Eerste stap",
-    firstStepValue: "Gratis proefles van 60 minuten",
-    locationLabel: "Locatie",
-    locationValue: "Stadsring 201, Amersfoort",
-    stepsLabel: "Opbouw",
-    stepsValue: "Zes stappen, de laatste twee doorlopend",
+    locationsLabel: "Locaties",
     publicationsLabel: "Publicaties",
     updatedLabel: "Bijgewerkt",
     articlesLabel: "Artikelen",
     statusLabel: "Status",
   },
   home: {
-    /**
-     * Eigen meta-titel/-beschrijving voor de homepage (voorheen hergebruikte
-     * generateMetadata simpelweg `home.hero.eyebrow`, de merknaam, als
-     * title — een gemiste SEO-kans die de audit als vastgestelde
-     * inconsistentie benoemt). Vestigingsplaats ontbreekt nog: de titel is
-     * al wel beschrijvend, de plaatsnaam kan er later voor worden
-         * toegevoegd zonder de rest te herschrijven.
-     */
     meta: {
-      title: "Persoonlijke kracht- en gezondheidsbegeleiding in Amersfoort | REZA",
+      title: "Onderzoek en artikelen over kracht, gezondheid en prestatie | REZA",
       description:
-        "1-op-1 of 1-op-2 begeleiding in training, voeding en herstel. Een plan dat past bij uw lichaam, agenda en doelen. Start met een gratis proefles.",
+        "Een openbare onderzoeksbibliotheek en artikelen over training, voeding en herstel, in gewone taal en elke week aangevuld. Plus de REZA Strength Tracker, verwacht in de zomer van 2027.",
     },
     /**
-     * Hero (redesign 14 oktober 2026): binnen vijf seconden wat, voor wie,
-     * in welke vorm, waar en wat de eerste stap is. De primaire knop staat op
-     * 390×667 volledig in beeld; de vijf pijlers en het Performance Profile
-     * staan pas verderop.
+     * Hero (11-11-2026): binnen vijf seconden wat dit is (kennis, openbaar),
+     * waarom het te vertrouwen is (bronnen, ook waar het bewijs ophoudt) en
+     * waar u begint (de artikelen).
      */
     hero: {
-      kicker: "Persoonlijke begeleiding in Amersfoort, voor volwassenen met een vol leven",
-      title: "Sterker worden op een manier die in uw leven past.",
-      lead: "Persoonlijke begeleiding in kracht, voeding en herstel, alleen één-op-één of met z'n tweeën. Uw programma volgt uw lichaam, uw agenda en wat u in het dagelijks leven wilt kunnen.",
-      ctaPrimary: "Plan uw gratis proefles",
-      ctaSecondary: "Bekijk de werkwijze",
-      facts: "60 minuten · gratis en vrijblijvend · Stadsring 201, Amersfoort",
-      /** Alleen wat vaststaat: Roberto reageert persoonlijk op elke aanvraag. */
-      human: "Roberto Djaló, oprichter van REZA, neemt persoonlijk contact met u op.",
+      kicker: "Kennis over kracht, gezondheid en prestatie",
+      title: "Wat werkt, waarom het werkt en waar het bewijs ophoudt.",
+      lead: "REZA Health & Performance zoekt uit wat onderzoek zegt over training, voeding en herstel, en schrijft dat op in gewone taal. De onderzoeksbibliotheek en de artikelen zijn openbaar en groeien elke week.",
+      ctaPrimary: "Lees de artikelen",
+      ctaSecondary: "Bekijk de onderzoeksbibliotheek",
+      facts: "Gratis te lezen · geen account nodig · elke maand een nieuw artikel",
+      human: "Onder redactie van Roberto Djaló, oprichter van REZA.",
     },
     /**
-     * Het Performance Folio: de opbouw van elk traject op één vel. Bevat
-     * uitsluitend echte structuur (pijlers, stappen) en live bibliotheekdata;
-     * nooit persoonsgegevens of meetwaarden.
+     * Folio "Stand van REZA": wat er nu is en wat eraan komt, op één vel.
+     * Bibliotheek en artikelen zijn live uit de data; app en groepslessen
+     * zijn vaste feiten; het verschiet noemt alleen het jaar.
      */
     folio: {
-      title: "Performance Folio",
-      status: "Opbouw van elk traject",
-      pillarsLabel: "Vijf pijlers",
-      planLabel: "één plan",
-      stepsLabel: "Werkwijze",
-      onceLabel: "eenmalig",
-      loopLabel: "doorlopend",
-      libraryLabel: "Onderbouwing",
+      title: "Stand van REZA",
+      status: "Live uit de data",
+      libraryLabel: "Bibliotheek",
       libraryValue: "{count} publicaties, bijgewerkt op {date}",
-      footer: "Geen persoonsgegevens en geen meetwaarden. Uw eigen folio ontstaat tijdens de begeleiding.",
-    },
-    forWho: {
-      eyebrow: "Voor wie",
-      title: "Voor mensen die al iets geprobeerd hebben",
-      lead: "De meeste mensen die bij REZA komen zijn geen beginners. Ze hebben een sportschoolabonnement gehad, misschien een trainer, vaak een dieet. Wat ontbrak was niet de motivatie maar de richting: waarom deze oefening, waarom dit gewicht, waarom nu meer en straks minder. Die vragen krijgt u hier beantwoord voordat u ermee begint.",
-      points: [
-        {
-          title: "Werk dat voorgaat",
-          description:
-            "Uw agenda bepaalt wanneer u traint. Het programma wordt daaromheen gebouwd, niet andersom. Twee goede sessies per week die u volhoudt zijn meer waard dan vier die u na een maand laat vallen.",
-        },
-        {
-          title: "Een lichaam met een geschiedenis",
-          description:
-            "Een oude knieblessure, een rug die soms opspeelt, een schouder die niet alles meer doet. Dat is het uitgangspunt, geen belemmering. De programmering houdt er rekening mee in plaats van eromheen te werken.",
-        },
-        {
-          title: "Een reden die verder gaat dan uzelf",
-          description:
-            "Sterk en energiek blijven is zelden alleen een persoonlijk project. Het bepaalt wat u over tien jaar nog kunt voor de mensen om u heen.",
-        },
-      ],
-    },
-    pillars: {
-      eyebrow: "Vijf pijlers",
-      title: "Vijf gebieden die elkaar voortdurend beïnvloeden",
-      lead: "Trainen zonder voldoende te eten levert weinig op. Goed eten zonder te herstellen ook niet. En een programma dat op papier klopt maar niet in uw week past, klopt niet. Daarom worden deze vijf gebieden bij REZA samen bekeken, ook als u voor één ervan binnenkomt.",
-      items: [
-        {
-          title: "Training & beweging",
-          description: "Techniek, belasting en opbouw, afgestemd op wat uw lichaam nu aankan.",
-        },
-        {
-          title: "Voeding",
-          description: "Energie-inname, eiwit en kwaliteit, vertaald naar wat u werkelijk eet op een doordeweekse dinsdag.",
-        },
-        {
-          title: "Gedrag en gewoontes",
-          description: "Gewoontes die standhouden op de weken dat het tegenzit. Gericht op gedrag, niet op motivatiepraat.",
-        },
-        {
-          title: "Prestatie",
-          description: "Kracht en functie die u merkt buiten de gym: trap op, koffer optillen, een dag doorstaan.",
-        },
-        {
-          title: "Herstel",
-          description: "Slaap en herstelcapaciteit bepalen hoeveel training zin heeft. Herstel is onderdeel van het programma.",
-        },
-      ],
-      linkLabel: "Bekijk de begeleiding",
-    },
-    /**
-     * Begeleidingsvorm. Lead versmald (14-10-2026): de oude zin deed een
-     * universele uitspraak over wat iedere trainer bij meer dan twee mensen
-     * kan zien; nu staat er wat REZA zelf doet en waarom.
-     */
-    vorm: {
-      eyebrow: "Hoe wij werken",
-      title: "Alleen 1-op-1 en 1-op-2",
-      lead: "REZA biedt geen groepslessen en geen training in kleine groepen. Dat is een bewuste keuze: we begeleiden nooit meer dan twee mensen tegelijk. Zo wordt bij iedere herhaling meegekeken en kan er direct worden bijgestuurd, in plaats van achteraf.",
-      items: [
-        {
-          ratio: "1:1",
-          title: "1-op-1",
-          description: "Volledige aandacht. Het programma, het tempo en de correcties zijn van u alleen.",
-        },
-        {
-          ratio: "1:2",
-          title: "1-op-2",
-          description: "Samen trainen met een partner, vriend of familielid. Twee programma's, één sessie, dezelfde mate van toezicht.",
-        },
-      ],
-    },
-    science: {
-      eyebrow: "Onderbouwing",
-      title: "Van onderzoek naar uw dinsdagavond",
-      lead: "Wetenschappelijke literatuur beantwoordt zelden de vraag die u stelt. Een meta-analyse zegt iets over een gemiddelde van honderden deelnemers, niet over u. De vertaling van dat gemiddelde naar één persoon met één agenda en één trainingshistorie is het eigenlijke werk. Zo verloopt die vertaling.",
-      steps: [
-        { label: "Wat het onderzoek laat zien", description: "Systematische reviews en meta-analyses wegen zwaarder dan een losse studie. De bronnen staan op deze site." },
-        { label: "Wat daarvan op u van toepassing is", description: "Uw leeftijd, trainingsjaren, belastbaarheid en doel bepalen welk deel van dat bewijs relevant is." },
-        { label: "Wat daarvan uitvoerbaar is", description: "Een plan dat niet in uw week past is geen plan. Uitvoerbaarheid weegt even zwaar als theorie." },
-        { label: "Wat er daadwerkelijk gebeurt", description: "Wat we meten laat zien of de aanname klopte. Zo niet, dan verandert het plan." },
-      ],
+      articlesLabel: "Artikelen",
+      articlesValue: "{count} gepubliceerd, elke maand een nieuw",
+      appLabel: "Strength Tracker",
+      appValue: "In ontwikkeling, verwacht in de zomer van 2027",
+      groupsLabel: "Groepslessen",
+      groupsValue: "Buiten, in Baarn en Amersfoort",
+      nextLabel: "In het verschiet",
+      nextValue: "2028",
+      footer: "Bibliotheek en artikelen tellen live mee bij elke update.",
     },
     /** Hoofdstuk "Bewijs" op de homepage; de cijfers komen live uit src/data/studies.ts. */
     research: {
-      eyebrow: "Onderbouwing",
+      eyebrow: "Onderzoeksbibliotheek",
       title: "Onze bronnen staan online, met link",
-      lead: "REZA houdt een openbare bibliotheek bij van onderzoek dat de begeleiding onderbouwt. Per studie staat er wat er onderzocht is, hoe zwaar het bewijs weegt en wat het betekent voor de praktijk. Inclusief de studies die iets anders laten zien dan verwacht, want die zeggen vaak meer dan de bevestigende.",
+      lead: "Per studie staat er wat er onderzocht is, hoe zwaar het bewijs weegt en wat het betekent voor de praktijk, met een link naar de originele publicatie. Ook de studies die iets anders laten zien dan verwacht staan erin, want die zeggen vaak meer dan de bevestigende. Elke week komt er onderzoek bij.",
       ctaLabel: "Bekijk de onderzoeksbibliotheek",
       folioStatus: "Live uit de bibliotheek",
       updatedLabel: "Laatst bijgewerkt",
       newLabel: "Nieuw in de laatste ronde",
       distributionLabel: "Verdeling naar bewijskracht",
     },
-    method: {
-      eyebrow: "Werkwijze",
-      title: "Zes stappen, en daarna opnieuw",
-      lead: "De eerste vier stappen doorloopt u één keer. De laatste twee blijven doorlopen, zolang u bij REZA traint.",
-      steps: [
-        { title: "Intake", description: "Wie u bent, wat u doet, wat u al geprobeerd heeft en waarom het toen niet werkte." },
-        { title: "Analyse", description: "Bewegingskwaliteit, belastbaarheid en uitgangswaarden worden vastgelegd." },
-        { title: "Plan", description: "Een programma dat past bij uw doel, uw niveau en het aantal dagen dat u werkelijk hebt." },
-        { title: "Begeleiding", description: "Iedere sessie samen. Techniek wordt bijgestuurd op het moment zelf, niet achteraf." },
-        { title: "Meten", description: "Vaste momenten waarop we kijken wat er gebeurd is. Voortgang wordt vastgesteld, niet aangenomen." },
-        { title: "Bijsturen", description: "Blijkt iets niet te werken, dan verandert het. Blijft een programma twaalf weken onaangeroerd, dan is dat voor ons een teken dat er niet goed genoeg is gekeken." },
-      ],
-      ctaLabel: "Bekijk de werkwijze",
+    articles: {
+      eyebrow: "Artikelen",
+      title: "Nieuwste artikelen",
+      lead: "Elke maand een artikel over een vraag uit de praktijk, gekoppeld aan de studies in de bibliotheek. Vaak begint het met een vraag die iemand stelt, op Instagram of na een les.",
+      ctaLabel: "Alle artikelen",
     },
-    /**
-     * Gratis proefles (6 oktober 2026): het aanbod op de homepage. Alleen
-     * feiten die Roberto heeft bevestigd: 60 minuten inclusief kort
-     * intakegesprek, op de Stadsring in Amersfoort, gratis, en iemand
-     * meenemen mag. Reactietermijn: één werkdag (besluit Roberto 21-10-2026).
-     */
-    trial: {
-      eyebrow: "Gratis proefles",
-      title: "Zo verloopt uw proefles",
-      lead: "Eén afspraak van 60 minuten, gratis en vrijblijvend. U ervaart zelf hoe begeleiding bij REZA werkt, voordat u ergens aan vastzit.",
-      steps: [
-        {
-          title: "Aanmelden",
-          description: "Laat via het formulier weten wie u bent en wat u wilt bereiken. Roberto neemt persoonlijk contact op om een moment af te stemmen.",
-        },
-        {
-          title: "Kort intakegesprek",
-          description: "We beginnen met uw doel, uw week en wat uw lichaam aan geschiedenis heeft, zodat de training daarop aansluit.",
-        },
-        {
-          title: "Samen trainen",
-          description: "Daarna trainen we. Techniek, belasting en correcties zoals ze in een echte sessie gaan.",
-        },
-      ],
-      facts: [
-        { label: "Duur", value: "60 minuten, inclusief intake" },
-        { label: "Locatie", value: "Stadsring 201, Amersfoort" },
-        { label: "Samen", value: "Neem gerust een partner, vriend of familielid mee" },
-        { label: "Kosten", value: "Gratis en vrijblijvend" },
-      ],
-      ctaLabel: "Plan uw gratis proefles",
-      factsStatus: "Zo is het geregeld",
-      honesty: "Past REZA niet bij u, dan hoort u dat in dit gesprek.",
+    app: {
+      eyebrow: "In ontwikkeling",
+      title: "REZA Strength Tracker",
+      lead: "Een app waarin u uw trainingen vastlegt en ziet hoe uw kracht zich over maanden ontwikkelt. REZA Health & Performance bouwt de app samen met REZA Legal en REZA AI Solutions.",
+      status: "Verwacht in de zomer van 2027",
+      linkLabel: "Lees over de Strength Tracker",
     },
-    /**
-     * "Verder in uw eigen tempo" (redesign 14-10-2026): de secundaire routes,
-     * bewust ná de dienst. Elke route draagt een eerlijke status. Het
-     * Performance Profile bestaat alleen in het Nederlands; de Engelse
-     * pagina toont dat item niet.
-     */
-    tools: {
-      eyebrow: "Verder",
-      title: "Verder in uw eigen tempo",
-      lead: "Wat u nu al kunt lezen of doen, en wat eraan komt. De proefles blijft de beste manier om te ontdekken wat voor u werkt.",
-      profile: {
-        title: "Performance Profile",
-        description: "Een vragenlijst van ongeveer vier minuten die laat zien welke factor uw vooruitgang nu het meest begrenst. Algemene leefstijl- en trainingsinzichten, geen medische diagnose.",
-        status: "Beschikbaar · ongeveer 4 minuten",
-      },
-      articles: {
-        title: "Artikelen",
-        description: "Praktische duiding naast de bibliotheek, geschreven vanuit de begeleiding zelf.",
-        status: "{count} artikelen",
-        linkLabel: "Lees de artikelen",
-      },
-      meal: {
-        title: "Maaltijdbriefing",
-        description: "Uw eetpatroon vastleggen met een foto, zodat uw coach patronen ziet in plaats van losse getallen.",
-        status: "Demo · onderdeel van de begeleiding",
-        linkLabel: "Bekijk de Maaltijdbriefing",
-      },
-      strength: {
-        title: "REZA Strength Log",
-        description: "De app waarin u uw trainingen vastlegt en uw coach meekijkt.",
-        status: "In ontwikkeling · lancering 1 januari 2027",
-        linkLabel: "Lees over Strength Log",
-      },
+    groups: {
+      eyebrow: "Samen sporten",
+      title: "Liever zelf in beweging?",
+      lead: "Roberto geeft groepslessen in de buitenlucht, bij Open Air Baarn en Open Air Amersfoort: onder begeleiding, in een groep die op u rekent. Zoekt u persoonlijke begeleiding, 1-op-1 of 1-op-2, dan kunt u terecht bij REZA Fit.",
+      linkLabel: "Over de groepslessen",
+      rezaFitLabel: "Naar REZA Fit",
     },
-    /**
-     * "Wie u begeleidt" (redesign 14-10-2026): het menselijke verhaal staat
-     * nu als derde hoofdstuk in plaats van als zevende. Alleen feiten die op
-     * de site al vaststonden: jurist, ondernemer in de sport, persoonlijke
-     * reactie. Geen portret zolang er geen echte foto is (zie
-     * docs/fotoshoot-brief.md). Het tweede verhaalgedeelte en de vijf waarden
-     * staan op Over REZA.
-     */
-    achterReza: {
-      eyebrow: "Wie u begeleidt",
-      title: "Waarom deze begeleiding zo precies is",
-      body: [
-        "Roberto is jurist. Hij heeft jarenlang gewerkt in een vak waarin een conclusie zonder onderbouwing waardeloos is, en dat is niet weggegaan toen hij zijn loopbaan verlegde naar sport en gezondheid. Het is de reden dat u bij REZA altijd mag vragen waarom iets in uw programma staat, en dat u een antwoord krijgt dat verder gaat dan ervaring alleen.",
-      ],
-      quote: "Waar het bewijs dun is, hoort u dat ook.",
-      name: "Roberto Djaló",
-      role: "Oprichter van REZA Health & Performance",
-      facts: [
-        { label: "Achtergrond", value: "Jurist, en ondernemer in de sport" },
-        { label: "Uw aanvraag", value: "Roberto reageert persoonlijk, niet een geautomatiseerd systeem" },
-      ],
-      linkLabel: "Lees meer over REZA",
-    },
-    cta: {
-      title: "Plan uw gratis proefles",
-      lead: "Een proefles kost niets en verplicht u tot niets. We bespreken waar u nu staat, trainen samen en kijken of REZA de juiste keuze voor u is. Als dat niet zo is, zeggen we dat.",
-      ctaPrimary: "Plan uw gratis proefles",
-      ctaSecondary: "Bekijk de werkwijze",
+    /** Bewust vaag (besluit Roberto 11-11-2026): geen naam, geen datum, geen details. */
+    next: {
+      eyebrow: "In het verschiet",
+      title: "Indoor high performance training",
+      lead: "REZA Health & Performance bereidt iets nieuws voor op het gebied van high performance training, binnen. Meer daarover in 2028.",
+      status: "Aangekondigd · 2028",
     },
   },
+  /**
+   * Contact (11-11-2026): geen formulier meer. Algemene vragen per e-mail;
+   * wie wil sporten, gaat naar de groepslessen of naar REZA Fit.
+   */
   contact: {
-    /**
-     * Eigen meta-titel/-beschrijving (Prompt 2, Opdracht 6), losgekoppeld
-     * van de zichtbare paginatekst — voorheen hergebruikte generateMetadata
-     * simpelweg de navigatielabel/lead als SEO-titel/-omschrijving.
-     * Toegevoegd 6 september 2026.
-     */
     meta: {
-      title: "Plan uw gratis proefles | REZA Health & Performance",
+      title: "Contact | REZA Health & Performance",
       description:
-        "Een gratis proefles van 60 minuten in Amersfoort: kort intakegesprek en samen trainen. U hoort ook eerlijk als REZA niet de juiste keuze voor u is.",
+        "Een vraag over een artikel, een onderzoek, de Strength Tracker of een samenwerking? Mail REZA Health & Performance.",
     },
     hero: {
-      eyebrow: "Gratis proefles",
-      title: "Plan uw gratis proefles",
-      lead: "Vertel kort wie u bent en waar u naartoe wilt. We nemen binnen één werkdag persoonlijk contact op om een moment af te stemmen dat u uitkomt. Heeft u een andere vraag? Ook die kunt u hier stellen.",
-      /** Geen realtime boeking: dit is een aanvraag, het moment wordt persoonlijk afgestemd. */
-      requestNote: "U doet een aanvraag; u kiest hier nog geen datum of tijd.",
+      eyebrow: "Contact",
+      title: "Contact",
+      lead: "Een vraag over een artikel of een onderzoek in de bibliotheek, een idee voor een samenwerking of interesse in de Strength Tracker? Stuur een e-mail. U krijgt een persoonlijk antwoord.",
+      note: "REZA Health & Performance geeft zelf geen persoonlijke training meer. Wilt u sporten onder begeleiding, dan vindt u hieronder waar dat kan.",
     },
     /** Getoond aan bezoekers die van de uitslag van het Performance Profile komen (?bron=performance-profile). */
     profileNotice:
-      "Dank u voor het invullen van uw Performance Profile. Laat hieronder weten wanneer het u uitkomt; wij nemen binnen één werkdag persoonlijk contact met u op om uw gratis proefles in te plannen. Uw uitslag hoeft u niet over te typen.",
-    factsTitle: "De proefles in het kort",
+      "Dank u voor het invullen van uw Performance Profile. REZA Health & Performance geeft zelf geen persoonlijke training meer. Wilt u met uw uitslag aan de slag onder begeleiding? Kies hieronder: samen sporten in een groep, of persoonlijke begeleiding bij REZA Fit.",
     /** Openbaar contactadres (staat ook in de disclaimer). */
-    emailLabel: "Liever mailen?",
+    emailLabel: "E-mail",
     email: "info@rezahealthandperformance.nl",
-    reassurance: {
-      title: "Wat u kunt verwachten",
-      points: [
-        {
-          title: "Persoonlijke reactie",
-          description: "U krijgt bericht van Roberto zelf, niet van een geautomatiseerd systeem. We stemmen samen een moment af dat u uitkomt.",
-        },
-        {
-          title: "60 minuten, gratis en vrijblijvend",
-          description: "Een kort intakegesprek over uw situatie en doel, daarna trainen we samen. Op de Stadsring in Amersfoort, en u mag gerust iemand meenemen.",
-        },
-        {
-          title: "Geen verkooppraatje",
-          description: "Als REZA niet de juiste keuze voor u is, zeggen we dat in dit gesprek.",
-        },
-      ],
-    },
-    form: {
-      name: "Naam",
-      email: "E-mailadres",
-      phone: "Telefoonnummer",
-      optionalLabel: "optioneel",
-      interest: "Waar wilt u het over hebben?",
-      interestPlaceholder: "Kies wat het dichtst in de buurt komt",
-      interestOptions: {
-        pt1op1: "Personal Training 1-op-1",
-        pt1op2: "Personal Training 1-op-2",
-        voeding: "Voedingsbegeleiding",
-        mentaal: "Gedrag en gewoontes",
-        herstel: "Prestatie & herstel",
-        anders: "Anders",
-        weetNogNiet: "Ik weet het nog niet",
+    routes: {
+      title: "Sporten onder begeleiding",
+      groups: {
+        title: "In een groep, buiten",
+        description: "De groepslessen van Roberto bij Open Air Baarn en Open Air Amersfoort.",
+        linkLabel: "Bekijk de groepslessen",
       },
-      message: "Waar staat u nu?",
-      messagePlaceholder: "Een paar zinnen is genoeg. Wat u nu doet, wat u wilt bereiken en wat tot nu toe niet lukte.",
-      /** Uit de privacyverklaring: zo komt er geen gezondheidsinformatie in het formulier die er niet hoeft te staan. */
-      messageHint: "Deel hier bij voorkeur geen medische details; die bespreken we liever persoonlijk.",
-      consent:
-        "Ik heb de privacyverklaring gelezen en begrijp dat REZA Health & Performance mijn gegevens gebruikt om naar aanleiding van dit bericht contact met mij op te nemen.",
-      consentShort: "Privacybevestiging",
-      privacyLinkLabel: "Lees de privacyverklaring",
-      submit: "Verstuur bericht",
-      requiredNote: "Velden zonder ‘optioneel’ zijn nodig om uw aanvraag te kunnen beantwoorden.",
-      errorSummaryTitle: "Er ontbreekt nog iets",
-      errorSummaryLead: "Controleer de volgende velden:",
-      /**
-       * Proefles-variant van hetzelfde formulier (/contact).
-       * Zelfde server action, validatie en aflevering; alleen de labels
-       * en de voorselectie verschillen. De keuze 1-op-1/1-op-2 is optioneel
-       * en staat als twee keuzerondjes in plaats van een uitklapmenu.
-       */
-      trial: {
-        interest: "Met wie komt u trainen?",
-        interestPlaceholder: "Maak een keuze",
-        interestOptions: {
-          pt1op1: "Alleen (1-op-1)",
-          pt1op2: "Samen met iemand (1-op-2)",
-        },
-        message: "Wat wilt u bereiken?",
-        messagePlaceholder: "Een paar zinnen is genoeg. Bijvoorbeeld: sterker worden, beter omgaan met een terugkerende klacht, of weer kunnen wat u vroeger kon.",
-        submit: "Plan mijn gratis proefles",
-        successTitle: "Dank u, uw aanvraag voor een proefles is binnen.",
-        successBody: "Roberto leest uw aanvraag en neemt binnen één werkdag persoonlijk contact met u op om een moment voor uw proefles af te stemmen. De proefles duurt 60 minuten en vindt plaats aan de Stadsring 201 in Amersfoort.",
-      },
-      submitting: "Bezig met versturen…",
-      successTitle: "Uw bericht is verstuurd.",
-      successBody: "We nemen binnen één werkdag persoonlijk contact met u op om een moment af te stemmen.",
-      successNextLabel: "Wat er nu gebeurt",
-      confirmationSent: "U ontvangt een ontvangstbevestiging per e-mail. Ziet u die niet, kijk dan ook in uw map met ongewenste e-mail.",
-      confirmationFailed: "De automatische ontvangstbevestiging kon niet worden verstuurd, maar uw bericht is wel binnen.",
-      errors: {
-        required: "Dit veld is verplicht.",
-        invalidEmail: "Vul een geldig e-mailadres in.",
-        tooShort: "Dit veld is nog te kort.",
-        tooLong: "Dit veld is te lang.",
-        invalidPhone: "Vul een geldig telefoonnummer in.",
-        rateLimited: "U heeft recent al een bericht verstuurd. Probeert u het over enkele minuten opnieuw.",
-        sendFailed: "Er ging iets mis bij het versturen. Probeert u het later nogmaals.",
-        timeout: "De ontvangst kon niet op tijd worden bevestigd. Uw gegevens staan nog in het formulier; probeer het opnieuw.",
+      personal: {
+        title: "1-op-1 of 1-op-2",
+        description: "Persoonlijke begeleiding door gecertificeerde trainers bij REZA Fit.",
+        linkLabel: "Naar REZA Fit",
       },
     },
   },
   overReza: {
-    /**
-     * Eigen meta-titel/-beschrijving (Prompt 2, Opdracht 6), losgekoppeld
-     * van de zichtbare paginatekst — voorheen hergebruikte generateMetadata
-     * simpelweg de navigatielabel/lead als SEO-titel/-omschrijving.
-     * Toegevoegd 6 september 2026.
-     */
     meta: {
-      title: "Over REZA: van juridisch werk naar de gym",
+      title: "Over REZA: van jurist naar ondernemer in de sport",
       description:
-        "Waarom REZA bewust minder mensen begeleidt dan mogelijk zou zijn, en wat dat voor uw begeleiding betekent.",
+        "Wie achter REZA Health & Performance zit, waarom de kennis openbaar is en waar REZA naartoe gaat: de Strength Tracker en, in 2028, iets nieuws.",
     },
     eyebrow: "Over REZA",
-    /** Kantlijn bij het verhaal: alleen feiten die elders op de site al vaststaan (disclaimer, contactpagina). */
+    /** Kantlijn bij het verhaal: alleen feiten die vaststaan. */
     margin: [
       { label: "Oprichter", value: "Roberto Djaló" },
       { label: "Achtergrond", value: "Jurist, en ondernemer in de sport" },
-      { label: "Vorm", value: "Alleen 1-op-1 en 1-op-2" },
-      { label: "Locatie", value: "Stadsring 201, Amersfoort" },
+      { label: "Rechtsvorm", value: "Eenmanszaak" },
+      { label: "Vestiging", value: "Amersfoort" },
     ],
     title: "Waarom REZA bestaat",
     heroIntro:
-      "De fitnessbranche heeft geen tekort aan aanbod. Wat schaars is, is begeleiding waarbij iemand kan uitleggen waarom uw programma eruitziet zoals het eruitziet. REZA is opgezet om dat verschil te maken, en dat betekent dat we bewust minder mensen begeleiden dan mogelijk zou zijn.",
+      "Over training, voeding en herstel is geen gebrek aan meningen. Wat schaars is, is uitleg die laat zien waar een advies op rust en waar het bewijs ophoudt. REZA Health & Performance maakt die uitleg openbaar, in een onderzoeksbibliotheek en in artikelen die iedereen kan lezen.",
     achtergrond: {
-      title: "Van juridisch werk naar de gym",
+      title: "Van juridisch werk naar de sport",
       body: [
         "Roberto begon zijn loopbaan als jurist. In dat vak leert u iets af: het idee dat een sterke overtuiging voldoende is. Een standpunt zonder onderbouwing houdt geen stand, en wie een zwak argument laat passeren omdat het goed klinkt, komt daar altijd op terug.",
         "Die manier van denken is meegegaan naar het werk dat hem meer trok. Al jaren is hij ondernemer in de sport, met dagelijks mensen op de vloer. Hij heeft van dichtbij gezien wat werkt en wat er gebeurt met programma's die op papier prima zijn maar niet aansluiten bij iemands leven.",
-        "REZA is ontstaan op het punt waar die twee dingen samenkomen. Sportwetenschappelijke kennis zegt wat waarschijnlijk werkt. Praktijkervaring zegt wat iemand werkelijk gaat doen. Een goed programma houdt rekening met allebei.",
+        "REZA is ontstaan op het punt waar die twee samenkomen: sportwetenschap die zegt wat waarschijnlijk werkt, en praktijkervaring die zegt wat iemand werkelijk gaat doen.",
       ],
     },
-    watDatBetekent: {
-      title: "Wat u hiervan merkt",
+    nu: {
+      title: "Waar REZA nu aan werkt",
       body: [
-        "Vragen worden beantwoord. Als u wilt weten waarom u vier sets doet en niet zes, of waarom uw eiwitinname op een bepaald getal ligt, dan krijgt u het antwoord en waar het vandaan komt. Waar het bewijs dun is, hoort u dat ook. Zekerheid voorspiegelen die er niet is, is de snelste manier om vertrouwen te verliezen.",
-        "Verder wordt er weinig aangenomen. Voortgang wordt vastgelegd, niet ingeschat. Blijkt na zes weken dat de aanname niet klopte, dan verandert het plan. Dat is geen koerswijziging maar de bedoeling van meten.",
+        "De kennis staat voorop. De onderzoeksbibliotheek wordt elke week aangevuld en elke maand verschijnt er een artikel. Iedereen kan het lezen, zonder account en zonder verkooppraatje. Waar het bewijs dun is, staat dat erbij.",
+        "Daarnaast bouwt REZA Health & Performance aan de REZA Strength Tracker, een app om trainingen vast te leggen en vooruitgang te zien. Dat gebeurt samen met REZA Legal en REZA AI Solutions. De app wordt verwacht in de zomer van 2027.",
+        "En er is meer in voorbereiding, op het gebied van indoor high performance training. Daarover volgt meer in 2028.",
+        "Persoonlijke training geeft REZA Health & Performance zelf niet meer. Roberto staat wel elke week op de vloer, in de groepslessen van Open Air Baarn en Open Air Amersfoort. Voor 1-op-1- en 1-op-2-begeleiding verwijzen we naar REZA Fit.",
       ],
     },
     naam: {
@@ -523,191 +256,76 @@ export const nl = {
       ],
     },
     slot: {
-      body: "De beste manier om te beoordelen of dit bij u past, is de werkwijze bekijken. Daar staat stap voor stap wat er gebeurt vanaf het eerste gesprek. Of u ervaart het meteen zelf, in een gratis proefles.",
-      ctaPrimary: "Plan uw gratis proefles",
-      ctaSecondary: "Bekijk de werkwijze",
+      body: "De beste manier om REZA te leren kennen, is lezen wat we schrijven. Begin bij de artikelen, of zoek in de bibliotheek een onderwerp dat u bezighoudt.",
+      ctaPrimary: "Lees de artikelen",
+      ctaSecondary: "Bekijk de onderzoeksbibliotheek",
     },
   },
-  begeleiding: {
-    /**
-     * Eigen meta-titel/-beschrijving (Prompt 2, Opdracht 6), losgekoppeld
-     * van de zichtbare paginatekst — voorheen hergebruikte generateMetadata
-     * simpelweg de navigatielabel/lead als SEO-titel/-omschrijving.
-     * Toegevoegd 6 september 2026.
-     */
+  /**
+   * Groepslessen (11-11-2026): Roberto's passie voor sport, de twee
+   * Open Air-locaties en de doorverwijzing naar REZA Fit voor persoonlijke
+   * begeleiding. Voordelen zonder verzonnen effectclaims: de ene
+   * onderzoeksuitspraak is de eerder gereviewde formulering met bron
+   * (Momma e.a. 2022); de rest is praktijkervaring en staat er ook zo.
+   * Lestijden, prijzen en aanmelden staan bewust niet hier maar op de
+   * websites van de locaties zelf.
+   */
+  groepslessen: {
     meta: {
-      title: "Training, voeding en herstel op maat | REZA Health & Performance",
+      title: "Groepslessen buiten in Baarn en Amersfoort | REZA",
       description:
-        "Persoonlijke begeleiding met aandacht voor techniek, belasting, voeding en gewoontes. Geen standaardprogramma, maar een plan dat u volhoudt.",
+        "Sporten onder begeleiding, in een groep en in de buitenlucht: de groepslessen van Roberto Djaló bij Open Air Baarn en Open Air Amersfoort. Liever 1-op-1? Kijk bij REZA Fit.",
     },
-    eyebrow: "Begeleiding",
-    title: "Vijf pijlers, één plan",
-    lead: "U komt binnen met één vraag. Sterker worden, afvallen, beter omgaan met een terugkerende klacht, weer kunnen wat u vroeger kon. Dat wordt het uitgangspunt, maar het blijft er zelden bij: wie beter wil trainen loopt binnen een paar weken tegen herstel aan, en wie beter wil eten merkt dat dit vooral een kwestie van planning is. Daarom worden deze vijf gebieden samen bekeken.",
-    services: [
-      {
-        title: "Training & beweging",
-        paragraphs: [
-          "Hard trainen is niet het ingewikkelde deel. De vraag is wat u traint, hoe zwaar, hoe vaak en waarom precies zo.",
-          "We beginnen bij hoe u beweegt en wat u op dit moment aankunt. Daarna bouwen we de belasting op: soms met meer gewicht, soms met meer herhalingen, soms juist door een oefening eenvoudiger te maken. Niet omdat één methode altijd de beste is, maar omdat uw lichaam en uw week bepalen wat verstandig is.",
-          "U krijgt geen schema dat wekenlang onaangeroerd blijft. We kijken wat er gebeurt en passen aan wanneer de werkelijkheid daarom vraagt.",
-        ],
-      },
-      {
-        title: "Voeding",
-        paragraphs: [
-          "Een voedingsplan werkt niet omdat het op papier perfect is. Het werkt als u het kunt uitvoeren op een drukke werkdag, na een slechte nacht en in een week met een verjaardag of zakendiner.",
-          "We kijken naar energie, eiwit, verzadiging en de gewoontes die uw resultaat bepalen. Daarna kiezen we een paar aanpassingen die het meeste opleveren zonder uw leven over te nemen.",
-          "Bij medische aandoeningen, diagnoses of medicatie verwijst REZA door naar een arts of diëtist.",
-        ],
-      },
-      {
-        title: "Gedrag en gewoontes",
-        paragraphs: [
-          "Wat we in de praktijk het vaakst zien: mensen haken niet af omdat het programma verkeerd was, maar in een drukke week, wanneer twee gemiste sessies een gemiste maand worden.",
-          "Motivatie is daarbij een onbetrouwbaar aangrijpingspunt; die schommelt met slaap en werkdruk. Wat wel werkt zijn afspraken die zo klein en vast zijn dat ze geen beslissing meer vergen, gekoppeld aan een bestaand moment in uw week. Consistentie weegt zwaarder dan een perfecte week: een minimumversie voor drukke periodes staat vooraf vast, in plaats van geïmproviseerd op het moment dat het misgaat.",
-          "Dit is coaching gericht op gedrag en gewoontes. Het is geen psychologische behandeling en vervangt die ook niet; bij klachten die daarom vragen, verwijst REZA door.",
-        ],
-      },
-      {
-        title: "Prestatie",
-        paragraphs: [
-          "Prestatie betekent hier niet dat u ergens aan de start moet verschijnen. Het gaat om een trap op zonder erover na te denken, een koffer optillen, een lange werkdag doorstaan.",
-          "Kracht is daarbij voor ons een van de bruikbaarste graadmeters. Uit bevolkingsonderzoek komt een samenhang tussen spierversterkende activiteit en een lager risico op ernstige aandoeningen; dat is observationeel onderzoek, dus voorzichtigheid met oorzaak en gevolg is op zijn plaats, maar de richting is stabiel genoeg om kracht serieus te nemen.",
-          "Wat we meten hangt af van uw doel: belastbaarheid in de belangrijkste oefeningen, lichaamssamenstelling en enkele functionele testen. Die getallen zijn een middel, geen doel op zich.",
-        ],
-        sources: [
-          { label: "Momma e.a. 2022: spierversterkende activiteit en risico op ernstige aandoeningen", slug: "spierversterkende-activiteit-risico-ernstige-aandoeningen" },
-          { label: "Lee 2020: knijpkracht en ziektespecifieke sterfte bij ouderen", slug: "knijpkracht-en-sterfte-bij-ouderen" },
-        ],
-      },
-      {
-        title: "Herstel",
-        paragraphs: [
-          "Training is de prikkel, de aanpassing gebeurt daarna. Wie dat omdraait, komt op het punt waarop meer trainen minder oplevert.",
-          "Slaap is daarin een van de belangrijkste factoren en wordt vaak onderschat: onderzoek naar acuut slaaptekort laat een meetbare terugval in fysieke prestaties zien. Daarnaast bouwen we lichtere weken in, niet omdat er iets misging, maar omdat aanpassing tijd kost.",
-          "Het aantal sessies wordt afgestemd op wat u kunt verwerken. In een periode met veel werkdruk of slecht slapen gaat het programma omlaag, in plaats van dat u het laat vallen.",
-        ],
-        sources: [
-          { label: "Craven e.a. 2022: acuut slaaptekort en fysieke prestaties", slug: "acuut-slaaptekort-fysieke-prestaties" },
-        ],
-      },
-    ],
-    /** Kop boven de vijf pijlers en label van de inhoudsindex in de kantlijn. */
-    servicesTitle: "De vijf pijlers",
-    sourcesLabel: "Bronnen",
-    boundaryTitle: "Grenzen van de begeleiding",
-    /**
-     * Prompt 2, Opdracht 5 — "Gezondheidsgrenzen zichtbaar maken". Deze
-     * grens bestond inhoudelijk al deels verspreid (bijvoorbeeld bij
-     * Voeding: "Bij medische aandoeningen... verwijst REZA door naar een
-     * arts of diëtist"), maar stond nergens als één duidelijk zichtbaar,
-     * herhaald blok. Toegevoegd op 6 september 2026 als vast blok direct
-     * na de vijf pijlers (dus zichtbaar bij zowel Voeding als Gedrag en
-     * gewoontes, zonder de tekst per pijler te dupliceren).
-     */
-    healthBoundary:
-      "REZA biedt begeleiding binnen sport, training en algemene gezondheid. We stellen geen medische diagnoses en behandelen geen psychische of medische aandoeningen. Bij twijfel verwijzen we door naar een arts, fysiotherapeut, diëtist of psycholoog.",
-    vorm: {
-      title: "1-op-1 of 1-op-2",
-      lead: "REZA werkt uitsluitend met één of twee mensen tegelijk. Geen groepslessen, geen training in kleine groepen. De reden is praktisch: met één of twee mensen kan iedere herhaling worden gezien en direct worden bijgestuurd, in plaats van achteraf.",
+    eyebrow: "Groepslessen",
+    title: "Samen sporten, buiten en onder begeleiding",
+    lead: "Sport is voor Roberto meer dan werk. Die liefde deelt hij het liefst buiten, in een groep waarin iedereen welkom is. Dat doet hij bij Open Air Baarn en Open Air Amersfoort. Wilt u op een laagdrempelige manier met hem trainen? Dan is een groepsles de plek om te beginnen.",
+    formValue: "In een groep, buiten",
+    locationsValue: "Baarn en Amersfoort",
+    locations: {
+      title: "Waar u kunt meedoen",
+      note: "Lestijden, tarieven en aanmelden vindt u op de website van de locatie.",
+      baarn: { place: "Baarn", linkLabel: "Naar Open Air Baarn" },
+      amersfoort: { place: "Amersfoort", linkLabel: "Naar Open Air Amersfoort" },
+    },
+    community: {
+      eyebrow: "Community",
+      title: "Wilt u ergens bij horen?",
+      body: [
+        "Het meest onderschatte voordeel van een groepsles is niet de training zelf, maar de groep. U wordt verwacht. Bent u er een keer niet, dan valt dat op. Na een paar weken kent u de namen, en de namen kennen u.",
+        "Dat maakt het verschil op de avonden dat u eigenlijk geen zin heeft. Motivatie schommelt; een afspraak met mensen die u kent, blijft staan.",
+      ],
+    },
+    benefits: {
+      title: "Waarom dit werkt",
       items: [
         {
-          ratio: "1:1",
-          title: "1-op-1",
-          description: "Volledige aandacht gedurende de hele sessie. Programma, tempo en correcties zijn volledig van u.",
+          title: "Buiten sporten",
+          body: "Buiten is er ruimte, daglicht en frisse lucht, en voelt een training minder als een verplichting binnen vier muren. Voor veel mensen is dat precies wat de drempel verlaagt om te beginnen, en om te blijven komen.",
         },
         {
-          ratio: "1:2",
-          title: "1-op-2",
-          description:
-            "Trainen met een partner, vriend of familielid. Ieder een eigen programma, dezelfde mate van toezicht. Voor veel mensen werkt dit beter dan alleen trainen, omdat het een afspraak wordt die u met iemand anders heeft.",
+          title: "Sporten op zich",
+          body: "Uit bevolkingsonderzoek komt een samenhang tussen spierversterkende activiteit en een lager risico op ernstige aandoeningen. Dat is observationeel onderzoek, dus voorzichtigheid met oorzaak en gevolg is op zijn plaats, maar de richting is stabiel genoeg om regelmatig trainen serieus te nemen.",
+        },
+        {
+          title: "Begeleiding",
+          body: "Een trainer die meekijkt, ziet wat u zelf niet ziet: een knie die naar binnen valt, een gewicht dat te zwaar is of juist te licht. De oefening wordt aangepast aan wat u op dat moment aankunt, en er wordt bijgestuurd op het moment zelf in plaats van achteraf.",
         },
       ],
-    },
-    closing: "Wat hiervan voor u het belangrijkste is, hangt af van waar u nu staat. Dat is precies wat we in een gratis proefles uitzoeken.",
-    cta: "Plan uw gratis proefles",
-    ctaSecondary: "Bekijk de werkwijze",
-    microcopy: "Tarieven bespreken we in het gesprek, zodra duidelijk is welke begeleiding bij u past.",
-  },
-  werkwijze: {
-    /**
-     * Eigen meta-titel/-beschrijving (Prompt 2, Opdracht 6), losgekoppeld
-     * van de zichtbare paginatekst — voorheen hergebruikte generateMetadata
-     * simpelweg de navigatielabel/lead als SEO-titel/-omschrijving.
-     * Toegevoegd 6 september 2026.
-     */
-    meta: {
-      title: "Hoe een traject bij REZA verloopt | Werkwijze",
-      description:
-        "Zes stappen: de eerste vier doorloopt u eenmalig, de laatste twee blijven doorlopen zolang u traint. Het verschil tussen een schema en begeleiding.",
-    },
-    eyebrow: "Werkwijze",
-    title: "Hoe een traject bij REZA verloopt",
-    lead: "Zes stappen. De eerste vier doorloopt u één keer, aan het begin. De laatste twee blijven doorlopen zolang u traint, en dat is precies het verschil tussen een programma en begeleiding.",
-    /** Alleen voor een visueel-verborgen (sr-only) sectiekop; geen nieuwe zichtbare tekst. */
-    stepsTitle: "De stappen",
-    /** Labels van de tijdlijn: de eerste vier stappen één keer, de laatste twee als lus. */
-    onceLabel: "Eenmalig, aan het begin",
-    loopLabel: "Doorlopend, zolang u traint",
-    stepLabel: "Stap {n} van 6",
-    /**
-     * Eigen, volledige sleutel — losgekoppeld van `home.method.steps` (de
-     * korte homepage-versie). Voorheen hergebruikte deze pagina de
-     * homepage-tekst letterlijk, wat de audit als "duplicaat" en "dunne
-     * content" aanmerkte.
-     */
-    steps: [
-      {
-        title: "Intake",
-        paragraphs: [
-          "Het eerste gesprek gaat maar voor een klein deel over uw doel. Dat is meestal in twee zinnen verteld. De rest van de tijd gaat over wat eromheen zit: hoe uw week eruitziet, hoeveel u werkelijk slaapt, wat u eerder heeft geprobeerd en op welk moment dat strandde. Wat uw lichaam aan geschiedenis heeft, welke klachten terugkomen en wat u vroeger kon dat nu niet meer lukt.",
-          "Dat laatste levert vaak de meeste informatie op. Iemand die drie keer eerder is begonnen en drie keer in dezelfde maand is gestopt, heeft geen nieuw schema nodig maar een andere opzet.",
-        ],
-      },
-      {
-        title: "Analyse",
-        paragraphs: [
-          "Voordat er een plan komt, wordt vastgelegd waar u staat. Dat gebeurt op vier vlakken: hoe u beweegt, wat u aankan, wat de uitgangswaarden zijn en wat uw context toelaat.",
-          "Bewegingsanalyse laat zien welke oefeningen op dit moment verstandig zijn en welke variant het beste bij uw bouw past. Belastbaarheid bepaalt met hoeveel volume we beginnen, want beginnen op het niveau waar u over een half jaar wilt zijn is een bekende manier om er weer mee te stoppen. Uitgangswaarden zijn de getallen waar we later tegen afzetten. En de context, uw agenda dus, bepaalt hoeveel van dit alles realistisch is.",
-        ],
-      },
-      {
-        title: "Plan",
-        paragraphs: [
-          "Op basis daarvan komt er een programma met een opbouw over meerdere maanden. Daarin staat niet alleen wat u deze week doet, maar ook waar het naartoe werkt en wanneer de belasting omhoog gaat. Lichtere weken zijn vooraf ingepland.",
-          "Waar het relevant is horen voeding en herstel bij hetzelfde plan. Iemand die vier keer per week traint en 1.400 kilocalorieën eet, heeft waarschijnlijk geen trainingsprobleem.",
-        ],
-      },
-      {
-        title: "Begeleiding",
-        paragraphs: [
-          "Iedere sessie doet u samen met uw trainer. Techniek wordt bijgestuurd op het moment dat het misgaat en niet achteraf, gewichten worden per set beoordeeld, en wanneer een oefening op die dag niet goed voelt wordt er ter plekke iets anders gekozen.",
-          "Dat is het onderdeel dat niet te vervangen is door een app of een schema. Wat er in de sessie gebeurt bepaalt of het plan op papier ook daadwerkelijk wordt uitgevoerd.",
-        ],
-      },
-      {
-        title: "Meten",
-        paragraphs: [
-          "Op vaste momenten wordt vastgesteld wat er is veranderd. Trainingsgegevens laten zien of de belasting daadwerkelijk oploopt. Afhankelijk van uw doel komen daar metingen van lichaamssamenstelling of functionele testen bij.",
-          "Dit is bewust een eigen stap. Zonder meting is vooruitgang een gevoel, en gevoel is precies waar mensen zich in vergissen: in een week met slechte slaap voelt een sessie zwaar terwijl de gewichten omhoog gingen.",
-        ],
-      },
-      {
-        title: "Bijsturen",
-        paragraphs: [
-          "De metingen bepalen wat er daarna gebeurt. Loopt het zoals verwacht, dan gaat het plan door. Gebeurt er te weinig, dan zoeken we uit waarom: te weinig prikkel, te weinig herstel, te weinig eten of te weinig uitgevoerd. Elk van die vier vraagt om een andere oplossing en dat onderscheid is het halve werk.",
-          "Blijft een programma drie maanden ongewijzigd, dan is dat voor ons een teken dat er niet goed genoeg is gekeken.",
-        ],
-      },
-    ],
-    expect: {
-      title: "Wat u kunt verwachten",
-      body: [
-        "De eerste afspraak is een gratis proefles van 60 minuten: een kort intakegesprek en daarna samen trainen. Vrijblijvend. U hoeft niets voor te bereiden, al helpt het als u weet hoe uw week er gemiddeld uitziet.",
-        "Als blijkt dat REZA niet de juiste keuze voor u is, hoort u dat in dat gesprek. Iemand die vooral in een groep gedijt is hier op de verkeerde plek, en dat is beter om vooraf vast te stellen.",
+      sourcesLabel: "Bron",
+      sources: [
+        { label: "Momma e.a. 2022: spierversterkende activiteit en risico op ernstige aandoeningen", slug: "spierversterkende-activiteit-risico-ernstige-aandoeningen" },
       ],
     },
-    ctaPrimary: "Plan uw gratis proefles",
+    personal: {
+      eyebrow: "Persoonlijke begeleiding",
+      title: "Liever 1-op-1 of 1-op-2?",
+      body: "Wilt u meer persoonlijke begeleiding en een hogere lat? Bij REZA Fit staan gecertificeerde trainers voor u klaar, alleen of samen met iemand anders. Zij helpen u op een laagdrempelige manier fitter en sterker te worden en u beter te voelen, met een plan dat bij u past.",
+      linkLabel: "Naar REZA Fit",
+    },
+    transparency:
+      "Open Air Baarn, Open Air Amersfoort en REZA Fit zijn zelfstandige ondernemingen met een eigen aanbod, eigen tarieven en eigen voorwaarden. Aanmelden gaat via hun eigen website.",
+    closing: "Nog niet zover? Lees eerst wat het onderzoek zegt.",
+    ctaPrimary: "Lees de artikelen",
     ctaSecondary: "Bekijk de onderzoeksbibliotheek",
   },
   onderzoeken: {
@@ -763,7 +381,7 @@ export const nl = {
     },
     ratingTitle: "REZA's praktische inschatting van de bewijskracht",
     ratings: [
-{ grade: "A", label: "Hoog vertrouwen", description: "Meerdere consistente meta-analyses of een position stand. Voldoende basis voor een vaste keuze in de begeleiding." },
+{ grade: "A", label: "Hoog vertrouwen", description: "Meerdere consistente meta-analyses of een position stand. Voldoende basis voor een stellige aanbeveling." },
       { grade: "B", label: "Redelijk vertrouwen", description: "Een goede systematische review met kanttekeningen, of consistente aanwijzingen met beperkte omvang." },
       { grade: "C", label: "Voorzichtig interpreteren", description: "Beperkt, wisselend of moeilijk vertaalbaar bewijs. Bruikbaar als richting, niet als regel." },
       { grade: "D", label: "Niet bruikbaar als basis", description: "Onvoldoende kwaliteit of onvoldoende toepasbaar op onze doelgroep. Opgenomen ter illustratie of ter weerlegging." },
@@ -851,7 +469,9 @@ export const nl = {
       yearLabel: "Jaar",
       journalLabel: "Tijdschrift",
       authorsLabel: "Auteurs",
-      contextualCta: "Bespreek dit in uw gratis proefles",
+      /** Vervolgstap onder een studie (11-11-2026): verder lezen, of zelf gaan sporten. */
+      contextualCta: "Lees de artikelen",
+      contextualSecondary: "Zelf aan de slag? Bekijk de groepslessen",
       methodology: "Methodologie",
       essence: "Kernconclusie",
       /*
@@ -888,130 +508,115 @@ export const nl = {
     medicalDisclaimer:
       "Deze informatie is algemene educatie over wetenschappelijk onderzoek. Ze is geen persoonlijk medisch advies en vervangt geen diagnose of behandeling door een arts of andere zorgprofessional. Heeft u klachten, een aandoening of gebruikt u medicatie, overleg dan eerst met uw huisarts of behandelaar voordat u uw training of voeding aanpast.",
     closing:
-      "Deze bibliotheek is geen bijlage. De inhoud bepaalt hoe programma's worden opgebouwd en waar de grenzen liggen van wat we durven beloven. Waar het bewijs sterk is, is de aanpak stellig. Waar het dun is, houden we ruimte voor het idee dat het anders kan liggen.",
-    ctaPrimary: "Plan uw gratis proefles",
-    ctaSecondary: "Bekijk de vijf pijlers",
+      "Deze bibliotheek is geen bijlage. Ze bepaalt wat REZA schrijft en waar de grenzen liggen van wat we durven beweren. Waar het bewijs sterk is, zijn we stellig. Waar het dun is, houden we ruimte voor het idee dat het anders kan liggen. Elke week komt er onderzoek bij.",
+    ctaPrimary: "Lees de artikelen",
+    ctaSecondary: "Zelf aan de slag? Bekijk de groepslessen",
   },
-  strengthLog: {
-    eyebrow: "REZA Strength Log",
+  /**
+   * REZA Strength Tracker (11-11-2026, was "Strength Log"; /strength-log
+   * verwijst permanent door). Termijn: zomer 2027, zonder exacte datum.
+   * Geen functiebeloftes buiten vastleggen en voortgang zien.
+   */
+  strengthTracker: {
+    meta: {
+      title: "REZA Strength Tracker: de trainingsapp, verwacht in de zomer van 2027",
+      description:
+        "De REZA Strength Tracker is een app om trainingen vast te leggen en vooruitgang te zien. In ontwikkeling met REZA Legal en REZA AI Solutions, verwacht in de zomer van 2027.",
+    },
+    eyebrow: "REZA Strength Tracker",
     title: "Wat u vastlegt, kunt u beoordelen",
-    lead: "Veel mensen overschatten hun eigen consistentie en onderschatten hoe geleidelijk vooruitgang gaat. Dat is geen karakterfout maar een geheugenkwestie: na acht weken weet u zelden nog precies met welk gewicht u in week twee begon. Strength Log lost dat op door het simpelweg vast te leggen.",
+    lead: "Veel mensen overschatten hun eigen consistentie en onderschatten hoe geleidelijk vooruitgang gaat. Dat is geen karakterfout maar een geheugenkwestie: na acht weken weet u zelden nog precies met welk gewicht u in week twee begon. De Strength Tracker wordt gemaakt om dat op te lossen, door het simpelweg vast te leggen.",
     sections: [
       {
         title: "Waarom dit meer is dan bijhouden",
         body: [
-          "Een trainingslog is geen dagboek. Het is voor ons een van de belangrijkste middelen om vast te stellen of de aanpak werkt, en dat is een andere vraag dan of de training zwaar aanvoelde.",
+          "Een trainingslog is geen dagboek. Het is een van de beste middelen om vast te stellen of een aanpak werkt, en dat is een andere vraag dan of de training zwaar aanvoelde.",
           "Met een paar maanden aan gegevens ziet u dingen die in het moment onzichtbaar zijn. Of uw bovenlichaam sneller vooruitgaat dan uw benen. Of uw prestaties in de week na een reis terugvallen. Of de weken waarin u zich het slechtst voelde, de weken waren met de grootste sprong in belasting. En of een plateau van drie weken samenvalt met iets buiten de gym.",
-          "Dat zijn precies de patronen waar bijsturing op gebaseerd wordt. Zonder gegevens is die bijsturing een inschatting. Met gegevens is het een beslissing.",
+          "Dat zijn precies de patronen waarop u een programma bijstuurt. Zonder gegevens is die bijsturing een inschatting. Met gegevens is het een beslissing.",
         ],
       },
       {
-        title: "Onderdeel van de begeleiding",
+        title: "Wie eraan bouwt",
         body: [
-          "De log staat niet los van de rest. Wat erin komt is het uitgangspunt voor stap vijf en zes van de werkwijze: meten en bijsturen. Wat er in de sessie gebeurt wordt vastgelegd, en wat vastgelegd is bepaalt wat er de volgende periode verandert.",
+          "REZA Health & Performance ontwikkelt de Strength Tracker samen met REZA Legal en REZA AI Solutions. De app wordt voorbereid voor iOS en Android en wordt verwacht in de zomer van 2027.",
+          "Tot die tijd is er niets te downloaden. Wilt u het bouwproces van dichtbij volgen? Zet uzelf op de wachtlijst, onderaan deze pagina.",
         ],
       },
     ],
-    closing: "Wilt u weten hoe Strength Log in uw traject past? Neem het mee in uw gratis proefles.",
-    ctaPrimary: "Bespreek dit in uw gratis proefles",
-    ctaSecondary: "Bekijk de werkwijze",
+    closing: "Tot de app er is: in de bibliotheek leest u wat onderzoek zegt over progressie, trainingsvolume en herstel.",
+    ctaPrimary: "Bekijk de onderzoeksbibliotheek",
+    ctaSecondary: "Lees de artikelen",
   },
   /*
-   * Aankondiging van de REZA-app (4 september 2026, verzoek van Roberto:
-   * dezelfde prominente aankondiging als op REZA Legal, hier onder het
-   * kopje Strength Log). Alleen de lanceerdatum en de platformen; geen
-   * functiebeloftes, want de contentregel voor deze site is dat
-   * onbevestigde appfuncties niet als beschikbaar gepresenteerd worden.
+   * Aankondiging van de app (statusfolio en vooruitblik op het inlogscherm).
+   * Alleen de termijn en de platformen; geen storelinks en geen functies die
+   * nog niet vaststaan.
    */
   appLaunch: {
     eyebrow: "De app",
-    badge: "Lancering 1 januari 2027",
-    title: "Strength Log komt op uw telefoon",
-    lead: "De REZA-app wordt de plek waar u uw trainingen vastlegt en waar uw coach meekijkt. De app is in ontwikkeling en wordt voorbereid voor iOS en Android.",
-    dateLabel: "Lanceerdatum",
-    dateValue: "1 januari 2027",
+    title: "De Strength Tracker komt op uw telefoon",
+    lead: "De app wordt de plek waar u uw trainingen vastlegt en uw voortgang ziet. Hij is in ontwikkeling en wordt voorbereid voor iOS en Android.",
+    dateLabel: "Verwacht",
+    dateValue: "Zomer 2027",
     platformLabel: "Platformen",
     platformValue: "iOS en Android, in voorbereiding",
     statusLabel: "Status",
     statusValue: "In ontwikkeling",
-    folioTitle: "REZA Strength Log",
+    folioTitle: "REZA Strength Tracker",
     folioStatus: "Aangekondigd, nog niet beschikbaar",
     previewCaption: "Vooruitblik op het inlogscherm. Geen werkende app, geen echte gegevens.",
     disclaimer: "Er is nog niets te downloaden en er kan nog niet worden ingelogd. Wat u hier ziet is een vooruitblik op het inlogscherm, geen werkende app.",
-    ctaPrimary: "Plan uw gratis proefles",
-    ctaSecondary: "Lees over Strength Log",
     screen: {
-      portal: "Begeleiding",
+      portal: "Strength Tracker",
       emailLabel: "E-mailadres",
       emailPlaceholder: "naam@voorbeeld.nl",
       passwordLabel: "Wachtwoord",
       show: "TONEN",
       signIn: "Inloggen",
       forgot: "Wachtwoord vergeten?",
-      available: "Beschikbaar vanaf 1 januari 2027",
+      available: "Verwacht in de zomer van 2027",
       preview: "Vooruitblik · nog niet in gebruik",
     },
   },
-  /*
-   * Maaltijdbriefing (productonderzoek 25-08-2026, "Idee 1 — kern, 30
-   * dagen"): publieke landingspagina voor de functie, met een niet-
-   * functionele demo. De echte upload-/analyseflow draait in de app
-   * (reza-health-app, nieuwe route /voeding) — deze pagina legt uit,
-   * toont een gefingeerd voorbeeld met watermerk, en verwijst door naar
-   * een kennismaking. Geen kcal, geen diagnose, geen medisch oordeel in
-   * de copy (H1/H4 uit het onderzoek: coaching, geen zorginstelling).
+  /**
+   * Wachtlijsten (11-11-2026): updates over het bouwproces van de Strength
+   * Tracker, en over de verrassing van 2028. Toestemming via een los, niet
+   * vooraf aangevinkt vakje; logica in src/lib/waitlist*.ts.
    */
-  maaltijdbriefing: {
-    meta: {
-      title: "Maaltijdbriefing: voeding vastleggen met een foto",
-      description:
-        "U legt uw eetpatroon vast met een foto. Uw coach ziet daarin patronen en geeft persoonlijke vervolgacties. Geen calorieteller, geen chatbot.",
+  waitlist: {
+    firstNameLabel: "Voornaam",
+    optionalLabel: "optioneel",
+    emailLabel: "E-mailadres",
+    emailPlaceholder: "naam@voorbeeld.nl",
+    submitting: "Bezig met aanmelden…",
+    privacyNote: "We gebruiken uw e-mailadres alleen voor deze updates en delen het met niemand. Afmelden kan altijd, met één antwoord op een update.",
+    privacyLinkLabel: "Privacyverklaring",
+    successTitle: "U staat op de lijst.",
+    confirmationSent: "Er is een bevestiging onderweg naar uw inbox. Ziet u die niet, kijk dan ook bij ongewenste e-mail.",
+    confirmationFailed: "Uw aanmelding is binnen, maar de bevestigingsmail kon niet worden verstuurd.",
+    errors: {
+      required: "Vul uw e-mailadres in.",
+      invalidEmail: "Vul een geldig e-mailadres in.",
+      tooLong: "Dit veld is te lang.",
+      consent: "Vink het vakje aan als u de updates wilt ontvangen.",
+      rateLimited: "U heeft zich zojuist al aangemeld. Probeert u het later nog eens.",
+      sendFailed: "Aanmelden lukte nu niet. Probeer het later opnieuw, of mail naar info@rezahealthandperformance.nl.",
     },
-    hero: {
-      eyebrow: "Maaltijdbriefing",
-      title: "Een foto van uw bord. Geen calorieteller.",
-      lead: "U legt vast wat u eet. Uw coach ziet daarin patronen, niet een geïsoleerd getal, en koppelt dat aan uw training en herstel.",
+    app: {
+      eyebrow: "Wachtlijst",
+      title: "Kijk mee terwijl we bouwen",
+      lead: "De Strength Tracker wordt gebouwd door REZA Health & Performance, samen met REZA Legal en REZA AI Solutions. Op de wachtlijst kijkt u mee achter de schermen: periodiek een update over nieuwe features, de keuzes die we maken en sneak peeks van wat eraan komt. En u hoort het als eerste wanneer de app live gaat.",
+      consent: "Ja, houd mij periodiek op de hoogte van de ontwikkeling van de REZA Strength Tracker.",
+      submit: "Zet mij op de wachtlijst",
+      successBody: "U krijgt periodiek een update over het bouwproces, en bericht zodra de app live gaat.",
     },
-    status: "Demo · onderdeel van de begeleiding",
-    uitleg: {
-      title: "Hoe dit werkt",
-      /** Korte kop per alinea; de alinea's zelf zijn ongewijzigd. */
-      stepTitles: ["Vastleggen", "Een voorlopig voorstel", "Het patroon telt"],
-      body: [
-        "Bij een maaltijd die u wilt vastleggen maakt u een foto en een paar stempels: moment van de dag, waar u at, hoe vol u zat. Geen minutenlange registratie, geen weegschaal.",
-        "Er verschijnt een voorlopig voorstel van wat er op het bord staat, met een onzekerheidsmarkering per onderdeel. Dat voorstel is geen meting en geen diagnose. Het is een aanzet voor het gesprek met uw coach, en uw eigen correctie telt zwaarder dan het voorstel.",
-        "Na een aantal foto's ontstaat een patroon: een lunch die vaak klein uitvalt, een avondmaaltijd die laat is, weinig zichtbare eiwitbron. Dat patroon bepaalt de vervolgvraag, niet de losse foto.",
-      ],
-    },
-    grenzen: {
-      title: "Wat dit niet is",
-      points: [
-        "Geen calorieteller en geen macro's op de gram: er staat bewust geen groot getal centraal.",
-        "Geen diagnose en geen medisch oordeel. Bij een medische aandoening of voedingsgerelateerde diagnose verwijst REZA door naar een diëtist of arts.",
-        "Geen automatische chat naar u toe. Uw coach kiest zelf welke vraag wél bij u terechtkomt, en niets wordt automatisch verstuurd.",
-      ],
-    },
-    demo: {
-      title: "Zo ziet een briefing eruit",
-      lead: "Een vaste, verzonnen voorbeeldmaaltijd: geen echte foto, geen persoonlijke gegevens, geen echte analyse.",
-      watermark: "Demo, geen persoonlijk advies",
-      componentsLabel: "Vermoedelijke onderdelen",
-      components: [
-        { label: "Eiwitbron", confidence: "Gemiddelde zekerheid" },
-        { label: "Koolhydraatbron", confidence: "Hoge zekerheid" },
-        { label: "Groente", confidence: "Lage zekerheid" },
-      ],
-      disclaimer: "Voorlopig voorstel · geen meting · geen diagnose.",
-    },
-    klantenOnly: {
-      title: "Voor actieve klanten",
-      body: "Het weekpatroon, de reactie van uw coach en de koppeling met uw training en herstel zijn onderdeel van de begeleiding en alleen beschikbaar voor klanten, niet in deze demo.",
-    },
-    cta: {
-      title: "Bespreek dit in uw gratis proefles",
-      lead: "Wilt u weten hoe de Maaltijdbriefing in uw traject past?",
-      ctaPrimary: "Plan uw gratis proefles",
-      ctaSecondary: "Bekijk de werkwijze",
+    horizon: {
+      eyebrow: "Wachtlijst",
+      title: "Als eerste weten wat er komt",
+      lead: "Wat er in 2028 gebeurt, houden we nog even voor ons. Behalve voor wie op de lijst staat: u hoort als eerste wat het wordt, waar en wanneer.",
+      consent: "Ja, houd mij op de hoogte van wat REZA Health & Performance voor 2028 voorbereidt.",
+      submit: "Houd mij op de hoogte",
+      successBody: "U hoort het als eerste zodra we er meer over kunnen vertellen.",
     },
   },
   /*
@@ -1029,7 +634,7 @@ export const nl = {
     hero: {
       eyebrow: "Artikelen",
       title: "Artikelen over training, voeding en herstel",
-      lead: "Praktische duiding naast de onderzoeksbibliotheek, geschreven vanuit de begeleiding zelf.",
+      lead: "Praktische duiding naast de onderzoeksbibliotheek, geschreven vanuit de praktijk. Elke maand een nieuw artikel.",
     },
     searchLabel: "Zoek in de artikelen",
     categoryLabel: "Categorie",

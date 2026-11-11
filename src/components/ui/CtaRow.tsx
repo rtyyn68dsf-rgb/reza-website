@@ -3,9 +3,9 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
 /**
- * Vaste opbouw van een vervolgstap: één primaire actie (altijd de gratis
- * proefles, altijd naar `/{locale}/contact`), hooguit één tweede route als
- * tekstlink, en een korte notitie met wat er werkelijk gebeurt.
+ * Vaste opbouw van een vervolgstap: één primaire actie (sinds 11-11-2026
+ * meestal de artikelen), hooguit één tweede route als tekstlink, en een korte
+ * notitie met wat er werkelijk gebeurt.
  */
 export function CtaRow({
   primary,

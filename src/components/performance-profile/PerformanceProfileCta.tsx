@@ -5,10 +5,9 @@ import { PERFORMANCE_PROFILE, performanceProfileUrl } from "@/lib/performance-pr
 
 /*
  * Rustige, secundaire route naar het Performance Profile (alleen Nederlands).
- * Opent in hetzelfde tabblad; `placement` wordt de `utm_content`. De gratis
- * proefles blijft op elke pagina de enige gouden actie; dit is een neutrale
- * knop. De grens ("geen medische diagnose", antwoorden niet bewaard) staat er
- * altijd bij.
+ * Opent in hetzelfde tabblad; `placement` wordt de `utm_content`. Een
+ * neutrale knop: goud blijft voor de primaire actie van de pagina. De grens
+ * ("geen medische diagnose", antwoorden niet bewaard) staat er altijd bij.
  */
 export function PerformanceProfileButton({
   placement,

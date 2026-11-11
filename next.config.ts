@@ -18,6 +18,12 @@ const nextConfig: NextConfig = {
       { source: "/:locale(nl|en)/onderzoeken/wekelijks-setvolume-per-spiergroep-2025", destination: "/:locale/onderzoeken", permanent: false },
       { source: "/:locale(nl|en)/onderzoeken/issn-position-stand-diëten-lichaamssamenstelling", destination: "/:locale/onderzoeken/issn-position-stand-dieten-lichaamssamenstelling", permanent: true },
       { source: "/:locale(nl|en)/onderzoeken/issn-position-stand-di%C3%ABten-lichaamssamenstelling", destination: "/:locale/onderzoeken/issn-position-stand-dieten-lichaamssamenstelling", permanent: true },
+      // Koerswijziging 11-11-2026: geen 1-op-1/1-op-2-training meer. Oude dienstpagina's
+      // verwijzen permanent door, zodat zoekresultaten en gedeelde links blijven werken.
+      { source: "/:locale(nl|en)/begeleiding", destination: "/:locale/groepslessen", permanent: true },
+      { source: "/:locale(nl|en)/werkwijze", destination: "/:locale/groepslessen", permanent: true },
+      { source: "/:locale(nl|en)/maaltijdbriefing", destination: "/:locale", permanent: true },
+      { source: "/:locale(nl|en)/strength-log", destination: "/:locale/strength-tracker", permanent: true },
       { source: "/flows", destination: legalCampaign, permanent: true },
       { source: "/:locale(nl|en)/flows", destination: legalCampaign, permanent: true },
       { source: "/ai-solutions", destination: legalCampaign, permanent: true },

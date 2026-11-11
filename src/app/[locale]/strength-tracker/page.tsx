@@ -4,7 +4,9 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Chapter } from "@/components/ui/Chapter";
-import { CtaRow } from "@/components/ui/CtaRow";
+import { Button } from "@/components/ui/Button";
+import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
+import { waitlistLabels } from "@/components/waitlist/waitlist-labels";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { Spread } from "@/components/ui/Spread";
 import { AppPreview, AppStatusFolio } from "@/components/app-launch/AppLaunch";
@@ -12,29 +14,31 @@ import { AppPreview, AppStatusFolio } from "@/components/app-launch/AppLaunch";
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
-  return buildPageMetadata({ locale, path: "/strength-log", title: d.nav.strengthLog, description: d.strengthLog.lead, siteName: d.meta.siteName });
+  return buildPageMetadata({ locale, path: "/strength-tracker", title: d.strengthTracker.meta.title, description: d.strengthTracker.meta.description, siteName: d.meta.siteName });
 }
 
 /**
- * REZA Strength Log (redesign 14-10-2026): waarom vastleggen ertoe doet, hoe het
- * in de begeleiding past, en een eerlijke status van de app (aangekondigd voor
- * 1 januari 2027, nog niet beschikbaar) met een geannoteerde vooruitblik.
+ * REZA Strength Tracker (11-11-2026, was Strength Log; /strength-log verwijst
+ * permanent door): waarom vastleggen ertoe doet, wie eraan bouwt (met REZA
+ * Legal en REZA AI Solutions) en een eerlijke status van de app (verwacht in
+ * de zomer van 2027, nog niet beschikbaar) met een geannoteerde vooruitblik.
  */
-export default async function StrengthLog({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function StrengthTracker({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const dictionary = getDictionary(locale);
-  const t = dictionary.strengthLog;
+  const t = dictionary.strengthTracker;
   const app = dictionary.appLaunch;
+  const waitlist = waitlistLabels(dictionary.waitlist, "app");
 
   return (
     <>
       <JsonLd
         data={buildBreadcrumb([
           { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
-          { name: dictionary.nav.strengthLog },
+          { name: dictionary.nav.strengthTracker },
         ])}
       />
-      <PageIntro label={t.eyebrow} title={t.title} lead={t.lead} facts={[{ label: dictionary.facts.statusLabel, value: dictionary.home.tools.strength.status }]} />
+      <PageIntro label={t.eyebrow} title={t.title} lead={t.lead} facts={[{ label: dictionary.facts.statusLabel, value: dictionary.home.app.status }]} />
 
       <Chapter aria-label={t.sections[0].title}>
         <Spread sticky divider={false} margin={<AppStatusFolio t={app} />} marginClassName="order-2 mt-8 lg:order-none lg:mt-0">
@@ -68,16 +72,34 @@ export default async function StrengthLog({ params }: { params: Promise<{ locale
         </div>
       </Chapter>
 
-      <Chapter aria-label={t.ctaPrimary}>
+      {/* Wachtlijst (11-11-2026): de primaire actie van deze pagina, dus de gouden knop. Anker #wachtlijst voor Instagram. */}
+      <Chapter id="wachtlijst" className="scroll-mt-16" aria-labelledby="wachtlijst-kop">
+        <Spread>
+          <div className="max-w-[40rem]">
+            <p className="label">{waitlist.copy.eyebrow}</p>
+            <h2 id="wachtlijst-kop" className="mt-3 max-w-[18ch]">
+              {waitlist.copy.title}
+            </h2>
+            <p className="mt-5 text-fg-muted">{waitlist.copy.lead}</p>
+            <div className="mt-8 rounded-[var(--radius-sheet)] bg-sheet p-5 sm:p-8">
+              <WaitlistForm locale={locale} topic="app" labels={waitlist} emphasis />
+            </div>
+          </div>
+        </Spread>
+      </Chapter>
+
+      <Chapter ruled aria-label={t.ctaPrimary}>
         <Spread>
           <div className="measure">
             <p className="text-lead text-fg">{t.closing}</p>
-            <CtaRow
-              className="mt-8"
-              surface="strength_log"
-              primary={{ href: `/${locale}/contact`, label: t.ctaPrimary }}
-              secondary={{ href: `/${locale}/werkwijze`, label: t.ctaSecondary }}
-            />
+            <div className="mt-8 flex flex-col items-start gap-x-6 gap-y-2 sm:flex-row sm:items-center">
+              <Button href={`/${locale}/onderzoeken`} variant="secondary">
+                {t.ctaPrimary}
+              </Button>
+              <Button href={`/${locale}/blog`} variant="text" arrow>
+                {t.ctaSecondary}
+              </Button>
+            </div>
           </div>
         </Spread>
       </Chapter>

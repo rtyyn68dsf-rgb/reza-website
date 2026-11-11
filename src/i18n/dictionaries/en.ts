@@ -2,68 +2,57 @@ import type { Dictionary } from "./nl";
 import { errorCopy } from "../error-copy";
 
 /**
- * English content, launched simultaneously with Dutch (Roberto also
- * works with Amsterdam's expat community). Same structure as `nl`,
- * enforced by the `Dictionary` type so the two never drift apart silently.
+ * English content. Same structure as `nl`, enforced by the `Dictionary`
+ * type and by src/i18n/__tests__/dictionaries.test.ts, so the two never
+ * drift apart silently. The tone matches the Dutch copy (precise, calm, no
+ * superlatives) rather than translating sentence by sentence.
  *
- * Translated from the content-pack of the "REZA Health & Performance
- * content audit" (12 August 2026), which itself only shipped Dutch copy —
- * the content-pack explicitly flagged the English mirror as separate,
- * deliberately-not-included work (content-pack/07: "geen automatische
- * vertaling waard, gezien het toonniveau"). This translation aims to
- * match that tone (precise, calm, no superlatives) rather than translate
- * literally sentence by sentence.
+ * Change of direction, 11 November 2026: REZA Health & Performance no longer
+ * offers one-on-one or one-on-two training. See the comment at the top of
+ * `nl.ts` for what the site now does.
  */
 export const en: Dictionary = {
   meta: {
     siteName: "REZA Health & Performance",
     defaultDescription:
-      "Personal one-on-one and one-on-two coaching in strength, health and performance, for you and for those who count on you.",
+      "Research and articles on strength, health and performance, translated into practice and expanded every week.",
   },
   nav: {
     home: "Home",
     overReza: "About REZA",
-    begeleiding: "Coaching",
-    werkwijze: "Approach",
-    strengthLog: "REZA Strength Log",
-    maaltijdbriefing: "Meal Briefing",
     onderzoeken: "Research library",
     blog: "Articles",
+    strengthTracker: "Strength Tracker",
+    groepslessen: "Group classes",
     contact: "Contact",
-    privacy: "Privacy Policy",
+    privacy: "Privacy statement",
     cookies: "Cookie statement",
     disclaimer: "Disclaimer",
     cookieSettings: "Cookie settings",
-    cta: "Book your free trial session",
-    toolsGroup: "Knowledge & tools",
-    strengthLogShort: "Strength Log",
+    cta: "Read the articles",
     menu: {
       descriptions: {
-        overReza: "Who coaches you and why it is so precise",
-        begeleiding: "One-on-one or one-on-two, five pillars in one plan",
-        werkwijze: "How a programme unfolds, step by step",
-        onderzoeken: "Public library of research, in plain language",
-        blog: "Articles on training, nutrition and recovery",
-        maaltijdbriefing: "Log your nutrition with a photo · demo",
-        strengthLog: "The training app · launching 1 January 2027",
+        onderzoeken: "Open library of research, in plain language",
+        strengthTracker: "The training app · expected in summer 2027",
+        groepslessen: "Outdoor training in Baarn and Amersfoort",
+        overReza: "Who is behind it and where REZA is heading",
       },
     },
   },
   footer: {
-    tagline: "Personal, science-based coaching for strength, health and performance.",
+    tagline: "Evidence-based knowledge on strength, health and performance. Open to everyone and expanded every week.",
     rights: "All rights reserved.",
     langSwitchLabel: "Language",
     groups: {
-      practice: "Coaching",
-      knowledge: "Knowledge & tools",
+      knowledge: "Knowledge",
+      reza: "REZA",
       legal: "Legal",
     },
-    locationLabel: "Location",
-    kvkLabel: "KvK",
+    locationLabel: "Registered office",
+    kvkLabel: "Chamber of Commerce",
   },
   a11y: {
-    skipToContent: "Skip to main content",
-    /** See the NL dictionary — these were hardcoded in the wrong language before. */
+    skipToContent: "Skip to content",
     mainNav: "Main navigation",
     mobileNav: "Mobile navigation",
     footerNav: "Footer navigation",
@@ -76,13 +65,7 @@ export const en: Dictionary = {
   },
   facts: {
     formLabel: "Format",
-    formValue: "One-on-one or one-on-two",
-    firstStepLabel: "First step",
-    firstStepValue: "Free 60-minute trial session",
-    locationLabel: "Location",
-    locationValue: "Stadsring 201, Amersfoort",
-    stepsLabel: "Structure",
-    stepsValue: "Six steps, the last two ongoing",
+    locationsLabel: "Locations",
     publicationsLabel: "Publications",
     updatedLabel: "Updated",
     articlesLabel: "Articles",
@@ -90,332 +73,132 @@ export const en: Dictionary = {
   },
   home: {
     meta: {
-      title: "Personal training, one-on-one and one-on-two | REZA Health & Performance",
+      title: "Research and articles on strength, health and performance | REZA",
       description:
-        "Individual coaching in strength, health and recovery. Five pillars, a personal plan and an approach you can question. One-on-one and one-on-two only.",
+        "An open research library and articles on training, nutrition and recovery, in plain language and expanded every week. Plus the REZA Strength Tracker, expected in summer 2027.",
     },
     hero: {
-      kicker: "Personal coaching in Amersfoort, for adults with a full life",
-      title: "Getting stronger in a way that fits your life.",
-      lead: "Personal coaching in strength, nutrition and recovery, only one-on-one or in pairs. Your programme follows your body, your schedule and what you want to be able to do in daily life.",
-      ctaPrimary: "Book your free trial session",
-      ctaSecondary: "See the approach",
-      facts: "60 minutes · free, without obligation · Stadsring 201, Amersfoort",
-      human: "Roberto Djaló, founder of REZA, will contact you personally.",
+      kicker: "Knowledge on strength, health and performance",
+      title: "What works, why it works and where the evidence ends.",
+      lead: "REZA Health & Performance looks into what research says about training, nutrition and recovery, and writes it up in plain language. The research library and the articles are open to everyone and grow every week.",
+      ctaPrimary: "Read the articles",
+      ctaSecondary: "See the research library",
+      facts: "Free to read · no account needed · a new article every month",
+      human: "Edited by Roberto Djaló, founder of REZA.",
     },
     folio: {
-      title: "Performance Folio",
-      status: "How every programme is built",
-      pillarsLabel: "Five pillars",
-      planLabel: "one plan",
-      stepsLabel: "Approach",
-      onceLabel: "once",
-      loopLabel: "ongoing",
-      libraryLabel: "Evidence",
+      title: "REZA at a glance",
+      status: "Live from the data",
+      libraryLabel: "Library",
       libraryValue: "{count} publications, updated on {date}",
-      footer: "No personal data and no measurements. Your own folio takes shape during the coaching.",
-    },
-    forWho: {
-      eyebrow: "Who we work with",
-      title: "For people who have already tried something",
-      lead: "Most people who come to REZA aren't beginners. They've had a gym membership, sometimes a trainer, often a diet. What was missing wasn't motivation but direction: why this exercise, why this weight, why more now and less later. Those are the questions you get answered here before you start.",
-      points: [
-        {
-          title: "Work that comes first",
-          description:
-            "Your schedule decides when you train. The programme is built around it, not the other way round. Two good sessions a week that you keep up are worth more than four you drop after a month.",
-        },
-        {
-          title: "A body with a history",
-          description:
-            "An old knee injury, a back that sometimes acts up, a shoulder that doesn't do everything it used to. That's the starting point, not an obstacle. The programming accounts for it instead of working around it.",
-        },
-        {
-          title: "A reason that goes beyond you",
-          description:
-            "Staying strong and energetic is rarely just a personal project. It decides what you can still do for the people around you in ten years' time.",
-        },
-      ],
-    },
-    pillars: {
-      eyebrow: "Five pillars",
-      title: "Five areas that constantly influence each other",
-      lead: "Training without eating enough gets you little. Eating well without recovering doesn't either. And a programme that looks right on paper but doesn't fit your week isn't right at all. That's why these five areas are considered together at REZA, even if you come in for just one of them.",
-      items: [
-        {
-          title: "Training & movement",
-          description: "Technique, load and progression. What you train and how hard follows from what your body can handle right now.",
-        },
-        {
-          title: "Nutrition",
-          description: "Energy intake, protein and quality, translated into what you actually eat on an ordinary Tuesday.",
-        },
-        {
-          title: "Behavior and habits",
-          description: "Habits that hold up in the weeks things go wrong. Aimed at behaviour, not motivational talk.",
-        },
-        {
-          title: "Performance",
-          description: "Strength and function you notice outside the gym: the stairs, lifting a suitcase, getting through a long day.",
-        },
-        {
-          title: "Recovery",
-          description: "Sleep and recovery capacity determine how much training is worth doing. Recovery is part of the programme.",
-        },
-      ],
-      linkLabel: "See the coaching",
-    },
-    vorm: {
-      eyebrow: "How we work",
-      title: "One-on-one and one-on-two only",
-      lead: "REZA does not offer group classes or small-group training. That's a deliberate choice: we never coach more than two people at a time. That way every repetition is watched and can be corrected straight away, rather than afterwards.",
-      items: [
-        {
-          ratio: "1:1",
-          title: "One-on-one",
-          description: "Full attention. The programme, the pace and the corrections are yours alone.",
-        },
-        {
-          ratio: "1:2",
-          title: "One-on-two",
-          description: "Train together with a partner, friend or family member. Two programmes, one session, the same level of supervision.",
-        },
-      ],
-    },
-    science: {
-      eyebrow: "The evidence",
-      title: "From research to your Tuesday evening",
-      lead: "Scientific literature rarely answers the question you're asking. A meta-analysis says something about the average of hundreds of participants, not about you. Translating that average into one person with one schedule and one training history is the actual work. Here's how that translation happens.",
-      steps: [
-        { label: "What the research shows", description: "Systematic reviews and meta-analyses carry more weight than a single study. The sources are on this site." },
-        { label: "What applies to you", description: "Your age, training years, capacity and goal determine which part of that evidence is relevant." },
-        { label: "What's actually doable", description: "A plan that doesn't fit your week isn't a plan. Feasibility matters as much as theory." },
-        { label: "What actually happens", description: "What we measure shows whether the assumption held up. If not, the plan changes." },
-      ],
+      articlesLabel: "Articles",
+      articlesValue: "{count} published, a new one every month",
+      appLabel: "Strength Tracker",
+      appValue: "In development, expected in summer 2027",
+      groupsLabel: "Group classes",
+      groupsValue: "Outdoors, in Baarn and Amersfoort",
+      nextLabel: "On the horizon",
+      nextValue: "2028",
+      footer: "Library and article counts update live with every release.",
     },
     research: {
-      eyebrow: "The evidence",
+      eyebrow: "Research library",
       title: "Our sources are online, with links",
-      lead: "REZA keeps a public library of the research behind the coaching. Each study lists what was studied, how strong the evidence is, and what it means in practice, including studies that show something other than expected, because those often say more than the ones that confirm the story.",
+      lead: "For each study you'll find what was investigated, how strong the evidence is and what it means in practice, with a link to the original publication. Studies that show something other than expected are included too, because they often say more than the confirming ones. New research is added every week.",
       ctaLabel: "See the research library",
       folioStatus: "Live from the library",
       updatedLabel: "Last updated",
       newLabel: "New in the latest round",
       distributionLabel: "Distribution by strength of evidence",
     },
-    method: {
-      eyebrow: "Approach",
-      title: "Six steps, then again",
-      lead: "You go through the first four steps once. The last two keep repeating for as long as you train at REZA.",
-      steps: [
-        { title: "Intake", description: "Who you are, what you do, what you've already tried and why it didn't work then." },
-        { title: "Analysis", description: "Movement quality, capacity and baseline figures are recorded." },
-        { title: "Plan", description: "A programme built around your goal, your level and the number of days you actually have." },
-        { title: "Coaching", description: "Every session together. Technique is corrected in the moment, not afterwards." },
-        { title: "Measuring", description: "Set moments where we check what's actually changed. Progress is established, not assumed." },
-        { title: "Adjusting", description: "If something isn't working, it changes. If a programme stays untouched for twelve weeks, we take that as a sign it hasn't been looked at closely enough." },
-      ],
-      ctaLabel: "See the approach",
+    articles: {
+      eyebrow: "Articles",
+      title: "Latest articles",
+      lead: "Every month an article on a question from practice, linked to the studies in the library. It often starts with a question someone asks, on Instagram or after a class.",
+      ctaLabel: "All articles",
     },
-    trial: {
-      eyebrow: "Free trial session",
-      title: "How your trial session works",
-      lead: "One 60-minute appointment, free and without obligation. You experience for yourself how coaching at REZA works, before you commit to anything.",
-      steps: [
-        {
-          title: "Sign up",
-          description: "Use the form to tell us who you are and what you want to achieve. Roberto will contact you personally to agree on a time.",
-        },
-        {
-          title: "Short intake",
-          description: "We start with your goal, your week and your body's history, so the training fits from the first set.",
-        },
-        {
-          title: "Train together",
-          description: "Then we train. Technique, load and corrections, just as they happen in a real session.",
-        },
-      ],
-      facts: [
-        { label: "Duration", value: "60 minutes, including intake" },
-        { label: "Location", value: "Stadsring 201, Amersfoort" },
-        { label: "Together", value: "Feel free to bring a partner, friend or family member" },
-        { label: "Cost", value: "Free, without obligation" },
-      ],
-      ctaLabel: "Book your free trial session",
-      factsStatus: "How it's arranged",
-      honesty: "If REZA isn't right for you, you'll hear that in this conversation.",
+    app: {
+      eyebrow: "In development",
+      title: "REZA Strength Tracker",
+      lead: "An app in which you record your training and see how your strength develops over months. REZA Health & Performance is building it together with REZA Legal and REZA AI Solutions.",
+      status: "Expected in summer 2027",
+      linkLabel: "Read about the Strength Tracker",
     },
-    tools: {
-      eyebrow: "Further",
-      title: "Further, at your own pace",
-      lead: "What you can already read or do, and what is coming. The trial session remains the best way to find out what works for you.",
-      profile: {
-        title: "Performance Profile",
-        description: "A questionnaire of about four minutes that shows which factor is currently limiting your progress most. General lifestyle and training insights, not a medical diagnosis.",
-        status: "Available · about 4 minutes",
-      },
-      articles: {
-        title: "Articles",
-        description: "Practical context alongside the library, written from the coaching itself.",
-        status: "{count} articles",
-        linkLabel: "Read the articles",
-      },
-      meal: {
-        title: "Meal Briefing",
-        description: "Logging your eating pattern with a photo, so your coach sees patterns rather than isolated numbers.",
-        status: "Demo · part of the coaching",
-        linkLabel: "See the Meal Briefing",
-      },
-      strength: {
-        title: "REZA Strength Log",
-        description: "The app where you record your training and your coach follows along.",
-        status: "In development · launching 1 January 2027",
-        linkLabel: "Read about Strength Log",
-      },
+    groups: {
+      eyebrow: "Training together",
+      title: "Rather get moving yourself?",
+      lead: "Roberto teaches outdoor group classes at Open Air Baarn and Open Air Amersfoort: coached, in a group that counts on you. Looking for personal coaching, one-on-one or one-on-two? Then REZA Fit is the place to go.",
+      linkLabel: "About the group classes",
+      rezaFitLabel: "Go to REZA Fit",
     },
-    achterReza: {
-      eyebrow: "Who coaches you",
-      title: "Why this coaching is so precise",
-      body: [
-        "Roberto is a lawyer. He spent years working in a field where a conclusion without evidence is worthless, and that didn't go away when he moved his career into sport and health. It's the reason you can always ask why something is in your programme at REZA, and why the answer goes further than experience alone.",
-      ],
-      quote: "Where the evidence is thin, you'll hear that too.",
-      name: "Roberto Djaló",
-      role: "Founder of REZA Health & Performance",
-      facts: [
-        { label: "Background", value: "Lawyer, and entrepreneur in sport" },
-        { label: "Your request", value: "Roberto replies personally, not an automated system" },
-      ],
-      linkLabel: "Read more about REZA",
-    },
-    cta: {
-      title: "Book your free trial session",
-      lead: "A trial session costs nothing and commits you to nothing. We discuss where you stand now, train together and see whether REZA is the right choice for you. If it isn't, we'll say so.",
-      ctaPrimary: "Book your free trial session",
-      ctaSecondary: "See the approach",
+    next: {
+      eyebrow: "On the horizon",
+      title: "Indoor high performance training",
+      lead: "REZA Health & Performance is preparing something new in high performance training, indoors. More on that in 2028.",
+      status: "Announced · 2028",
     },
   },
   contact: {
     meta: {
-      title: "Book your free trial session | REZA Health & Performance",
+      title: "Contact | REZA Health & Performance",
       description:
-        "A free 60-minute trial session in Amersfoort: a short intake and training together. We will also tell you honestly if REZA is not the right choice for you.",
+        "A question about an article, a study, the Strength Tracker or a collaboration? Email REZA Health & Performance.",
     },
     hero: {
-      eyebrow: "Free trial session",
-      title: "Book your free trial session",
-      lead: "Tell us briefly who you are and what you're working towards. We'll get in touch personally within one working day to find a time that works for you. Have a different question? You can ask it here too.",
-      requestNote: "This is a request; you don't pick a date or time here yet.",
+      eyebrow: "Contact",
+      title: "Contact",
+      lead: "A question about an article or a study in the library, an idea for a collaboration or an interest in the Strength Tracker? Send an email. You'll get a personal reply.",
+      note: "REZA Health & Performance no longer offers personal training itself. If you'd like to train with a coach, you'll find where below.",
     },
     profileNotice:
-      "Thank you for completing your Performance Profile. Let us know below when suits you; we will contact you personally within one working day to schedule your free trial session. There is no need to retype your results.",
-    factsTitle: "The trial session at a glance",
-    emailLabel: "Prefer email?",
+      "Thank you for completing your Performance Profile. REZA Health & Performance no longer offers personal training itself. Would you like to act on your results with a coach? Choose below: training together in a group, or personal coaching at REZA Fit.",
+    emailLabel: "Email",
     email: "info@rezahealthandperformance.nl",
-    reassurance: {
-      title: "What to expect",
-      points: [
-        {
-          title: "A personal reply",
-          description: "You'll hear from Roberto himself, not an automated system. We'll agree together on a time that suits you.",
-        },
-        {
-          title: "60 minutes, free and without obligation",
-          description: "A short intake about your situation and goal, then we train together. At the Stadsring in Amersfoort, and you are welcome to bring someone along.",
-        },
-        {
-          title: "No sales pitch",
-          description: "If REZA isn't the right choice for you, we'll say so in this conversation.",
-        },
-      ],
-    },
-    form: {
-      name: "Name",
-      email: "Email address",
-      phone: "Phone number",
-      optionalLabel: "optional",
-      interest: "What would you like to talk about?",
-      interestPlaceholder: "Choose whichever comes closest",
-      interestOptions: {
-        pt1op1: "Personal Training one-on-one",
-        pt1op2: "Personal Training one-on-two",
-        voeding: "Nutrition coaching",
-        mentaal: "Behavior and habits",
-        herstel: "Performance & recovery",
-        anders: "Something else",
-        weetNogNiet: "I don't know yet",
+    routes: {
+      title: "Training with a coach",
+      groups: {
+        title: "In a group, outdoors",
+        description: "Roberto's group classes at Open Air Baarn and Open Air Amersfoort.",
+        linkLabel: "See the group classes",
       },
-      message: "Where do you stand right now?",
-      messagePlaceholder: "A few sentences is enough. What you're doing now, what you want to achieve, and what hasn't worked so far.",
-      messageHint: "Please avoid sharing medical details here; we prefer to discuss those in person.",
-      consent:
-        "I have read the privacy statement and understand that REZA Health & Performance uses my details to contact me about this message.",
-      consentShort: "Privacy confirmation",
-      privacyLinkLabel: "Read the privacy statement",
-      submit: "Send message",
-      requiredNote: "Fields without ‘optional’ are needed to answer your request.",
-      errorSummaryTitle: "Something is still missing",
-      errorSummaryLead: "Please check the following fields:",
-      trial: {
-        interest: "Who are you training with?",
-        interestPlaceholder: "Make a choice",
-        interestOptions: {
-          pt1op1: "On my own (one-on-one)",
-          pt1op2: "With someone else (one-on-two)",
-        },
-        message: "What do you want to achieve?",
-        messagePlaceholder: "A few sentences is enough. For example: getting stronger, dealing better with a recurring complaint, or being able to do what you used to.",
-        submit: "Book my free trial session",
-        successTitle: "Thank you, your trial session request has been received.",
-        successBody: "Roberto will read your request and contact you personally within one working day to agree on a time for your trial session. The session lasts 60 minutes and takes place at Stadsring 201 in Amersfoort.",
-      },
-      submitting: "Sending…",
-      successTitle: "Your message has been sent.",
-      successBody: "We'll get in touch with you personally within one working day to agree on a time.",
-      successNextLabel: "What happens next",
-      confirmationSent: "You will receive a confirmation by email. If you don't see it, please check your spam folder.",
-      confirmationFailed: "The automatic confirmation could not be sent, but your message has been received.",
-      errors: {
-        required: "This field is required.",
-        invalidEmail: "Please enter a valid email address.",
-        tooShort: "This field is too short.",
-        tooLong: "This field is too long.",
-        invalidPhone: "Please enter a valid phone number.",
-        rateLimited: "You've already sent a message recently. Please try again in a few minutes.",
-        sendFailed: "Something went wrong while sending. Please try again later.",
-        timeout: "Receipt could not be confirmed in time. Your details remain in the form; please try again.",
+      personal: {
+        title: "One-on-one or one-on-two",
+        description: "Personal coaching by certified trainers at REZA Fit.",
+        linkLabel: "Go to REZA Fit",
       },
     },
   },
   overReza: {
     meta: {
-      title: "About REZA: from legal work to the gym",
+      title: "About REZA: from lawyer to entrepreneur in sport",
       description:
-        "Why REZA deliberately coaches fewer people than it could, and what that means for your coaching.",
+        "Who is behind REZA Health & Performance, why the knowledge is open to everyone and where REZA is heading: the Strength Tracker and, in 2028, something new.",
     },
     eyebrow: "About REZA",
     margin: [
       { label: "Founder", value: "Roberto Djaló" },
       { label: "Background", value: "Lawyer, and entrepreneur in sport" },
-      { label: "Format", value: "One-on-one and one-on-two only" },
-      { label: "Location", value: "Stadsring 201, Amersfoort" },
+      { label: "Legal form", value: "Sole proprietorship" },
+      { label: "Registered in", value: "Amersfoort" },
     ],
     title: "Why REZA exists",
     heroIntro:
-      "The fitness industry has no shortage of supply. What's scarce is coaching where someone can explain why your programme looks the way it does. REZA was set up to make that difference, which means we deliberately coach fewer people than we could.",
+      "There is no shortage of opinions about training, nutrition and recovery. What is scarce is an explanation that shows what advice rests on and where the evidence ends. REZA Health & Performance makes that explanation public, in a research library and in articles anyone can read.",
     achtergrond: {
-      title: "From the law to the gym",
+      title: "From legal work to sport",
       body: [
-        "Roberto began his career as a lawyer. That profession unlearns you of one thing: the idea that a strong conviction is enough. A position without evidence doesn't hold up, and anyone who lets a weak argument slide because it sounds good always comes back to it.",
-        "That way of thinking carried over into the work that pulled him more. He's been an entrepreneur in sport for years, with people on the floor every day. He's seen up close what works, and what happens to programmes that look fine on paper but don't fit someone's life.",
-        "REZA emerged at the point where those two things meet. Sports science says what's likely to work. Practical experience says what someone will actually do. A good programme accounts for both.",
+        "Roberto started his career as a lawyer. That profession teaches you to unlearn something: the idea that a strong conviction is enough. A position without support doesn't hold, and anyone who lets a weak argument pass because it sounds good will always come back to it.",
+        "That way of thinking came along to the work that drew him more. For years he has been an entrepreneur in sport, with people on the floor every day. He has seen up close what works, and what happens to programmes that look fine on paper but don't fit someone's life.",
+        "REZA came about where those two meet: sports science that says what is likely to work, and practical experience that says what someone will actually do.",
       ],
     },
-    watDatBetekent: {
-      title: "What you notice from this",
+    nu: {
+      title: "What REZA is working on now",
       body: [
-        "Questions get answered. If you want to know why you're doing four sets and not six, or why your protein intake sits at a particular number, you'll get the answer and where it comes from. Where the evidence is thin, you'll hear that too. Projecting certainty that isn't there is the fastest way to lose trust.",
-        "Beyond that, little is assumed. Progress is recorded, not estimated. If it turns out after six weeks that the assumption was wrong, the plan changes. That isn't a change of course, it's the whole point of measuring.",
+        "Knowledge comes first. The research library is expanded every week and a new article appears every month. Anyone can read it, without an account and without a sales pitch. Where the evidence is thin, it says so.",
+        "Alongside that, REZA Health & Performance is building the REZA Strength Tracker, an app for recording training and seeing progress. It is being developed together with REZA Legal and REZA AI Solutions and is expected in summer 2027.",
+        "And more is in preparation, in indoor high performance training. More on that in 2028.",
+        "REZA Health & Performance no longer offers personal training itself. Roberto is still on the floor every week, teaching group classes at Open Air Baarn and Open Air Amersfoort. For one-on-one and one-on-two coaching, we refer you to REZA Fit.",
       ],
     },
     naam: {
@@ -433,166 +216,67 @@ export const en: Dictionary = {
       ],
     },
     slot: {
-      body: "The best way to judge whether this fits you is to look at the approach. It sets out, step by step, what happens from the first conversation onwards. Or experience it straight away, in a free trial session.",
-      ctaPrimary: "Book your free trial session",
-      ctaSecondary: "See the approach",
+      body: "The best way to get to know REZA is to read what we write. Start with the articles, or look up a topic in the library that's on your mind.",
+      ctaPrimary: "Read the articles",
+      ctaSecondary: "See the research library",
     },
   },
-  begeleiding: {
+  groepslessen: {
     meta: {
-      title: "Training, nutrition and recovery, tailored | REZA Health & Performance",
+      title: "Outdoor group classes in Baarn and Amersfoort | REZA",
       description:
-        "Personal coaching with attention to technique, load, nutrition and habits. No standard programme, but a plan you actually stick with.",
+        "Coached training, in a group and in the open air: Roberto Djaló's group classes at Open Air Baarn and Open Air Amersfoort. Rather one-on-one? See REZA Fit.",
     },
-    eyebrow: "Coaching",
-    title: "Five pillars, one plan",
-    lead: "You come in with one question. Getting stronger, losing weight, dealing better with a recurring complaint, being able to do again what you once could. That becomes the starting point, but it rarely stays there: anyone who wants to train better runs into recovery within a few weeks, and anyone who wants to eat better finds it's mostly a matter of planning. That's why these five areas are considered together.",
-    /**
-     * Aligned with the Dutch text on 14 October 2026 (redesign, NL/EN parity).
-     * The previous English version was the older, much longer text with claims
-     * that had no source on the page.
-     */
-    services: [
-      {
-        title: "Training & movement",
-        paragraphs: [
-          "Training hard is not the difficult part. The question is what you train, how heavy, how often and why exactly that way.",
-          "We start with how you move and what you can handle right now. Then we build up the load: sometimes with more weight, sometimes with more repetitions, sometimes by making an exercise simpler. Not because one method is always best, but because your body and your week decide what is sensible.",
-          "You won't get a schedule that stays untouched for weeks. We look at what happens and adjust when reality calls for it.",
-        ],
-      },
-      {
-        title: "Nutrition",
-        paragraphs: [
-          "A nutrition plan doesn't work because it's perfect on paper. It works if you can carry it out on a busy workday, after a bad night and in a week with a birthday or a business dinner.",
-          "We look at energy, protein, satiety and the habits that determine your results. Then we choose a few adjustments that deliver the most without taking over your life.",
-          "In the case of medical conditions, diagnoses or medication, REZA refers you to a doctor or dietitian.",
-        ],
-      },
-      {
-        title: "Behavior and habits",
-        paragraphs: [
-          "What we see most often in practice: people don't drop out because the programme was wrong, but in a busy week, when two missed sessions turn into a missed month.",
-          "Motivation is an unreliable lever here; it shifts with sleep and work pressure. What does work are commitments so small and fixed that they no longer require a decision, tied to an existing moment in your week. Consistency matters more than a perfect week: a minimum version for busy periods is agreed in advance, instead of improvised the moment things go wrong.",
-          "This is coaching aimed at behaviour and habits. It is not psychological treatment and doesn't replace it; where a concern calls for that, REZA refers you on.",
-        ],
-      },
-      {
-        title: "Performance",
-        paragraphs: [
-          "Performance here doesn't mean showing up at a starting line. It's about taking the stairs without thinking about it, lifting a suitcase, getting through a long workday.",
-          "Strength is, for us, one of the most useful yardsticks. Population research shows a link between muscle-strengthening activity and a lower risk of serious conditions; that is observational research, so caution about cause and effect is warranted, but the direction is stable enough to take strength seriously.",
-          "What we measure depends on your goal: capacity in the key exercises, body composition and a few functional tests. Those numbers are a means, not an end in themselves.",
-        ],
-        sources: [
-          { label: "Momma et al. 2022: muscle-strengthening activity and risk of serious conditions", slug: "spierversterkende-activiteit-risico-ernstige-aandoeningen" },
-          { label: "Lee 2020: grip strength and disease-specific mortality in older adults", slug: "knijpkracht-en-sterfte-bij-ouderen" },
-        ],
-      },
-      {
-        title: "Recovery",
-        paragraphs: [
-          "Training is the stimulus; adaptation happens afterwards. Get that reversed and you reach the point where more training delivers less.",
-          "Sleep is one of the most important factors here and is often underestimated: research on acute sleep deprivation shows a measurable drop in physical performance. On top of that we build in lighter weeks, not because something went wrong, but because adaptation takes time.",
-          "The number of sessions is matched to what you can handle. During a period of heavy workload or poor sleep, the programme scales down instead of you dropping it.",
-        ],
-        sources: [
-          { label: "Craven et al. 2022: acute sleep deprivation and physical performance", slug: "acuut-slaaptekort-fysieke-prestaties" },
-        ],
-      },
-    ],
-    servicesTitle: "The five pillars",
-    sourcesLabel: "Sources",
-    boundaryTitle: "Limits of the coaching",
-    healthBoundary:
-      "REZA provides coaching in sport, training and general health. We do not make medical diagnoses and do not treat psychological or medical conditions. If in doubt, we refer you to a doctor, physiotherapist, dietitian or psychologist.",
-    vorm: {
-      title: "One-on-one or one-on-two",
-      lead: "REZA works exclusively with one or two people at a time. No group classes, no small-group training. The reason is practical: with one or two people every repetition can be seen and corrected straight away, rather than afterwards.",
+    eyebrow: "Group classes",
+    title: "Training together, outdoors and coached",
+    lead: "Sport is more than work for Roberto. He likes to share that love outdoors, in a group where everyone is welcome. He does so at Open Air Baarn and Open Air Amersfoort. Would you like an easy way to train with him? A group class is the place to start.",
+    formValue: "In a group, outdoors",
+    locationsValue: "Baarn and Amersfoort",
+    locations: {
+      title: "Where you can join in",
+      note: "Class times, prices and sign-up are on each location's own website.",
+      baarn: { place: "Baarn", linkLabel: "Go to Open Air Baarn" },
+      amersfoort: { place: "Amersfoort", linkLabel: "Go to Open Air Amersfoort" },
+    },
+    community: {
+      eyebrow: "Community",
+      title: "Would you like to belong somewhere?",
+      body: [
+        "The most underrated benefit of a group class isn't the training itself, but the group. You're expected. If you're not there one time, people notice. After a few weeks you know the names, and the names know you.",
+        "That makes the difference on the evenings you'd rather stay home. Motivation fluctuates; an appointment with people you know stays put.",
+      ],
+    },
+    benefits: {
+      title: "Why this works",
       items: [
         {
-          ratio: "1:1",
-          title: "One-on-one",
-          description: "Full attention for the whole session. The programme, the pace and the corrections are entirely yours.",
+          title: "Training outdoors",
+          body: "Outdoors there is space, daylight and fresh air, and a session feels less like an obligation between four walls. For many people that is exactly what lowers the threshold to start, and to keep coming.",
         },
         {
-          ratio: "1:2",
-          title: "One-on-two",
-          description:
-            "Train with a partner, friend or family member. Each with their own programme, the same level of supervision. For many people this works better than training alone, because it becomes a commitment shared with someone else.",
+          title: "Training as such",
+          body: "Population research shows an association between muscle-strengthening activity and a lower risk of serious conditions. That is observational research, so caution about cause and effect is warranted, but the direction is stable enough to take regular training seriously.",
+        },
+        {
+          title: "Coaching",
+          body: "A coach who watches sees what you can't see yourself: a knee caving in, a weight that is too heavy or too light. The exercise is adjusted to what you can handle at that moment, and corrections happen in the moment rather than afterwards.",
         },
       ],
-    },
-    closing: "What matters most to you here depends on where you stand right now. That's exactly what we work out during a free trial session.",
-    cta: "Book your free trial session",
-    ctaSecondary: "See the approach",
-    microcopy: "We discuss rates in the conversation itself, once it's clear which coaching fits you.",
-  },
-  werkwijze: {
-    meta: {
-      title: "How a programme at REZA unfolds | Approach",
-      description:
-        "Six steps: you go through the first four once, the last two keep repeating for as long as you train. The difference between a schedule and coaching.",
-    },
-    eyebrow: "Approach",
-    title: "How a programme at REZA unfolds",
-    lead: "Six steps. You go through the first four once, at the start. The last two keep repeating for as long as you train, and that's exactly the difference between a programme and coaching.",
-    stepsTitle: "The steps",
-    onceLabel: "Once, at the start",
-    loopLabel: "Ongoing, for as long as you train",
-    stepLabel: "Step {n} of 6",
-    steps: [
-      {
-        title: "Intake",
-        paragraphs: [
-          "The first conversation is only briefly about your goal. That's usually told in two sentences. The rest of the time is about what surrounds it: what your week looks like, how much you actually sleep, what you've tried before and at what point that stalled. What history your body carries, which complaints keep coming back, and what you used to be able to do that you can't anymore.",
-          "That last part usually delivers the most information. Someone who has started three times before and stopped three times in the same month doesn't need a new schedule, but a different setup.",
-        ],
-      },
-      {
-        title: "Analysis",
-        paragraphs: [
-          "Before a plan is made, we establish where you stand. That happens across four areas: how you move, what you can handle, what your baseline figures are, and what your context allows.",
-          "Movement analysis shows which exercises make sense right now and which variation suits your build best. Capacity determines how much volume we start with, because starting at the level you want to reach in six months is a well-known way to quit again. Baseline figures are the numbers we measure against later. And context, your schedule, determines how much of all this is realistic.",
-        ],
-      },
-      {
-        title: "Plan",
-        paragraphs: [
-          "On that basis comes a programme with a build-up over several months. It sets out not just what you do this week, but where it's heading and when the load increases. Lighter weeks are planned in advance.",
-          "Where relevant, nutrition and recovery are part of the same plan. Someone training four times a week on 1,400 kilocalories probably doesn't have a training problem.",
-        ],
-      },
-      {
-        title: "Coaching",
-        paragraphs: [
-          "Every session happens together with your trainer. Technique is corrected the moment something goes wrong, not afterwards, weights are judged set by set, and when an exercise doesn't feel right that day, something else is chosen on the spot.",
-          "This is the part that can't be replaced by an app or a schedule. What happens in the session determines whether the plan on paper actually gets carried out.",
-        ],
-      },
-      {
-        title: "Measuring",
-        paragraphs: [
-          "At set moments, we establish what's changed. Training data shows whether the load is actually increasing. Depending on your goal, that's supplemented with body composition measurements or functional tests.",
-          "This is deliberately its own step. Without measurement, progress is a feeling, and feeling is exactly where people go wrong: in a week of poor sleep a session feels heavy even while the weights went up.",
-        ],
-      },
-      {
-        title: "Adjusting",
-        paragraphs: [
-          "The measurements determine what happens next. If things go as expected, the plan continues. If too little happens, we work out why: too little stimulus, too little recovery, too little food, or too little actually carried out. Each of those four calls for a different fix, and telling them apart is half the work.",
-          "If a programme stays unchanged for three months, we take that as a sign it hasn't been looked at closely enough.",
-        ],
-      },
-    ],
-    expect: {
-      title: "What to expect",
-      body: [
-        "Your first appointment is a free 60-minute trial session: a short intake, then we train together. No obligation. You don't need to prepare anything, though it helps if you know what your week looks like on average.",
-        "If it turns out REZA isn't the right choice for you, you'll hear that in that conversation. Someone who thrives mainly in a group is in the wrong place here, and it's better to establish that upfront.",
+      sourcesLabel: "Source",
+      sources: [
+        { label: "Momma et al. 2022: muscle-strengthening activity and risk of serious conditions", slug: "spierversterkende-activiteit-risico-ernstige-aandoeningen" },
       ],
     },
-    ctaPrimary: "Book your free trial session",
+    personal: {
+      eyebrow: "Personal coaching",
+      title: "Rather one-on-one or one-on-two?",
+      body: "Looking for more personal coaching and a higher bar? At REZA Fit, certified trainers are ready for you, on your own or together with someone else. They help you get fitter and stronger and feel better in an accessible way, with a plan that suits you.",
+      linkLabel: "Go to REZA Fit",
+    },
+    transparency:
+      "Open Air Baarn, Open Air Amersfoort and REZA Fit are independent businesses with their own offering, prices and terms. You sign up through their own websites.",
+    closing: "Not quite there yet? Read what the research says first.",
+    ctaPrimary: "Read the articles",
     ctaSecondary: "See the research library",
   },
   onderzoeken: {
@@ -632,7 +316,7 @@ export const en: Dictionary = {
     },
     ratingTitle: "REZA's practical assessment of the evidence strength",
     ratings: [
-{ grade: "A", label: "High confidence", description: "Multiple consistent meta-analyses or a position stand. Sufficient basis for a fixed choice in the coaching." },
+{ grade: "A", label: "High confidence", description: "Multiple consistent meta-analyses or a position stand. Sufficient basis for a firm recommendation." },
       { grade: "B", label: "Reasonable confidence", description: "A solid systematic review with caveats, or consistent indications with a limited scope." },
       { grade: "C", label: "Interpret with caution", description: "Limited, mixed or hard-to-translate evidence. Useful as direction, not as a rule." },
       { grade: "D", label: "Not usable as a basis", description: "Insufficient quality or insufficient applicability to our target group. Included for illustration or refutation." },
@@ -713,7 +397,8 @@ export const en: Dictionary = {
       yearLabel: "Year",
       journalLabel: "Journal",
       authorsLabel: "Authors",
-      contextualCta: "Discuss this in your free trial session",
+      contextualCta: "Read the articles",
+      contextualSecondary: "Getting started yourself? See the group classes",
       methodology: "Methodology",
       essence: "Key conclusion",
       /* Layered study page (11-09-2026); see the Dutch dictionary. */
@@ -746,113 +431,100 @@ export const en: Dictionary = {
     medicalDisclaimer:
       "This information is general education about scientific research. It is not personal medical advice and does not replace diagnosis or treatment by a doctor or other healthcare professional. If you have symptoms, a medical condition or take medication, consult your GP or treating professional before changing your training or nutrition.",
     closing:
-      "This library isn't an appendix. Its contents determine how programmes are built and where the limits sit on what we're willing to promise. Where the evidence is strong, the approach is definite. Where it's thin, we leave room for the idea that it could be different.",
-    ctaPrimary: "Book your free trial session",
-    ctaSecondary: "See the five pillars",
+      "This library isn't an appendix. It determines what REZA writes and where the limits sit on what we're willing to claim. Where the evidence is strong, we're definite. Where it's thin, we leave room for the idea that it could be different. New research is added every week.",
+    ctaPrimary: "Read the articles",
+    ctaSecondary: "Getting started yourself? See the group classes",
   },
-  strengthLog: {
-    eyebrow: "REZA Strength Log",
-    title: "What you record, you can judge",
-    lead: "Many people overestimate their own consistency and underestimate how gradually progress happens. That's not a character flaw but a memory problem: after eight weeks, you rarely remember exactly what weight you started with in week two. Strength Log solves that by simply recording it.",
+  strengthTracker: {
+    meta: {
+      title: "REZA Strength Tracker: the training app, expected in summer 2027",
+      description:
+        "The REZA Strength Tracker is an app for recording training and seeing progress. In development with REZA Legal and REZA AI Solutions, expected in summer 2027.",
+    },
+    eyebrow: "REZA Strength Tracker",
+    title: "What you record, you can assess",
+    lead: "Many people overestimate their own consistency and underestimate how gradually progress happens. That's not a character flaw but a memory problem: after eight weeks, you rarely remember exactly what weight you started with in week two. The Strength Tracker is being built to solve that, by simply recording it.",
     sections: [
       {
-        title: "Why this is more than keeping a log",
+        title: "Why this is more than keeping track",
         body: [
-          "A training log isn't a diary. For us it's one of the most important ways to establish whether the approach is working, and that's a different question from whether the training felt heavy.",
-          "With a few months of data, you see things that are invisible in the moment. Whether your upper body progresses faster than your legs. Whether your performance drops in the week after a trip. Whether the weeks you felt worst were the weeks with the biggest jump in load. And whether a three-week plateau coincides with something outside the gym.",
-          "Those are exactly the patterns adjustments get based on. Without data, that adjustment is a guess. With data, it's a decision.",
+          "A training log isn't a diary. It is one of the best ways to establish whether an approach works, and that is a different question from whether the session felt hard.",
+          "With a few months of data you see things that are invisible in the moment. Whether your upper body progresses faster than your legs. Whether your performance drops in the week after a trip. Whether the weeks you felt worst were the weeks with the biggest jump in load. And whether a three-week plateau coincides with something outside the gym.",
+          "Those are exactly the patterns you adjust a programme on. Without data, that adjustment is an estimate. With data, it's a decision.",
         ],
       },
       {
-        title: "Part of the coaching",
+        title: "Who is building it",
         body: [
-          "The log isn't separate from the rest. What goes into it is the starting point for steps five and six of the approach: measuring and adjusting. What happens in the session gets recorded, and what's recorded determines what changes in the next period.",
+          "REZA Health & Performance is developing the Strength Tracker together with REZA Legal and REZA AI Solutions. The app is being prepared for iOS and Android and is expected in summer 2027.",
+          "Until then there is nothing to download. Would you like to follow the build up close? Join the waitlist at the bottom of this page.",
         ],
       },
     ],
-    closing: "Want to know how Strength Log fits into your programme? Bring it up during your free trial session.",
-    ctaPrimary: "Discuss this in your free trial session",
-    ctaSecondary: "See the approach",
+    closing: "Until the app is here: the library covers what research says about progression, training volume and recovery.",
+    ctaPrimary: "See the research library",
+    ctaSecondary: "Read the articles",
   },
   appLaunch: {
     eyebrow: "The app",
-    badge: "Launching 1 January 2027",
-    title: "Strength Log is coming to your phone",
-    lead: "The REZA app will be where you record your training and where your coach follows along. It is in development and is being prepared for iOS and Android.",
-    dateLabel: "Launch date",
-    dateValue: "1 January 2027",
+    title: "The Strength Tracker is coming to your phone",
+    lead: "The app will be where you record your training and see your progress. It is in development and is being prepared for iOS and Android.",
+    dateLabel: "Expected",
+    dateValue: "Summer 2027",
     platformLabel: "Platforms",
     platformValue: "iOS and Android, in preparation",
     statusLabel: "Status",
     statusValue: "In development",
-    folioTitle: "REZA Strength Log",
+    folioTitle: "REZA Strength Tracker",
     folioStatus: "Announced, not yet available",
     previewCaption: "A preview of the sign-in screen. Not a working app, no real data.",
     disclaimer: "There is nothing to download yet and you cannot sign in yet. What you see here is a preview of the sign-in screen, not a working app.",
-    ctaPrimary: "Book your free trial session",
-    ctaSecondary: "Read about Strength Log",
     screen: {
-      portal: "Coaching",
+      portal: "Strength Tracker",
       emailLabel: "Email address",
       emailPlaceholder: "name@example.com",
       passwordLabel: "Password",
       show: "SHOW",
       signIn: "Sign in",
       forgot: "Forgot your password?",
-      available: "Available from 1 January 2027",
+      available: "Expected in summer 2027",
       preview: "Preview · not yet in use",
     },
   },
-  maaltijdbriefing: {
-    meta: {
-      title: "Meal Briefing — logging what you eat with a photo",
-      description:
-        "You log your eating pattern with a photo. Your coach sees patterns in it and gives you personal follow-up actions — no calorie counter, no chatbot.",
+  waitlist: {
+    firstNameLabel: "First name",
+    optionalLabel: "optional",
+    emailLabel: "Email address",
+    emailPlaceholder: "name@example.com",
+    submitting: "Signing you up…",
+    privacyNote: "We only use your email address for these updates and never share it. You can unsubscribe at any time by replying to an update.",
+    privacyLinkLabel: "Privacy statement",
+    successTitle: "You're on the list.",
+    confirmationSent: "A confirmation is on its way to your inbox. Can't find it? Check your spam folder too.",
+    confirmationFailed: "Your sign-up has been received, but the confirmation email could not be sent.",
+    errors: {
+      required: "Please enter your email address.",
+      invalidEmail: "Please enter a valid email address.",
+      tooLong: "This field is too long.",
+      consent: "Tick the box if you'd like to receive the updates.",
+      rateLimited: "You've just signed up already. Please try again later.",
+      sendFailed: "Signing up didn't work just now. Please try again later, or email info@rezahealthandperformance.nl.",
     },
-    hero: {
-      eyebrow: "Meal Briefing",
-      title: "A photo of your plate. No calorie counter.",
-      lead: "You log what you eat. Your coach sees patterns in it, not an isolated number, and connects that to your training and recovery.",
+    app: {
+      eyebrow: "Waitlist",
+      title: "Watch while we build",
+      lead: "The Strength Tracker is being built by REZA Health & Performance, together with REZA Legal and REZA AI Solutions. On the waitlist you get a look behind the scenes: a regular update on new features, the choices we make and sneak peeks of what's coming. And you'll be the first to hear when the app goes live.",
+      consent: "Yes, keep me posted on the development of the REZA Strength Tracker.",
+      submit: "Put me on the waitlist",
+      successBody: "You'll get a regular update on the build, and a message as soon as the app goes live.",
     },
-    status: "Demo · part of the coaching",
-    uitleg: {
-      title: "How this works",
-      stepTitles: ["Recording", "A provisional suggestion", "The pattern counts"],
-      body: [
-        "For a meal you want to log, you take a photo and add a few tags: time of day, where you ate, how full you felt. No lengthy logging, no scale.",
-        "A provisional suggestion appears of what's on the plate, with a confidence marker per item. That suggestion isn't a measurement or a diagnosis. It's a starting point for the conversation with your coach, and your own correction counts for more than the suggestion.",
-        "After a number of photos, a pattern emerges: a lunch that's often small, a late dinner, little visible protein. That pattern, not the single photo, decides the follow-up question.",
-      ],
-    },
-    grenzen: {
-      title: "What this isn't",
-      points: [
-        "No calorie counter and no macros down to the gram — there's deliberately no large number at the centre.",
-        "No diagnosis and no medical judgement. In case of a medical condition or a nutrition-related diagnosis, REZA refers you to a dietitian or doctor.",
-        "No automatic chat towards you. Your coach chooses which question actually reaches you, and nothing is sent automatically.",
-      ],
-    },
-    demo: {
-      title: "What a briefing looks like",
-      lead: "A fixed, invented example meal — no real photo, no personal data, no real analysis.",
-      watermark: "Demo — not personal advice",
-      componentsLabel: "Likely components",
-      components: [
-        { label: "Protein source", confidence: "Medium confidence" },
-        { label: "Carbohydrate source", confidence: "High confidence" },
-        { label: "Vegetable", confidence: "Low confidence" },
-      ],
-      disclaimer: "Provisional suggestion · not a measurement · not a diagnosis.",
-    },
-    klantenOnly: {
-      title: "For active clients",
-      body: "The weekly pattern, your coach's response, and the link with your training and recovery are part of the coaching — available once you're a client, not in this demo.",
-    },
-    cta: {
-      title: "Discuss this in your free trial session",
-      lead: "Want to know how the Meal Briefing fits into your programme?",
-      ctaPrimary: "Book your free trial session",
-      ctaSecondary: "See the approach",
+    horizon: {
+      eyebrow: "Waitlist",
+      title: "Be the first to know what's coming",
+      lead: "What happens in 2028 is something we're keeping to ourselves for now. Except for the people on the list: you'll be the first to hear what it is, where and when.",
+      consent: "Yes, keep me posted on what REZA Health & Performance is preparing for 2028.",
+      submit: "Keep me posted",
+      successBody: "You'll be the first to hear as soon as we can say more.",
     },
   },
   blog: {
@@ -864,7 +536,7 @@ export const en: Dictionary = {
     hero: {
       eyebrow: "Articles",
       title: "Articles on training, nutrition and recovery",
-      lead: "Practical context alongside the research library, written from the coaching itself.",
+      lead: "Practical context alongside the research library, written from practice. A new article every month.",
     },
     searchLabel: "Search the articles",
     categoryLabel: "Category",

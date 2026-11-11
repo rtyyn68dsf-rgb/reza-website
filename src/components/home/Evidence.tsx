@@ -8,9 +8,9 @@ import { EvidenceDistribution } from "@/components/system/EvidenceDistribution";
 import { getLibraryStats } from "@/lib/library-stats";
 
 /**
- * Hoofdstuk 6 — het bewijs. De belofte ("waar het bewijs dun is, hoort u dat
- * ook") naast de live stand van de bibliotheek: aantal, datum, wat er nieuw is
- * en de verdeling naar bewijskracht. Alle getallen komen uit de data.
+ * De onderzoeksbibliotheek op de homepage: de belofte (bronnen online, ook
+ * de tegenvallende) naast de live stand: datum, wat er nieuw is en de
+ * verdeling naar bewijskracht. Alle getallen komen uit de data.
  */
 export function Evidence({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const t = dictionary.home.research;
@@ -21,7 +21,8 @@ export function Evidence({ locale, dictionary }: { locale: Locale; dictionary: D
     <Chapter ruled aria-labelledby="bewijs">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
         <div>
-          <h2 id="bewijs" className="max-w-[16ch]">
+          <p className="label">{t.eyebrow}</p>
+          <h2 id="bewijs" className="mt-3 max-w-[16ch]">
             {t.title}
           </h2>
           <p className="mt-5 measure text-fg-muted">{t.lead}</p>
@@ -29,7 +30,7 @@ export function Evidence({ locale, dictionary }: { locale: Locale; dictionary: D
             {t.ctaLabel}
           </Button>
         </div>
-        {/* Revisieronde 2: geen tweede folio op de homepage; de verdeling is het bewijs, de stand staat al in het Performance Folio. */}
+        {/* Geen tweede folio op de homepage; de verdeling is het bewijs, de stand staat al in "Stand van REZA". */}
         <div className="self-center">
           <EvidenceDistribution data={stats.byRating} labels={ratingLabels} caption={t.distributionLabel} />
           <div className="mt-5 border-t border-rule pt-4 text-small text-fg-muted">

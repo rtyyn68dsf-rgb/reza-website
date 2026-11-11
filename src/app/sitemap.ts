@@ -27,16 +27,17 @@ type RouteConfig = {
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
 };
 
+// Koerswijziging 11-11-2026: de kennis (bibliotheek en artikelen) weegt het
+// zwaarst; begeleiding, werkwijze en maaltijdbriefing zijn vervallen en
+// verwijzen door (zie next.config.ts).
 const ROUTES: RouteConfig[] = [
-  { path: "", priority: 1, changeFrequency: "monthly" },
-  { path: "/over-reza", priority: 0.7, changeFrequency: "yearly" },
-  { path: "/begeleiding", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/werkwijze", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/strength-log", priority: 0.6, changeFrequency: "yearly" },
-  { path: "/maaltijdbriefing", priority: 0.6, changeFrequency: "yearly" },
-  { path: "/onderzoeken", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/contact", priority: 0.9, changeFrequency: "yearly" },
+  { path: "", priority: 1, changeFrequency: "weekly" },
+  { path: "/onderzoeken", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/blog", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/groepslessen", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/strength-tracker", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/over-reza", priority: 0.6, changeFrequency: "yearly" },
+  { path: "/contact", priority: 0.5, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.4, changeFrequency: "yearly" },
   { path: "/cookies", priority: 0.3, changeFrequency: "yearly" },
   { path: "/disclaimer", priority: 0.3, changeFrequency: "yearly" },
@@ -47,7 +48,7 @@ const ROUTES: RouteConfig[] = [
  * Handmatig bijwerken bij een contentwijziging — bewust geen build-datum,
  * zie de toelichting hierboven.
  */
-const PAGES_LAST_MODIFIED = new Date("2026-08-21");
+const PAGES_LAST_MODIFIED = new Date("2026-11-11");
 const LIBRARY_LAST_MODIFIED = new Date(LIBRARY_LAST_UPDATED);
 
 function alternates(route: string) {

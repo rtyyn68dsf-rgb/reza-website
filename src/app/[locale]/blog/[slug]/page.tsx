@@ -205,11 +205,12 @@ export default async function BlogArtikel({ params }: { params: Promise<{ locale
         </Chapter>
       ) : null}
 
-      <Chapter tone="sheet" tight aria-label={dictionary.onderzoeken.detail.contextualCta}>
+      {/* Vervolg na een artikel (11-11-2026): verder in de bibliotheek, of zelf gaan sporten. */}
+      <Chapter tone="sheet" tight aria-label={dictionary.home.research.ctaLabel}>
         <CtaRow
           surface="blog_article"
-          primary={{ href: `/${locale}/contact`, label: dictionary.onderzoeken.detail.contextualCta }}
-          secondary={{ href: `/${locale}/blog`, label: blog.backToBlog }}
+          primary={{ href: `/${locale}/onderzoeken`, label: dictionary.home.research.ctaLabel }}
+          secondary={{ href: `/${locale}/groepslessen`, label: dictionary.onderzoeken.detail.contextualSecondary }}
         />
       </Chapter>
     </>

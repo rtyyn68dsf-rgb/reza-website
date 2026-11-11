@@ -5,7 +5,7 @@
  * Draait `vitest list` met de ónze config (zelfde discovery als `npm test`)
  * en verifieert dat precies het bedoelde stelsel testbestanden én het
  * verwachte aantal tests wordt ontdekt. Dit is de enige plek waar het
- * officiële testtotaal vastligt (32 bestanden / 240 tests).
+ * officiële testtotaal vastligt (zie EXPECTED_FILES en EXPECTED_TEST_COUNT hieronder).
  *
  * Doel:
  * - Voorkomt dat een testbestand stilzwijgend buiten de discovery valt
@@ -31,7 +31,6 @@ const EXPECTED_FILES = [
   "src/app/api/internal/lead-generator/route.test.ts",
   "src/app/api/jarvis/route.test.ts",
   "src/components/analytics/__tests__/AnalyticsConsent.test.ts",
-  "src/components/contact/__tests__/ContactForm.test.tsx",
   "src/components/layout/__tests__/Header.test.tsx",
   "src/components/research/__tests__/ResearchLibrary.test.tsx",
   "src/components/research/__tests__/ResearchLibrarySkeleton.test.tsx",
@@ -42,12 +41,10 @@ const EXPECTED_FILES = [
   "src/data/__tests__/nieuw.test.ts",
   "src/data/__tests__/reza-pr2.test.ts",
   "src/data/company.test.ts",
+  "src/data/partners.test.ts",
   "src/i18n/__tests__/dictionaries.test.ts",
-  "src/lib/contact-action-readiness.test.ts",
   "src/lib/brand-boundary.test.ts",
   "src/lib/bronlaag/validate.test.ts",
-  "src/lib/contact-inbox.test.ts",
-  "src/lib/contact-validation.test.ts",
   "src/lib/format-date.test.ts",
   "src/lib/lead-generator/lead-desk-forward.test.ts",
   "src/lib/lead-generator/lead-event.test.ts",
@@ -57,16 +54,17 @@ const EXPECTED_FILES = [
   "src/lib/jarvis/__tests__/jarvis.intelligence.test.ts",
   "src/lib/jarvis/__tests__/jarvis.personalization.test.ts",
   "src/lib/locale-content.test.ts",
-  "src/lib/mailer-readiness.test.ts",
   "src/lib/seo.test.ts",
   "src/lib/performance-profile.test.ts",
   "src/lib/production-policy.test.ts",
   "src/lib/story.test.ts",
+  "src/lib/waitlist.test.ts",
+  "src/lib/waitlist-mailer.test.ts",
   "src/proxy.test.ts",
 ];
 
 /** Gezaghebbend totaal aantal tests zoals bewezen door `npm test` (vitest run). */
-const EXPECTED_TEST_COUNT = 305; // 21-10-2026: +1 ontvangstbevestiging belooft één werkdag (besluit Roberto). 14-10-2026 redesign, validatie: +2 paginametadata (merk niet dubbel, deelkaart zonder merk), +2 woordenboek buiten de clientbundel (foutteksten gelijk, geen waarde-import in Client Components). 14-10-2026 redesign: Reveal-test (3) vervangen door "inhoud zonder JavaScript" (3), +2 mobiel menu (focus, Escape, scroll-lock), +3 proeflesformulier (fouten, focus, conversie na succes). Header-menutest aangepast aan de nieuwe navigatie. 12-10-2026: +1 akkoord eindredactie novemberartikel (status review). 11-10-2026: +3 novemberconcept zwaar of licht (draft achter de poort). 06-10-2026: +2 hoofdmenu in drie onderdelen en proefles-markering. 06-10-2026: +2 regressies voor duplicate-correlation en veilige idempotente herhaling. 05-10-2026: +3 PII-vrije lead.created.v1-eventketen. 04-10-2026: +1 formulierdoorzetting naar Lead Desk. 02-10-2026: +6 creatine-oktoberblog (publicatiepoort). 01-10-2026: +6 Lead Desk-doorzetting. 25-09-2026: +10 tests oktoberblog (minimale dosis, inline links, aanvullende bronnen, profiellink, absolute titel); +8 productie-hardening (5 headers/CSP, 3 JARVIS-uitschakelaar); +13 bronlaag-validatie.
+const EXPECTED_TEST_COUNT = 300; // 11-11-2026 wachtlijsten: +2 bestanden (waitlist 8: validatie, teksten, aanmelding met Lead Desk, gescheiden lijsten, geen toestemming, honeypot, fail-closed, drempel; waitlist-mailer 2: bevestigingsmail NL/EN), +1 merkgrens (datum 2028 blijft geheim). 11-11-2026 koerswijziging (geen 1-op-1/1-op-2 meer): proeflesformulier en contact-mailketen verwijderd (-5 bestanden: ContactForm, contact-action-readiness, contact-inbox, contact-validation, mailer-readiness; -21 tests), +1 bestand partners (3: adressen, UTM zonder persoonsgegevens, redirects), +1 merkgrens (adressen alleen in partners.ts), +1 analytics (doorverwijzingen herkend), Header-menutest aangepast. 21-10-2026: +1 ontvangstbevestiging belooft één werkdag (besluit Roberto). 14-10-2026 redesign, validatie: +2 paginametadata (merk niet dubbel, deelkaart zonder merk), +2 woordenboek buiten de clientbundel (foutteksten gelijk, geen waarde-import in Client Components). 14-10-2026 redesign: Reveal-test (3) vervangen door "inhoud zonder JavaScript" (3), +2 mobiel menu (focus, Escape, scroll-lock), +3 proeflesformulier (fouten, focus, conversie na succes). Header-menutest aangepast aan de nieuwe navigatie. 12-10-2026: +1 akkoord eindredactie novemberartikel (status review). 11-10-2026: +3 novemberconcept zwaar of licht (draft achter de poort). 06-10-2026: +2 hoofdmenu in drie onderdelen en proefles-markering. 06-10-2026: +2 regressies voor duplicate-correlation en veilige idempotente herhaling. 05-10-2026: +3 PII-vrije lead.created.v1-eventketen. 04-10-2026: +1 formulierdoorzetting naar Lead Desk. 02-10-2026: +6 creatine-oktoberblog (publicatiepoort). 01-10-2026: +6 Lead Desk-doorzetting. 25-09-2026: +10 tests oktoberblog (minimale dosis, inline links, aanvullende bronnen, profiellink, absolute titel); +8 productie-hardening (5 headers/CSP, 3 JARVIS-uitschakelaar); +13 bronlaag-validatie.
 
 const result = spawnSync("npx", ["vitest", "list"], {
   cwd: ROOT,

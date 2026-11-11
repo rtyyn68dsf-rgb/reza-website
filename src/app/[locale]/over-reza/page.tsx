@@ -15,9 +15,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 }
 
 /**
- * Over REZA (redesign 14-10-2026): het menselijke verhaal als hoofdtekst, met
- * in de kantlijn wat vaststaat (oprichter, achtergrond, vorm, locatie). Geen
- * portret zolang er geen echte foto is; de pagina is typografisch compleet.
+ * Over REZA (11-11-2026): het menselijke verhaal als hoofdtekst, daarna waar
+ * REZA nu aan werkt (kennis, de Strength Tracker, het verschiet, de
+ * doorverwijzing voor training). In de kantlijn wat vaststaat. Geen portret
+ * zolang er geen echte foto is; de pagina is typografisch compleet.
  */
 export default async function OverReza({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -57,8 +58,8 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
               </p>
             ))}
 
-            <h2 className="mt-14 text-h2">{t.watDatBetekent.title}</h2>
-            {t.watDatBetekent.body.map((paragraph) => (
+            <h2 className="mt-14 text-h2">{t.nu.title}</h2>
+            {t.nu.body.map((paragraph) => (
               <p key={paragraph} className="mt-5 text-fg-muted">
                 {paragraph}
               </p>
@@ -94,8 +95,8 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
             <CtaRow
               className="mt-8"
               surface="over_reza"
-              primary={{ href: `/${locale}/contact`, label: t.slot.ctaPrimary }}
-              secondary={{ href: `/${locale}/werkwijze`, label: t.slot.ctaSecondary }}
+              primary={{ href: `/${locale}/blog`, label: t.slot.ctaPrimary }}
+              secondary={{ href: `/${locale}/onderzoeken`, label: t.slot.ctaSecondary }}
             />
           </div>
         </Spread>

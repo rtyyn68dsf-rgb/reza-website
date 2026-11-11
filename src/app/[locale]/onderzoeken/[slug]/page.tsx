@@ -281,8 +281,8 @@ export default async function StudyDetail({ params }: { params: Promise<{ locale
       <Chapter tone="sheet" tight aria-label={t.detail.contextualCta}>
         <CtaRow
           surface="onderzoek_detail"
-          primary={{ href: `/${locale}/contact`, label: t.detail.contextualCta }}
-          secondary={{ href: `/${locale}/onderzoeken`, label: t.detail.back }}
+          primary={{ href: `/${locale}/blog`, label: t.detail.contextualCta }}
+          secondary={{ href: `/${locale}/groepslessen`, label: t.detail.contextualSecondary }}
         />
       </Chapter>
     </>

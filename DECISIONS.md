@@ -33,7 +33,7 @@ Dit bestand documenteert alle formele ontwerp- en architectuurbesluiten voor de 
 ---
 
 ### DEC-005: Form Submission — Fail-Closed Bezorging met Delivery Receipts
-- **Status:** Aanvaard & Geïmplementeerd (hersteld 29-08-2026: claim sloot niet aan op de code)
+- **Status:** Vervallen op 11-11-2026 (DEC-008): het contactformulier en de mailketen zijn verwijderd. Eerder: Aanvaard & Geïmplementeerd (hersteld 29-08-2026: claim sloot niet aan op de code)
 - **Context:** Zonder geconfigureerde mailprovider (Zoho/Postmark) mogen contactaanvragen nooit "ontvangen" of "bewaard" lijken terwijl ze nergens heen kunnen.
 - **Besluit:** `deliverContactSubmission` probeert verzending via SMTP; zónder credentials gooit `sendContactEmail` `MailerNotConfiguredError` en toont het formulier eerlijk een fout (fail-closed, `src/lib/mailer.ts`). Een geslaagde bezorging levert pas dan een `DeliveryReceipt` (`messageId`) op. Er is géén lokaal inbox-bestand en géén `receiptId` bij uitval — de flow bewaart NIETS tot de provider een receipt bevestigt.
 
@@ -50,4 +50,21 @@ Dit bestand documenteert alle formele ontwerp- en architectuurbesluiten voor de 
 - **Status:** Aanvaard & Geïmplementeerd (30-08-2026)
 - **Context:** De website en mobiele applicatie moeten dezelfde publicatieversie van de Evidence Library (164 studies) gebruiken zonder dat data uiteenloopt.
 - **Besluit:** Creatie van `/api/evidence` (`src/app/api/evidence/route.ts`) met vaste `EVIDENCE_PUBLICATION_VERSION = "2026.08.28"`, `LIBRARY_LAST_UPDATED`, counts per pijler, veilige fallback en HTTP cache-headers (`public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800`).
+
+---
+
+### DEC-008: Koerswijziging — kennisplatform in plaats van 1-op-1-training
+- **Status:** Aanvaard & Geïmplementeerd (11-11-2026, besluit Roberto Djaló; wacht op review en merge)
+- **Context:** REZA Health & Performance blijft de eenmanszaak van Roberto, maar biedt geen 1-op-1- of 1-op-2-training meer. Persoonlijke begeleiding gaat naar REZA Fit (nieuwe onderneming met twee compagnons). Roberto geeft groepslessen bij Open Air Baarn en Open Air Amersfoort. De site moet informeren, inspireren en doorverwijzen, niet een dienst verkopen. Funnel: Instagram → artikelen → onderzoeksbibliotheek → groepslessen of REZA Fit.
+- **Besluit:**
+  - Vervallen (permanente redirect): `/begeleiding` en `/werkwijze` → `/groepslessen`, `/maaltijdbriefing` → `/`, `/strength-log` → `/strength-tracker`.
+  - Nieuw: `/groepslessen` (Open Air Baarn, Open Air Amersfoort, community, REZA Fit). Adressen alleen in `src/data/partners.ts`, met UTM-parameters; klikken tellen in GA4 als `group_class_referral` en `personal_coaching_referral`.
+  - De app heet REZA Strength Tracker, ontwikkeld met REZA Legal en REZA AI Solutions, verwacht in de zomer van 2027 (geen exacte datum).
+  - In het verschiet: indoor high performance training, alleen het jaar 2028 publiek; geen naam, datum of details.
+  - Het proeflesformulier, de server action en de contact-mailketen (`mailer.ts`, `contact-inbox.ts`, `contact-validation.ts`, `rate-limit.ts`) zijn verwijderd. `/contact` toont e-mail en de twee routes; `?bron=performance-profile` blijft werken.
+  - Het Performance Profile blijft. De bevestigingsmail verwijst nu naar de groepslessen en REZA Fit.
+  - De merkgrens-test verbiedt niet langer "Open Air" en "REZA AI Solutions" (bewust genoemd); ClientFlow en ServiceFlow blijven verboden.
+  - De gouden knop (primaire actie) gaat naar de artikelen; op `/groepslessen` naar de twee locaties.
+  - Wachtlijsten (zelfde dag, verzoek Roberto): "app" (updates over het bouwproces van de Strength Tracker: features, ontwikkelingen, sneak peeks) en "2028" (de verrassing van 2028). Op de homepage (ankers `#wachtlijst-app`, `#wachtlijst-2028`) en op `/strength-tracker#wachtlijst`. Toestemming via een los, niet vooraf aangevinkt vakje; alleen e-mail verplicht, voornaam optioneel. Aflevering: interne melding via Zoho (fail-closed), Lead Desk (`health_contact`, route-hint `wachtlijst_strength_tracker` of `wachtlijst_2028`, `marketingOptIn: true`, fail-soft), bevestigingsmail met afmelden per antwoord en `List-Unsubscribe`. GA4-event `waitlist_signup` met alleen de lijstnaam. Een test bewaakt dat de exacte datum in 2028 nergens in de broncode staat.
+- **Bewust zo gelaten (besluit Roberto 11-11-2026):** de privacyverklaring blijft ongewijzigd; het Performance Profile behoudt zijn eigen knoptekst; het novemberartikel blijft zoals het is.
 

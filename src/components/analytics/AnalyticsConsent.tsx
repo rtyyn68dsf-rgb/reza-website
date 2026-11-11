@@ -19,8 +19,8 @@ declare global {
 
 const STORAGE_KEY = "reza_analytics_consent";
 const CONSENT_EVENT = "reza-analytics-consent";
-/** Wordt door het contactformulier uitgestuurd na een geslaagde verzending. */
-export const FORM_SUCCESS_EVENT = "reza-form-success";
+/** Wordt door het wachtlijstformulier uitgestuurd na een geslaagde aanmelding; `detail` is de lijst ("app" of "2028"), nooit een e-mailadres. */
+export const WAITLIST_EVENT = "reza-waitlist-signup";
 
 function subscribeToConsent(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -105,6 +105,9 @@ export function meaningfulActionEvent(href: string): string | null {
     return "performance_profile_start";
   }
   if (href.includes("/quickscan")) return "quickscan_start";
+  // Doorverwijzingen (11-11-2026), herkend aan de campagne uit src/data/partners.ts.
+  if (href.includes("utm_campaign=groepslessen")) return "group_class_referral";
+  if (href.includes("utm_campaign=persoonlijke_begeleiding")) return "personal_coaching_referral";
   if (href.includes("/contact") || href.startsWith("mailto:") || href.startsWith("tel:")) {
     return "contact_start";
   }
@@ -137,18 +140,15 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
   useEffect(() => {
     if (choice !== "granted") return;
     document.addEventListener("click", trackMeaningfulAction);
-    /*
-     * Conversie pas na een bevestigde verzending (redesign 14-10-2026). Was:
-     * `form_submit` bij élke submit, ook als de validatie faalde of de
-     * bezorging mislukte. ContactForm stuurt FORM_SUCCESS_EVENT alleen uit
-     * wanneer de server action `success` teruggeeft. Er gaan geen
-     * formuliergegevens mee, dus ook geen gezondheidsinformatie.
-     */
-    const onSuccess = () => window.gtag?.("event", "form_submit");
-    window.addEventListener(FORM_SUCCESS_EVENT, onSuccess);
+    // Conversie pas na een bevestigde aanmelding, met alleen de naam van de lijst.
+    const onSignup = (event: Event) => {
+      const list = (event as CustomEvent<unknown>).detail;
+      window.gtag?.("event", "waitlist_signup", { waitlist: list === "app" || list === "2028" ? list : "onbekend" });
+    };
+    window.addEventListener(WAITLIST_EVENT, onSignup);
     return () => {
       document.removeEventListener("click", trackMeaningfulAction);
-      window.removeEventListener(FORM_SUCCESS_EVENT, onSuccess);
+      window.removeEventListener(WAITLIST_EVENT, onSignup);
     };
   }, [choice]);
 
