@@ -8,8 +8,9 @@
  * DESIGN.md mee (en omgekeerd). Componenten gebruiken alleen deze tokens.
  *
  * Bewust afwezig (zie REDESIGN_AUDIT.md): sage/steel als extra kleur,
- * filmkorrel, radial washes, schaduwen en gloed, glas/blur, scroll-reveals,
- * hover-lifts, cursieve koppen, monospace als decoratie.
+ * filmkorrel, radial washes, schaduwen en gloed, glas/blur, scroll-reveals
+ * via JavaScript, hover-lifts, cursieve koppen, monospace als decoratie.
+ * Beweging (12-11-2026) is uitsluitend CSS en staat onderaan dit bestand.
  */
 
 @theme inline {
@@ -271,6 +272,7 @@
 @utility maatlat {
   height: 9px;
   background-color: currentColor;
+  animation: draw-x 1100ms 150ms var(--ease-out) both;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='9'%3E%3Cpath d='M0 0v9M8 5v4M16 5v4M24 5v4M32 5v4M0 8.5h40' stroke='black' stroke-width='1'/%3E%3C/svg%3E") repeat-x left bottom / 40px 9px;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='9'%3E%3Cpath d='M0 0v9M8 5v4M16 5v4M24 5v4M32 5v4M0 8.5h40' stroke='black' stroke-width='1'/%3E%3C/svg%3E") repeat-x left bottom / 40px 9px;
 }
@@ -303,8 +305,75 @@
   }
 }
 
+/* ---------- Beweging (12-11-2026, DESIGN.md §5) ----------
+ *
+ * Ingetogen en uitsluitend CSS. De eindtoestand is altijd de gewone
+ * opmaak: zonder JavaScript, zonder ondersteuning voor scroll-tijdlijnen en
+ * bij `prefers-reduced-motion` staat alles er direct en volledig.
+ *
+ * - `rise`: eenmalige inkomst bij het laden (hero), getrapt met --rise-step.
+ * - `in-view`: een hoofdstuk komt 16px omhoog terwijl het het beeld in schuift
+ *   (scroll-tijdlijn; waar die niet bestaat gebeurt er niets).
+ * - `draw-in-view`: een balk tekent zich van links naar rechts.
+ * - de maatlat tekent zich eenmalig (zie `maatlat`).
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes rise-in-view {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes draw-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@utility rise {
+  animation: rise 640ms var(--ease-out) both;
+  animation-delay: calc(var(--rise-step, 0) * 70ms);
+}
+
+@utility in-view {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise-in-view linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 14rem;
+    }
+  }
+}
+
+@utility draw-in-view {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: draw-x linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 32%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
   }
 }

@@ -33,6 +33,20 @@ describe("inhoud zonder JavaScript", () => {
     expect(page?.text).not.toMatch(/<Suspense/);
   });
 
+  it("beweegt alleen via CSS, met de gewone opmaak als eindtoestand (DESIGN.md §5)", () => {
+    // Geen keyframe mag eindigen in een verborgen toestand: alleen `from` zet opacity op 0.
+    const hiddenEnd = css.match(/(?:\bto|100%)\s*\{[^}]*opacity:\s*0\b/g) ?? [];
+    expect(hiddenEnd).toEqual([]);
+    // Scroll-tijdlijnen staan altijd achter @supports en prefers-reduced-motion.
+    const timelines = css.split("animation-timeline: view()").length - 1;
+    const guarded = css.split("@supports (animation-timeline: view())").length - 1;
+    expect(timelines).toBe(guarded * 2); // per blok: één in de @supports-voorwaarde, één als declaratie
+    expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*animation-duration: 0\.01ms !important/);
+    // Geen IntersectionObserver om inhoud te tonen.
+    const observers = sources.filter(({ text }) => /IntersectionObserver/.test(text));
+    expect(observers.map(({ path }) => path)).toEqual([]);
+  });
+
   it("bevat geen glows, schaduwen of filmkorrel in het ontwerpsysteem", () => {
     expect(css).not.toMatch(/box-shadow|backdrop-filter|feTurbulence|radial-gradient/);
     const shadowClasses = sources.filter(({ text }) => /\bshadow-\[|\bshadow-(sm|md|lg|xl|2xl)\b|\bblur-\[/.test(text));

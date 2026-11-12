@@ -178,9 +178,20 @@ Opbouw van een pagina:
 
 - Eén easing (`--ease-out`), twee duren: 160ms voor kleur en onderstreping, 200ms voor het mobiele menupaneel.
 - Alleen kleur, rand en onderstreping veranderen bij hover, en alleen bij een fijne aanwijzer
-  (`@media (hover: hover) and (pointer: fine)`). Geen lift, geen schaal, geen parallax.
-- **Inhoud is altijd zichtbaar zonder JavaScript.** Er bestaat geen scroll-reveal; de bibliotheek en de
-  artikellijst staan volledig in de statische HTML. Ook dit bewaakt `visible-without-js.test.ts`.
+  (`@media (hover: hover) and (pointer: fine)`). Geen lift, geen schaal, geen parallax. Enige beweging bij
+  hover: de pijl van een knop schuift 3px op.
+- **Inhoud is altijd zichtbaar zonder JavaScript.** Er bestaat geen scroll-reveal via JavaScript; de
+  bibliotheek en de artikellijst staan volledig in de statische HTML. Ook dit bewaakt
+  `visible-without-js.test.ts`.
+- **Ingetogen beweging, uitsluitend CSS (besluit Roberto, 12 november 2026).** De eindtoestand is altijd de
+  gewone opmaak, dus zonder JavaScript, zonder ondersteuning en bij `prefers-reduced-motion` staat alles er
+  direct. Vier vormen, geen andere:
+  - `rise`: de hero komt bij het laden eenmalig binnen (10px, 640ms, getrapt per 70ms).
+  - de **maatlat tekent zich** eenmalig van links naar rechts (1100ms).
+  - `in-view`: een hoofdstuk komt 16px omhoog terwijl het het beeld in schuift (CSS-scroll-tijdlijn; waar de
+    browser die niet kent gebeurt er niets).
+  - `draw-in-view`: de bewijsbalk tekent zich van links naar rechts terwijl hij in beeld komt.
+  Geen beweging die herhaalt, geen parallax, geen tellers, niets dat op JavaScript wacht.
 - Menu en dropdown hebben een korte inkomst (200 / 160ms). Bij `prefers-reduced-motion: reduce` wordt dat een
   korte fade zonder beweging en valt smooth scrolling weg.
 
@@ -291,7 +302,7 @@ Amersfoort.*
 
 - Een tweede accentkleur, gradient, schaduw, gloed, blur of filmkorrel toevoegen.
 - Cursieve koppen of getrackte hoofdletters terugbrengen.
-- Inhoud pas tonen na een scroll- of JS-animatie.
+- Inhoud pas tonen na een JS-animatie, of beweging toevoegen buiten de vier vormen van §5.
 - Een folio vullen met verzonnen meetwaarden, prijzen, testimonials of certificaten.
 - Massief goud gebruiken voor iets anders dan de gratis proefles.
 - Deze waarden wijzigen zonder `src/app/globals.css` in dezelfde commit mee te nemen.

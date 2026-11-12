@@ -13,8 +13,9 @@ type ChapterProps = HTMLAttributes<HTMLElement> & {
 
 /**
  * Eén hoofdstuk van een pagina: vast verticaal ritme (`--chapter-y`) en een
- * paginabrede kolom. Inhoud is altijd direct zichtbaar — er bestaat geen
- * scroll-reveal meer in dit systeem.
+ * paginabrede kolom. Inhoud staat altijd in de statische HTML en is zonder
+ * JavaScript zichtbaar; `in-view` is een CSS-scroll-tijdlijn die alleen iets
+ * doet waar de browser die ondersteunt (DESIGN.md §5).
  */
 export function Chapter({ tone = "canvas", ruled = false, tight = false, as: Tag = "section", className, children, ...props }: ChapterProps) {
   return (
@@ -26,7 +27,7 @@ export function Chapter({ tone = "canvas", ruled = false, tight = false, as: Tag
       )}
       {...props}
     >
-      <div className={cn("page-wrap", ruled && "rule-t pt-[calc(var(--chapter-y)*0.85)]")}>{children}</div>
+      <div className={cn("page-wrap in-view", ruled && "rule-t pt-[calc(var(--chapter-y)*0.85)]")}>{children}</div>
     </Tag>
   );
 }

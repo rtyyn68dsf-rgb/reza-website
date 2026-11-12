@@ -168,19 +168,19 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
    */
   void brand;
   const buttonClass =
-    "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] border border-rule-strong px-5 text-[0.9375rem] font-semibold text-fg transition-colors duration-[160ms] [@media(hover:hover)_and_(pointer:fine)]:hover:border-fg-muted";
+    "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] border border-rule-strong px-4 text-[0.9375rem] font-semibold text-fg transition-colors duration-[160ms] [@media(hover:hover)_and_(pointer:fine)]:hover:border-fg-muted";
 
   return (
     <aside
-      className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-2xl rounded-[var(--radius-sheet)] border border-rule-strong bg-raised p-5 sm:inset-x-6 sm:bottom-6"
+      className="rise fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-5xl rounded-[var(--radius-sheet)] border border-rule-strong bg-raised px-4 py-3 [--rise-step:8] sm:inset-x-6 sm:bottom-4 sm:px-5 lg:flex lg:items-center lg:gap-6"
       aria-label={isEnglish ? "Analytics preferences" : "Analyticsvoorkeuren"}
     >
-      <p className="text-small text-fg-muted">
+      <p className="text-meta text-fg-muted lg:flex-1">
         {isEnglish
           ? "Only with your permission do we measure how this website is used, with Google Analytics. No advertising profiles."
           : "Alleen met uw toestemming meten wij het gebruik van deze website, met Google Analytics. Geen advertentieprofielen."}
       </p>
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 lg:mt-0 lg:flex-nowrap">
         <button type="button" onClick={() => decide("granted")} className={buttonClass}>
           {isEnglish ? "Allow analytics" : "Statistieken toestaan"}
         </button>
