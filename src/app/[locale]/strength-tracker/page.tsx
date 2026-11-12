@@ -19,9 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 /**
  * REZA Strength Tracker (11-11-2026, was Strength Log; /strength-log verwijst
- * permanent door): waarom vastleggen ertoe doet, wie eraan bouwt (met REZA
- * Legal en REZA AI Solutions) en een eerlijke status van de app (verwacht in
- * de zomer van 2027, nog niet beschikbaar) met een geannoteerde vooruitblik.
+ * permanent door). Sinds 12-11-2026 (besluit Roberto) als "het
+ * gezondheidscentrum in uw broekzak": de vier omgevingen (Training, Voeding,
+ * Wandelen, Gezondheid), de coachkoppeling als onderscheidend punt, waarom
+ * vastleggen ertoe doet, privacy, wie eraan bouwt en een eerlijke status
+ * (verwacht in de zomer van 2027, nog niet beschikbaar) met een vooruitblik.
  */
 export default async function StrengthTracker({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -39,6 +41,56 @@ export default async function StrengthTracker({ params }: { params: Promise<{ lo
         ])}
       />
       <PageIntro label={t.eyebrow} title={t.title} lead={t.lead} facts={[{ label: dictionary.facts.statusLabel, value: dictionary.home.app.status }]} />
+
+      <Chapter aria-labelledby="omgevingen-kop">
+        <p className="label">{t.pillarsEyebrow}</p>
+        <h2 id="omgevingen-kop" className="mt-3 max-w-[18ch]">
+          {t.pillarsTitle}
+        </h2>
+        <p className="mt-5 measure text-fg-muted">{t.pillarsLead}</p>
+        <ol className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-sheet)] border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+          {t.pillars.map((pillar, i) => (
+            <li key={pillar.title} className="bg-background p-6">
+              <p className="numerals text-small text-gold" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-3 text-h3">{pillar.title}</h3>
+              <p className="mt-3 text-small text-fg-muted">{pillar.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-5 text-meta text-fg-subtle">{t.scopeNote}</p>
+      </Chapter>
+
+      <Chapter tone="sheet" aria-labelledby="coach-kop">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20">
+          <div>
+            <p className="label">{t.coach.eyebrow}</p>
+            <h2 id="coach-kop" className="mt-3 max-w-[16ch]">
+              {t.coach.title}
+            </h2>
+            <p className="mt-5 measure text-lead text-fg">{t.coach.lead}</p>
+            {t.coach.body.map((paragraph) => (
+              <p key={paragraph} className="mt-5 measure text-fg-muted">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          <div className="self-start rounded-[var(--radius-sheet)] border border-rule-strong bg-background p-6 sm:p-8">
+            <p className="label">{t.coach.itemsLabel}</p>
+            <ul className="mt-4 divide-y divide-rule">
+              {t.coach.items.map((item) => (
+                <li key={item} className="flex gap-3 py-3 text-fg">
+                  <span aria-hidden="true" className="text-gold">
+                    —
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Chapter>
 
       <Chapter aria-label={t.sections[0].title}>
         <Spread sticky divider={false} margin={<AppStatusFolio t={app} />} marginClassName="order-2 mt-8 lg:order-none lg:mt-0">

@@ -22,6 +22,8 @@
   --color-fg-subtle: var(--bone-subtle);
   --color-gold: var(--gold);
   --color-gold-hover: var(--gold-hover);
+  --color-silver: var(--silver);
+  --color-silver-hover: var(--silver-hover);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
   --color-error: var(--error);
@@ -79,6 +81,11 @@
   --bone-subtle: #a39a8b;
   --gold: #c8a46a;
   --gold-hover: #d8bc84;
+  /* Zilver (12-11-2026): alleen voor de knop naar de onderzoeksbibliotheek,
+     zodat die naast de gouden blogknop even zwaar weegt. Koel platina,
+     12,6:1 tegen --canvas; donkere tekst erop 12,6:1. */
+  --silver: #c4c8cd;
+  --silver-hover: #dadde1;
   --rule: rgb(241 236 227 / 13%);
   --rule-strong: #7d7466;
   --error: #e2665c;

@@ -15,13 +15,13 @@ export const en: Dictionary = {
   meta: {
     siteName: "REZA Health & Performance",
     defaultDescription:
-      "Research and articles on strength, health and performance, translated into practice and expanded every week.",
+      "Research and blog posts on strength, health and performance, translated into practice and expanded every week.",
   },
   nav: {
     home: "Home",
     overReza: "About REZA",
     onderzoeken: "Research library",
-    blog: "Articles",
+    blog: "Blog",
     strengthTracker: "Strength Tracker",
     groepslessen: "Group classes",
     contact: "Contact",
@@ -29,11 +29,11 @@ export const en: Dictionary = {
     cookies: "Cookie statement",
     disclaimer: "Disclaimer",
     cookieSettings: "Cookie settings",
-    cta: "Read the articles",
+    cta: "Read the blog",
     menu: {
       descriptions: {
         onderzoeken: "Open library of research, in plain language",
-        strengthTracker: "The training app · expected in summer 2027",
+        strengthTracker: "The health centre in your pocket · summer 2027",
         groepslessen: "Outdoor training in Baarn and Amersfoort",
         overReza: "Who is behind it and where REZA is heading",
       },
@@ -68,22 +68,22 @@ export const en: Dictionary = {
     locationsLabel: "Locations",
     publicationsLabel: "Publications",
     updatedLabel: "Updated",
-    articlesLabel: "Articles",
+    articlesLabel: "Blog posts",
     statusLabel: "Status",
   },
   home: {
     meta: {
-      title: "Research and articles on strength, health and performance | REZA",
+      title: "Research and blog posts on strength, health and performance | REZA",
       description:
-        "An open research library and articles on training, nutrition and recovery, in plain language and expanded every week. Plus the REZA Strength Tracker, expected in summer 2027.",
+        "An open research library and blog posts on training, nutrition and recovery, in plain language and expanded every week. Plus the REZA Strength Tracker, expected in summer 2027.",
     },
     hero: {
       kicker: "Knowledge on strength, health and performance",
       title: "What works, why it works and where the evidence ends.",
-      lead: "REZA Health & Performance looks into what research says about training, nutrition and recovery, and writes it up in plain language. The research library and the articles are open to everyone and grow every week.",
-      ctaPrimary: "Read the articles",
+      lead: "REZA Health & Performance looks into what research says about training, nutrition and recovery, and writes it up in plain language. The research library and the blog are open to everyone and grow every week.",
+      ctaPrimary: "Read the blog",
       ctaSecondary: "See the research library",
-      facts: "Free to read · no account needed · a new article every month",
+      facts: "Free to read · no account needed · a new blog post every month",
       human: "Edited by Roberto Djaló, founder of REZA.",
     },
     folio: {
@@ -91,7 +91,7 @@ export const en: Dictionary = {
       status: "Live from the data",
       libraryLabel: "Library",
       libraryValue: "{count} publications, updated on {date}",
-      articlesLabel: "Articles",
+      articlesLabel: "Blog posts",
       articlesValue: "{count} published, a new one every month",
       appLabel: "Strength Tracker",
       appValue: "In development, expected in summer 2027",
@@ -99,7 +99,7 @@ export const en: Dictionary = {
       groupsValue: "Outdoors, in Baarn and Amersfoort",
       nextLabel: "On the horizon",
       nextValue: "2028",
-      footer: "Library and article counts update live with every release.",
+      footer: "Library and blog counts update live with every release.",
     },
     research: {
       eyebrow: "Research library",
@@ -112,17 +112,25 @@ export const en: Dictionary = {
       distributionLabel: "Distribution by strength of evidence",
     },
     articles: {
-      eyebrow: "Articles",
-      title: "Latest articles",
-      lead: "Every month an article on a question from practice, linked to the studies in the library. It often starts with a question someone asks, on Instagram or after a class.",
-      ctaLabel: "All articles",
+      eyebrow: "Blog",
+      title: "Latest blog posts",
+      lead: "Every month a blog post on a question from practice, linked to the studies in the library. It often starts with a question someone asks, on Instagram or after a class.",
+      ctaLabel: "All blog posts",
     },
     app: {
       eyebrow: "In development",
       title: "REZA Strength Tracker",
-      lead: "An app in which you record your training and see how your strength develops over months. REZA Health & Performance is building it together with REZA Legal and REZA AI Solutions.",
+      tagline: "The health centre in your pocket.",
+      lead: "Training, nutrition, walking and health in one app. The difference is the link with your coach: your coach sees today's reps and how you felt, and adjusts to what actually happened rather than to what was planned. REZA Health & Performance is building it together with REZA Legal and REZA AI Solutions.",
+      pillars: [
+        { title: "Training", body: "Sets, reps, records and a plan that adapts to your recovery" },
+        { title: "Nutrition", body: "Meals and portions, with a daily overview" },
+        { title: "Walking", body: "Steps, distance, time and route" },
+        { title: "Health", body: "Measurements, goals, a daily check-in and the research library" },
+      ],
+      coachLine: "And your coach looks along with you, on all four.",
       status: "Expected in summer 2027",
-      linkLabel: "Read about the Strength Tracker",
+      linkLabel: "Discover the Strength Tracker",
     },
     groups: {
       eyebrow: "Training together",
@@ -133,7 +141,7 @@ export const en: Dictionary = {
     },
     next: {
       eyebrow: "On the horizon",
-      title: "Indoor high performance training",
+      title: "Indoor High Performance Training",
       lead: "REZA Health & Performance is preparing something new in high performance training, indoors. More on that in 2028.",
       status: "Announced · 2028",
     },
@@ -142,12 +150,12 @@ export const en: Dictionary = {
     meta: {
       title: "Contact | REZA Health & Performance",
       description:
-        "A question about an article, a study, the Strength Tracker or a collaboration? Email REZA Health & Performance.",
+        "A question about a blog post, a study, the Strength Tracker or a collaboration? Email REZA Health & Performance.",
     },
     hero: {
       eyebrow: "Contact",
       title: "Contact",
-      lead: "A question about an article or a study in the library, an idea for a collaboration or an interest in the Strength Tracker? Send an email. You'll get a personal reply.",
+      lead: "A question about a blog post or a study in the library, an idea for a collaboration or an interest in the Strength Tracker? Send an email. You'll get a personal reply.",
       note: "REZA Health & Performance no longer offers personal training itself. If you'd like to train with a coach, you'll find where below.",
     },
     profileNotice:
@@ -183,7 +191,7 @@ export const en: Dictionary = {
     ],
     title: "Why REZA exists",
     heroIntro:
-      "There is no shortage of opinions about training, nutrition and recovery. What is scarce is an explanation that shows what advice rests on and where the evidence ends. REZA Health & Performance makes that explanation public, in a research library and in articles anyone can read.",
+      "There is no shortage of opinions about training, nutrition and recovery. What is scarce is an explanation that shows what advice rests on and where the evidence ends. REZA Health & Performance makes that explanation public, in a research library and in blog posts anyone can read.",
     achtergrond: {
       title: "From legal work to sport",
       body: [
@@ -195,9 +203,9 @@ export const en: Dictionary = {
     nu: {
       title: "What REZA is working on now",
       body: [
-        "Knowledge comes first. The research library is expanded every week and a new article appears every month. Anyone can read it, without an account and without a sales pitch. Where the evidence is thin, it says so.",
-        "Alongside that, REZA Health & Performance is building the REZA Strength Tracker, an app for recording training and seeing progress. It is being developed together with REZA Legal and REZA AI Solutions and is expected in summer 2027.",
-        "And more is in preparation, in indoor high performance training. More on that in 2028.",
+        "Knowledge comes first. The research library is expanded every week and a new blog post appears every month. Anyone can read it, without an account and without a sales pitch. Where the evidence is thin, it says so.",
+        "Alongside that, REZA Health & Performance is building the REZA Strength Tracker: the health centre in your pocket, with training, nutrition, walking and health in one app and a coach who looks along with you. It is being developed together with REZA Legal and REZA AI Solutions and is expected in summer 2027.",
+        "And more is in preparation, in Indoor High Performance Training. More on that in 2028.",
         "REZA Health & Performance no longer offers personal training itself. Roberto is still on the floor every week, teaching group classes at Open Air Baarn and Open Air Amersfoort. For one-on-one and one-on-two coaching, we refer you to REZA Fit.",
       ],
     },
@@ -216,8 +224,8 @@ export const en: Dictionary = {
       ],
     },
     slot: {
-      body: "The best way to get to know REZA is to read what we write. Start with the articles, or look up a topic in the library that's on your mind.",
-      ctaPrimary: "Read the articles",
+      body: "The best way to get to know REZA is to read what we write. Start with the blog, or look up a topic in the library that's on your mind.",
+      ctaPrimary: "Read the blog",
       ctaSecondary: "See the research library",
     },
   },
@@ -276,7 +284,7 @@ export const en: Dictionary = {
     transparency:
       "Open Air Baarn, Open Air Amersfoort and REZA Fit are independent businesses with their own offering, prices and terms. You sign up through their own websites.",
     closing: "Not quite there yet? Read what the research says first.",
-    ctaPrimary: "Read the articles",
+    ctaPrimary: "Read the blog",
     ctaSecondary: "See the research library",
   },
   onderzoeken: {
@@ -397,7 +405,7 @@ export const en: Dictionary = {
       yearLabel: "Year",
       journalLabel: "Journal",
       authorsLabel: "Authors",
-      contextualCta: "Read the articles",
+      contextualCta: "Read the blog",
       contextualSecondary: "Getting started yourself? See the group classes",
       methodology: "Methodology",
       essence: "Key conclusion",
@@ -432,25 +440,69 @@ export const en: Dictionary = {
       "This information is general education about scientific research. It is not personal medical advice and does not replace diagnosis or treatment by a doctor or other healthcare professional. If you have symptoms, a medical condition or take medication, consult your GP or treating professional before changing your training or nutrition.",
     closing:
       "This library isn't an appendix. It determines what REZA writes and where the limits sit on what we're willing to claim. Where the evidence is strong, we're definite. Where it's thin, we leave room for the idea that it could be different. New research is added every week.",
-    ctaPrimary: "Read the articles",
+    ctaPrimary: "Read the blog",
     ctaSecondary: "Getting started yourself? See the group classes",
   },
   strengthTracker: {
     meta: {
-      title: "REZA Strength Tracker: the training app, expected in summer 2027",
+      title: "REZA Strength Tracker: the health centre in your pocket, expected in summer 2027",
       description:
-        "The REZA Strength Tracker is an app for recording training and seeing progress. In development with REZA Legal and REZA AI Solutions, expected in summer 2027.",
+        "Training, nutrition, walking and health in one app, with a coach who sees what you see. The REZA Strength Tracker is in development with REZA Legal and REZA AI Solutions and is expected in summer 2027.",
     },
     eyebrow: "REZA Strength Tracker",
-    title: "What you record, you can assess",
-    lead: "Many people overestimate their own consistency and underestimate how gradually progress happens. That's not a character flaw but a memory problem: after eight weeks, you rarely remember exactly what weight you started with in week two. The Strength Tracker is being built to solve that, by simply recording it.",
+    title: "The health centre in your pocket",
+    lead: "Training, nutrition, walking and health in one app, and a coach who looks along with you. Most apps count reps. The Strength Tracker shows what they mean: how your body is adapting, how you recover and what the next step is. And your coach sees exactly the same picture.",
+    scopeNote: "What this page describes is being built and tested now. Some things may still change before launch.",
+    pillarsEyebrow: "What's inside",
+    pillarsTitle: "Four areas, one picture",
+    pillarsLead: "Each part works on its own. The strength is in how they connect: what you eat, how much you walk and how you feel sits next to what you do in training. Only then do you see why a week went well or badly.",
+    pillars: [
+      {
+        title: "Training",
+        body: "Every set, every rep and every weight recorded, with your records alongside. When you're less recovered, the app suggests an adjusted plan for the day: never heavier than planned, with every change visible, and always the option to keep the original.",
+      },
+      {
+        title: "Nutrition",
+        body: "Record what you eat, with portions you correct yourself and a daily overview. No food bans and no false precision, just insight, plus feedback from your coach.",
+      },
+      {
+        title: "Walking",
+        body: "You start a walk yourself and the app tracks steps, distance, time and route. Your coach sees a summary, not exactly where you walked.",
+      },
+      {
+        title: "Health",
+        body: "Measurements, goals and records in one place. A short daily check-in on how you feel, a view of how quickly your body is adapting to training, and the same research library as on this website.",
+      },
+    ],
+    coach: {
+      eyebrow: "Coach and client",
+      title: "Your coach looks along with you",
+      lead: "This is where it differs from an ordinary training app. If you train under guidance, you link the app to your coach. Your coach then sees not just what was on the programme, but what actually happened.",
+      itemsLabel: "What your coach sees",
+      items: [
+        "Today's reps and weights, set by set",
+        "How you felt: your check-in, and whether pain or illness is involved",
+        "What you ate and how much you walked, as a summary",
+        "Your measurements, goals and records over time",
+      ],
+      body: [
+        "A coach who sees this doesn't have to guess. A plateau, a week of bad nights or a knee that's playing up stands out before it becomes a setback. The conversation in class or the feedback in the app is then about what is really going on.",
+        "Feedback meant for you appears in the app. Notes your coach makes for themselves stay private. And if you report pain or illness, the app doesn't set up a workout for that day.",
+      ],
+    },
     sections: [
       {
-        title: "Why this is more than keeping track",
+        title: "Why recording is more than keeping track",
         body: [
-          "A training log isn't a diary. It is one of the best ways to establish whether an approach works, and that is a different question from whether the session felt hard.",
+          "Many people overestimate their own consistency and underestimate how gradually progress happens. That's not a character flaw but a memory problem: after eight weeks, you rarely remember exactly what weight you started with in week two.",
           "With a few months of data you see things that are invisible in the moment. Whether your upper body progresses faster than your legs. Whether your performance drops in the week after a trip. Whether the weeks you felt worst were the weeks with the biggest jump in load. And whether a three-week plateau coincides with something outside the gym.",
           "Those are exactly the patterns you adjust a programme on. Without data, that adjustment is an estimate. With data, it's a decision.",
+        ],
+      },
+      {
+        title: "You decide what you share",
+        body: [
+          "Health data is personal. That's why REZA Legal is involved from the start. A coach only sees the data of clients linked to that coach, and nobody can make themselves a coach. For a walk, the coach sees the summary, not the route.",
         ],
       },
       {
@@ -463,12 +515,12 @@ export const en: Dictionary = {
     ],
     closing: "Until the app is here: the library covers what research says about progression, training volume and recovery.",
     ctaPrimary: "See the research library",
-    ctaSecondary: "Read the articles",
+    ctaSecondary: "Read the blog",
   },
   appLaunch: {
     eyebrow: "The app",
     title: "The Strength Tracker is coming to your phone",
-    lead: "The app will be where you record your training and see your progress. It is in development and is being prepared for iOS and Android.",
+    lead: "The app brings training, nutrition, walking and health together in one place, linked to your coach. It is in development and is being prepared for iOS and Android.",
     dateLabel: "Expected",
     dateValue: "Summer 2027",
     platformLabel: "Platforms",
@@ -529,38 +581,38 @@ export const en: Dictionary = {
   },
   blog: {
     meta: {
-      title: "Articles on training, nutrition and recovery",
+      title: "Blog posts on training, nutrition and recovery",
       description:
-        "Articles from REZA Health & Performance on training, nutrition, recovery and behavior and habits.",
+        "Blog posts from REZA Health & Performance on training, nutrition, recovery and behavior and habits.",
     },
     hero: {
-      eyebrow: "Articles",
-      title: "Articles on training, nutrition and recovery",
-      lead: "Practical context alongside the research library, written from practice. A new article every month.",
+      eyebrow: "Blog",
+      title: "Blog posts on training, nutrition and recovery",
+      lead: "Practical context alongside the research library, written from practice. A new blog post every month.",
     },
-    searchLabel: "Search the articles",
+    searchLabel: "Search the blog",
     categoryLabel: "Category",
     authorLabel: "Author",
     publishedLabel: "Published",
-    readLabel: "Read the article",
+    readLabel: "Read the post",
     lastUpdated: "Structure last updated: 25 August 2026",
     emptyState: {
-      title: "No articles published yet",
-      body: "No articles have been published in this selection yet.",
+      title: "No blog posts published yet",
+      body: "No blog posts have been published in this selection yet.",
     },
     searchPlaceholder: "Search by topic…",
     filterAllLabel: "All categories",
     countLabel: "of",
-    countSuffixSingular: "article",
-    countSuffixPlural: "articles",
-    noResults: "No articles found for this search.",
-    backToBlog: "Back to the articles",
+    countSuffixSingular: "post",
+    countSuffixPlural: "posts",
+    noResults: "No blog posts found for this search.",
+    backToBlog: "Back to the blog",
     sourcesTitle: "Sources in the research library",
     extraSourcesTitle: "Additional sources",
     limitationsTitle: "Limitations",
     generalDisclaimer:
-      "This article is general education and does not replace personal diagnosis or treatment. If you have symptoms, a condition or take medication, consult your GP or treating professional first.",
-    relatedTitle: "Related articles",
+      "This blog post is general education and does not replace personal diagnosis or treatment. If you have symptoms, a condition or take medication, consult your GP or treating professional first.",
+    relatedTitle: "Related blog posts",
     updatedLabel: "Last updated:",
   },
   notFound: {

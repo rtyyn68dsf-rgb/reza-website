@@ -8,8 +8,9 @@ import { waitlistLabels } from "@/components/waitlist/waitlist-labels";
 import type { WaitlistTopic } from "@/lib/waitlist";
 
 /**
- * Wat eraan komt (11-11-2026): de REZA Strength Tracker (zomer 2027) en, in
- * het verschiet, indoor high performance training (alleen het jaar 2028,
+ * Wat eraan komt (11-11-2026): de REZA Strength Tracker (zomer 2027), sinds
+ * 12-11-2026 met de vier omgevingen en de coachkoppeling erbij (geen kale
+ * "app die herhalingen telt"), en, in het verschiet, Indoor High Performance Training (alleen het jaar 2028,
  * bewust zonder naam, datum of details). Beide met een eerlijke status en een
  * eigen wachtlijst (ankers #wachtlijst-app en #wachtlijst-2028, bruikbaar als
  * link vanaf Instagram).
@@ -41,7 +42,17 @@ export function Ahead({ locale, dictionary }: { locale: Locale; dictionary: Dict
           <StatusTag status="pending" className="mt-4">
             {app.status}
           </StatusTag>
-          <p className="mt-4 measure text-fg-muted">{app.lead}</p>
+          <p className="mt-5 font-display text-h4 text-fg">{app.tagline}</p>
+          <p className="mt-3 measure text-fg-muted">{app.lead}</p>
+          <dl className="mt-6 grid gap-px overflow-hidden rounded-[var(--radius-sheet)] border border-rule bg-rule sm:grid-cols-2">
+            {app.pillars.map((pillar) => (
+              <div key={pillar.title} className="bg-background p-4">
+                <dt className="text-small font-semibold text-fg">{pillar.title}</dt>
+                <dd className="mt-1 text-small text-fg-muted">{pillar.body}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-small font-semibold text-fg">{app.coachLine}</p>
           <Link
             href={`/${locale}/strength-tracker`}
             className="mt-5 inline-flex min-h-11 items-center gap-2 text-small font-semibold text-fg underline decoration-rule-strong underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-gold"
