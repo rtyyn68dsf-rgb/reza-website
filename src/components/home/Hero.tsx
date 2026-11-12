@@ -6,8 +6,8 @@ import { HomeFolio } from "@/components/home/HomeFolio";
 /**
  * Hero (11-11-2026). Binnen vijf seconden: wat dit is (onderbouwde kennis
  * over kracht, gezondheid en prestatie), dat het openbaar is en elke week
- * groeit, en waar u begint: de artikelen, met de bibliotheek als tweede
- * route. Het folio "Stand van REZA" staat op mobiel eronder, op desktop ernaast.
+ * groeit, en waar u begint: de blogs (goud) of de onderzoeksbibliotheek
+ * (zilver, 12-11-2026: even zwaar, niet meer als tekstlink eronder). Het folio "Stand van REZA" staat op mobiel eronder, op desktop ernaast.
  */
 export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { hero } = dictionary.home;
@@ -22,7 +22,7 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
             className="mt-6 sm:mt-8"
             surface="hero"
             primary={{ href: `/${locale}/blog`, label: hero.ctaPrimary }}
-            secondary={{ href: `/${locale}/onderzoeken`, label: hero.ctaSecondary }}
+            secondary={{ href: `/${locale}/onderzoeken`, label: hero.ctaSecondary, variant: "silver" }}
             note={
               <>
                 <p>{hero.facts}</p>

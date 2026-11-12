@@ -17,13 +17,14 @@ import { errorCopy } from "../error-copy";
  * Waar de dienst-copy van vóór 11-11-2026 terechtkwam: CONTENT_MIGRATION_LEDGER.md.
  *
  * Vaste regel: geen verzonnen prijzen, testimonials, keurmerken of
- * onderzoeksclaims, en geen appfuncties of lanceerdetails die niet vaststaan.
+ * onderzoeksclaims, en geen appfuncties of lanceerdetails die niet vaststaan
+ * (de vastgestelde scope van de Strength Tracker: zie het blok strengthTracker).
  */
 export const nl = {
   meta: {
     siteName: "REZA Health & Performance",
     defaultDescription:
-      "Onderzoek en artikelen over kracht, gezondheid en prestatie, vertaald naar de praktijk en elke week aangevuld.",
+      "Onderzoek en blogs over kracht, gezondheid en prestatie, vertaald naar de praktijk en elke week aangevuld.",
   },
   /**
    * Navigatie (11-11-2026). De artikelen zijn de eerste bestemming van de
@@ -35,7 +36,7 @@ export const nl = {
     home: "Home",
     overReza: "Over REZA",
     onderzoeken: "Onderzoeksbibliotheek",
-    blog: "Artikelen",
+    blog: "Blogs",
     strengthTracker: "Strength Tracker",
     groepslessen: "Groepslessen",
     contact: "Contact",
@@ -43,11 +44,11 @@ export const nl = {
     cookies: "Cookieverklaring",
     disclaimer: "Disclaimer",
     cookieSettings: "Cookie-instellingen",
-    cta: "Lees de artikelen",
+    cta: "Lees de blogs",
     menu: {
       descriptions: {
         onderzoeken: "Openbare bibliotheek met onderzoek, in gewone taal",
-        strengthTracker: "De trainingsapp · verwacht in de zomer van 2027",
+        strengthTracker: "Het gezondheidscentrum in uw broekzak · zomer 2027",
         groepslessen: "Buiten sporten in Baarn en Amersfoort",
         overReza: "Wie erachter zit en waar REZA naartoe gaat",
       },
@@ -89,14 +90,14 @@ export const nl = {
     locationsLabel: "Locaties",
     publicationsLabel: "Publicaties",
     updatedLabel: "Bijgewerkt",
-    articlesLabel: "Artikelen",
+    articlesLabel: "Blogs",
     statusLabel: "Status",
   },
   home: {
     meta: {
-      title: "Onderzoek en artikelen over kracht, gezondheid en prestatie | REZA",
+      title: "Onderzoek en blogs over kracht, gezondheid en prestatie | REZA",
       description:
-        "Een openbare onderzoeksbibliotheek en artikelen over training, voeding en herstel, in gewone taal en elke week aangevuld. Plus de REZA Strength Tracker, verwacht in de zomer van 2027.",
+        "Een openbare onderzoeksbibliotheek en blogs over training, voeding en herstel, in gewone taal en elke week aangevuld. Plus de REZA Strength Tracker, verwacht in de zomer van 2027.",
     },
     /**
      * Hero (11-11-2026): binnen vijf seconden wat dit is (kennis, openbaar),
@@ -106,10 +107,10 @@ export const nl = {
     hero: {
       kicker: "Kennis over kracht, gezondheid en prestatie",
       title: "Wat werkt, waarom het werkt en waar het bewijs ophoudt.",
-      lead: "REZA Health & Performance zoekt uit wat onderzoek zegt over training, voeding en herstel, en schrijft dat op in gewone taal. De onderzoeksbibliotheek en de artikelen zijn openbaar en groeien elke week.",
-      ctaPrimary: "Lees de artikelen",
+      lead: "REZA Health & Performance zoekt uit wat onderzoek zegt over training, voeding en herstel, en schrijft dat op in gewone taal. De onderzoeksbibliotheek en de blogs zijn openbaar en groeien elke week.",
+      ctaPrimary: "Lees de blogs",
       ctaSecondary: "Bekijk de onderzoeksbibliotheek",
-      facts: "Gratis te lezen · geen account nodig · elke maand een nieuw artikel",
+      facts: "Gratis te lezen · geen account nodig · elke maand een nieuwe blog",
       human: "Onder redactie van Roberto Djaló, oprichter van REZA.",
     },
     /**
@@ -122,7 +123,7 @@ export const nl = {
       status: "Live uit de data",
       libraryLabel: "Bibliotheek",
       libraryValue: "{count} publicaties, bijgewerkt op {date}",
-      articlesLabel: "Artikelen",
+      articlesLabel: "Blogs",
       articlesValue: "{count} gepubliceerd, elke maand een nieuw",
       appLabel: "Strength Tracker",
       appValue: "In ontwikkeling, verwacht in de zomer van 2027",
@@ -130,7 +131,7 @@ export const nl = {
       groupsValue: "Buiten, in Baarn en Amersfoort",
       nextLabel: "In het verschiet",
       nextValue: "2028",
-      footer: "Bibliotheek en artikelen tellen live mee bij elke update.",
+      footer: "Bibliotheek en blogs tellen live mee bij elke update.",
     },
     /** Hoofdstuk "Bewijs" op de homepage; de cijfers komen live uit src/data/studies.ts. */
     research: {
@@ -144,17 +145,25 @@ export const nl = {
       distributionLabel: "Verdeling naar bewijskracht",
     },
     articles: {
-      eyebrow: "Artikelen",
-      title: "Nieuwste artikelen",
-      lead: "Elke maand een artikel over een vraag uit de praktijk, gekoppeld aan de studies in de bibliotheek. Vaak begint het met een vraag die iemand stelt, op Instagram of na een les.",
-      ctaLabel: "Alle artikelen",
+      eyebrow: "Blogs",
+      title: "Nieuwste blogs",
+      lead: "Elke maand een blog over een vraag uit de praktijk, gekoppeld aan de studies in de bibliotheek. Vaak begint het met een vraag die iemand stelt, op Instagram of na een les.",
+      ctaLabel: "Alle blogs",
     },
     app: {
       eyebrow: "In ontwikkeling",
       title: "REZA Strength Tracker",
-      lead: "Een app waarin u uw trainingen vastlegt en ziet hoe uw kracht zich over maanden ontwikkelt. REZA Health & Performance bouwt de app samen met REZA Legal en REZA AI Solutions.",
+      tagline: "Het gezondheidscentrum in uw broekzak.",
+      lead: "Training, voeding, wandelen en gezondheid in één app. Het verschil zit in de koppeling met uw coach: die ziet de herhalingen van vandaag en hoe u zich voelde, en stuurt bij op wat er werkelijk gebeurde in plaats van op wat er gepland stond. REZA Health & Performance bouwt de app samen met REZA Legal en REZA AI Solutions.",
+      pillars: [
+        { title: "Training", body: "Sets, herhalingen, records en een plan dat meebeweegt met uw herstel" },
+        { title: "Voeding", body: "Maaltijden en porties, met een overzicht per dag" },
+        { title: "Wandelen", body: "Stappen, afstand, tijd en route" },
+        { title: "Gezondheid", body: "Metingen, doelen, dagelijkse check-in en de onderzoeksbibliotheek" },
+      ],
+      coachLine: "En uw coach kijkt mee, op elk van die vier.",
       status: "Verwacht in de zomer van 2027",
-      linkLabel: "Lees over de Strength Tracker",
+      linkLabel: "Ontdek de Strength Tracker",
     },
     groups: {
       eyebrow: "Samen sporten",
@@ -166,7 +175,7 @@ export const nl = {
     /** Bewust vaag (besluit Roberto 11-11-2026): geen naam, geen datum, geen details. */
     next: {
       eyebrow: "In het verschiet",
-      title: "Indoor high performance training",
+      title: "Indoor High Performance Training",
       lead: "REZA Health & Performance bereidt iets nieuws voor op het gebied van high performance training, binnen. Meer daarover in 2028.",
       status: "Aangekondigd · 2028",
     },
@@ -179,12 +188,12 @@ export const nl = {
     meta: {
       title: "Contact | REZA Health & Performance",
       description:
-        "Een vraag over een artikel, een onderzoek, de Strength Tracker of een samenwerking? Mail REZA Health & Performance.",
+        "Een vraag over een blog, een onderzoek, de Strength Tracker of een samenwerking? Mail REZA Health & Performance.",
     },
     hero: {
       eyebrow: "Contact",
       title: "Contact",
-      lead: "Een vraag over een artikel of een onderzoek in de bibliotheek, een idee voor een samenwerking of interesse in de Strength Tracker? Stuur een e-mail. U krijgt een persoonlijk antwoord.",
+      lead: "Een vraag over een blog of een onderzoek in de bibliotheek, een idee voor een samenwerking of interesse in de Strength Tracker? Stuur een e-mail. U krijgt een persoonlijk antwoord.",
       note: "REZA Health & Performance geeft zelf geen persoonlijke training meer. Wilt u sporten onder begeleiding, dan vindt u hieronder waar dat kan.",
     },
     /** Getoond aan bezoekers die van de uitslag van het Performance Profile komen (?bron=performance-profile). */
@@ -223,7 +232,7 @@ export const nl = {
     ],
     title: "Waarom REZA bestaat",
     heroIntro:
-      "Over training, voeding en herstel is geen gebrek aan meningen. Wat schaars is, is uitleg die laat zien waar een advies op rust en waar het bewijs ophoudt. REZA Health & Performance maakt die uitleg openbaar, in een onderzoeksbibliotheek en in artikelen die iedereen kan lezen.",
+      "Over training, voeding en herstel is geen gebrek aan meningen. Wat schaars is, is uitleg die laat zien waar een advies op rust en waar het bewijs ophoudt. REZA Health & Performance maakt die uitleg openbaar, in een onderzoeksbibliotheek en in blogs die iedereen kan lezen.",
     achtergrond: {
       title: "Van juridisch werk naar de sport",
       body: [
@@ -235,9 +244,9 @@ export const nl = {
     nu: {
       title: "Waar REZA nu aan werkt",
       body: [
-        "De kennis staat voorop. De onderzoeksbibliotheek wordt elke week aangevuld en elke maand verschijnt er een artikel. Iedereen kan het lezen, zonder account en zonder verkooppraatje. Waar het bewijs dun is, staat dat erbij.",
-        "Daarnaast bouwt REZA Health & Performance aan de REZA Strength Tracker, een app om trainingen vast te leggen en vooruitgang te zien. Dat gebeurt samen met REZA Legal en REZA AI Solutions. De app wordt verwacht in de zomer van 2027.",
-        "En er is meer in voorbereiding, op het gebied van indoor high performance training. Daarover volgt meer in 2028.",
+        "De kennis staat voorop. De onderzoeksbibliotheek wordt elke week aangevuld en elke maand verschijnt er een nieuwe blog. Iedereen kan het lezen, zonder account en zonder verkooppraatje. Waar het bewijs dun is, staat dat erbij.",
+        "Daarnaast bouwt REZA Health & Performance aan de REZA Strength Tracker: het gezondheidscentrum in uw broekzak, met training, voeding, wandelen en gezondheid in één app en een coach die meekijkt. Dat gebeurt samen met REZA Legal en REZA AI Solutions. De app wordt verwacht in de zomer van 2027.",
+        "En er is meer in voorbereiding, op het gebied van Indoor High Performance Training. Daarover volgt meer in 2028.",
         "Persoonlijke training geeft REZA Health & Performance zelf niet meer. Roberto staat wel elke week op de vloer, in de groepslessen van Open Air Baarn en Open Air Amersfoort. Voor 1-op-1- en 1-op-2-begeleiding verwijzen we naar REZA Fit.",
       ],
     },
@@ -256,8 +265,8 @@ export const nl = {
       ],
     },
     slot: {
-      body: "De beste manier om REZA te leren kennen, is lezen wat we schrijven. Begin bij de artikelen, of zoek in de bibliotheek een onderwerp dat u bezighoudt.",
-      ctaPrimary: "Lees de artikelen",
+      body: "De beste manier om REZA te leren kennen, is lezen wat we schrijven. Begin bij de blogs, of zoek in de bibliotheek een onderwerp dat u bezighoudt.",
+      ctaPrimary: "Lees de blogs",
       ctaSecondary: "Bekijk de onderzoeksbibliotheek",
     },
   },
@@ -325,7 +334,7 @@ export const nl = {
     transparency:
       "Open Air Baarn, Open Air Amersfoort en REZA Fit zijn zelfstandige ondernemingen met een eigen aanbod, eigen tarieven en eigen voorwaarden. Aanmelden gaat via hun eigen website.",
     closing: "Nog niet zover? Lees eerst wat het onderzoek zegt.",
-    ctaPrimary: "Lees de artikelen",
+    ctaPrimary: "Lees de blogs",
     ctaSecondary: "Bekijk de onderzoeksbibliotheek",
   },
   onderzoeken: {
@@ -470,7 +479,7 @@ export const nl = {
       journalLabel: "Tijdschrift",
       authorsLabel: "Auteurs",
       /** Vervolgstap onder een studie (11-11-2026): verder lezen, of zelf gaan sporten. */
-      contextualCta: "Lees de artikelen",
+      contextualCta: "Lees de blogs",
       contextualSecondary: "Zelf aan de slag? Bekijk de groepslessen",
       methodology: "Methodologie",
       essence: "Kernconclusie",
@@ -509,30 +518,81 @@ export const nl = {
       "Deze informatie is algemene educatie over wetenschappelijk onderzoek. Ze is geen persoonlijk medisch advies en vervangt geen diagnose of behandeling door een arts of andere zorgprofessional. Heeft u klachten, een aandoening of gebruikt u medicatie, overleg dan eerst met uw huisarts of behandelaar voordat u uw training of voeding aanpast.",
     closing:
       "Deze bibliotheek is geen bijlage. Ze bepaalt wat REZA schrijft en waar de grenzen liggen van wat we durven beweren. Waar het bewijs sterk is, zijn we stellig. Waar het dun is, houden we ruimte voor het idee dat het anders kan liggen. Elke week komt er onderzoek bij.",
-    ctaPrimary: "Lees de artikelen",
+    ctaPrimary: "Lees de blogs",
     ctaSecondary: "Zelf aan de slag? Bekijk de groepslessen",
   },
   /**
    * REZA Strength Tracker (11-11-2026, was "Strength Log"; /strength-log
    * verwijst permanent door). Termijn: zomer 2027, zonder exacte datum.
-   * Geen functiebeloftes buiten vastleggen en voortgang zien.
+   * Functies (12-11-2026, besluit Roberto): alleen wat in de vastgestelde
+   * productscope staat (Notion, "Notulen — REZA | Besluiten & Voortgang":
+   * vijf hoofdingangen Training, Voeding, Wandelen, Gezondheid, Meer; coach
+   * ziet gekoppelde cliënten; wandelsamenvatting zonder ruwe GPS; privé- en
+   * gedeelde feedback gescheiden; geen training bij pijn- of ziektemelding).
+   * Niet noemen zolang het niet gebouwd is: fotoherkenning van maaltijden,
+   * koppelingen met wearables (Apple Health, WHOOP), een health score.
    */
   strengthTracker: {
     meta: {
-      title: "REZA Strength Tracker: de trainingsapp, verwacht in de zomer van 2027",
+      title: "REZA Strength Tracker: het gezondheidscentrum in uw broekzak, verwacht in de zomer van 2027",
       description:
-        "De REZA Strength Tracker is een app om trainingen vast te leggen en vooruitgang te zien. In ontwikkeling met REZA Legal en REZA AI Solutions, verwacht in de zomer van 2027.",
+        "Training, voeding, wandelen en gezondheid in één app, met een coach die meekijkt. De REZA Strength Tracker is in ontwikkeling met REZA Legal en REZA AI Solutions en wordt verwacht in de zomer van 2027.",
     },
     eyebrow: "REZA Strength Tracker",
-    title: "Wat u vastlegt, kunt u beoordelen",
-    lead: "Veel mensen overschatten hun eigen consistentie en onderschatten hoe geleidelijk vooruitgang gaat. Dat is geen karakterfout maar een geheugenkwestie: na acht weken weet u zelden nog precies met welk gewicht u in week twee begon. De Strength Tracker wordt gemaakt om dat op te lossen, door het simpelweg vast te leggen.",
+    title: "Het gezondheidscentrum in uw broekzak",
+    lead: "Training, voeding, wandelen en gezondheid in één app, en een coach die meekijkt. De meeste apps tellen herhalingen. De Strength Tracker laat zien wat ze betekenen: hoe uw lichaam zich aanpast, hoe u herstelt en wat de volgende stap is. En uw coach ziet precies hetzelfde beeld.",
+    /** Eerlijkheid over de status: dit wordt gebouwd, niet alles is af. */
+    scopeNote: "Wat op deze pagina staat, wordt nu gebouwd en getest. Tot de lancering kan er nog iets veranderen.",
+    pillarsEyebrow: "Wat erin zit",
+    pillarsTitle: "Vier omgevingen, één beeld",
+    pillarsLead: "Elk onderdeel werkt op zichzelf. De kracht zit in de samenhang: wat u eet, hoeveel u loopt en hoe u zich voelt, staat naast wat u in de training doet. Pas dan ziet u waarom een week goed of slecht ging.",
+    pillars: [
+      {
+        title: "Training",
+        body: "Elke set, elke herhaling en elk gewicht vastgelegd, met uw records erbij. Bent u minder hersteld, dan stelt de app een aangepast plan voor de dag voor: nooit zwaarder dan gepland, met zichtbaar wat er verandert, en altijd met de keuze om het origineel te houden.",
+      },
+      {
+        title: "Voeding",
+        body: "Vastleggen wat u eet, met porties die u zelf corrigeert en een overzicht per dag. Geen eetverboden en geen schijnnauwkeurigheid, wel inzicht, en feedback van uw coach.",
+      },
+      {
+        title: "Wandelen",
+        body: "U start zelf een wandeling en de app houdt stappen, afstand, tijd en route bij. Uw coach ziet een samenvatting, niet waar u precies heeft gelopen.",
+      },
+      {
+        title: "Gezondheid",
+        body: "Metingen, doelen en records op één plek. Een korte dagelijkse check-in over hoe u zich voelt, een beeld van hoe snel uw lichaam zich aanpast aan de training, en dezelfde onderzoeksbibliotheek als op deze website.",
+      },
+    ],
+    coach: {
+      eyebrow: "Coach en klant",
+      title: "Uw coach kijkt mee",
+      lead: "Hier zit het verschil met een gewone trainingsapp. Wie onder begeleiding traint, koppelt de app aan de coach. Die ziet dan niet alleen wat er op het programma stond, maar wat er werkelijk gebeurde.",
+      itemsLabel: "Wat uw coach ziet",
+      items: [
+        "De herhalingen en gewichten van vandaag, set voor set",
+        "Hoe u zich voelde: uw check-in, en of er pijn of ziekte speelt",
+        "Wat u at en hoeveel u wandelde, als samenvatting",
+        "Uw metingen, doelen en records door de tijd heen",
+      ],
+      body: [
+        "Een coach die dit ziet, hoeft niet te raden. Een plateau, een week met slechte nachten of een knie die opspeelt, valt op voordat het een terugval wordt. Het gesprek in de les of de feedback in de app gaat dan over wat er echt aan de hand is.",
+        "Feedback die voor u bedoeld is, leest u in de app. Notities die de coach voor zichzelf maakt, blijven privé. En meldt u pijn of ziekte, dan zet de app voor die dag geen training klaar.",
+      ],
+    },
     sections: [
       {
-        title: "Waarom dit meer is dan bijhouden",
+        title: "Waarom vastleggen meer is dan bijhouden",
         body: [
-          "Een trainingslog is geen dagboek. Het is een van de beste middelen om vast te stellen of een aanpak werkt, en dat is een andere vraag dan of de training zwaar aanvoelde.",
+          "Veel mensen overschatten hun eigen consistentie en onderschatten hoe geleidelijk vooruitgang gaat. Dat is geen karakterfout maar een geheugenkwestie: na acht weken weet u zelden nog precies met welk gewicht u in week twee begon.",
           "Met een paar maanden aan gegevens ziet u dingen die in het moment onzichtbaar zijn. Of uw bovenlichaam sneller vooruitgaat dan uw benen. Of uw prestaties in de week na een reis terugvallen. Of de weken waarin u zich het slechtst voelde, de weken waren met de grootste sprong in belasting. En of een plateau van drie weken samenvalt met iets buiten de gym.",
           "Dat zijn precies de patronen waarop u een programma bijstuurt. Zonder gegevens is die bijsturing een inschatting. Met gegevens is het een beslissing.",
+        ],
+      },
+      {
+        title: "Wat u deelt, bepaalt u",
+        body: [
+          "Gezondheidsgegevens zijn persoonlijk. Daarom bouwt REZA Legal vanaf het begin mee. Een coach ziet alleen de gegevens van klanten die aan die coach gekoppeld zijn, en niemand kan zichzelf tot coach maken. Van een wandeling ziet de coach de samenvatting, niet de route.",
         ],
       },
       {
@@ -545,7 +605,7 @@ export const nl = {
     ],
     closing: "Tot de app er is: in de bibliotheek leest u wat onderzoek zegt over progressie, trainingsvolume en herstel.",
     ctaPrimary: "Bekijk de onderzoeksbibliotheek",
-    ctaSecondary: "Lees de artikelen",
+    ctaSecondary: "Lees de blogs",
   },
   /*
    * Aankondiging van de app (statusfolio en vooruitblik op het inlogscherm).
@@ -555,7 +615,7 @@ export const nl = {
   appLaunch: {
     eyebrow: "De app",
     title: "De Strength Tracker komt op uw telefoon",
-    lead: "De app wordt de plek waar u uw trainingen vastlegt en uw voortgang ziet. Hij is in ontwikkeling en wordt voorbereid voor iOS en Android.",
+    lead: "De app brengt training, voeding, wandelen en gezondheid samen op één plek, gekoppeld aan uw coach. Hij is in ontwikkeling en wordt voorbereid voor iOS en Android.",
     dateLabel: "Verwacht",
     dateValue: "Zomer 2027",
     platformLabel: "Platformen",
@@ -627,38 +687,38 @@ export const nl = {
    */
   blog: {
     meta: {
-      title: "Artikelen over training, voeding en herstel",
+      title: "Blogs over training, voeding en herstel",
       description:
-        "Artikelen van REZA Health & Performance over training, voeding, herstel en gedrag en gewoontes.",
+        "Blogs van REZA Health & Performance over training, voeding, herstel en gedrag en gewoontes.",
     },
     hero: {
-      eyebrow: "Artikelen",
-      title: "Artikelen over training, voeding en herstel",
-      lead: "Praktische duiding naast de onderzoeksbibliotheek, geschreven vanuit de praktijk. Elke maand een nieuw artikel.",
+      eyebrow: "Blog",
+      title: "Blogs over training, voeding en herstel",
+      lead: "Praktische duiding naast de onderzoeksbibliotheek, geschreven vanuit de praktijk. Elke maand een nieuwe blog.",
     },
-    searchLabel: "Zoek in de artikelen",
+    searchLabel: "Zoek in de blogs",
     categoryLabel: "Categorie",
     authorLabel: "Auteur",
     publishedLabel: "Gepubliceerd",
-    readLabel: "Lees het artikel",
+    readLabel: "Lees de blog",
     lastUpdated: "Structuur laatst bijgewerkt: 25 augustus 2026",
     emptyState: {
-      title: "Nog geen artikelen gepubliceerd",
-      body: "Er zijn nog geen artikelen in deze selectie gepubliceerd.",
+      title: "Nog geen blogs gepubliceerd",
+      body: "Er zijn nog geen blogs in deze selectie gepubliceerd.",
     },
     searchPlaceholder: "Zoek op onderwerp…",
     filterAllLabel: "Alle categorieën",
     countLabel: "van",
-    countSuffixSingular: "artikel",
-    countSuffixPlural: "artikelen",
-    noResults: "Geen artikelen gevonden voor deze zoekopdracht.",
-    backToBlog: "Terug naar de artikelen",
+    countSuffixSingular: "blog",
+    countSuffixPlural: "blogs",
+    noResults: "Geen blogs gevonden voor deze zoekopdracht.",
+    backToBlog: "Terug naar de blogs",
     sourcesTitle: "Bronnen in de onderzoeksbibliotheek",
     extraSourcesTitle: "Aanvullende bronnen",
     limitationsTitle: "Beperkingen",
     generalDisclaimer:
-      "Dit artikel is algemene educatie en vervangt geen persoonlijke diagnose of behandeling. Overleg bij klachten, een aandoening of medicatiegebruik eerst met uw huisarts of behandelaar.",
-    relatedTitle: "Gerelateerde artikelen",
+      "Deze blog is algemene educatie en vervangt geen persoonlijke diagnose of behandeling. Overleg bij klachten, een aandoening of medicatiegebruik eerst met uw huisarts of behandelaar.",
+    relatedTitle: "Gerelateerde blogs",
     updatedLabel: "Laatst bijgewerkt:",
   },
   notFound: {

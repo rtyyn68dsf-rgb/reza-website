@@ -68,3 +68,11 @@ Dit bestand documenteert alle formele ontwerp- en architectuurbesluiten voor de 
   - Wachtlijsten (zelfde dag, verzoek Roberto): "app" (updates over het bouwproces van de Strength Tracker: features, ontwikkelingen, sneak peeks) en "2028" (de verrassing van 2028). Op de homepage (ankers `#wachtlijst-app`, `#wachtlijst-2028`) en op `/strength-tracker#wachtlijst`. Toestemming via een los, niet vooraf aangevinkt vakje; alleen e-mail verplicht, voornaam optioneel. Aflevering: interne melding via Zoho (fail-closed), Lead Desk (`health_contact`, route-hint `wachtlijst_strength_tracker` of `wachtlijst_2028`, `marketingOptIn: true`, fail-soft), bevestigingsmail met afmelden per antwoord en `List-Unsubscribe`. GA4-event `waitlist_signup` met alleen de lijstnaam. Een test bewaakt dat de exacte datum in 2028 nergens in de broncode staat.
 - **Bewust zo gelaten (besluit Roberto 11-11-2026):** de privacyverklaring blijft ongewijzigd; het Performance Profile behoudt zijn eigen knoptekst; het novemberartikel blijft zoals het is.
 
+### DEC-009: Blogs, zilveren bibliotheekknop en de Strength Tracker als gezondheidscentrum
+- **Status:** Aanvaard & Geïmplementeerd (12-11-2026, besluit Roberto Djaló; wacht op review en merge)
+- **Besluit:**
+  - "Artikelen" heet op de site "Blogs" (NL) / "Blog" (EN). De URL `/blog` blijft.
+  - De onderzoeksbibliotheek krijgt een eigen, massief zilveren knop (`variant="silver"`, token `--silver`) naast de gouden blogknop in de hero en in het bibliotheekhoofdstuk op de homepage. Zilver is alleen voor de bibliotheek.
+  - "Indoor High Performance Training" met hoofdletters in de titel.
+  - De Strength Tracker wordt gepresenteerd als "het gezondheidscentrum in uw broekzak": Training, Voeding, Wandelen, Gezondheid en een coach die meekijkt. Bron: de vastgestelde productscope in de Notion-notulen ("Notulen — REZA | Besluiten & Voortgang"). Niet genoemd zolang het niet gebouwd is: fotoherkenning van maaltijden, wearable-koppelingen, een health score. Op de pagina staat dat er tot de lancering iets kan veranderen.
+

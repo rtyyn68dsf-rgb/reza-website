@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "text";
+type Variant = "primary" | "silver" | "secondary" | "text";
 type Size = "md" | "lg";
 
 /*
@@ -11,6 +11,9 @@ type Size = "md" | "lg";
  * - primary: massief champagnegoud met donkere tekst. Uitsluitend voor de
  *   primaire actie van een pagina (sinds 11-11-2026: de artikelen, of op
  *   Groepslessen de locaties) — goud houdt zo zijn signaalwaarde.
+ * - silver: massief platina met donkere tekst (12-11-2026). Uitsluitend voor
+ *   de onderzoeksbibliotheek, naast de gouden blogknop: de bibliotheek is de
+ *   kern van REZA en hoort niet als tekstlink ondergeschikt te ogen.
  * - secondary: neutrale rand (≥3:1), voor de tweede route op een pagina.
  * - text: onderstreepte tekstlink met pijl, voor verdieping.
  *
@@ -25,6 +28,8 @@ const base =
 const variants: Record<Variant, string> = {
   primary:
     "rounded-[var(--radius-control)] bg-gold text-background [@media(hover:hover)_and_(pointer:fine)]:hover:bg-gold-hover",
+  silver:
+    "rounded-[var(--radius-control)] bg-silver text-background [@media(hover:hover)_and_(pointer:fine)]:hover:bg-silver-hover",
   secondary:
     "rounded-[var(--radius-control)] border border-rule-strong text-fg [@media(hover:hover)_and_(pointer:fine)]:hover:border-fg-muted",
   text:

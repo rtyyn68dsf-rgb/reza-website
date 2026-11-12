@@ -80,7 +80,7 @@ describe("Header hoofdmenu", () => {
     }
 
     const cta = container.querySelector('[data-cta-surface="header"]');
-    expect(cta?.textContent).toBe("Lees de artikelen");
+    expect(cta?.textContent).toBe("Lees de blogs");
     expect(cta?.getAttribute("href")).toBe("/nl/blog");
   });
 });
