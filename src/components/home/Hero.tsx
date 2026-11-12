@@ -15,11 +15,11 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
     <section className="pb-[var(--chapter-y)] pt-6 sm:pt-12 lg:pt-20">
       <div className="page-wrap grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-16 xl:gap-24">
         <div>
-          <p className="text-small font-semibold text-fg-muted">{hero.kicker}</p>
-          <h1 className="text-display-xl mt-3 max-w-[15ch] sm:mt-5">{hero.title}</h1>
-          <p className="mt-4 max-w-[38rem] text-lead text-fg-muted sm:mt-6">{hero.lead}</p>
+          <p className="rise text-small font-semibold text-fg-muted">{hero.kicker}</p>
+          <h1 className="rise text-display-xl mt-3 max-w-[15ch] [--rise-step:1] sm:mt-5">{hero.title}</h1>
+          <p className="rise mt-4 max-w-[38rem] text-lead text-fg-muted [--rise-step:2] sm:mt-6">{hero.lead}</p>
           <CtaRow
-            className="mt-6 sm:mt-8"
+            className="rise mt-6 [--rise-step:3] sm:mt-8"
             surface="hero"
             primary={{ href: `/${locale}/blog`, label: hero.ctaPrimary }}
             secondary={{ href: `/${locale}/onderzoeken`, label: hero.ctaSecondary, variant: "silver" }}
@@ -31,7 +31,7 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
             }
           />
         </div>
-        <div className="lg:pt-3">
+        <div className="rise [--rise-step:4] lg:pt-3">
           <HomeFolio locale={locale} dictionary={dictionary} />
         </div>
       </div>

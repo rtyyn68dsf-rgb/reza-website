@@ -30,7 +30,7 @@ export function EvidenceDistribution({
   return (
     <figure className={cn("w-full", className)}>
       <figcaption className="label">{caption}</figcaption>
-      <div aria-hidden="true" className="mt-3 flex h-3 w-full gap-[2px] overflow-hidden">
+      <div aria-hidden="true" className="draw-in-view mt-3 flex h-3 w-full gap-[2px] overflow-hidden">
         {data.map((d) =>
           d.count > 0 ? <span key={d.grade} className={cn("h-full", tone[d.grade])} style={{ flexGrow: d.count, flexBasis: 0, minWidth: 3 }} /> : null,
         )}

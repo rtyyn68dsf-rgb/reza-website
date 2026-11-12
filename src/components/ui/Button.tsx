@@ -18,10 +18,10 @@ type Size = "md" | "lg";
  * - text: onderstreepte tekstlink met pijl, voor verdieping.
  *
  * Geen schaduw, geen lift, geen schaalanimatie; alleen kleurfeedback (160ms) en
- * alleen bij een fijne aanwijzer. Minimaal 48px hoog: ruim boven 44×44.
+ * een pijl die 3px opschuift, en alleen bij een fijne aanwijzer. Minimaal 48px hoog: ruim boven 44×44.
  */
 const base =
-  "inline-flex items-center justify-center gap-2 text-center font-semibold " +
+  "group inline-flex items-center justify-center gap-2 text-center font-semibold " +
   "transition-[background-color,border-color,color] duration-[160ms] ease-[var(--ease-out)] " +
   "disabled:pointer-events-none disabled:opacity-60";
 
@@ -33,8 +33,13 @@ const variants: Record<Variant, string> = {
   secondary:
     "rounded-[var(--radius-control)] border border-rule-strong text-fg [@media(hover:hover)_and_(pointer:fine)]:hover:border-fg-muted",
   text:
-    "group min-h-11 justify-start px-0 font-semibold text-fg",
+    "min-h-11 justify-start px-0 font-semibold text-fg",
 };
+
+/* De pijl schuift 3px op bij hover (12-11-2026): richting, geen lift of schaal. */
+const arrowClass =
+  "inline-block transition-transform duration-200 ease-[var(--ease-out)] " +
+  "[@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-[3px]";
 
 const sizes: Record<Size, string> = {
   md: "min-h-12 px-5 text-base",
@@ -57,12 +62,12 @@ export function Button({ variant = "primary", size = "md", className, arrow, chi
         <span className="underline decoration-rule-strong decoration-1 underline-offset-[0.3em] transition-[text-decoration-color] duration-[160ms] [@media(hover:hover)_and_(pointer:fine)]:group-hover:decoration-gold">
           {children}
         </span>
-        {arrow ? <span aria-hidden="true">→</span> : null}
+        {arrow ? <span aria-hidden="true" className={arrowClass}>→</span> : null}
       </>
     ) : (
       <>
         {children}
-        {arrow ? <span aria-hidden="true">→</span> : null}
+        {arrow ? <span aria-hidden="true" className={arrowClass}>→</span> : null}
       </>
     );
   if ("href" in props && props.href !== undefined) {
