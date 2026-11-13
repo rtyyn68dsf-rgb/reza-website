@@ -99,21 +99,49 @@ export const blogPosts: BlogPost[] = [
     ogImage: "/blog/trainen-tot-falen-og.png",
     inhoud: [
       {
-        nl: "Volledig spierfalen is het punt waarop geen volgende herhaling meer lukt. De vraag is of iedere set dat punt moet bereiken om kracht of spiermassa op te bouwen. De onderzochte literatuur geeft daar een genuanceerd antwoord op.",
-        en: "Complete muscular failure is the point at which another repetition is no longer possible. The question is whether every set must reach that point to build strength or muscle mass. The reviewed literature gives a nuanced answer.",
+        "nl": "In elke sportschool staat wel iemand die de laatste herhaling er met een rood hoofd uit perst. Het idee erachter is oud: een set telt pas als er echt niets meer in zit. Ik heb zelf jaren zo getraind. De vraag is of het moet.",
+        "en": "In every gym there is someone forcing out the last repetition with a red face. The idea behind it is old: a set only counts when there is truly nothing left. I trained that way myself for years. The question is whether you have to."
       },
       {
-        nl: "Een systematische review met meta-analyse (Grgic et al., 2022) vergeleek krachttraining tot spierfalen met training die eerder stopte. De kernbevinding in de REZA Evidence Library is bescheiden maar bruikbaar: volledig spierfalen is niet noodzakelijk om kracht of spiermassa op te bouwen.",
-        en: "A systematic review with meta-analysis (Grgic et al., 2022) compared resistance training to muscular failure with training that stopped earlier. The key finding in the REZA Evidence Library is modest but useful: complete failure is not necessary to build strength or muscle mass.",
+        "nl": "## Wat er is onderzocht",
+        "en": "## What was studied"
       },
       {
-        nl: "In de praktijk hoeft volledig falen dus niet het vaste eindpunt van iedere set te zijn. De review bepaalt niet welke afstand tot falen voor één persoon passend is. Dit artikel schrijft geen individuele intensiteit voor.",
-        en: "In practice, complete failure does not need to be the fixed endpoint of every set. The review does not determine what proximity to failure is appropriate for one person. This article does not prescribe individual intensity.",
+        "nl": "Grgic en collega's legden in 2022 vijftien studies naast elkaar waarin de ene groep trainde tot spierfalen, het punt waarop geen herhaling meer lukt, en de andere groep eerder stopte. Ze keken naar twee uitkomsten: kracht en spiergroei. De samenvatting staat in onze bibliotheek onder [trainen tot spierfalen](/nl/onderzoeken/trainen-tot-spierfalen-kracht-hypertrofie).",
+        "en": "In 2022, Grgic and colleagues compared fifteen studies in which one group trained to muscular failure, the point where no further repetition is possible, and the other group stopped earlier. They looked at two outcomes: strength and muscle growth. The summary is in our library under [training to muscular failure](/en/onderzoeken/trainen-tot-spierfalen-kracht-hypertrofie)."
       },
       {
-        nl: "De bron ondersteunt dus geen algemene regel dat iedere set tot volledig falen moet gaan. Hoe een trainingsprogramma de afstand tot falen invult, vraagt meer context dan deze ene review biedt. Dit artikel geeft geen individueel trainingsadvies.",
-        en: "The source therefore does not support a general rule that every set must reach complete failure. How a programme handles proximity to failure requires more context than this single review provides. This article is not individual training advice.",
+        "nl": "## Wat eruit kwam",
+        "en": "## What they found"
       },
+      {
+        "nl": "Voor kracht was er geen aantoonbaar verschil tussen wel en niet tot falen trainen. Voor spiergroei ook niet. De conclusie van de auteurs is nuchter: trainen tot spierfalen lijkt niet nodig om sterker te worden of spier op te bouwen. Het lijkt die vooruitgang ook niet te schaden.",
+        "en": "For strength there was no demonstrable difference between training to failure and stopping short. Nor for muscle growth. The authors' conclusion is sober: training to muscular failure does not seem to be required to get stronger or build muscle. It does not seem to harm that progress either."
+      },
+      {
+        "nl": "Twee details zijn het noemen waard. In studies waarin de groepen niet hetzelfde totale volume deden, viel de krachtwinst iets gunstiger uit voor de groep die niet tot falen ging. En bij mensen met trainingservaring was er voor spiergroei een klein voordeel van trainen tot falen. Dat zijn subanalyses, dus kleinere groepen en minder zekerheid.",
+        "en": "Two details are worth mentioning. In studies where the groups did not do the same total volume, strength gains were slightly better in the group that did not go to failure. And in people with training experience there was a small advantage of training to failure for muscle growth. These are subgroup analyses, so smaller groups and less certainty."
+      },
+      {
+        "nl": "## Voor wie dit geldt",
+        "en": "## Who this applies to"
+      },
+      {
+        "nl": "Alle vijftien studies zijn gedaan bij jonge volwassenen. Over mensen van vijftig of zestig zegt deze analyse dus niets rechtstreeks. Ook zegt ze niet hoeveel herhalingen u voor het falen moet stoppen.",
+        "en": "All fifteen studies were done in young adults. So this analysis says nothing directly about people of fifty or sixty. Nor does it say how many repetitions before failure you should stop."
+      },
+      {
+        "nl": "## Wat ik ermee doe",
+        "en": "## What I do with it"
+      },
+      {
+        "nl": "Ik laat mensen hard werken, maar ik maak van de laatste herhaling geen doel. Een set mag zwaar zijn en toch netjes eindigen. Voor wie pas begint, of traint met een gevoelige schouder of knie, is dat prettig nieuws: u hoeft niet tot het uiterste te gaan om vooruit te komen. Of lichtere gewichten dan ook volstaan, leest u in ons artikel over [zwaar of licht tillen](/nl/blog/zwaar-of-licht-krachttraining-spiergroei).",
+        "en": "I make people work hard, but I do not turn the last repetition into a goal. A set can be heavy and still end cleanly. For someone who is just starting, or who trains with a sensitive shoulder or knee, that is welcome news: you do not have to go to the limit to make progress. Whether lighter weights are then enough is covered in our article on [lifting heavy or light](/en/blog/zwaar-of-licht-krachttraining-spiergroei)."
+      },
+      {
+        "nl": "Dit artikel is algemene uitleg en geen persoonlijk trainingsadvies. Hoe zwaar een set voor u hoort te zijn, hangt af van uw belastbaarheid en uw doel.",
+        "en": "This article is general explanation and not personal training advice. How hard a set should be for you depends on your capacity and your goal."
+      }
     ],
     gerelateerdeSlugs: [],
     evidenceSlugs: ["trainen-tot-spierfalen-kracht-hypertrofie"],
@@ -128,7 +156,8 @@ export const blogPosts: BlogPost[] = [
       medischeDisclaimer: { nl: "Dit artikel is geen individueel trainings- of medisch advies.", en: "This article is not individual training or medical advice." },
     },
     gepubliceerdOp: "2026-09-09",
-    laatstBijgewerktOp: "2026-09-09",
+    // Herschreven op 13-11-2026 (zelfde bron, tegen het PubMed-abstract gelezen); gaat pas live na lezing door Roberto via de PR.
+    laatstBijgewerktOp: "2026-11-13",
   },
 
   // ---- Concept 2: Voeding — eiwitinname en timing ----
@@ -161,17 +190,49 @@ export const blogPosts: BlogPost[] = [
     ogImage: "/blog/eiwitinname-timing-og.png",
     inhoud: [
       {
-        nl: "Er is veel onderzoek gedaan naar of het moment van eiwitinname (vóór of na training, 's ochtends of 's avonds) een verschil maakt voor spieropbouw en -behoud. Een systematische review met meta-analyse van RCT's (Wirth et al., 2020) onderzocht precies deze vraag.",
-        en: "Considerable research has examined whether the timing of protein intake (before or after training, morning or evening) makes a difference for muscle building and preservation. A systematic review with meta-analysis of RCTs (Wirth et al., 2020) investigated precisely this question.",
+        "nl": "Moet de eiwitshake binnen een half uur na de training? Het is een van de vragen die ik het vaakst krijg, meestal van iemand die met een shaker in de hand de kleedkamer uit rent. Het korte antwoord: de klok doet er minder toe dan het totaal.",
+        "en": "Does the protein shake have to go down within half an hour of training? It is one of the questions I get most often, usually from someone rushing out of the changing room with a shaker in hand. The short answer: the clock matters less than the total."
       },
       {
-        nl: "De Evidence Library vat deze bron bewust terughoudend samen: zij bekijkt zowel hoeveelheid als tijdstip in relatie tot lichaamssamenstelling en spierfunctie. De bijbehorende praktische notitie prioriteert totaal, spreiding en daarna timing. Dat is geen universele dosering.",
-        en: "The Evidence Library deliberately summarises this source cautiously: it examines both amount and timing in relation to body composition and muscle function. Its practical note prioritises total intake, distribution and then timing. This is not a universal dose.",
+        "nl": "## Wat er is onderzocht",
+        "en": "## What was studied"
       },
       {
-        nl: "Kijk daarom eerst naar het dagelijkse totaal en vervolgens naar een haalbare spreiding. Timing rond een training is pas een vervolgvraag. Een passende inname is persoonlijk; bij medische vragen hoort beoordeling door een bevoegde zorgprofessional.",
-        en: "Start with the daily total, then consider a workable distribution. Timing around training is a later question. Suitable intake is personal; medical questions require assessment by a qualified healthcare professional.",
+        "nl": "Wirth en collega's bundelden in 2020 de gerandomiseerde studies naar eiwitsuppletie bij gezonde volwassenen, met speciale aandacht voor het tijdstip van inname. Het ging om 65 studies met 2.907 deelnemers. Voor de berekeningen splitsten ze de deelnemers in twee leeftijdsgroepen: gemiddeld 18 tot 55 jaar, en ouder dan 55. De samenvatting staat in onze bibliotheek onder [eiwitinname en timing](/nl/onderzoeken/eiwitinname-en-timing).",
+        "en": "In 2020, Wirth and colleagues pooled the randomised trials on protein supplementation in healthy adults, with special attention to the timing of intake. This covered 65 studies with 2,907 participants. For the calculations they split participants into two age groups: mean age 18 to 55, and over 55. The summary is in our library under [protein intake and timing](/en/onderzoeken/eiwitinname-en-timing)."
       },
+      {
+        "nl": "## Wat eruit kwam",
+        "en": "## What they found"
+      },
+      {
+        "nl": "Extra eiwit gaf iets meer vetvrije massa: gemiddeld 0,62 kilo bij de jongere groep en 0,46 kilo bij 55-plussers. Op knijpkracht en op kracht in de beenpers was geen effect aan te tonen. Het maakte voor die uitkomsten niet uit of de studies zonder training werden weggelaten.",
+        "en": "Extra protein gave slightly more lean body mass: on average 0.62 kilos in the younger group and 0.46 kilos in those over 55. No effect could be shown on handgrip strength or leg press strength. Leaving out the studies without exercise training did not change those outcomes."
+      },
+      {
+        "nl": "En de timing? In de subanalyses vonden de onderzoekers geen voordeel van een bepaald moment van inname, niet voor vetvrije massa en niet voor kracht.",
+        "en": "And the timing? In the subgroup analyses the researchers found no benefit of a specific moment of intake, neither for lean body mass nor for strength."
+      },
+      {
+        "nl": "## Wat dit niet zegt",
+        "en": "## What this does not say"
+      },
+      {
+        "nl": "Het onderzoek ging over supplementen bij gezonde volwassenen. Het zegt niet hoeveel eiwit u per dag nodig heeft, en het gaat niet over mensen met een nieraandoening of een andere medische reden om op eiwit te letten. Een halve kilo vetvrije massa is een groepsgemiddelde, geen belofte.",
+        "en": "The research concerned supplements in healthy adults. It does not say how much protein you need per day, and it does not cover people with kidney disease or another medical reason to watch their protein. Half a kilo of lean body mass is a group average, not a promise."
+      },
+      {
+        "nl": "## Wat ik ermee doe",
+        "en": "## What I do with it"
+      },
+      {
+        "nl": "In onze bibliotheek staat bij dit onderzoek een eenvoudige volgorde: eerst het totaal over de dag, dan de spreiding over de maaltijden, en pas daarna het moment rond de training. Zo behandel ik het ook. Wie zich druk maakt over het halve uur na de training maar bij het ontbijt nauwelijks eiwit eet, begint aan de verkeerde kant.",
+        "en": "Our library attaches a simple order to this research: first the total over the day, then the spread across meals, and only then the moment around training. That is how I treat it too. Someone who worries about the half hour after training but eats hardly any protein at breakfast is starting at the wrong end."
+      },
+      {
+        "nl": "Dit artikel is algemene uitleg en geen voedings- of medisch advies. Heeft u een aandoening of gebruikt u medicijnen, bespreek uw eiwitinname dan met uw arts of een diëtist.",
+        "en": "This article is general explanation and not nutritional or medical advice. If you have a condition or take medication, discuss your protein intake with your doctor or a dietitian."
+      }
     ],
     gerelateerdeSlugs: [],
     evidenceSlugs: ["eiwitinname-en-timing"],
@@ -186,7 +247,8 @@ export const blogPosts: BlogPost[] = [
       medischeDisclaimer: { nl: "Dit artikel vervangt geen persoonlijke voedingsbeoordeling.", en: "This article does not replace personal nutrition assessment." },
     },
     gepubliceerdOp: "2026-09-09",
-    laatstBijgewerktOp: "2026-09-09",
+    // Herschreven op 13-11-2026 (zelfde bron, tegen het PubMed-abstract gelezen); gaat pas live na lezing door Roberto via de PR.
+    laatstBijgewerktOp: "2026-11-13",
   },
 
   // ---- Concept 3: Herstel — acuut slaaptekort ----
@@ -219,17 +281,45 @@ export const blogPosts: BlogPost[] = [
     ogImage: "/blog/slaaptekort-prestatie-og.png",
     inhoud: [
       {
-        nl: "Iedereen heeft wel eens een slechte nacht. Maar wat doet dat met uw training de volgende dag? Een systematische en meta-analytische review (Craven et al., 2022) bundelde de evidence over acuut slaaptekort — één nacht of een korte periode met onvoldoende slaap — en fysieke prestaties.",
-        en: "Everyone has a bad night sometimes. But what does that do to your training the next day? A systematic and meta-analytic review (Craven et al., 2022) pooled the evidence on acute sleep deprivation — one night or a short period of insufficient sleep — and physical performance.",
+        "nl": "Iedereen kent de ochtend na een korte nacht: de halter voelt zwaarder dan vorige week, terwijl er hetzelfde gewicht op zit. Is dat verbeelding? Volgens het onderzoek niet.",
+        "en": "Everyone knows the morning after a short night: the barbell feels heavier than last week, with the same weight on it. Is that imagination? According to the research, it is not."
       },
       {
-        nl: "De kernbevinding is dat een nacht of korte periode met te weinig slaap samenhangt met een meetbare afname in fysieke prestaties. Dat groepsresultaat voorspelt niet exact wat één persoon op één dag zal ervaren. De bron gaat bovendien niet over het vaststellen of behandelen van een slaapstoornis.",
-        en: "The key finding is that a night or short period of insufficient sleep is associated with a measurable decrease in physical performance. That group-level result does not predict exactly what one person will experience on a given day. The source also does not diagnose or treat sleep disorders.",
+        "nl": "## Wat er is onderzocht",
+        "en": "## What was studied"
       },
       {
-        nl: "De bevinding maakt slaap relevant als context bij het bespreken van fysieke prestaties, maar schrijft geen concrete trainingsaanpassing voor. Dit artikel stelt geen diagnose en geeft geen medisch advies. Bespreek aanhoudende slaapproblemen met een bevoegde zorgprofessional.",
-        en: "The finding makes sleep relevant context when discussing physical performance, but it does not prescribe a specific training adjustment. This article does not diagnose or provide medical advice. Discuss persistent sleep problems with a qualified healthcare professional.",
+        "nl": "Craven en collega's verzamelden in 2022 de studies waarin mensen dezelfde inspanning leverden na een normale nacht en na een nacht met te weinig slaap. Te weinig betekende hier zes uur of minder binnen een etmaal. Het werden 69 publicaties met samen 227 metingen, van sprinten en krachtoefeningen tot duurwerk en vaardigheidstaken. De samenvatting staat in onze bibliotheek onder [acuut slaaptekort en fysieke prestaties](/nl/onderzoeken/acuut-slaaptekort-fysieke-prestaties).",
+        "en": "In 2022, Craven and colleagues gathered the studies in which people performed the same exercise after a normal night and after a night with too little sleep. Too little meant six hours or less within twenty-four hours. That came to 69 publications with 227 measurements in total, from sprinting and strength exercises to endurance work and skill tasks. The summary is in our library under [acute sleep loss and physical performance](/en/onderzoeken/acuut-slaaptekort-fysieke-prestaties)."
       },
+      {
+        "nl": "## Wat eruit kwam",
+        "en": "## What they found"
+      },
+      {
+        "nl": "Na te weinig slaap presteerden mensen gemiddeld 7,56 procent slechter. Het effect was aantoonbaar in elke categorie inspanning die de onderzoekers onderscheidden, dus ook bij kracht. Het patroon van het slaaptekort deed ertoe: het maakte verschil of iemand helemaal niet sliep, later naar bed ging of eerder opstond.",
+        "en": "After too little sleep, people performed on average 7.56 percent worse. The effect was demonstrable in every exercise category the researchers distinguished, including strength. The pattern of sleep loss mattered: it made a difference whether someone did not sleep at all, went to bed later or got up earlier."
+      },
+      {
+        "nl": "## De kanttekeningen",
+        "en": "## The caveats"
+      },
+      {
+        "nl": "Dat gemiddelde verbergt veel. De spreiding tussen de studies was zeer groot, dus bij de een is het effect klein en bij de ander fors. Bijna negen op de tien deelnemers waren man. En het gaat om één korte nacht of een korte periode, niet om maanden slecht slapen en niet om slaapstoornissen.",
+        "en": "That average hides a lot. The variation between studies was very large, so for one person the effect is small and for another considerable. Nearly nine out of ten participants were men. And this concerns one short night or a short period, not months of poor sleep and not sleep disorders."
+      },
+      {
+        "nl": "## Wat ik ermee doe",
+        "en": "## What I do with it"
+      },
+      {
+        "nl": "Ik vraag aan het begin van een training hoe iemand geslapen heeft. Dat doe ik om te weten wat ik van die training mag verwachten. Na een slechte nacht is een mindere dag geen teken dat u achteruitgaat; het is een mindere dag. Dan gewoon komen en iets minder willen, is meestal verstandiger dan thuisblijven of forceren. Dat laatste is mijn ervaring uit de praktijk; het onderzoek schrijft geen aanpassing voor.",
+        "en": "At the start of a session I ask how someone slept. I do that to know what I can expect from that session. After a bad night, a lesser day is not a sign that you are going backwards; it is a lesser day. Turning up and wanting a little less is usually wiser than staying home or forcing it. That last part is my experience from practice; the research does not prescribe an adjustment."
+      },
+      {
+        "nl": "Dit artikel is algemene uitleg en geen medisch advies. Slaapt u langere tijd slecht, bespreek dat dan met uw huisarts.",
+        "en": "This article is general explanation and not medical advice. If you have been sleeping badly for some time, discuss it with your GP."
+      }
     ],
     gerelateerdeSlugs: [],
     evidenceSlugs: ["acuut-slaaptekort-fysieke-prestaties"],
@@ -244,7 +334,8 @@ export const blogPosts: BlogPost[] = [
       medischeDisclaimer: { nl: "Aanhoudende slaapproblemen horen bij een bevoegde zorgprofessional.", en: "Persistent sleep problems should be discussed with a qualified professional." },
     },
     gepubliceerdOp: "2026-09-09",
-    laatstBijgewerktOp: "2026-09-09",
+    // Herschreven op 13-11-2026 (zelfde bron, tegen het PubMed-abstract gelezen); gaat pas live na lezing door Roberto via de PR.
+    laatstBijgewerktOp: "2026-11-13",
   },
 
   // ---- Concept 4: Gedrag/Gewoontes — gewoontevorming ----
@@ -277,17 +368,45 @@ export const blogPosts: BlogPost[] = [
     ogImage: "/blog/gewoontes-vormen-og.png",
     inhoud: [
       {
-        nl: "Beweeggedrag volhouden hangt niet alleen af van een voornemen. Een meta-analyse met meta-regressie (Ma et al., 2023) onderzocht interventies die zich richten op gewoontevorming rond bewegen.",
-        en: "Maintaining exercise behaviour depends on more than intention alone. A meta-analysis with meta-regression (Ma et al., 2023) examined interventions focused on habit formation around exercise.",
+        "nl": "De meeste mensen die stoppen met trainen, stoppen niet omdat het programma niet deugde. Ze stoppen omdat het elke week opnieuw een besluit was. Een besluit kunt u uitstellen. Een gewoonte veel minder makkelijk.",
+        "en": "Most people who stop training do not stop because the programme was wrong. They stop because it was a fresh decision every week. A decision can be postponed. A habit much less easily."
       },
       {
-        nl: "De kernbevinding is dat interventies die zich op gewoontevorming richten de mate kunnen versterken waarin bewegen een automatisme wordt. De praktische notitie in de Evidence Library noemt vaste momenten en koppelingen aan bestaande routines. De bron biedt geen garantie dat dit voor iedereen hetzelfde werkt of binnen een vaste termijn lukt.",
-        en: "The key finding is that interventions focused on habit formation can strengthen the degree to which exercise becomes automatic. The practical note in the Evidence Library mentions fixed moments and links to existing routines. The source does not guarantee that this works identically for everyone or within a fixed timeframe.",
+        "nl": "## Wat er is onderzocht",
+        "en": "## What was studied"
       },
       {
-        nl: "Een voorzichtige praktische vertaling is om een beweegmoment aan een bestaande routine of vaste context te koppelen. De bron biedt geen gegarandeerde termijn of uitkomst, en dit artikel vervangt geen individuele begeleiding.",
-        en: "A cautious practical interpretation is to link an exercise moment to an existing routine or fixed context. The source offers no guaranteed timeline or outcome, and this article does not replace individual guidance.",
+        "nl": "Ma en collega's zochten in 2023 naar studies, verschenen tussen 2000 en 2022, waarin onderzoekers probeerden van bewegen een gewoonte te maken. Dus geen programma's die op goede voornemens leunen, maar aanpakken die mikken op automatisme: iets doen zonder er elke keer over na te denken. Ze vonden tien studies die bruikbaar waren. De samenvatting staat in onze bibliotheek onder [gewoontevorming en beweeggedrag](/nl/onderzoeken/gewoontevorming-en-beweeggedrag).",
+        "en": "In 2023, Ma and colleagues searched for studies, published between 2000 and 2022, in which researchers tried to turn physical activity into a habit. So not programmes that lean on good intentions, but approaches aimed at automaticity: doing something without thinking about it every time. They found ten usable studies. The summary is in our library under [habit formation and physical activity](/en/onderzoeken/gewoontevorming-en-beweeggedrag)."
       },
+      {
+        "nl": "## Wat eruit kwam",
+        "en": "## What they found"
+      },
+      {
+        "nl": "De deelnemers die zo'n aanpak volgden, scoorden hoger op beweeggewoonte dan de controlegroepen. Het effect was klein tot matig. In studies die de deelnemers twaalf weken of korter volgden, was het effect groter dan in studies met een langere looptijd.",
+        "en": "Participants who followed such an approach scored higher on physical activity habit than the control groups. The effect was small to moderate. In studies that followed participants for twelve weeks or less, the effect was larger than in studies that ran longer."
+      },
+      {
+        "nl": "## De kanttekeningen",
+        "en": "## The caveats"
+      },
+      {
+        "nl": "Tien studies is niet veel, en ze verschilden onderling in wie er meedeed en hoe de aanpak werd aangeboden. De uitkomst is een score op een vragenlijst over gewoonte. Dat is iets anders dan gemeten trainingsuren. En dat het effect bij kortere studies groter was, kan betekenen dat een gewoonte na verloop van tijd onderhoud nodig heeft.",
+        "en": "Ten studies is not many, and they differed in who took part and how the approach was delivered. The outcome is a score on a questionnaire about habit. That is not the same as measured training hours. And the fact that the effect was larger in shorter studies may mean that a habit needs maintenance after a while."
+      },
+      {
+        "nl": "## Wat ik ermee doe",
+        "en": "## What I do with it"
+      },
+      {
+        "nl": "Bij dit onderzoek staat in onze bibliotheek een praktische notitie: kies vaste momenten en koppel het bewegen aan iets wat u al doet. Dinsdag en vrijdag om zeven uur, direct na het wegbrengen van de kinderen, tas de avond ervoor bij de deur. Het klinkt saai en dat is de bedoeling. Hoe weinig training per week al telt, leest u in ons artikel over [de minimale dosis krachttraining](/nl/blog/minimale-effectieve-dosis-krachttraining).",
+        "en": "Our library attaches a practical note to this research: choose fixed moments and link the activity to something you already do. Tuesday and Friday at seven, straight after dropping off the children, bag by the door the night before. It sounds dull and that is the point. How little training per week already counts is covered in our article on [the minimum dose of strength training](/en/blog/minimale-effectieve-dosis-krachttraining)."
+      },
+      {
+        "nl": "Het onderzoek belooft geen termijn waarbinnen een gewoonte er zit, en het werkt niet voor iedereen hetzelfde. Dit artikel is algemene uitleg en vervangt geen persoonlijke begeleiding.",
+        "en": "The research promises no time frame within which a habit sticks, and it does not work the same for everyone. This article is general explanation and does not replace personal guidance."
+      }
     ],
     gerelateerdeSlugs: [],
     evidenceSlugs: ["gewoontevorming-en-beweeggedrag"],
@@ -302,7 +421,8 @@ export const blogPosts: BlogPost[] = [
       medischeDisclaimer: { nl: "Dit artikel vervangt geen individuele begeleiding.", en: "This article does not replace individual guidance." },
     },
     gepubliceerdOp: "2026-09-09",
-    laatstBijgewerktOp: "2026-09-09",
+    // Herschreven op 13-11-2026 (zelfde bron, tegen het PubMed-abstract gelezen); gaat pas live na lezing door Roberto via de PR.
+    laatstBijgewerktOp: "2026-11-13",
   },
 
   // ---- Oktober 2026: Training — minimale effectieve dosis ----
@@ -608,7 +728,7 @@ export const blogPosts: BlogPost[] = [
     gepubliceerdOp: "2026-10-02",
     laatstBijgewerktOp: "2026-10-02",
   },
-  // ---- Novembereditie (concept, nog niet gereviewd): zwaar of licht tillen ----
+  // ---- November 2026 (maandeditie): Training — zwaar of licht tillen ----
   {
     slug: "zwaar-of-licht-krachttraining-spiergroei",
     categorie: { nl: "Training", en: "Training" },
@@ -654,12 +774,12 @@ export const blogPosts: BlogPost[] = [
         en: "In 2017, Schoenfeld and colleagues pooled twenty-one studies in adults without known medical conditions. All sets were taken to muscular failure and the training period lasted at least six weeks. With light weights, muscles grew about as much as with heavy weights. Strength did increase more with heavy weights.",
       },
       {
-        nl: "Carvalho en collega's keken in 2022 naar studies waarin het totale trainingsvolume van de lichte en de zware groep gelijk was. Ook daar was de spiergroei vergelijkbaar en viel de krachtwinst gunstiger uit bij zwaardere belasting.",
-        en: "In 2022, Carvalho and colleagues looked at studies in which the total training volume of the light and heavy groups was matched. There too, muscle growth was comparable and strength gains favoured heavier loads.",
+        nl: "Carvalho en collega's keken in 2022 naar studies waarin het trainingsvolume van de lichte en de zware groep gelijk was. Ook daar was de spiergroei vergelijkbaar, ongeacht het gewicht, en gaven de zwaarste belastingen de grootste krachtwinst.",
+        en: "In 2022, Carvalho and colleagues looked at studies in which the training volume of the light and heavy groups was matched. There too, muscle growth was similar regardless of the weight, and the heaviest loads produced the largest strength gains.",
       },
       {
-        nl: "In 2021 schreven Schoenfeld en collega's een overzicht (geen systematische review) over de vraag welke belasting bij welk doel past. Hun conclusie: de bekende 'hypertrofiezone' van 8 tot 12 herhalingen is niet uniek optimaal. Spiergroei is over een breed scala aan belastingen te behalen, zolang de inspanning voldoende is. Voor maximale kracht blijft zware belasting beter.",
-        en: "In 2021, Schoenfeld and colleagues wrote an overview (not a systematic review) on which load suits which goal. Their conclusion: the familiar 'hypertrophy zone' of 8 to 12 repetitions is not uniquely optimal. Muscle growth can be achieved across a wide range of loads, as long as effort is sufficient. For maximal strength, heavy loads remain better.",
+        nl: "Schoenfeld en collega's schreven in 2021 een overzichtsartikel, geen systematische review, over het oude schema waarin zware gewichten kracht opleveren, gemiddelde gewichten spiergroei en lichte gewichten uithoudingsvermogen. Volgens hen ondersteunt het onderzoek niet alle aannames van dat schema. Zij stellen voor dat spieren zich over een breed bereik aan belastingen kunnen aanpassen.",
+        en: "In 2021, Schoenfeld and colleagues published a review, not a systematic one, of the traditional model in which heavy weights build strength, moderate weights build muscle and light weights build endurance. In their view, the research does not support all of that model's assumptions. They propose that muscles can adapt across a wide range of loads.",
       },
       {
         nl: "## Wat 'licht' in deze studies betekende",
@@ -678,8 +798,8 @@ export const blogPosts: BlogPost[] = [
         en: "## And the tempo?",
       },
       {
-        nl: "Ook over het tempo bestaat een hardnekkig verhaal: langzaam tillen zou beter zijn voor spieren. Enes en collega's vergeleken veertien studies waarin een langzamer tempo (gemiddeld ongeveer 3,5 seconde per herhaling) werd afgezet tegen een sneller tempo (gemiddeld ongeveer 1 seconde), terwijl de overige trainingsvariabelen gelijk waren gehouden. Beide groepen groeiden vergelijkbaar. Het verschil was triviaal.",
-        en: "There is a persistent story about tempo too: lifting slowly is supposed to be better for muscle. Enes and colleagues compared fourteen studies in which a slower tempo (on average about 3.5 seconds per repetition) was set against a faster tempo (on average about 1 second), with all other training variables held constant. Both groups grew about equally. The difference was trivial.",
+        nl: "Ook over het tempo bestaat een hardnekkig verhaal: langzaam tillen zou beter zijn voor spieren. Enes en collega's bundelden veertien studies bij gezonde volwassenen waarin een langzamer tempo (gemiddeld ongeveer 3,5 seconde per herhaling) werd afgezet tegen een sneller tempo (gemiddeld ongeveer 1 seconde), terwijl de overige trainingsvariabelen gelijk waren gehouden. Beide groepen groeiden vergelijkbaar. Het verschil was triviaal en viel, als het al iets was, uit in het voordeel van het snellere tempo.",
+        en: "There is a persistent story about tempo too: lifting slowly is supposed to be better for muscle. Enes and colleagues pooled fourteen studies in healthy adults in which a slower tempo (on average about 3.5 seconds per repetition) was set against a faster tempo (on average about 1 second), with all other training variables held constant. Both groups grew about equally. The difference was trivial, and if anything it favoured the faster tempo.",
       },
       {
         nl: "Rustig en gecontroleerd bewegen blijft in onze begeleiding staan, maar om andere redenen. Om spiergroei uit te lokken is het voorschrijven van een precies tempo niet nodig.",
@@ -690,8 +810,8 @@ export const blogPosts: BlogPost[] = [
         en: "## What this does not say",
       },
       {
-        nl: "Alle genoemde onderzoeken gaan over volwassenen die krachttraining deden en geven groepsgemiddelden. De bibliotheekrecords noemen geen aparte uitkomsten voor mensen van 40 tot 70 jaar. Dat zware gewichten slecht zouden zijn, staat nergens, en dat lichte gewichten voor iedereen veilig zijn ook niet. Wie kracht als doel heeft, bijvoorbeeld om zwaardere dingen te kunnen tillen, komt met zwaardere belasting verder.",
-        en: "All of the studies mentioned involve adults who did strength training and report group averages. The library records report no separate results for people aged 40 to 70. Nothing in them says heavy weights are bad, and nothing says light weights are safe for everyone. If strength is your goal, for example to be able to lift heavier things, heavier loading takes you further.",
+        nl: "Alle genoemde onderzoeken gaan over volwassenen die krachttraining deden en geven groepsgemiddelden. De samenvattingen van deze studies noemen geen aparte uitkomsten voor mensen van 40 tot 70 jaar. Dat zware gewichten slecht zouden zijn, staat nergens, en dat lichte gewichten voor iedereen veilig zijn ook niet. Wie kracht als doel heeft, bijvoorbeeld om zwaardere dingen te kunnen tillen, komt met zwaardere belasting verder.",
+        en: "All of the studies mentioned involve adults who did strength training and report group averages. The abstracts of these studies report no separate results for people aged 40 to 70. Nothing in them says heavy weights are bad, and nothing says light weights are safe for everyone. If strength is your goal, for example to be able to lift heavier things, heavier loading takes you further.",
       },
       {
         nl: "## Wat dit in de praktijk kan betekenen",
@@ -728,25 +848,188 @@ export const blogPosts: BlogPost[] = [
     ],
     profielCtaUrl:
       "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_zwaar_of_licht",
-    status: "review",
-    // Eindredactie akkoord 12-10-2026. Publicatie op 2 november 2026: dan status "published", gepubliceerdOp en
-    // laatstBijgewerktOp invullen en de twee controles hieronder afvinken na vergelijking met de PubMed-abstracts.
+    status: "published",
+    // Novembereditie 2026. Eindredactie akkoord 12-10-2026 op het concept (dat is de reviewdatum hieronder). Op
+    // 01-11-2026 heeft de blogworkflow elk getal vergeleken met de PubMed-abstracts; de alinea over Schoenfeld 2021 en
+    // de tempozin zijn daarop aangepast. De merge van de PR is het akkoord van Roberto op die gewijzigde tekst.
     review: {
       status: "gereviewd",
       reviewerNaam: "Roberto Djaló",
       gereviewdOp: "2026-10-12",
-      evidenceGeverifieerd: false,
-      vertalingenGeverifieerd: false,
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
       beperkingen: {
-        nl: "De onderzoeken gingen over volwassenen die krachttraining deden en geven groepsgemiddelden; de bibliotheekrecords noemen geen aparte uitkomsten voor mensen van 40 tot 70 jaar. In de vergelijkingen tussen lichte en zware gewichten liepen alle sets tot spierfalen. Het artikel schrijft geen persoonlijke belasting, aantal herhalingen of tempo voor.",
-        en: "The studies involved adults who did strength training and report group averages; the library records report no separate results for people aged 40 to 70. In the comparisons between light and heavy weights all sets were taken to muscular failure. The article does not prescribe a personal load, number of repetitions or tempo.",
+        nl: "De onderzoeken gingen over volwassenen die krachttraining deden en geven groepsgemiddelden; de samenvattingen noemen geen aparte uitkomsten voor mensen van 40 tot 70 jaar. In de vergelijkingen tussen lichte en zware gewichten liepen alle sets tot spierfalen. Het artikel schrijft geen persoonlijke belasting, aantal herhalingen of tempo voor.",
+        en: "The studies involved adults who did strength training and report group averages; the abstracts report no separate results for people aged 40 to 70. In the comparisons between light and heavy weights all sets were taken to muscular failure. The article does not prescribe a personal load, number of repetitions or tempo.",
       },
       medischeDisclaimer: {
         nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch- of trainingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Raadpleeg een arts of fysiotherapeut voordat u uw belasting aanpast of met krachttraining begint, zeker bij gewrichts- of rugklachten, een blessure, een hart- of vaatziekte, een te hoge bloeddruk of medicatiegebruik.",
         en: "This article is intended solely as general educational information. It is not medical or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor or physiotherapist before changing your loading or starting strength training, especially if you have joint or back complaints, an injury, a heart or vascular condition, high blood pressure or take medication.",
       },
     },
-    geplandVoor: "2026-11-02",
+    gepubliceerdOp: "2026-11-13",
+    laatstBijgewerktOp: "2026-11-13",
+  },
+  // ---- November 2026, tweede artikel (concept, nog niet gelezen door Roberto): spierverlies vanaf dertig en de feestdagen ----
+  // Bronnen: alleen de PubMed-abstracts gelezen op 13-11-2026 (Janssen 2000, Cruz-Jentoft 2019, Yanovski 2000, Kaviani 2019, Dennis 2010, Guerrero-Magaña 2025);
+  // auteurs, jaargang, nummer en pagina's van de citaten zijn vergeleken met het PubMed-record.
+  {
+    "slug": "spierverlies-begint-rond-dertig-feestdagen",
+    "categorie": {
+      "nl": "Training",
+      "en": "Training"
+    },
+    "titel": {
+      "nl": "Ik word 33. Mijn spieren zijn al begonnen met inleveren.",
+      "en": "I am turning 33. My muscles have already started giving ground."
+    },
+    "samenvatting": {
+      "nl": "Het aandeel spier in het lichaam daalt al vanaf het derde levensdecennium. Dat is nog geen sarcopenie, maar wel de reden om niet tot uw zestigste te wachten met krachttraining. En hoe komt u bourgondisch door december zonder iets in te leveren?",
+      "en": "Muscle as a share of body weight starts declining in the third decade of life. That is not yet sarcopenia, but it is the reason not to wait until sixty to start strength training. And how do you enjoy December without giving anything up?"
+    },
+    "auteur": {
+      "naam": "Roberto",
+      "rol": {
+        "nl": "Oprichter, REZA Health & Performance",
+        "en": "Founder, REZA Health & Performance"
+      }
+    },
+    "seoTitle": {
+      "nl": "Spierverlies begint rond uw dertigste | REZA Health & Performance",
+      "en": "Muscle loss starts around thirty | REZA Health & Performance"
+    },
+    "seoDescription": {
+      "nl": "Het aandeel spiermassa daalt al vanaf het derde levensdecennium. Wat dat zegt over krachttraining vanaf uw dertigste, en hoe u de feestdagen doorkomt.",
+      "en": "Relative muscle mass starts declining in the third decade of life. What that means for strength training from thirty, and how to get through the holidays."
+    },
+    "ogImage": "/og/reza-og-nl.png",
+    "inhoud": [
+      {
+        "nl": "Deze maand word ik 33. Geen leeftijd waarop u aan spierverlies denkt, en ik deed dat zelf ook niet. Tot ik de cijfers er weer eens bij pakte.",
+        "en": "I turn 33 this month. Not an age at which you think about losing muscle, and neither did I. Until I looked at the numbers again."
+      },
+      {
+        "nl": "## Wanneer het begint",
+        "en": "## When it starts"
+      },
+      {
+        "nl": "In 2000 legden Janssen en collega's 468 mannen en vrouwen van 18 tot 88 jaar in een MRI-scanner om hun spiermassa te meten. Het aandeel spier in het lichaamsgewicht begon al te dalen in het derde levensdecennium, dus tussen de twintig en de dertig. De absolute hoeveelheid spier bleef langer op peil: een duidelijke daling zagen de onderzoekers pas tegen het einde van het vijfde decennium, vooral in de benen.",
+        "en": "In 2000, Janssen and colleagues put 468 men and women aged 18 to 88 in an MRI scanner to measure their muscle mass. Muscle as a share of body weight was already declining in the third decade of life, between twenty and thirty. The absolute amount of muscle held up longer: the researchers saw a clear drop only towards the end of the fifth decade, mainly in the legs."
+      },
+      {
+        "nl": "Dat is één studie, een momentopname van verschillende mensen en geen groep die jarenlang is gevolgd. Maar het beeld is helder genoeg. Rond uw dertigste verliest u nog geen spier die u mist. U verliest wel terrein, zonder dat u er iets van merkt.",
+        "en": "This is one study, a snapshot of different people rather than a group followed for years. But the picture is clear enough. Around thirty you are not yet losing muscle you would miss. You are losing ground, without noticing it."
+      },
+      {
+        "nl": "## Is dat sarcopenie?",
+        "en": "## Is that sarcopenia?"
+      },
+      {
+        "nl": "Nee, en dat onderscheid doet ertoe. Sarcopenie is een diagnose. De Europese werkgroep die de definitie in 2019 herzag, noemt het een spierziekte die geworteld is in ongunstige veranderingen in de spier die zich over een heel leven opstapelen. Ze komt vooral voor bij ouderen, maar kan ook eerder optreden. Het belangrijkste kenmerk is lage spierkracht; weinig spiermassa bevestigt de diagnose.",
+        "en": "No, and the distinction matters. Sarcopenia is a diagnosis. The European working group that revised the definition in 2019 calls it a muscle disease rooted in adverse muscle changes that accrue across a lifetime. It is most common in older adults but can also occur earlier in life. Its key characteristic is low muscle strength; low muscle quantity confirms the diagnosis."
+      },
+      {
+        "nl": "Wie 33 is en wat minder traint dan vroeger, heeft dus geen sarcopenie. De woorden 'over een heel leven opstapelen' zijn wat mij bezighoudt. Wat u op uw zeventigste aan kracht overhoudt, wordt niet op uw zeventigste beslist.",
+        "en": "So someone who is 33 and trains a little less than before does not have sarcopenia. The words 'accrue across a lifetime' are what stay with me. How much strength you have left at seventy is not decided at seventy."
+      },
+      {
+        "nl": "## Waarom krachttraining, en waarom nu",
+        "en": "## Why strength training, and why now"
+      },
+      {
+        "nl": "Het goede nieuws is dat spieren op elke leeftijd op training reageren. Een Cochrane-review in onze bibliotheek laat zien dat [progressieve krachttraining het fysiek functioneren van ouderen verbetert](/nl/onderzoeken/progressieve-krachttraining-ouderen-fysiek-functioneren), zoals loopsnelheid en opstaan uit een stoel. Te laat is het dus niet snel. Alleen: wie op zijn dertigste begint, bouwt op vanaf een hoger punt en hoeft later minder terug te winnen. Dat laatste is mijn redenering, geen uitkomst van een onderzoek.",
+        "en": "The good news is that muscles respond to training at any age. A Cochrane review in our library shows that [progressive strength training improves physical function in older adults](/en/onderzoeken/progressieve-krachttraining-ouderen-fysiek-functioneren), such as walking speed and rising from a chair. So it is rarely too late. But someone who starts at thirty builds from a higher point and has less to win back later. That last part is my reasoning, not a research finding."
+      },
+      {
+        "nl": "En veel hoeft het niet te zijn. Hoe weinig al telt, leest u in ons artikel over [de minimale dosis krachttraining](/nl/blog/minimale-effectieve-dosis-krachttraining).",
+        "en": "And it does not have to be much. How little already counts is explained in our article on [the minimum dose of strength training](/en/blog/minimale-effectieve-dosis-krachttraining)."
+      },
+      {
+        "nl": "## En dan komt december",
+        "en": "## And then December arrives"
+      },
+      {
+        "nl": "Sinterklaas, kerst, oud en nieuw. Ik ben een bourgondiër en dat blijf ik. Het verhaal dat mensen in december kilo's aankomen, klopt ook niet helemaal. Amerikaanse onderzoekers wogen 195 volwassenen voor, tijdens en na de feestdagen. Gemiddeld kwam er in de feestperiode 0,37 kilo bij, veel minder dan de ruim twee kilo die vaak wordt genoemd.",
+        "en": "Sinterklaas, Christmas, New Year. I enjoy good food and that will not change. The story that people gain kilos in December is not quite right either. American researchers weighed 195 adults before, during and after the holidays. On average they gained 0.37 kilos over the holiday period, far less than the two kilos or more that is often quoted."
+      },
+      {
+        "nl": "De kanttekening is belangrijker dan het getal. Dat beetje ging er in het voorjaar en de zomer niet meer af. Het is dus geen decemberprobleem. Het is elk jaar een paar ons, die blijven. Gemiddeld, bij Amerikanen, rond het jaar 2000: uw december kan anders uitpakken.",
+        "en": "The caveat matters more than the number. That small gain did not come off again in spring or summer. So it is not a December problem. It is a few hundred grams every year, and they stay. On average, in Americans, around the year 2000: your December may turn out differently."
+      },
+      {
+        "nl": "## Wat onderzoek zegt dat helpt",
+        "en": "## What research says helps"
+      },
+      {
+        "nl": "Er is minder goed onderzoek naar de feestdagen dan u zou denken. Een overzicht uit 2025 vond twaalf studies naar manieren om aankomen in vakantie- en feestperiodes te voorkomen. Bij volwassenen scheelde een aanpak gemiddeld ongeveer een kilo, maar dat verschil was statistisch niet hard en de onderzoekers noemen de zekerheid zeer laag. Lees de volgende punten dus als aanwijzingen.",
+        "en": "There is less good research on the holidays than you might think. A 2025 review found twelve studies on ways to prevent weight gain during holiday and festive periods. In adults an intervention made a difference of about a kilo on average, but that difference was not statistically firm and the researchers rate the certainty as very low. So read the following points as pointers."
+      },
+      {
+        "nl": "Elke dag op de weegschaal. In een Amerikaanse studie kregen 111 volwassenen willekeurig wel of niet de opdracht om zich in de feestweken dagelijks te wegen, met een grafiek van hun gewicht erbij en het verzoek om niet boven hun startgewicht uit te komen. De groep die zich woog bleef gelijk. De controlegroep kwam 2,65 kilo aan en was daar veertien weken later nog ruim de helft van over. Niemand kreeg een dieet voorgeschreven: zien wat er gebeurde was genoeg om bij te sturen.",
+        "en": "Step on the scale every day. In an American study, 111 adults were randomly told either to weigh themselves daily during the holiday weeks or not, with a graph of their weight and the request not to go above their starting weight. The group that weighed themselves stayed level. The control group gained 2.65 kilos and still carried more than half of that fourteen weeks later. Nobody was prescribed a diet: seeing what was happening was enough to adjust."
+      },
+      {
+        "nl": "Water voor het eten. In een studie bij 48 volwassenen van 55 tot 75 jaar met overgewicht dronk de helft een halve liter water voor elke hoofdmaaltijd, naast een dieet met minder calorieën. Na twaalf weken waren zij ongeveer twee kilo meer afgevallen dan de groep met alleen het dieet. Dat is onderzoek naar afvallen en niet naar kerstdiners, maar een groot glas water voor u aan tafel gaat kost niets.",
+        "en": "Water before meals. In a study of 48 overweight adults aged 55 to 75, half drank half a litre of water before each main meal, alongside a reduced-calorie diet. After twelve weeks they had lost about two kilos more than the group on the diet alone. That is research on weight loss and not on Christmas dinners, but a large glass of water before you sit down costs nothing."
+      },
+      {
+        "nl": "Blijven bewegen, liefst elke dag. Hier is het onderzoek naar de feestdagen zelf dun, maar de redenering uit het eerste deel van dit artikel geldt in december net zo goed: spieren die u blijft gebruiken, levert u niet in. Een wandeling buiten na het eten telt mee, en twee korte krachttrainingen per week zijn beter dan drie weken niets.",
+        "en": "Keep moving, preferably every day. Here the research on the holidays themselves is thin, but the reasoning from the first part of this article applies in December just as well: muscles you keep using are muscles you do not give up. A walk outside after dinner counts, and two short strength sessions a week are better than three weeks of nothing."
+      },
+      {
+        "nl": "Wat ik hier niet in de studies vond, is dat u aan tafel moet rekenen of iets moet laten staan. Een feestdag is één dag. De weken eromheen bepalen wat er blijft hangen.",
+        "en": "What I did not find in these studies is that you have to count at the table or leave anything on your plate. A feast day is one day. The weeks around it decide what stays."
+      },
+      {
+        "nl": "## Wat dit artikel niet zegt",
+        "en": "## What this article does not say"
+      },
+      {
+        "nl": "Het zegt niet dat u spierverlies heeft, en ook niet hoeveel u moet trainen of eten. De cijfers zijn groepsgemiddelden uit onderzoek bij andere mensen dan u. Wilt u weten waar u zelf staat? Het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_spierverlies_feestdagen) geeft in een paar minuten een eerste beeld. Meer over hoe wij trainen leest u bij de [groepslessen](/nl/groepslessen).",
+        "en": "It does not say that you are losing muscle, nor how much you should train or eat. The figures are group averages from research in people other than you. More about how we train can be found under [group classes](/en/groepslessen)."
+      }
+    ],
+    "gerelateerdeSlugs": [
+      "minimale-effectieve-dosis-krachttraining",
+      "eiwitinname-hoeveelheid-timing"
+    ],
+    "evidenceSlugs": [
+      "progressieve-krachttraining-ouderen-fysiek-functioneren"
+    ],
+    "aanvullendeBronnen": [
+      {
+        "citaat": "Janssen I, Heymsfield SB, Wang ZM, Ross R. Skeletal muscle mass and distribution in 468 men and women aged 18-88 yr. J Appl Physiol 2000;89(1):81-88.",
+        "doi": "10.1152/jappl.2000.89.1.81",
+        "pmid": "10904038"
+      },
+      {
+        "citaat": "Cruz-Jentoft AJ, Bahat G, Bauer J, Boirie Y, et al. Sarcopenia: revised European consensus on definition and diagnosis. Age Ageing 2019;48(1):16-31.",
+        "doi": "10.1093/ageing/afy169",
+        "pmid": "30312372"
+      },
+      {
+        "citaat": "Yanovski JA, Yanovski SZ, Sovik KN, Nguyen TT, et al. A prospective study of holiday weight gain. N Engl J Med 2000;342(12):861-867.",
+        "doi": "10.1056/NEJM200003233421206",
+        "pmid": "10727591"
+      },
+    {
+      "citaat": "Kaviani S, vanDellen M, Cooper JA. Daily Self-Weighing to Prevent Holiday-Associated Weight Gain in Adults. Obesity (Silver Spring) 2019;27(6):908-916.",
+      "doi": "10.1002/oby.22454",
+      "pmid": "31119881"
+    },
+    {
+      "citaat": "Dennis EA, Dengo AL, Comber DL, Flack KD, et al. Water consumption increases weight loss during a hypocaloric diet intervention in middle-aged and older adults. Obesity (Silver Spring) 2010;18(2):300-307.",
+      "doi": "10.1038/oby.2009.235",
+      "pmid": "19661958"
+    },
+    {
+      "citaat": "Guerrero-Magaña DE, Urquijo-Ruiz LG, Ruelas-Yanes AL, Martínez-Contreras TJ, et al. Interventions for the prevention of weight gain during festive and holiday periods in children and adults: A systematic review. Obes Rev 2025;26(1):e13836.",
+      "doi": "10.1111/obr.13836",
+      "pmid": "39275907"
+    }
+    ],
+    "profielCtaUrl": "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_spierverlies_feestdagen",
+    "status": "draft"
   },
 ];
 

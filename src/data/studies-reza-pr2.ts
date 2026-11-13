@@ -125,8 +125,8 @@ export const studiesRezaPr2: Study[] = [
       en: "Resistance exercise training and depressive symptoms: meta-analysis and meta-regression of randomised trials",
     },
     summary: {
-      nl: "Krachttraining hangt samen met een merkbare afname van depressieve klachten bij deelnemers aan gecontroleerde studies, onafhankelijk van leeftijd, geslacht, gezondheidsstatus of trainingsvolume — al blijft het een associatief verband en geen bewezen behandeling op zich.",
-      en: "Resistance training is associated with a meaningful reduction in depressive symptoms in participants of controlled trials, regardless of age, sex, health status or training volume — though this remains an associative link and is not a standalone, proven treatment.",
+      nl: "Krachttraining hangt samen met een merkbare afname van depressieve klachten bij deelnemers aan gecontroleerde studies, onafhankelijk van leeftijd, geslacht, gezondheidsstatus of trainingsvolume, al blijft het een associatief verband en geen bewezen behandeling op zich.",
+      en: "Resistance training is associated with a meaningful reduction in depressive symptoms in participants of controlled trials, regardless of age, sex, health status or training volume, though this remains an associative link and is not a standalone, proven treatment.",
     },
     limitation: {
       nl: "De opgenomen studies hadden wisselende kwaliteit en deelnemers met een klinische diagnose waren ondervertegenwoordigd; krachttraining vervangt geen professionele geestelijke gezondheidszorg.",
@@ -181,8 +181,8 @@ export const studiesRezaPr2: Study[] = [
       en: "Nutrition recommendations for strength and bodybuilders in the off-season",
     },
     summary: {
-      nl: "Voor spieropbouw met beperkte vettoename wordt doorgaans een bescheiden calorie-overschot (circa 10-20% boven onderhoud) met voldoende eiwit, verspreid over de dag, geadviseerd — een aanbeveling uit een narratieve review, geen hard voorschrift.",
-      en: "For muscle gain with limited fat gain, a modest calorie surplus (roughly 10-20% above maintenance) with sufficient protein spread across the day is usually recommended — advice from a narrative review, not a hard prescription.",
+      nl: "Voor spieropbouw met beperkte vettoename wordt doorgaans een bescheiden calorie-overschot (circa 10-20% boven onderhoud) met voldoende eiwit, verspreid over de dag, geadviseerd. Een aanbeveling uit een narratieve review, geen hard voorschrift.",
+      en: "For muscle gain with limited fat gain, a modest calorie surplus (roughly 10-20% above maintenance) with sufficient protein spread across the day is usually recommended. Advice from a narrative review, not a hard prescription.",
     },
     limitation: {
       nl: "Gebaseerd op een narratieve review van de literatuur, niet op één gerandomiseerde vergelijking; de optimale surplus varieert per persoon en trainingsfase.",
@@ -217,8 +217,8 @@ export const studiesRezaPr2: Study[] = [
       en: "The statement targets performance-oriented exercise in healthy, active adults and does not translate automatically to every person or goal.",
     },
     practice: {
-      nl: "Voor vrijwel elke sporter geldt: eet gevarieerd, houd voldoende koolhydraten en eiwit aan, en hydrateer rond de training — vóórdat supplementen overwogen worden.",
-      en: "For almost any athlete: eat a varied diet, get adequate carbohydrate and protein, and hydrate around training — before considering supplements.",
+      nl: "Voor vrijwel elke sporter geldt: eet gevarieerd, houd voldoende koolhydraten en eiwit aan, en hydrateer rond de training. Vóórdat supplementen overwogen worden.",
+      en: "For almost any athlete: eat a varied diet, get adequate carbohydrate and protein, and hydrate around training, before considering supplements.",
     },
   },
   {

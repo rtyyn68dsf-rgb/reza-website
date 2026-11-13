@@ -46,14 +46,13 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("publiceert precies zes tweetalige, gereviewde artikelen en houdt het novemberconcept achter de poort", () => {
-    // 12-10-2026: zes gepubliceerde artikelen plus het novemberartikel, klaargezet (status review, akkoord eindredactie).
-    expect(blogPosts).toHaveLength(7);
-    expect(draftBlogPosts).toHaveLength(0);
-    expect(blogPosts.filter((post) => post.status === "review").map((post) => post.slug)).toEqual([
-      "zwaar-of-licht-krachttraining-spiergroei",
-    ]);
-    expect(publishedBlogPosts).toHaveLength(6);
+  it("publiceert precies zeven tweetalige, gereviewde artikelen en houdt één concept achter de poort", () => {
+    // 01-11-2026: novembereditie (zwaar of licht tillen) van review naar published; merge van de PR is het akkoord.
+    // 13-11-2026: tweede novemberartikel (spierverlies vanaf dertig en de feestdagen) als draft, nog niet gelezen.
+    expect(blogPosts).toHaveLength(8);
+    expect(draftBlogPosts).toHaveLength(1);
+    expect(blogPosts.filter((post) => post.status === "review")).toEqual([]);
+    expect(publishedBlogPosts).toHaveLength(7);
 
     for (const post of publishedBlogPosts) {
       expect(post.status).toBe("published");
@@ -90,7 +89,7 @@ describe("medische blogpublicatiepoort", () => {
   });
 
   it("sluit een niet-bestaand concept uit van lookup en metadata", async () => {
-    expect(generateStaticParams()).toHaveLength(6);
+    expect(generateStaticParams()).toHaveLength(7);
     const urls = sitemap().map((entry) => entry.url);
 
     expect(getPublishedBlogPost("tijdelijk-concept")).toBeUndefined();
@@ -300,7 +299,16 @@ describe("artikeltekst: tussenkoppen en inline links", () => {
   });
 
   it("laat bestaande artikelen zonder opmaak ongewijzigd", () => {
-    const opgemaakt = ["minimale-effectieve-dosis-krachttraining", "creatine-krachttraining-na-vijftig"];
+    const opgemaakt = [
+      "minimale-effectieve-dosis-krachttraining",
+      "creatine-krachttraining-na-vijftig",
+      "zwaar-of-licht-krachttraining-spiergroei",
+      // 13-11-2026: de vier artikelen van 9 september zijn herschreven met koppen en interne links.
+      "trainen-tot-falen-of-niet",
+      "eiwitinname-hoeveelheid-timing",
+      "slaaptekort-en-prestatie",
+      "gewoontes-vormen-voor-consistentie",
+    ];
     for (const post of publishedBlogPosts.filter((p) => !opgemaakt.includes(p.slug))) {
       for (const alinea of post.inhoud) {
         expect(isHeading(alinea.nl)).toBe(false);
@@ -310,46 +318,72 @@ describe("artikeltekst: tussenkoppen en inline links", () => {
   });
 });
 
-describe("novemberartikel 2026: zwaar of licht tillen (klaargezet, nog niet gepubliceerd)", () => {
+describe("maandeditie november 2026: zwaar of licht tillen", () => {
   const SLUG = "zwaar-of-licht-krachttraining-spiergroei";
-  const post = blogPosts.find((p) => p.slug === SLUG);
+  const CAMPAGNE =
+    "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_zwaar_of_licht";
 
-  it("blijft klaargezet: niet publiek, niet in de sitemap en niet in generateStaticParams", () => {
-    expect(post?.status).toBe("review");
-    expect(post && passesBlogPublicationGate(post)).toBe(false);
-    expect(getPublishedBlogPost(SLUG)).toBeUndefined();
-    expect(generateStaticParams().some((param) => param.slug === SLUG)).toBe(false);
-    expect(sitemap().some((entry) => entry.url.includes(SLUG))).toBe(false);
+  it("is gepubliceerd, gereviewd en gekoppeld aan bestaande evidence met DOI en PMID", () => {
+    const post = getPublishedBlogPost(SLUG);
+    expect(post).toBeDefined();
+    expect(post?.gepubliceerdOp).toBe("2026-11-13");
+    expect(post?.review.reviewerNaam).toBe("Roberto Djaló");
+    const bronnen = post?.evidenceSlugs.map((slug) => {
+      const study = studies.find((s) => s.slug === slug);
+      return [study?.doi, study?.pmid];
+    });
+    expect(bronnen).toEqual([
+      ["10.1519/JSC.0000000000002200", "28834797"],
+      ["10.1139/apnm-2021-0515", "35015560"],
+      ["10.3390/sports9020032", "33671664"],
+      ["10.1519/JSC.0000000000005302", "42709703"],
+      ["10.1016/j.jshs.2021.01.007", "33497853"],
+    ]);
   });
 
-  it("legt het akkoord van de eindredactie vast, maar vinkt de evidence- en vertaalcontrole pas af bij publicatie", () => {
-    if (!post || post.status !== "review") throw new Error("artikel niet in review");
-    expect(post.review?.reviewerNaam).toBe("Roberto Djaló");
-    expect(post.review?.gereviewdOp).toBe("2026-10-12");
-    expect(post.review?.evidenceGeverifieerd).toBe(false);
-    expect(post.review?.vertalingenGeverifieerd).toBe(false);
-    expect(post.geplandVoor).toBe("2026-11-02");
-  });
-
-  it("noemt alleen evidence uit de bibliotheek en heeft NL en EN voor elke alinea", () => {
-    if (!post) throw new Error("concept ontbreekt");
-    const bestaand = new Set(studies.map((study) => study.slug));
-    expect(post.evidenceSlugs.length).toBeGreaterThan(0);
-    for (const slug of post.evidenceSlugs) expect(bestaand.has(slug), slug).toBe(true);
-    for (const alinea of post.inhoud) {
-      expect(alinea.nl.trim()).not.toBe("");
-      expect(alinea.en.trim()).not.toBe("");
+  it("heeft een absolute SEO-titel en staat in de sitemap in beide talen", async () => {
+    const urls = sitemap().map((entry) => entry.url);
+    for (const locale of ["nl", "en"] as const) {
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, slug: SLUG }) });
+      expect(metadata.title).toEqual({ absolute: getPublishedBlogPost(SLUG)?.seoTitle[locale] });
+      expect(urls.some((url) => url.endsWith(`/${locale}/blog/${SLUG}`))).toBe(true);
     }
   });
 
-  it("gebruikt tussenkoppen, een profielcampagne alleen in het Nederlands en geen gedachtestreepjes of verboden opvulwoorden", () => {
-    if (!post) throw new Error("concept ontbreekt");
-    const tekst = post.inhoud.flatMap((alinea) => [alinea.nl, alinea.en]).join("\n");
-    expect(tekst).not.toMatch(/[—–]/);
+  it("verwijst alleen in het Nederlands naar het Performance Profile en linkt intern alleen naar bestaande artikelen, onderzoeken en pagina's", () => {
+    const post = getPublishedBlogPost(SLUG);
+    expect(post?.profielCtaUrl).toBe(CAMPAGNE);
+    const nl = post?.inhoud.map((alinea) => alinea.nl).join("\n") ?? "";
+    expect(extractLinks(nl).filter((link) => link.href.startsWith("https://profiel."))).toEqual([
+      { label: "Performance Profile", href: CAMPAGNE },
+    ]);
+    const evidence = new Set(studies.map((s) => s.slug));
+    for (const locale of ["nl", "en"] as const) {
+      const tekst = post?.inhoud.map((alinea) => alinea[locale]).join("\n") ?? "";
+      if (locale === "en") expect(tekst).not.toContain("profiel.rezahealthandperformance.nl");
+      const intern = extractLinks(tekst).filter((link) => link.href.startsWith("/"));
+      expect(intern.length).toBeGreaterThanOrEqual(4);
+      for (const { href } of intern) {
+        expect(href.startsWith(`/${locale}/`), href).toBe(true);
+        const blogMatch = href.match(/\/blog\/([^/]+)$/);
+        const studieMatch = href.match(/\/onderzoeken\/([^/]+)$/);
+        if (blogMatch) expect(getPublishedBlogPost(blogMatch[1]), href).toBeDefined();
+        else if (studieMatch) expect(evidence.has(studieMatch[1]), href).toBe(true);
+        else expect(href).toBe(`/${locale}/groepslessen`);
+      }
+    }
+  });
+
+  it("gebruikt tussenkoppen en geen gedachtestreepjes, verboden opvulwoorden of bronclaims buiten het abstract", () => {
+    const post = getPublishedBlogPost(SLUG);
+    const nl = post?.inhoud.map((alinea) => alinea.nl) ?? [];
+    expect(nl.filter(isHeading).length).toBeGreaterThanOrEqual(4);
+    const tekst = nl.join("\n");
     expect(tekst).not.toMatch(/\b(cruciaal|baanbrekend|naadloos|essentieel|transformatief|robuust|gamechanger|ongekend)\b/i);
-    expect(post.inhoud.some((alinea) => isHeading(alinea.nl))).toBe(true);
-    expect(post.profielCtaUrl).toContain("utm_campaign=november_2026_zwaar_of_licht");
-    expect(post.inhoud.map((alinea) => alinea.nl).join("\n")).toContain(post.profielCtaUrl ?? "x");
-    expect(post.inhoud.map((alinea) => alinea.en).join("\n")).not.toContain("profiel.rezahealthandperformance.nl");
+    expect(tekst).not.toMatch(/\bje\b|\bjouw?\b/i); // u-vorm
+    const en = post?.inhoud.map((alinea) => alinea.en).join("\n") ?? "";
+    expect(`${tekst}\n${en}`).not.toMatch(/[—–]/);
+    // 01-11-2026: "8 tot 12 herhalingen" staat niet in het abstract van Schoenfeld 2021 (PMID 33671664).
+    expect(`${tekst}\n${en}`).not.toMatch(/8 (tot|to) 12/);
   });
 });

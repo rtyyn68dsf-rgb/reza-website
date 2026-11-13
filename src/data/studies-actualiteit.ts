@@ -59,8 +59,68 @@ import type { Study } from "@/data/studies";
  *   chronisch zieken, umbrella review van 21 reviews; eerste record over
  *   dit onderwerp)
  * Rapport: docs/actualiteit/2026-10-19-health-evidence.md.
+ *
+ * Ronde 26-10-2026 (GitHub Actions), scanvenster 19 t/m 25 oktober
+ * 2026, één publicatie:
+ * - PMID 42897966 (placebo-effect van cafeïne op sportprestatie,
+ *   17 studies; nuance bij het bestaande cafeïne-record)
+ * Rapport: docs/actualiteit/2026-10-26-health-evidence.md.
  */
 export const studiesActualiteit: Study[] = [
+  {
+    slug: "placebo-effect-cafeine-sportprestatie-2026",
+    pillar: "prestatie",
+    rating: "C",
+    authors:
+      "Hurst P, Hanssen J, Marticorena F, Schiphof-Godart L, Souza HLR, Marocolo M, Saunders B",
+    year: 2026,
+    journal: "Journal of the International Society of Sports Nutrition 23(1):2747142",
+    doi: "10.1080/15502783.2026.2747142",
+    pmid: "42897966",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42897966/",
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review and meta-analysis",
+    },
+    topic: {
+      nl: "Het placebo-effect van cafeïne op sportprestatie",
+      en: "Placebo effects of caffeine on sport performance: a systematic review and meta-analysis",
+    },
+    summary: {
+      nl: "17 studies bij gezonde volwassenen kregen een middel dat als cafeïne werd aangekondigd, maar geen cafeïne bevatte. Vergeleken met hun eigen uitgangsmeting presteerden de deelnemers beter, met een klein tot matig effect (d = 0,49; 95% BI 0,28 tot 0,69). Het effect was groter als de onderzoekers zelf niet wisten dat het om een placebo ging, en in studies met meer mannen. Negen studies hadden een hoog risico op vertekening en acht een onduidelijk risico. Volgens GRADE is de kwaliteit van het bewijs laag.",
+      en: "17 studies in healthy adults gave participants a substance described as caffeine that contained no caffeine. Compared with their own baseline, participants performed better, with a small-to-moderate effect (d = 0.49; 95% CI 0.28 to 0.69). The effect was larger when researchers themselves were blinded to the placebo, and in studies with more males. Nine studies were at high risk of bias and eight at unclear risk. According to GRADE, the overall quality of evidence was low.",
+    },
+    practice: {
+      nl: "Een nuance bij het cafeïne-record in de bibliotheek: een deel van het prestatievoordeel dat mensen bij cafeïne ervaren, kan uit de verwachting komen en niet uit de stof zelf. REZA presenteert cafeïne daarom niet als noodzakelijk onderdeel van een training; de basis blijven training, slaap en voeding.",
+      en: "A nuance to the caffeine record in the library: part of the performance benefit people experience from caffeine may come from expectation rather than from the substance itself. REZA therefore does not present caffeine as a necessary part of a session; the foundation remains training, sleep and nutrition.",
+    },
+    limitation: {
+      nl: "In geen enkele studie was het risico op vertekening laag; de toewijzing was vaak niet verborgen en in bijna de helft van de studies waren de onderzoekers niet geblindeerd. Alle studies vergeleken met een uitgangsmeting en niet met een groep zonder behandeling, zodat gewenning aan de test niet uit te sluiten is. De deelnemers waren overwegend jonge, getrainde mannen. De studie vergelijkt placebo niet rechtstreeks met echte cafeïne.",
+      en: "No study was at low risk of bias; allocation was often not concealed and researchers were not blinded in nearly half of the studies. All studies compared against a baseline measurement rather than a no-treatment group, so familiarisation with the test cannot be ruled out. Participants were mostly young, trained men. The review does not compare placebo directly with real caffeine.",
+    },
+    plainTitle: {
+      nl: "Hoeveel van het cafeïne-effect zit tussen de oren?",
+      en: "How much of the caffeine effect is in the mind?",
+    },
+    verdict: {
+      nl: "Mogelijk een deel: een nep-cafeïnepil gaf gemiddeld een klein tot matig betere prestatie (d = 0,49), maar het bewijs is van lage kwaliteit.",
+      en: "Possibly part of it: a fake caffeine pill gave a small-to-moderate performance gain on average (d = 0.49), but the evidence is of low quality.",
+    },
+    forWhom: {
+      nl: "Gezonde volwassenen, vooral jonge, getrainde mannen. Er zijn geen aparte uitkomsten voor 40- tot 70-jarigen.",
+      en: "Healthy adults, mostly young, trained men. There are no separate outcomes for people aged 40 to 70.",
+    },
+    scale: {
+      nl: "17 studies.",
+      en: "17 studies.",
+    },
+    caveat: {
+      nl: "Het effect is gemeten ten opzichte van een uitgangsmeting, niet ten opzichte van echte cafeïne. Het zegt dus niet dat cafeïne niet werkt, wel dat verwachting een deel van het effect kan verklaren. Negen van de 17 studies hadden een hoog risico op vertekening.",
+      en: "The effect was measured against a baseline, not against real caffeine. It does not show that caffeine does not work, only that expectation may explain part of the effect. Nine of the 17 studies were at high risk of bias.",
+    },
+    lastUpdated: "2026-11-12",
+    relatedStudies: ["cafeine-en-sportprestatie-umbrella-review"],
+  },
   {
     slug: "training-ontstekingsmarkers-ouderen-umbrella-2026",
     pillar: "training",
