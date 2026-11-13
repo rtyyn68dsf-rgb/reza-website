@@ -1378,8 +1378,8 @@ const studies60: Study[] = [
       en: "The population studied is considerably younger than REZA's target group. Translating the findings to people in their forties and older isn't straightforward.",
     },
     practice: {
-      nl: "Relevant voor coachingsgesprekken over gedragsverandering, maar de onderzochte groep is jonger dan onze cliënten — we vertalen dit voorzichtig, niet één-op-één.",
-      en: "Useful for coaching conversations about behaviour change, but the population studied is younger than REZA's clients — we translate this cautiously, not directly.",
+      nl: "Relevant voor coachingsgesprekken over gedragsverandering, maar de onderzochte groep is jonger dan onze cliënten. We vertalen dit voorzichtig, niet één-op-één.",
+      en: "Useful for coaching conversations about behaviour change, but the population studied is younger than REZA's clients. We translate this cautiously, not directly.",
     },
   },
   {
@@ -1559,8 +1559,8 @@ const studies60: Study[] = [
       en: "Observational. Never used by REZA in communication toward individual clients, because the step from population association to personal risk can't be made.",
     },
     practice: {
-      nl: "Wordt door REZA niet gebruikt in gesprekken met individuele cliënten — observationeel bewijs op bevolkingsniveau vertaalt zich niet naar een persoonlijk risicoadvies.",
-      en: "Not used by REZA in individual client conversations — population-level observational evidence doesn't translate into personal risk advice.",
+      nl: "Wordt door REZA niet gebruikt in gesprekken met individuele cliënten. Observationeel bewijs op bevolkingsniveau vertaalt zich niet naar een persoonlijk risicoadvies.",
+      en: "Not used by REZA in individual client conversations. Population-level observational evidence doesn't translate into personal risk advice.",
     },
   },
   {
