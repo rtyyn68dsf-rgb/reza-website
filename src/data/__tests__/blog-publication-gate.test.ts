@@ -303,6 +303,11 @@ describe("artikeltekst: tussenkoppen en inline links", () => {
       "minimale-effectieve-dosis-krachttraining",
       "creatine-krachttraining-na-vijftig",
       "zwaar-of-licht-krachttraining-spiergroei",
+      // 13-11-2026: de vier artikelen van 9 september zijn herschreven met koppen en interne links.
+      "trainen-tot-falen-of-niet",
+      "eiwitinname-hoeveelheid-timing",
+      "slaaptekort-en-prestatie",
+      "gewoontes-vormen-voor-consistentie",
     ];
     for (const post of publishedBlogPosts.filter((p) => !opgemaakt.includes(p.slug))) {
       for (const alinea of post.inhoud) {
