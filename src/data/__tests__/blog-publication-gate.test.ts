@@ -46,13 +46,13 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("publiceert precies zeven tweetalige, gereviewde artikelen en houdt één concept achter de poort", () => {
+  it("publiceert precies acht tweetalige, gereviewde artikelen en heeft geen concepten achter de poort", () => {
     // 01-11-2026: novembereditie (zwaar of licht tillen) van review naar published; merge van de PR is het akkoord.
-    // 13-11-2026: tweede novemberartikel (spierverlies vanaf dertig en de feestdagen) als draft, nog niet gelezen.
+    // 13-11-2026: tweede novemberartikel (spierverlies vanaf dertig en de feestdagen) gepubliceerd na lezing en akkoord van Roberto.
     expect(blogPosts).toHaveLength(8);
-    expect(draftBlogPosts).toHaveLength(1);
+    expect(draftBlogPosts).toHaveLength(0);
     expect(blogPosts.filter((post) => post.status === "review")).toEqual([]);
-    expect(publishedBlogPosts).toHaveLength(7);
+    expect(publishedBlogPosts).toHaveLength(8);
 
     for (const post of publishedBlogPosts) {
       expect(post.status).toBe("published");
@@ -89,7 +89,7 @@ describe("medische blogpublicatiepoort", () => {
   });
 
   it("sluit een niet-bestaand concept uit van lookup en metadata", async () => {
-    expect(generateStaticParams()).toHaveLength(7);
+    expect(generateStaticParams()).toHaveLength(8);
     const urls = sitemap().map((entry) => entry.url);
 
     expect(getPublishedBlogPost("tijdelijk-concept")).toBeUndefined();
@@ -308,6 +308,7 @@ describe("artikeltekst: tussenkoppen en inline links", () => {
       "eiwitinname-hoeveelheid-timing",
       "slaaptekort-en-prestatie",
       "gewoontes-vormen-voor-consistentie",
+      "spierverlies-begint-rond-dertig-feestdagen",
     ];
     for (const post of publishedBlogPosts.filter((p) => !opgemaakt.includes(p.slug))) {
       for (const alinea of post.inhoud) {

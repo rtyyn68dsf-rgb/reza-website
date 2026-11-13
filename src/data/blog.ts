@@ -870,7 +870,7 @@ export const blogPosts: BlogPost[] = [
     gepubliceerdOp: "2026-11-13",
     laatstBijgewerktOp: "2026-11-13",
   },
-  // ---- November 2026, tweede artikel (concept, nog niet gelezen door Roberto): spierverlies vanaf dertig en de feestdagen ----
+  // ---- November 2026, tweede artikel: spierverlies vanaf dertig en de feestdagen ----
   // Bronnen: alleen de PubMed-abstracts gelezen op 13-11-2026 (Janssen 2000, Cruz-Jentoft 2019, Yanovski 2000, Kaviani 2019, Dennis 2010, Guerrero-Magaña 2025);
   // auteurs, jaargang, nummer en pagina's van de citaten zijn vergeleken met het PubMed-record.
   {
@@ -1029,7 +1029,26 @@ export const blogPosts: BlogPost[] = [
     }
     ],
     "profielCtaUrl": "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_spierverlies_feestdagen",
-    "status": "draft"
+    "status": "published",
+    // Gelezen en akkoord door Roberto op 13-11-2026 ("Ja gelezen en akkoord!"). Cijfers vergeleken met de PubMed-abstracts;
+    // de Engelse tekst is alinea voor alinea naast de Nederlandse gelegd.
+    "review": {
+      "status": "gereviewd",
+      "reviewerNaam": "Roberto Djaló",
+      "gereviewdOp": "2026-11-13",
+      "evidenceGeverifieerd": true,
+      "vertalingenGeverifieerd": true,
+      "beperkingen": {
+        "nl": "De cijfers over spiermassa komen uit één dwarsdoorsnedestudie en zijn groepsgemiddelden. De studies naar de feestdagen zijn klein, vooral Amerikaans, en de zekerheid van het bewijs is zeer laag; het wateronderzoek ging over afvallen bij 55- tot 75-jarigen met overgewicht. Het artikel schrijft geen persoonlijke training, voeding of gewichtsdoel voor.",
+        "en": "The figures on muscle mass come from a single cross-sectional study and are group averages. The holiday studies are small, mostly American, and the certainty of the evidence is very low; the water study concerned weight loss in overweight adults aged 55 to 75. The article does not prescribe personal training, nutrition or a weight target."
+      },
+      "medischeDisclaimer": {
+        "nl": "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch-, voedings- of trainingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Raadpleeg een arts voordat u met krachttraining begint of uw voeding aanpast, zeker bij een aandoening, medicatiegebruik of een eetprobleem; dagelijks wegen is niet voor iedereen geschikt.",
+        "en": "This article is intended solely as general educational information. It is not medical, nutritional or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor before starting strength training or changing your diet, especially if you have a condition, take medication or have a history of disordered eating; daily weighing is not suitable for everyone."
+      }
+    },
+    "gepubliceerdOp": "2026-11-13",
+    "laatstBijgewerktOp": "2026-11-13"
   },
 ];
 
