@@ -46,10 +46,11 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("publiceert precies zeven tweetalige, gereviewde artikelen en heeft geen concepten achter de poort", () => {
+  it("publiceert precies zeven tweetalige, gereviewde artikelen en houdt één concept achter de poort", () => {
     // 01-11-2026: novembereditie (zwaar of licht tillen) van review naar published; merge van de PR is het akkoord.
-    expect(blogPosts).toHaveLength(7);
-    expect(draftBlogPosts).toHaveLength(0);
+    // 13-11-2026: tweede novemberartikel (spierverlies vanaf dertig en de feestdagen) als draft, nog niet gelezen.
+    expect(blogPosts).toHaveLength(8);
+    expect(draftBlogPosts).toHaveLength(1);
     expect(blogPosts.filter((post) => post.status === "review")).toEqual([]);
     expect(publishedBlogPosts).toHaveLength(7);
 
@@ -320,7 +321,7 @@ describe("maandeditie november 2026: zwaar of licht tillen", () => {
   it("is gepubliceerd, gereviewd en gekoppeld aan bestaande evidence met DOI en PMID", () => {
     const post = getPublishedBlogPost(SLUG);
     expect(post).toBeDefined();
-    expect(post?.gepubliceerdOp).toBe("2026-11-02");
+    expect(post?.gepubliceerdOp).toBe("2026-11-13");
     expect(post?.review.reviewerNaam).toBe("Roberto Djaló");
     const bronnen = post?.evidenceSlugs.map((slug) => {
       const study = studies.find((s) => s.slug === slug);
@@ -363,7 +364,7 @@ describe("maandeditie november 2026: zwaar of licht tillen", () => {
         const studieMatch = href.match(/\/onderzoeken\/([^/]+)$/);
         if (blogMatch) expect(getPublishedBlogPost(blogMatch[1]), href).toBeDefined();
         else if (studieMatch) expect(evidence.has(studieMatch[1]), href).toBe(true);
-        else expect(href).toBe(`/${locale}/begeleiding`);
+        else expect(href).toBe(`/${locale}/groepslessen`);
       }
     }
   });

@@ -118,7 +118,7 @@ export const studiesActualiteit: Study[] = [
       nl: "Het effect is gemeten ten opzichte van een uitgangsmeting, niet ten opzichte van echte cafeïne. Het zegt dus niet dat cafeïne niet werkt, wel dat verwachting een deel van het effect kan verklaren. Negen van de 17 studies hadden een hoog risico op vertekening.",
       en: "The effect was measured against a baseline, not against real caffeine. It does not show that caffeine does not work, only that expectation may explain part of the effect. Nine of the 17 studies were at high risk of bias.",
     },
-    lastUpdated: "2026-10-26",
+    lastUpdated: "2026-11-12",
     relatedStudies: ["cafeine-en-sportprestatie-umbrella-review"],
   },
   {

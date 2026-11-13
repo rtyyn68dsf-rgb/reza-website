@@ -729,13 +729,13 @@ export const blogPosts: BlogPost[] = [
     profielCtaUrl:
       "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_zwaar_of_licht",
     status: "published",
-    // Novembereditie 2026. Eindredactie akkoord 12-10-2026 op het concept. Op 01-11-2026 elk getal vergeleken met de
-    // PubMed-abstracts; de alinea over Schoenfeld 2021 en de tempozin zijn daarop aangepast. De merge van de PR is het
-    // akkoord van Roberto op die gewijzigde tekst; daarom staat de reviewdatum op de publicatiedatum.
+    // Novembereditie 2026. Eindredactie akkoord 12-10-2026 op het concept (dat is de reviewdatum hieronder). Op
+    // 01-11-2026 heeft de blogworkflow elk getal vergeleken met de PubMed-abstracts; de alinea over Schoenfeld 2021 en
+    // de tempozin zijn daarop aangepast. De merge van de PR is het akkoord van Roberto op die gewijzigde tekst.
     review: {
       status: "gereviewd",
       reviewerNaam: "Roberto Djaló",
-      gereviewdOp: "2026-11-02",
+      gereviewdOp: "2026-10-12",
       evidenceGeverifieerd: true,
       vertalingenGeverifieerd: true,
       beperkingen: {
@@ -747,8 +747,146 @@ export const blogPosts: BlogPost[] = [
         en: "This article is intended solely as general educational information. It is not medical or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor or physiotherapist before changing your loading or starting strength training, especially if you have joint or back complaints, an injury, a heart or vascular condition, high blood pressure or take medication.",
       },
     },
-    gepubliceerdOp: "2026-11-02",
-    laatstBijgewerktOp: "2026-11-02",
+    gepubliceerdOp: "2026-11-13",
+    laatstBijgewerktOp: "2026-11-13",
+  },
+  // ---- November 2026, tweede artikel (concept, nog niet gelezen door Roberto): spierverlies vanaf dertig en de feestdagen ----
+  // Bronnen: alleen de PubMed-abstracts gelezen op 13-11-2026 (Janssen 2000, Cruz-Jentoft 2019, Yanovski 2000);
+  // auteurs, jaargang, nummer en pagina's van de citaten zijn vergeleken met het PubMed-record.
+  {
+    "slug": "spierverlies-begint-rond-dertig-feestdagen",
+    "categorie": {
+      "nl": "Training",
+      "en": "Training"
+    },
+    "titel": {
+      "nl": "Ik word 33. Mijn spieren zijn al begonnen met inleveren.",
+      "en": "I am turning 33. My muscles have already started giving ground."
+    },
+    "samenvatting": {
+      "nl": "Het aandeel spier in het lichaam daalt al vanaf het derde levensdecennium. Dat is nog geen sarcopenie, maar wel de reden om niet tot uw zestigste te wachten met krachttraining. En hoe komt u bourgondisch door december zonder iets in te leveren?",
+      "en": "Muscle as a share of body weight starts declining in the third decade of life. That is not yet sarcopenia, but it is the reason not to wait until sixty to start strength training. And how do you enjoy December without giving anything up?"
+    },
+    "auteur": {
+      "naam": "Roberto",
+      "rol": {
+        "nl": "Oprichter, REZA Health & Performance",
+        "en": "Founder, REZA Health & Performance"
+      }
+    },
+    "seoTitle": {
+      "nl": "Spierverlies begint rond uw dertigste | REZA Health & Performance",
+      "en": "Muscle loss starts around thirty | REZA Health & Performance"
+    },
+    "seoDescription": {
+      "nl": "Het aandeel spiermassa daalt al vanaf het derde levensdecennium. Wat dat zegt over krachttraining vanaf uw dertigste, en hoe u de feestdagen doorkomt.",
+      "en": "Relative muscle mass starts declining in the third decade of life. What that means for strength training from thirty, and how to get through the holidays."
+    },
+    "ogImage": "/og/reza-og-nl.png",
+    "inhoud": [
+      {
+        "nl": "Deze maand word ik 33. Geen leeftijd waarop u aan spierverlies denkt, en ik deed dat zelf ook niet. Tot ik de cijfers er weer eens bij pakte.",
+        "en": "I turn 33 this month. Not an age at which you think about losing muscle, and neither did I. Until I looked at the numbers again."
+      },
+      {
+        "nl": "## Wanneer het begint",
+        "en": "## When it starts"
+      },
+      {
+        "nl": "In 2000 legden Janssen en collega's 468 mannen en vrouwen van 18 tot 88 jaar in een MRI-scanner om hun spiermassa te meten. Het aandeel spier in het lichaamsgewicht begon al te dalen in het derde levensdecennium, dus tussen de twintig en de dertig. De absolute hoeveelheid spier bleef langer op peil: een duidelijke daling zagen de onderzoekers pas tegen het einde van het vijfde decennium, vooral in de benen.",
+        "en": "In 2000, Janssen and colleagues put 468 men and women aged 18 to 88 in an MRI scanner to measure their muscle mass. Muscle as a share of body weight was already declining in the third decade of life, between twenty and thirty. The absolute amount of muscle held up longer: the researchers saw a clear drop only towards the end of the fifth decade, mainly in the legs."
+      },
+      {
+        "nl": "Dat is één studie, een momentopname van verschillende mensen en geen groep die jarenlang is gevolgd. Maar het beeld is helder genoeg. Rond uw dertigste verliest u nog geen spier die u mist. U verliest wel terrein, zonder dat u er iets van merkt.",
+        "en": "This is one study, a snapshot of different people rather than a group followed for years. But the picture is clear enough. Around thirty you are not yet losing muscle you would miss. You are losing ground, without noticing it."
+      },
+      {
+        "nl": "## Is dat sarcopenie?",
+        "en": "## Is that sarcopenia?"
+      },
+      {
+        "nl": "Nee, en dat onderscheid doet ertoe. Sarcopenie is een diagnose. De Europese werkgroep die de definitie in 2019 herzag, noemt het een spierziekte die geworteld is in ongunstige veranderingen in de spier die zich over een heel leven opstapelen. Ze komt vooral voor bij ouderen, maar kan ook eerder optreden. Het belangrijkste kenmerk is lage spierkracht; weinig spiermassa bevestigt de diagnose.",
+        "en": "No, and the distinction matters. Sarcopenia is a diagnosis. The European working group that revised the definition in 2019 calls it a muscle disease rooted in adverse muscle changes that accrue across a lifetime. It is most common in older adults but can also occur earlier in life. Its key characteristic is low muscle strength; low muscle quantity confirms the diagnosis."
+      },
+      {
+        "nl": "Wie 33 is en wat minder traint dan vroeger, heeft dus geen sarcopenie. De woorden 'over een heel leven opstapelen' zijn wat mij bezighoudt. Wat u op uw zeventigste aan kracht overhoudt, wordt niet op uw zeventigste beslist.",
+        "en": "So someone who is 33 and trains a little less than before does not have sarcopenia. The words 'accrue across a lifetime' are what stay with me. How much strength you have left at seventy is not decided at seventy."
+      },
+      {
+        "nl": "## Waarom krachttraining, en waarom nu",
+        "en": "## Why strength training, and why now"
+      },
+      {
+        "nl": "Het goede nieuws is dat spieren op elke leeftijd op training reageren. Een Cochrane-review in onze bibliotheek laat zien dat [progressieve krachttraining het fysiek functioneren van ouderen verbetert](/nl/onderzoeken/progressieve-krachttraining-ouderen-fysiek-functioneren), zoals loopsnelheid en opstaan uit een stoel. Te laat is het dus niet snel. Alleen: wie op zijn dertigste begint, bouwt op vanaf een hoger punt en hoeft later minder terug te winnen. Dat laatste is mijn redenering, geen uitkomst van een onderzoek.",
+        "en": "The good news is that muscles respond to training at any age. A Cochrane review in our library shows that [progressive strength training improves physical function in older adults](/en/onderzoeken/progressieve-krachttraining-ouderen-fysiek-functioneren), such as walking speed and rising from a chair. So it is rarely too late. But someone who starts at thirty builds from a higher point and has less to win back later. That last part is my reasoning, not a research finding."
+      },
+      {
+        "nl": "En veel hoeft het niet te zijn. Hoe weinig al telt, leest u in ons artikel over [de minimale dosis krachttraining](/nl/blog/minimale-effectieve-dosis-krachttraining).",
+        "en": "And it does not have to be much. How little already counts is explained in our article on [the minimum dose of strength training](/en/blog/minimale-effectieve-dosis-krachttraining)."
+      },
+      {
+        "nl": "## En dan komt december",
+        "en": "## And then December arrives"
+      },
+      {
+        "nl": "Sinterklaas, kerst, oud en nieuw. Ik ben een bourgondiër en dat blijf ik. Het verhaal dat mensen in december kilo's aankomen, klopt ook niet helemaal. Amerikaanse onderzoekers wogen 195 volwassenen voor, tijdens en na de feestdagen. Gemiddeld kwam er in de feestperiode 0,37 kilo bij, veel minder dan de ruim twee kilo die vaak wordt genoemd.",
+        "en": "Sinterklaas, Christmas, New Year. I enjoy good food and drink and that will not change. The story that people gain kilos in December is not quite right either. American researchers weighed 195 adults before, during and after the holidays. On average they gained 0.37 kilos over the holiday period, far less than the two kilos or more that is often quoted."
+      },
+      {
+        "nl": "De kanttekening is belangrijker dan het getal. Dat beetje ging er in het voorjaar en de zomer niet meer af. Het is dus geen decemberprobleem. Het is elk jaar een paar ons, die blijven. Gemiddeld, bij Amerikanen, rond het jaar 2000: uw december kan anders uitpakken.",
+        "en": "The caveat matters more than the number. That small gain did not come off again in spring or summer. So it is not a December problem. It is a few hundred grams every year, and they stay. On average, in Americans, around the year 2000: your December may turn out differently."
+      },
+      {
+        "nl": "## Zo doe ik het zelf",
+        "en": "## How I handle it myself"
+      },
+      {
+        "nl": "Dit zijn geen onderzoeksresultaten. Het is wat in mijn eigen week werkt.",
+        "en": "These are not research findings. They are what works in my own week."
+      },
+      {
+        "nl": "Mijn trainingen staan in december als eerste in de agenda, vóór de borrels. Twee keer per week is genoeg om niets in te leveren. Op een feestdag eet ik mee, zonder te rekenen. De dagen eromheen eet ik gewoon: geen maaltijden overslaan om iets goed te maken, wel bij elke maaltijd eiwit. Waarom dat ertoe doet, staat in ons artikel over [eiwitinname](/nl/blog/eiwitinname-hoeveelheid-timing). Na het eten ga ik een stuk lopen, omdat het gezellig is en omdat ik er beter van slaap. En alcohol drink ik bij het diner, niet de hele middag.",
+        "en": "In December my training sessions go into the diary first, before the drinks. Twice a week is enough to lose nothing. On a feast day I eat what is served, without counting. On the days around it I eat normally: no skipping meals to make up for anything, but protein with every meal. Why that matters is covered in our article on [protein intake](/en/blog/eiwitinname-hoeveelheid-timing). After dinner I go for a walk, because it is sociable and because I sleep better for it. And I drink alcohol with dinner, not all afternoon."
+      },
+      {
+        "nl": "Een feestdag is één dag. Drie weken niets doen omdat het toch december is, dat is een maand.",
+        "en": "A feast day is one day. Three weeks of doing nothing because it is December anyway, that is a month."
+      },
+      {
+        "nl": "## Wat dit artikel niet zegt",
+        "en": "## What this article does not say"
+      },
+      {
+        "nl": "Het zegt niet dat u spierverlies heeft, en ook niet hoeveel u moet trainen of eten. De cijfers zijn groepsgemiddelden uit onderzoek bij andere mensen dan u. Wilt u weten waar u zelf staat? Het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_spierverlies_feestdagen) geeft in een paar minuten een eerste beeld. Meer over hoe wij trainen leest u bij de [groepslessen](/nl/groepslessen).",
+        "en": "It does not say that you are losing muscle, nor how much you should train or eat. The figures are group averages from research in people other than you. More about how we train can be found under [group classes](/en/groepslessen)."
+      }
+    ],
+    "gerelateerdeSlugs": [
+      "minimale-effectieve-dosis-krachttraining",
+      "eiwitinname-hoeveelheid-timing"
+    ],
+    "evidenceSlugs": [
+      "progressieve-krachttraining-ouderen-fysiek-functioneren"
+    ],
+    "aanvullendeBronnen": [
+      {
+        "citaat": "Janssen I, Heymsfield SB, Wang ZM, Ross R. Skeletal muscle mass and distribution in 468 men and women aged 18-88 yr. J Appl Physiol 2000;89(1):81-88.",
+        "doi": "10.1152/jappl.2000.89.1.81",
+        "pmid": "10904038"
+      },
+      {
+        "citaat": "Cruz-Jentoft AJ, Bahat G, Bauer J, Boirie Y, et al. Sarcopenia: revised European consensus on definition and diagnosis. Age Ageing 2019;48(1):16-31.",
+        "doi": "10.1093/ageing/afy169",
+        "pmid": "30312372"
+      },
+      {
+        "citaat": "Yanovski JA, Yanovski SZ, Sovik KN, Nguyen TT, et al. A prospective study of holiday weight gain. N Engl J Med 2000;342(12):861-867.",
+        "doi": "10.1056/NEJM200003233421206",
+        "pmid": "10727591"
+      }
+    ],
+    "profielCtaUrl": "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_spierverlies_feestdagen",
+    "status": "draft"
   },
 ];
 

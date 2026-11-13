@@ -28,12 +28,17 @@ describe("NIEUW-markering", () => {
     }
   });
 
-  it("de ronde van 20 oktober markeert alleen de twee herziene records over koudwaterdompeling", () => {
+  it("de inhaalronde van 12 november markeert alleen het cafeïne-placeborecord; de records van 20 oktober zijn niet meer nieuw", () => {
     const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug).sort();
-    expect(slugs).toEqual([
+    expect(slugs).toEqual(["placebo-effect-cafeine-sportprestatie-2026"]);
+    for (const slug of [
       "koudwaterdompeling-herstel-adaptatie-umbrella-2026",
       "koudwaterdompeling-versus-passief-herstel-prestatie",
-    ]);
+    ]) {
+      const record = studies.find((s) => s.slug === slug);
+      expect(record?.lastUpdated, slug).toBe("2026-10-20");
+      expect(record && isNieuwInLaatsteRonde(record), slug).toBe(false);
+    }
     // Het record van 19 oktober blijft opgenomen, maar is niet meer nieuw.
     const chai = studies.find((s) => s.slug === "training-ontstekingsmarkers-ouderen-umbrella-2026");
     expect(chai?.lastUpdated).toBe("2026-10-19");
