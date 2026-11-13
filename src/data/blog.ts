@@ -871,7 +871,7 @@ export const blogPosts: BlogPost[] = [
     laatstBijgewerktOp: "2026-11-13",
   },
   // ---- November 2026, tweede artikel (concept, nog niet gelezen door Roberto): spierverlies vanaf dertig en de feestdagen ----
-  // Bronnen: alleen de PubMed-abstracts gelezen op 13-11-2026 (Janssen 2000, Cruz-Jentoft 2019, Yanovski 2000);
+  // Bronnen: alleen de PubMed-abstracts gelezen op 13-11-2026 (Janssen 2000, Cruz-Jentoft 2019, Yanovski 2000, Kaviani 2019, Dennis 2010, Guerrero-Magaña 2025);
   // auteurs, jaargang, nummer en pagina's van de citaten zijn vergeleken met het PubMed-record.
   {
     "slug": "spierverlies-begint-rond-dertig-feestdagen",
@@ -950,27 +950,35 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "nl": "Sinterklaas, kerst, oud en nieuw. Ik ben een bourgondiër en dat blijf ik. Het verhaal dat mensen in december kilo's aankomen, klopt ook niet helemaal. Amerikaanse onderzoekers wogen 195 volwassenen voor, tijdens en na de feestdagen. Gemiddeld kwam er in de feestperiode 0,37 kilo bij, veel minder dan de ruim twee kilo die vaak wordt genoemd.",
-        "en": "Sinterklaas, Christmas, New Year. I enjoy good food and drink and that will not change. The story that people gain kilos in December is not quite right either. American researchers weighed 195 adults before, during and after the holidays. On average they gained 0.37 kilos over the holiday period, far less than the two kilos or more that is often quoted."
+        "en": "Sinterklaas, Christmas, New Year. I enjoy good food and that will not change. The story that people gain kilos in December is not quite right either. American researchers weighed 195 adults before, during and after the holidays. On average they gained 0.37 kilos over the holiday period, far less than the two kilos or more that is often quoted."
       },
       {
         "nl": "De kanttekening is belangrijker dan het getal. Dat beetje ging er in het voorjaar en de zomer niet meer af. Het is dus geen decemberprobleem. Het is elk jaar een paar ons, die blijven. Gemiddeld, bij Amerikanen, rond het jaar 2000: uw december kan anders uitpakken.",
         "en": "The caveat matters more than the number. That small gain did not come off again in spring or summer. So it is not a December problem. It is a few hundred grams every year, and they stay. On average, in Americans, around the year 2000: your December may turn out differently."
       },
       {
-        "nl": "## Zo doe ik het zelf",
-        "en": "## How I handle it myself"
+        "nl": "## Wat onderzoek zegt dat helpt",
+        "en": "## What research says helps"
       },
       {
-        "nl": "Dit zijn geen onderzoeksresultaten. Het is wat in mijn eigen week werkt.",
-        "en": "These are not research findings. They are what works in my own week."
+        "nl": "Er is minder goed onderzoek naar de feestdagen dan u zou denken. Een overzicht uit 2025 vond twaalf studies naar manieren om aankomen in vakantie- en feestperiodes te voorkomen. Bij volwassenen scheelde een aanpak gemiddeld ongeveer een kilo, maar dat verschil was statistisch niet hard en de onderzoekers noemen de zekerheid zeer laag. Lees de volgende punten dus als aanwijzingen.",
+        "en": "There is less good research on the holidays than you might think. A 2025 review found twelve studies on ways to prevent weight gain during holiday and festive periods. In adults an intervention made a difference of about a kilo on average, but that difference was not statistically firm and the researchers rate the certainty as very low. So read the following points as pointers."
       },
       {
-        "nl": "Mijn trainingen staan in december als eerste in de agenda, vóór de borrels. Twee keer per week is genoeg om niets in te leveren. Op een feestdag eet ik mee, zonder te rekenen. De dagen eromheen eet ik gewoon: geen maaltijden overslaan om iets goed te maken, wel bij elke maaltijd eiwit. Waarom dat ertoe doet, staat in ons artikel over [eiwitinname](/nl/blog/eiwitinname-hoeveelheid-timing). Na het eten ga ik een stuk lopen, omdat het gezellig is en omdat ik er beter van slaap. En alcohol drink ik bij het diner, niet de hele middag.",
-        "en": "In December my training sessions go into the diary first, before the drinks. Twice a week is enough to lose nothing. On a feast day I eat what is served, without counting. On the days around it I eat normally: no skipping meals to make up for anything, but protein with every meal. Why that matters is covered in our article on [protein intake](/en/blog/eiwitinname-hoeveelheid-timing). After dinner I go for a walk, because it is sociable and because I sleep better for it. And I drink alcohol with dinner, not all afternoon."
+        "nl": "Elke dag op de weegschaal. In een Amerikaanse studie kregen 111 volwassenen willekeurig wel of niet de opdracht om zich in de feestweken dagelijks te wegen, met een grafiek van hun gewicht erbij en het verzoek om niet boven hun startgewicht uit te komen. De groep die zich woog bleef gelijk. De controlegroep kwam 2,65 kilo aan en was daar veertien weken later nog ruim de helft van over. Niemand kreeg een dieet voorgeschreven: zien wat er gebeurde was genoeg om bij te sturen.",
+        "en": "Step on the scale every day. In an American study, 111 adults were randomly told either to weigh themselves daily during the holiday weeks or not, with a graph of their weight and the request not to go above their starting weight. The group that weighed themselves stayed level. The control group gained 2.65 kilos and still carried more than half of that fourteen weeks later. Nobody was prescribed a diet: seeing what was happening was enough to adjust."
       },
       {
-        "nl": "Een feestdag is één dag. Drie weken niets doen omdat het toch december is, dat is een maand.",
-        "en": "A feast day is one day. Three weeks of doing nothing because it is December anyway, that is a month."
+        "nl": "Water voor het eten. In een studie bij 48 volwassenen van 55 tot 75 jaar met overgewicht dronk de helft een halve liter water voor elke hoofdmaaltijd, naast een dieet met minder calorieën. Na twaalf weken waren zij ongeveer twee kilo meer afgevallen dan de groep met alleen het dieet. Dat is onderzoek naar afvallen en niet naar kerstdiners, maar een groot glas water voor u aan tafel gaat kost niets.",
+        "en": "Water before meals. In a study of 48 overweight adults aged 55 to 75, half drank half a litre of water before each main meal, alongside a reduced-calorie diet. After twelve weeks they had lost about two kilos more than the group on the diet alone. That is research on weight loss and not on Christmas dinners, but a large glass of water before you sit down costs nothing."
+      },
+      {
+        "nl": "Blijven bewegen, liefst elke dag. Hier is het onderzoek naar de feestdagen zelf dun, maar de redenering uit het eerste deel van dit artikel geldt in december net zo goed: spieren die u blijft gebruiken, levert u niet in. Een wandeling buiten na het eten telt mee, en twee korte krachttrainingen per week zijn beter dan drie weken niets.",
+        "en": "Keep moving, preferably every day. Here the research on the holidays themselves is thin, but the reasoning from the first part of this article applies in December just as well: muscles you keep using are muscles you do not give up. A walk outside after dinner counts, and two short strength sessions a week are better than three weeks of nothing."
+      },
+      {
+        "nl": "Wat ik hier niet in de studies vond, is dat u aan tafel moet rekenen of iets moet laten staan. Een feestdag is één dag. De weken eromheen bepalen wat er blijft hangen.",
+        "en": "What I did not find in these studies is that you have to count at the table or leave anything on your plate. A feast day is one day. The weeks around it decide what stays."
       },
       {
         "nl": "## Wat dit artikel niet zegt",
@@ -1003,7 +1011,22 @@ export const blogPosts: BlogPost[] = [
         "citaat": "Yanovski JA, Yanovski SZ, Sovik KN, Nguyen TT, et al. A prospective study of holiday weight gain. N Engl J Med 2000;342(12):861-867.",
         "doi": "10.1056/NEJM200003233421206",
         "pmid": "10727591"
-      }
+      },
+    {
+      "citaat": "Kaviani S, vanDellen M, Cooper JA. Daily Self-Weighing to Prevent Holiday-Associated Weight Gain in Adults. Obesity (Silver Spring) 2019;27(6):908-916.",
+      "doi": "10.1002/oby.22454",
+      "pmid": "31119881"
+    },
+    {
+      "citaat": "Dennis EA, Dengo AL, Comber DL, Flack KD, et al. Water consumption increases weight loss during a hypocaloric diet intervention in middle-aged and older adults. Obesity (Silver Spring) 2010;18(2):300-307.",
+      "doi": "10.1038/oby.2009.235",
+      "pmid": "19661958"
+    },
+    {
+      "citaat": "Guerrero-Magaña DE, Urquijo-Ruiz LG, Ruelas-Yanes AL, Martínez-Contreras TJ, et al. Interventions for the prevention of weight gain during festive and holiday periods in children and adults: A systematic review. Obes Rev 2025;26(1):e13836.",
+      "doi": "10.1111/obr.13836",
+      "pmid": "39275907"
+    }
     ],
     "profielCtaUrl": "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=november_2026_spierverlies_feestdagen",
     "status": "draft"
