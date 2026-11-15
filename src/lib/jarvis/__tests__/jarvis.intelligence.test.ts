@@ -22,7 +22,8 @@ describe("JARVIS Data Access Layer", () => {
     // 14-10-2026: + 1 uit de ronde van 14-10-2026 = 170
     // 19-10-2026: + 1 uit de ronde van 19-10-2026 = 171
     // 26-10-2026: + 1 uit de ronde van 26-10-2026 = 172
-    expect(all.length).toBe(172);
+    // 15-11-2026: + 1 uit de ronde van 15-11-2026 = 173
+    expect(all.length).toBe(173);
   });
 
   it("getStudy should resolve a known slug", () => {

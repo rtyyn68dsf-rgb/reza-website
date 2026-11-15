@@ -28,9 +28,13 @@ describe("NIEUW-markering", () => {
     }
   });
 
-  it("de inhaalronde van 12 november markeert alleen het cafeïne-placeborecord; de records van 20 oktober zijn niet meer nieuw", () => {
+  it("de ronde van 15 november markeert alleen het record over beweging op het werk; eerdere records zijn niet meer nieuw", () => {
     const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug).sort();
-    expect(slugs).toEqual(["placebo-effect-cafeine-sportprestatie-2026"]);
+    expect(slugs).toEqual(["fysieke-activiteit-paradox-werk-vrije-tijd-umbrella-2026"]);
+    // Het cafeïne-placeborecord van de inhaalronde van 12 november is niet meer nieuw.
+    const cafeine = studies.find((s) => s.slug === "placebo-effect-cafeine-sportprestatie-2026");
+    expect(cafeine?.lastUpdated).toBe("2026-11-12");
+    expect(cafeine && isNieuwInLaatsteRonde(cafeine)).toBe(false);
     for (const slug of [
       "koudwaterdompeling-herstel-adaptatie-umbrella-2026",
       "koudwaterdompeling-versus-passief-herstel-prestatie",

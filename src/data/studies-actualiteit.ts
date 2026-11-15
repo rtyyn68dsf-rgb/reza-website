@@ -65,8 +65,71 @@ import type { Study } from "@/data/studies";
  * - PMID 42897966 (placebo-effect van cafeïne op sportprestatie,
  *   17 studies; nuance bij het bestaande cafeïne-record)
  * Rapport: docs/actualiteit/2026-10-26-health-evidence.md.
+ *
+ * Ronde 15-11-2026 (handmatig in een Claude-sessie, een dag voor de
+ * geplande ronde), scanvenster 9 t/m 15 november 2026, één publicatie:
+ * - PMID 43016835 (beweging in de vrije tijd, onderweg en op het werk
+ *   en sterfte, umbrella review van 12 reviews; eerste record over
+ *   beweging op het werk)
+ * Rapport: docs/actualiteit/2026-11-15-health-evidence.md.
  */
 export const studiesActualiteit: Study[] = [
+  {
+    slug: "fysieke-activiteit-paradox-werk-vrije-tijd-umbrella-2026",
+    pillar: "training",
+    rating: "C",
+    authors: "Lin H, Zhao H",
+    year: 2026,
+    journal: "Frontiers in Public Health 14:1934173",
+    doi: "10.3389/fpubh.2026.1934173",
+    pmid: "43016835",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43016835/",
+    studyType: {
+      nl: "Umbrella review van systematische reviews en meta-analyses",
+      en: "Umbrella review of systematic reviews and meta-analyses",
+    },
+    topic: {
+      nl: "De 'physical activity paradox': beweging in de vrije tijd, onderweg en op het werk, en sterfte",
+      en: "The physical activity paradox and all-cause mortality: an umbrella review of systematic reviews and meta-analyses",
+    },
+    summary: {
+      nl: "Deze umbrella review bundelt 12 systematische reviews met meer dan 300 cohortstudies en meer dan 32 miljoen deelnemers. Ze vergelijkt drie soorten beweging: in de vrije tijd, onderweg (lopen en fietsen als vervoer) en op het werk. Beweging in de vrije tijd hing samen met een duidelijk lager sterfterisico (HR/RR 0,50 tot 0,81; GRADE matig), actief vervoer met een matig lager risico (RR 0,77 tot 0,92; GRADE matig). Lichamelijk zwaar werk liet na correctie voor vrijetijdsbeweging geen bescherming zien en eerder een licht hoger risico (HR 1,12; 95% BI 1,05 tot 1,19; GRADE laag). Dat laatste rust op één cluster van sterk overlappende studies en moet nog onafhankelijk worden bevestigd.",
+      en: "This umbrella review pools 12 systematic reviews covering more than 300 cohort studies and more than 32 million participants. It compares three domains of physical activity: leisure time, transport (walking and cycling to get somewhere) and work. Leisure-time activity was associated with a clearly lower mortality risk (HR/RR 0.50 to 0.81; GRADE moderate), active transport with a moderately lower risk (RR 0.77 to 0.92; GRADE moderate). Occupational physical activity showed no protection after adjustment for leisure-time activity, and rather a slightly higher risk (HR 1.12; 95% CI 1.05 to 1.19; GRADE low). That last finding comes from a single cluster of heavily overlapping studies and still needs independent replication.",
+    },
+    practice: {
+      nl: "Een aanvulling op het dosis-responsrecord over beweging buiten het werk: wie lichamelijk zwaar werk doet, telt dat bij REZA niet mee als training. Bij de intake vragen we naar het soort werk en plannen we training en herstel daar los van, zodat de belasting op het werk en in de training elkaar niet ongemerkt opstapelen. Het werk zelf presenteren we niet als gezondheidsrisico; daarvoor is het bewijs te zwak.",
+      en: "An addition to the dose-response record on activity outside work: if someone has a physically demanding job, REZA does not count it as training. At intake we ask about the type of work and plan training and recovery separately, so that the load at work and in training do not pile up unnoticed. We do not present the work itself as a health risk; the evidence is too weak for that.",
+    },
+    limitation: {
+      nl: "Alleen observationeel onderzoek; oorzaak en gevolg zijn niet vastgesteld. De reviews gebruikten verschillende maten, afkappunten en correcties, zodat de getallen per soort beweging niet rechtstreeks vergelijkbaar zijn. Het signaal over zwaar werk komt vooral uit één grote analyse met individuele deelnemersgegevens; volgens de volledige tekst gold het voor mannen en niet voor vrouwen, berust het op zelfgerapporteerd werk en is vertekening door inkomen en opleiding niet uit te sluiten. Grote Chinese cohorten vonden bij werk juist een beschermend verband, maar die vallen buiten de vooraf vastgelegde analyse. De auteurs melden dat zij generatieve AI hebben gebruikt bij het ordenen van literatuur en het taalgebruik.",
+      en: "Observational evidence only; cause and effect have not been established. The reviews used different metrics, cut-points and adjustments, so the estimates per domain are not directly comparable. The occupational signal comes mainly from one large individual participant data analysis; according to the full text it applied to men and not to women, relies on self-reported work activity, and confounding by income and education cannot be ruled out. Large Chinese cohorts found a protective association for work activity, but these fall outside the prespecified analysis. The authors state that they used generative AI for organising literature and language polishing.",
+    },
+    plainTitle: {
+      nl: "Telt zwaar werk als training?",
+      en: "Does a physical job count as training?",
+    },
+    verdict: {
+      nl: "Waarschijnlijk niet: beweging in de vrije tijd hangt samen met een lager sterfterisico (HR/RR 0,50 tot 0,81), zwaar werk niet (HR 1,12). Het bewijs over werk is zwak.",
+      en: "Probably not: leisure-time activity is associated with lower mortality risk (HR/RR 0.50 to 0.81), a physical job is not (HR 1.12). The evidence on work is weak.",
+    },
+    forWhom: {
+      nl: "Volwassenen in grote bevolkingscohorten, vooral uit westerse landen. Het abstract noemt geen aparte uitkomsten voor 40- tot 70-jarigen. Het signaal over zwaar werk gold volgens de volledige tekst vooral voor mannen.",
+      en: "Adults in large population cohorts, mostly from Western countries. The abstract reports no separate outcomes for people aged 40 to 70. According to the full text, the occupational signal applied mainly to men.",
+    },
+    scale: {
+      nl: "12 systematische reviews, meer dan 300 cohortstudies en meer dan 32 miljoen deelnemers.",
+      en: "12 systematic reviews, more than 300 cohort studies and more than 32 million participants.",
+    },
+    caveat: {
+      nl: "Dit zijn verbanden, geen bewezen effecten. Het verband met zwaar werk heeft volgens GRADE een lage zekerheid en komt uit één cluster van studies met 89% overlap. Het zegt niet dat werk ongezond is, wel dat werk vrijetijdsbeweging niet vervangt.",
+      en: "These are associations, not proven effects. The association with physical work is of low certainty according to GRADE and comes from one cluster of studies with 89% overlap. It does not show that work is unhealthy, only that work does not replace leisure-time activity.",
+    },
+    lastUpdated: "2026-11-15",
+    relatedStudies: [
+      "fysieke-activiteit-hart-vaatziekten-kanker-mortaliteit-dosis-respons",
+      "who-richtlijnen-fysieke-activiteit-2020",
+    ],
+  },
   {
     slug: "placebo-effect-cafeine-sportprestatie-2026",
     pillar: "prestatie",
