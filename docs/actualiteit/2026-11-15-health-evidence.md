@@ -3,7 +3,7 @@
 **Rondedatum:** 15 november 2026 (handmatige ronde in een Claude-sessie, een dag vóór de geplande ronde van 16 november; opdracht Roberto)
 **Scanvenster:** 9 t/m 15 november 2026
 **Reviewer:** Claude (Opus 5.5) · **eindredactie:** Roberto Djaló
-**Status:** concept, ter review.
+**Status:** akkoord Roberto Djaló (eindredactie), 15 november 2026: opname PMID 43016835 (rating C) en de homepagemelding "Nieuw onderzoek". De kandidaat PMID 43021890 is niet opgenomen en blijft open.
 **Scanbereik:** PubMed via `scripts/actualiteit/scan.py`, alleen systematische reviews, meta-analyses, richtlijnen, consensus- en position statements binnen de vijf pijlers. Ontdubbeld tegen `main`, open actualiteit-branches en eerdere rapporten.
 **Bronnen:** van alle 40 PMID's is het PubMed-record lokaal opgehaald (`haal-bronnen.py`: 40 gelezen, 0 mislukt); van 18 ook de volledige tekst via Europe PMC.
 **Resultaat:** 40 records, alle 40 beoordeeld: **1 opgenomen, 1 kandidaat, 38 niet opgenomen** (6 na lezing van het abstract, 32 op titel en onderwerp). Geen CONFLICT.
@@ -58,4 +58,4 @@
 
 ## Versie
 
-173 records (172 + het record over beweging op het werk). `LIBRARY_LAST_UPDATED` 2026-11-15, `EVIDENCE_PUBLICATION_VERSION` 2026.11.15. Bij een merge na 15 november beide op de mergedatum zetten en de `lastUpdated` van het nieuwe record gelijk trekken, anders krijgt het geen NIEUW-label. Er is geen reviewer, reviewdatum of akkoord namens Roberto ingevuld.
+173 records (172 + het record over beweging op het werk). `LIBRARY_LAST_UPDATED` 2026-11-15, `EVIDENCE_PUBLICATION_VERSION` 2026.11.15. Bij een merge na 15 november beide op de mergedatum zetten en de `lastUpdated` van het nieuwe record gelijk trekken, anders krijgt het geen NIEUW-label. Akkoord van Roberto Djaló op 15 november 2026 ("Review akkoord"); merge op dezelfde dag, dus de data blijven 2026-11-15.
