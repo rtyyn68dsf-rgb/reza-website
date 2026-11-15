@@ -113,6 +113,12 @@ export const nl = {
       facts: "Gratis te lezen · geen account nodig · elke maand een nieuwe blog",
       human: "Onder redactie van Roberto Djaló, oprichter van REZA.",
     },
+    /** Regel boven de hero: studies uit de laatste actualiteitenronde (15-11-2026). */
+    newResearch: {
+      badge: "Nieuw",
+      label: "Onderzoek",
+      more: "+ {count} meer in deze ronde",
+    },
     /**
      * Folio "Stand van REZA": wat er nu is en wat eraan komt, op één vel.
      * Bibliotheek en artikelen zijn live uit de data; app en groepslessen

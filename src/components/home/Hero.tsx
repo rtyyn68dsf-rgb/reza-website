@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { CtaRow } from "@/components/ui/CtaRow";
 import { HomeFolio } from "@/components/home/HomeFolio";
+import { NieuwOnderzoekMelding } from "@/components/home/NieuwOnderzoekMelding";
 
 /**
  * Hero (11-11-2026). Binnen vijf seconden: wat dit is (onderbouwde kennis
@@ -15,6 +16,7 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
     <section className="pb-[var(--chapter-y)] pt-6 sm:pt-12 lg:pt-20">
       <div className="page-wrap grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-16 xl:gap-24">
         <div>
+          <NieuwOnderzoekMelding locale={locale} dictionary={dictionary} className="rise mb-6 sm:mb-8" />
           <p className="rise text-small font-semibold text-fg-muted">{hero.kicker}</p>
           <h1 className="rise text-display-xl mt-3 max-w-[15ch] [--rise-step:1] sm:mt-5">{hero.title}</h1>
           <p className="rise mt-4 max-w-[38rem] text-lead text-fg-muted [--rise-step:2] sm:mt-6">{hero.lead}</p>
