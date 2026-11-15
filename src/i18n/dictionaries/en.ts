@@ -86,6 +86,11 @@ export const en: Dictionary = {
       facts: "Free to read · no account needed · a new blog post every month",
       human: "Edited by Roberto Djaló, founder of REZA.",
     },
+    newResearch: {
+      badge: "New",
+      label: "Research",
+      more: "+ {count} more in this round",
+    },
     folio: {
       title: "REZA at a glance",
       status: "Live from the data",
