@@ -48,6 +48,19 @@ export interface CoachIdentity {
  * @returns CoachIdentity of null (niet ingelogd / publiek)
  */
 export async function getCurrentCoach(): Promise<CoachIdentity | null> {
+  // Fail closed: request headers are not proof of identity. The proxy strips
+  // caller-supplied coach headers, but this second boundary prevents a future
+  // proxy/configuration change from silently turning them into production
+  // authentication. Production remains unavailable until a real server-side
+  // session (Supabase/Auth.js/OIDC) is validated here.
+  const localDevelopmentOnly =
+    process.env.NODE_ENV === "development" &&
+    process.env.VERCEL_ENV !== "production" &&
+    process.env.VERCEL_ENV !== "preview" &&
+    process.env.ENABLE_DEV_COACH_INJECTION === "true";
+
+  if (!localDevelopmentOnly) return null;
+
   // Graceful degradation: outside Next.js request context (headlesse tests,
   // background jobs, edge cases) return null instead of crashing.
   // In productie (Vercel) is headers() altijd binnen request scope.
