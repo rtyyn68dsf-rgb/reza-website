@@ -2,10 +2,14 @@
  * Transport- en browserbeveiliging voor rezahealthandperformance.nl, op één plek zodat
  * next.config.ts en de tests dezelfde bron lezen.
  *
- * CSP staat bewust in Report-Only (besluit Roberto 25-09-2026): een week
- * meten wat de browser zou blokkeren, daarna pas afdwingen. Overtredingen
- * gaan naar /api/csp-report en verschijnen als één geanonimiseerde
- * logregel in Vercel.
+ * CSP mat sinds 25-09-2026 in Report-Only (besluit Roberto). Sinds de
+ * security-hardening van 17-11-2026 dwingt de site hem af, na een
+ * browsertest op alle sitemap-routes (scripts/csp-browser-check.mjs).
+ * Overtredingen gaan nog steeds naar /api/csp-report en verschijnen als
+ * één geanonimiseerde logregel in Vercel.
+ *
+ * Terugvaloptie zonder codewijziging: zet in Vercel `CSP_REPORT_ONLY=1`
+ * en deploy opnieuw; dan meet de site weer alleen.
  *
  * Toegestane externe bronnen, en waarom:
  * - Google Analytics (gtag.js + meet-endpoints): laadt alleen na
@@ -33,7 +37,9 @@ const VERCEL_TOOLBAR = ["https://vercel.live", "wss://ws-us3.pusher.com"];
 
 export const CSP_REPORT_PATH = "/api/csp-report";
 
-export function buildContentSecurityPolicy(env: { isPreview?: boolean } = {}): string {
+export type CspEnv = { isPreview?: boolean; enforce?: boolean; https?: boolean };
+
+export function buildContentSecurityPolicy(env: CspEnv = {}): string {
   const preview = env.isPreview ? VERCEL_TOOLBAR : [];
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
@@ -50,13 +56,13 @@ export function buildContentSecurityPolicy(env: { isPreview?: boolean } = {}): s
     "manifest-src": ["'self'"],
     "media-src": ["'self'"],
     "worker-src": ["'self'", "blob:"],
-    // `upgrade-insecure-requests` pas toevoegen bij het afdwingen: in
-    // Report-Only negeert de browser hem en logt hij een consolefout.
     "report-uri": [CSP_REPORT_PATH],
   };
-  return Object.entries(directives)
-    .map(([name, values]) => [name, ...values].join(" "))
-    .join("; ");
+  const parts = Object.entries(directives).map(([name, values]) => [name, ...values].join(" "));
+  // Alleen bij afdwingen en achter HTTPS: in Report-Only negeert de browser
+  // hem, en op een lokale http-test zou hij elke subresource breken.
+  if (env.enforce && env.https) parts.push("upgrade-insecure-requests");
+  return parts.join("; ");
 }
 
 /**
@@ -67,10 +73,19 @@ export function buildContentSecurityPolicy(env: { isPreview?: boolean } = {}): s
  */
 export const HSTS_VALUE = "max-age=63072000; includeSubDomains";
 
-export function securityHeaders(env: { isPreview?: boolean } = {}): Header[] {
+/** Afdwingen is de standaard; alleen `CSP_REPORT_ONLY=1` zet meten terug. */
+export function cspEnforced(reportOnlyFlag: string | undefined): boolean {
+  return reportOnlyFlag !== "1" && reportOnlyFlag !== "true";
+}
+
+export function securityHeaders(env: CspEnv = {}): Header[] {
+  const enforce = env.enforce ?? true;
   return [
     { key: "Strict-Transport-Security", value: HSTS_VALUE },
-    { key: "Content-Security-Policy-Report-Only", value: buildContentSecurityPolicy(env) },
+    {
+      key: enforce ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only",
+      value: buildContentSecurityPolicy({ ...env, enforce }),
+    },
     { key: "X-Content-Type-Options", value: "nosniff" },
     { key: "X-Frame-Options", value: "DENY" },
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

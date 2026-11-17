@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import nextConfig from "../../next.config";
 import robots from "@/app/robots";
 import { parseCspReports } from "./csp-report";
-import { buildContentSecurityPolicy } from "./security-headers";
+import { buildContentSecurityPolicy, cspEnforced, securityHeaders } from "./security-headers";
 
 async function siteHeaders() {
   const policies = await nextConfig.headers?.();
@@ -22,13 +22,22 @@ describe("transport and browser hardening", () => {
     });
   });
 
-  it("measures a CSP in report-only mode before enforcing it", async () => {
+  it("enforces the CSP (security-hardening 17-11-2026) and keeps reporting violations", async () => {
     const headers = await siteHeaders();
-    expect(headers.some((h) => h.key === "Content-Security-Policy")).toBe(false);
-    const csp = headers.find((h) => h.key === "Content-Security-Policy-Report-Only")?.value ?? "";
-    for (const directive of ["default-src 'self'", "frame-ancestors 'none'", "object-src 'none'", "report-uri /api/csp-report"]) {
+    expect(headers.some((h) => h.key === "Content-Security-Policy-Report-Only")).toBe(false);
+    const csp = headers.find((h) => h.key === "Content-Security-Policy")?.value ?? "";
+    for (const directive of ["default-src 'self'", "frame-ancestors 'none'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "report-uri /api/csp-report"]) {
       expect(csp).toContain(directive);
     }
+    expect(csp).not.toContain("unsafe-eval");
+  });
+
+  it("falls back to report-only only with CSP_REPORT_ONLY=1, and upgrades requests only behind HTTPS", () => {
+    expect(cspEnforced(undefined)).toBe(true);
+    expect(cspEnforced("1")).toBe(false);
+    expect(securityHeaders({ enforce: false }).some((h) => h.key === "Content-Security-Policy")).toBe(false);
+    expect(buildContentSecurityPolicy({ enforce: true, https: true })).toContain("upgrade-insecure-requests");
+    expect(buildContentSecurityPolicy({ enforce: true, https: false })).not.toContain("upgrade-insecure-requests");
   });
 
   it("allows only Google Analytics as an external source", () => {
