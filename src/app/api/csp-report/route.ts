@@ -3,7 +3,7 @@ import { parseCspReports } from "@/lib/csp-report";
 /*
  * POST /api/csp-report
  *
- * Ontvangt CSP-overtredingen uit de Report-Only-meetweek. Antwoordt altijd
+ * Ontvangt CSP-overtredingen (afdwingend sinds 17-11-2026). Antwoordt altijd
  * 204, ook bij onzin of te grote rapporten, zodat een browser of bot er
  * niets uit kan afleiden. Logt per overtreding één regel zonder
  * persoonsgegevens (zie lib/csp-report.ts).

@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { securityHeaders } from "./src/lib/security-headers";
+import { cspEnforced, securityHeaders } from "./src/lib/security-headers";
 
 const nextConfig: NextConfig = {
   /** Geen `X-Powered-By: Next.js`: vertelt aanvallers gratis welk framework draait. */
@@ -40,14 +40,18 @@ const nextConfig: NextConfig = {
   /**
    * Security headers (REZA-regel "security en privacy by design",
    * Foutenpreventie-sectie 8 "Techniek"). De waarden en de onderbouwing
-   * staan in src/lib/security-headers.ts, inclusief de CSP die eerst in
-   * Report-Only meet (besluit 25-09-2026).
+   * staan in src/lib/security-headers.ts, inclusief de afdwingende CSP
+   * (sinds 17-11-2026; terugval: CSP_REPORT_ONLY=1).
    */
   async headers() {
     return [
       {
         source: "/:path*",
-        headers: securityHeaders({ isPreview: process.env.VERCEL_ENV === "preview" }),
+        headers: securityHeaders({
+          isPreview: process.env.VERCEL_ENV === "preview",
+          enforce: cspEnforced(process.env.CSP_REPORT_ONLY),
+          https: process.env.VERCEL === "1",
+        }),
       },
       {
         source: "/api/:path*",
