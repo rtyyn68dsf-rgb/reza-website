@@ -1,3 +1,5 @@
+import { strengthGuideTitle, strengthGuidePath } from "@/lib/strength-guide";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { BlogList } from "@/components/blog/BlogList";
 import { publishedBlogPosts } from "@/data/blog";
@@ -39,6 +41,7 @@ export default async function Blog({ params }: { params: Promise<{ locale: Local
       </PageIntro>
       <Chapter tight aria-label={blog.hero.title}>
         <Spread>
+          <p className="mb-6"><Link className="link" href={`/${locale}${strengthGuidePath}`}>{strengthGuideTitle[locale]}</Link></p>
           <BlogList posts={publishedBlogPosts} locale={locale} labels={blog} />
         </Spread>
       </Chapter>

@@ -33,7 +33,7 @@ export type PartnerKey = keyof typeof partners;
  * alleen bron, medium, campagne en de plek op de site (`content`).
  */
 export function partnerUrl(key: PartnerKey, content: string): string {
-  const url = new URL(partners[key].url);
+  const url = new URL(key === "rezaFit" ? "/" : "/gratis-proefles/", partners[key].url);
   url.searchParams.set("utm_source", "rezahealthandperformance");
   url.searchParams.set("utm_medium", "referral");
   url.searchParams.set("utm_campaign", key === "rezaFit" ? "persoonlijke_begeleiding" : "groepslessen");

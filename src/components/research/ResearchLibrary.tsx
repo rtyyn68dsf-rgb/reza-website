@@ -8,10 +8,12 @@ import type { StudySummary } from "@/data/studies";
 import { ResearchCard } from "@/components/research/ResearchCard";
 import { Button } from "@/components/ui/Button";
 import { StateMessage } from "@/components/ui/StateMessage";
+import { PAGE_SIZE, libraryPagePath } from "@/lib/library-pages";
 import { cn } from "@/lib/cn";
 
 type ResearchLibraryProps = {
   studies: StudySummary[];
+  page?: number;
   locale: Locale;
   onderzoeken: Dictionary["onderzoeken"];
 };
@@ -19,9 +21,6 @@ type ResearchLibraryProps = {
 type PillarFilter = Pillar | "alles";
 type RatingFilter = Rating | "alles";
 type SortValue = "newest" | "oldest" | "evidence" | "alpha";
-
-/** Hoeveel rijen er in één keer worden getoond. */
-const PAGE_SIZE = 25;
 
 /**
  * Zoeken en filteren in de onderzoeksbibliotheek.
@@ -38,7 +37,7 @@ const PAGE_SIZE = 25;
  * leeslaag, "nieuw deze ronde", sortering, actieve filters met één klik weg,
  * deelbare URL, sneltoets "/" en Escape.
  */
-export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibraryProps) {
+export function ResearchLibrary({ studies, locale, onderzoeken, page = 1 }: ResearchLibraryProps) {
   const controls = onderzoeken.controls;
   const searchInputId = useId();
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -151,8 +150,10 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
   }, [studies, searchIndex, query, pillar, rating, readableOnly, nieuwOnly, sort, locale]);
 
   const nieuwCount = useMemo(() => studies.filter((s) => s.isNieuw).length, [studies]);
-  const shown = filtered.slice(0, visible);
   const hasFilters = query.trim() !== "" || pillar !== "alles" || rating !== "alles" || readableOnly || nieuwOnly || sort !== "newest";
+
+  const offset = hasFilters ? 0 : (page - 1) * PAGE_SIZE;
+  const shown = filtered.slice(offset, offset + (hasFilters ? visible : PAGE_SIZE));
 
   const reset = useCallback(() => {
     setQuery("");
@@ -323,7 +324,14 @@ export function ResearchLibrary({ studies, locale, onderzoeken }: ResearchLibrar
               </li>
             ))}
           </ul>
-          {filtered.length > shown.length ? (
+          {!hasFilters && filtered.length > PAGE_SIZE ? (
+            <nav className="mt-8 flex flex-wrap gap-4" aria-label={locale === "nl" ? "Bibliotheekpagina’s" : "Library pages"}>
+              {Array.from({ length: Math.ceil(filtered.length / PAGE_SIZE) }, (_, i) => (
+                <a key={i} className="link p-2" aria-current={page === i + 1 ? "page" : undefined} href={`/${locale}${libraryPagePath(i + 1)}#bibliotheek`}>{i + 1}</a>
+              ))}
+            </nav>
+          ) : null}
+          {hasFilters && filtered.length > shown.length ? (
             <div className="mt-10 flex flex-col items-start gap-3 sm:items-center">
               <Button type="button" variant="secondary" onClick={() => setVisible((v) => v + PAGE_SIZE)}>
                 {controls.showMore}
