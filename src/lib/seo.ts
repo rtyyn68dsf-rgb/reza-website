@@ -33,7 +33,7 @@ export function buildScholarlyArticleJsonLd(params: {
   slug: string;
   headline: string;
   description: string;
-  datePublished: string;
+  dateModified?: string;
   citationUrl: string;
   citationName: string;
 }) {
@@ -45,7 +45,7 @@ export function buildScholarlyArticleJsonLd(params: {
     description: params.description,
     url,
     inLanguage: params.locale,
-    datePublished: `${params.datePublished}-01-01`,
+    dateModified: params.dateModified,
     isPartOf: {
       "@type": "CollectionPage",
       name: "REZA Evidence Library",

@@ -299,8 +299,8 @@ export const nl = {
     locations: {
       title: "Waar u kunt meedoen",
       note: "Lestijden, tarieven en aanmelden vindt u op de website van de locatie.",
-      baarn: { place: "Baarn", linkLabel: "Naar Open Air Baarn" },
-      amersfoort: { place: "Amersfoort", linkLabel: "Naar Open Air Amersfoort" },
+      baarn: { place: "Baarn", linkLabel: "Vraag een proefles aan in Baarn" },
+      amersfoort: { place: "Amersfoort", linkLabel: "Vraag een proefles aan in Amersfoort" },
     },
     community: {
       eyebrow: "Community",

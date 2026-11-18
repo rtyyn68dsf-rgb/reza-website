@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
     const legalCampaign =
       "https://rezalegal.nl/ai-solutions?utm_source=reza_health&utm_medium=referral&utm_campaign=brand_separation";
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www\\.rezahealthandperformance\\.nl" }],
+        destination: "https://rezahealthandperformance.nl/:path*",
+        permanent: true,
+      },
       // Ingetrokken 23-09-2026: de opgegeven bron (DOI 10.3389/fspor.2025.1536360) is een
       // enquête onder 154 physique-atleten, geen meta-analyse; de getoonde conclusie was
       // niet uit die bron herleidbaar. Tijdelijke redirect naar de bibliotheek.

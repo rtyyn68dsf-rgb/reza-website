@@ -248,8 +248,8 @@ export const en: Dictionary = {
     locations: {
       title: "Where you can join in",
       note: "Class times, prices and sign-up are on each location's own website.",
-      baarn: { place: "Baarn", linkLabel: "Go to Open Air Baarn" },
-      amersfoort: { place: "Amersfoort", linkLabel: "Go to Open Air Amersfoort" },
+      baarn: { place: "Baarn", linkLabel: "Book a trial class in Baarn" },
+      amersfoort: { place: "Amersfoort", linkLabel: "Book a trial class in Amersfoort" },
     },
     community: {
       eyebrow: "Community",

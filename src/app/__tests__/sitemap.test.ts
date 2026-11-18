@@ -5,7 +5,7 @@ import { studies } from "@/data/studies";
 import { publishedBlogPosts } from "@/data/blog";
 import { locales } from "@/i18n/config";
 
-const PAGE_ROUTES = 10; // Home, onderzoeken, blog, groepslessen, strength-tracker, over-reza, contact, privacy, cookies, disclaimer (11-11-2026: begeleiding, werkwijze, maaltijdbriefing vervallen)
+const PAGE_ROUTES = 11; // Home, onderzoeken, blog, groepslessen, strength-tracker, over-reza, contact, privacy, cookies, disclaimer (11-11-2026: begeleiding, werkwijze, maaltijdbriefing vervallen)
 
 describe("sitemap", () => {
   const entries = sitemap();
@@ -45,6 +45,12 @@ describe("sitemap", () => {
       (entry) => entry.lastModified instanceof Date && entry.lastModified.toISOString().slice(0, 10) === today,
     );
     expect(allToday).toBe(false);
+  });
+
+  it("gebruikt de eigen revisiedatum per gepubliceerd artikel", () => {
+    for (const post of publishedBlogPosts) {
+      expect(entries.find(entry => entry.url.endsWith("/nl/blog/" + post.slug))?.lastModified).toBe(post.laatstBijgewerktOp || post.gepubliceerdOp);
+    }
   });
 
   it("geeft de homepage de hoogste prioriteit", () => {

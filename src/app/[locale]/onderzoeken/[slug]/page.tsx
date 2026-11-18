@@ -1,3 +1,4 @@
+import { guideStudySlugs, strengthGuideTitle, strengthGuidePath } from "@/lib/strength-guide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,14 +20,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const study = getStudyBySlug(slug);
   if (!study) return {};
   const d = getDictionary(locale);
-  const title = `${study.topic[locale]} | ${d.onderzoeken.eyebrow}`;
+  const heading = study.plainTitle?.[locale] ?? study.topic[locale];
+  const title = `${heading} | ${d.onderzoeken.eyebrow}`;
   // Meta-omschrijvingen boven ~160 tekens worden afgekapt; inkorten op een woordgrens.
   const description = truncateForMeta(study.summary[locale]);
   return {
     title,
     description,
     alternates: buildAlternates(locale, `/onderzoeken/${slug}`),
-    ...buildSocialCard({ locale, path: `/onderzoeken/${slug}`, title: study.topic[locale], description, siteName: d.meta.siteName }),
+    ...buildSocialCard({ locale, path: `/onderzoeken/${slug}`, title: heading, description, siteName: d.meta.siteName }),
   };
 }
 
@@ -89,7 +91,7 @@ export default async function StudyDetail({ params }: { params: Promise<{ locale
               slug,
               headline: study.topic[locale],
               description: study.summary[locale],
-              datePublished: String(study.year),
+              dateModified: study.lastUpdated,
               citationUrl: study.url,
               citationName: `${study.authors} (${study.year}). ${study.journal}.`,
             }),
@@ -253,6 +255,7 @@ export default async function StudyDetail({ params }: { params: Promise<{ locale
         </Spread>
       </Chapter>
 
+      {guideStudySlugs.has(slug) && <Chapter tight><Link className="link" href={`/${locale}${strengthGuidePath}`}>{strengthGuideTitle[locale]}</Link></Chapter>}
       {previous || next ? (
         <Chapter tight ruled aria-label={pillarLabel}>
           <nav aria-label={pillarLabel} className="grid gap-6 sm:grid-cols-2">

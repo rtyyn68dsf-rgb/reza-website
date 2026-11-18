@@ -1,3 +1,4 @@
+import { guideArticles, strengthGuideTitle, strengthGuidePath } from "@/lib/strength-guide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -178,6 +179,7 @@ export default async function BlogArtikel({ params }: { params: Promise<{ locale
         </Spread>
       </Chapter>
 
+      {guideArticles.some(article => article.slug === post.slug) && <Chapter tight><Link className="link" href={`/${locale}${strengthGuidePath}`}>{strengthGuideTitle[locale]}</Link></Chapter>}
       {gerelateerd.length > 0 ? (
         <Chapter tight ruled aria-labelledby="gerelateerd">
           <Spread margin={<h2 id="gerelateerd" className="label">{blog.relatedTitle}</h2>}>
