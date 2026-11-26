@@ -107,7 +107,6 @@ export function meaningfulActionEvent(href: string): string | null {
   if (href.includes("/quickscan")) return "quickscan_start";
   // Doorverwijzingen (11-11-2026), herkend aan de campagne uit src/data/partners.ts.
   if (href.includes("utm_campaign=groepslessen")) return "group_class_referral";
-  if (href.includes("utm_campaign=persoonlijke_begeleiding")) return "personal_coaching_referral";
   if (href.includes("/contact") || href.startsWith("mailto:") || href.startsWith("tel:")) {
     return "contact_start";
   }

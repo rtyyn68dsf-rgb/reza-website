@@ -3,8 +3,8 @@ import { errorCopy } from "../error-copy";
 /**
  * Nederlandse content, primaire taal.
  *
- * Koerswijziging 11 november 2026 (besluit Roberto Djaló): REZA Health &
- * Performance geeft geen 1-op-1- of 1-op-2-training meer. De site is een
+ * Koerswijziging 11 november 2026 (besluit Roberto Djaló), bijgesteld op
+ * 26 november 2026: REZA geeft weer 1-op-1 training (REZA Fit vervalt). De site is een
  * plek om te informeren, te inspireren en door te verwijzen:
  * - kennis: de onderzoeksbibliotheek (wekelijks aangevuld) en de artikelen
  *   (maandelijks), de bestemming van de Instagram-funnel;
@@ -13,7 +13,7 @@ import { errorCopy } from "../error-copy";
  * - in het verschiet (2028): indoor high performance training, bewust zonder
  *   datum, naam of details;
  * - wie wil sporten: groepslessen bij Open Air Baarn en Open Air Amersfoort,
- *   persoonlijke begeleiding bij REZA Fit (adressen in src/data/partners.ts).
+ *   1-op-1 training bij REZA zelf, sinds 26-11-2026 (adressen in src/data/partners.ts).
  * Waar de dienst-copy van vóór 11-11-2026 terechtkwam: CONTENT_MIGRATION_LEDGER.md.
  *
  * Vaste regel: geen verzonnen prijzen, testimonials, keurmerken of
@@ -39,6 +39,7 @@ export const nl = {
     blog: "Blogs",
     strengthTracker: "Strength Tracker",
     groepslessen: "Groepslessen",
+    personalTraining: "1-op-1 training",
     contact: "Contact",
     privacy: "Privacyverklaring",
     cookies: "Cookieverklaring",
@@ -50,6 +51,7 @@ export const nl = {
         onderzoeken: "Openbare bibliotheek met onderzoek, in gewone taal",
         strengthTracker: "Het gezondheidscentrum in uw broekzak · zomer 2027",
         groepslessen: "Buiten sporten in Baarn en Amersfoort",
+        personalTraining: "Krachttraining op basis van onderzoek",
         overReza: "Wie erachter zit en waar REZA naartoe gaat",
       },
     },
@@ -113,6 +115,17 @@ export const nl = {
       facts: "Gratis te lezen · geen account nodig · elke maand een nieuwe blog",
       human: "Onder redactie van Roberto Djaló, oprichter van REZA.",
     },
+    /**
+     * Drie ingangen in één oogopslag (26-11-2026): blogs, bibliotheek en
+     * Performance Profile even zichtbaar, als rustige index in plaats van
+     * harde knoppen. `{count}` komt live uit de data.
+     */
+    routes: {
+      label: "Waar wilt u beginnen?",
+      blogs: { title: "Blogs", description: "Eén vraag uit de praktijk per maand, helder uitgelegd.", meta: "{count} artikelen" },
+      library: { title: "Onderzoeksbibliotheek", description: "Elke studie met bewijskracht, ook als het tegenvalt.", meta: "{count} publicaties" },
+      profile: { title: "Performance Profile", description: "Zie welke factor uw vooruitgang nu het meest remt.", meta: "4 minuten" },
+    },
     /** Regel boven de hero: studies uit de laatste actualiteitenronde (15-11-2026). */
     newResearch: {
       badge: "Nieuw",
@@ -174,9 +187,9 @@ export const nl = {
     groups: {
       eyebrow: "Samen sporten",
       title: "Liever zelf in beweging?",
-      lead: "Roberto geeft groepslessen in de buitenlucht, bij Open Air Baarn en Open Air Amersfoort: onder begeleiding, in een groep die op u rekent. Zoekt u persoonlijke begeleiding, 1-op-1 of 1-op-2, dan kunt u terecht bij REZA Fit.",
+      lead: "Roberto geeft groepslessen in de buitenlucht, bij Open Air Baarn en Open Air Amersfoort: onder begeleiding, in een groep die op u rekent. Liever persoonlijk? REZA geeft 1-op-1 training, gericht op spierversterking en gebaseerd op onderzoek.",
       linkLabel: "Over de groepslessen",
-      rezaFitLabel: "Naar REZA Fit",
+      personalLabel: "Over 1-op-1 training",
     },
     /** Bewust vaag (besluit Roberto 11-11-2026): geen naam, geen datum, geen details. */
     next: {
@@ -188,7 +201,7 @@ export const nl = {
   },
   /**
    * Contact (11-11-2026): geen formulier meer. Algemene vragen per e-mail;
-   * wie wil sporten, gaat naar de groepslessen of naar REZA Fit.
+   * wie wil sporten, gaat naar de groepslessen of naar de 1-op-1 training.
    */
   contact: {
     meta: {
@@ -200,11 +213,11 @@ export const nl = {
       eyebrow: "Contact",
       title: "Contact",
       lead: "Een vraag over een blog of een onderzoek in de bibliotheek, een idee voor een samenwerking of interesse in de Strength Tracker? Stuur een e-mail. U krijgt een persoonlijk antwoord.",
-      note: "REZA Health & Performance geeft zelf geen persoonlijke training meer. Wilt u sporten onder begeleiding, dan vindt u hieronder waar dat kan.",
+      note: "Wilt u sporten onder begeleiding? Hieronder ziet u de twee mogelijkheden: in een groep of 1-op-1.",
     },
     /** Getoond aan bezoekers die van de uitslag van het Performance Profile komen (?bron=performance-profile). */
     profileNotice:
-      "Dank u voor het invullen van uw Performance Profile. REZA Health & Performance geeft zelf geen persoonlijke training meer. Wilt u met uw uitslag aan de slag onder begeleiding? Kies hieronder: samen sporten in een groep, of persoonlijke begeleiding bij REZA Fit.",
+      "Dank u voor het invullen van uw Performance Profile. Wilt u met uw uitslag aan de slag onder begeleiding? Kies hieronder: samen sporten in een groep, of 1-op-1 training bij REZA.",
     /** Openbaar contactadres (staat ook in de disclaimer). */
     emailLabel: "E-mail",
     email: "info@rezahealthandperformance.nl",
@@ -216,9 +229,9 @@ export const nl = {
         linkLabel: "Bekijk de groepslessen",
       },
       personal: {
-        title: "1-op-1 of 1-op-2",
-        description: "Persoonlijke begeleiding door gecertificeerde trainers bij REZA Fit.",
-        linkLabel: "Naar REZA Fit",
+        title: "1-op-1",
+        description: "Persoonlijke training gericht op spierversterking, gebaseerd op onderzoek.",
+        linkLabel: "Bekijk de 1-op-1 training",
       },
     },
   },
@@ -253,7 +266,7 @@ export const nl = {
         "De kennis staat voorop. De onderzoeksbibliotheek wordt elke week aangevuld en elke maand verschijnt er een nieuwe blog. Iedereen kan het lezen, zonder account en zonder verkooppraatje. Waar het bewijs dun is, staat dat erbij.",
         "Daarnaast bouwt REZA Health & Performance aan de REZA Strength Tracker: het gezondheidscentrum in uw broekzak, met training, voeding, wandelen en gezondheid in één app en een coach die meekijkt. Dat gebeurt samen met REZA Legal en REZA AI Solutions. De app wordt verwacht in de zomer van 2027.",
         "En er is meer in voorbereiding, op het gebied van Indoor High Performance Training. Daarover volgt meer in 2028.",
-        "Persoonlijke training geeft REZA Health & Performance zelf niet meer. Roberto staat wel elke week op de vloer, in de groepslessen van Open Air Baarn en Open Air Amersfoort. Voor 1-op-1- en 1-op-2-begeleiding verwijzen we naar REZA Fit.",
+        "Wie persoonlijk wil trainen, kan bij REZA terecht voor 1-op-1 training: gericht op spierversterking en uitsluitend gebaseerd op wat onderzoek laat zien. Daarnaast staat Roberto elke week op de vloer, in de groepslessen van Open Air Baarn en Open Air Amersfoort.",
       ],
     },
     naam: {
@@ -278,18 +291,75 @@ export const nl = {
   },
   /**
    * Groepslessen (11-11-2026): Roberto's passie voor sport, de twee
-   * Open Air-locaties en de doorverwijzing naar REZA Fit voor persoonlijke
-   * begeleiding. Voordelen zonder verzonnen effectclaims: de ene
+   * Open Air-locaties en de verwijzing naar de eigen 1-op-1 training
+   * (26-11-2026, REZA Fit vervalt). Voordelen zonder verzonnen effectclaims: de ene
    * onderzoeksuitspraak is de eerder gereviewde formulering met bron
    * (Momma e.a. 2022); de rest is praktijkervaring en staat er ook zo.
    * Lestijden, prijzen en aanmelden staan bewust niet hier maar op de
    * websites van de locaties zelf.
    */
+  /**
+   * 1-op-1 training (26-11-2026, besluit Roberto): terug op de site, smal
+   * gehouden. Spierversterking als kern, uitsluitend onderbouwd. Geen
+   * prijzen, locatie of namen van trainers tot die vaststaan; de enige
+   * richtlijnclaim is de Beweegrichtlijn van de Gezondheidsraad (2017).
+   */
+  personalTraining: {
+    meta: {
+      title: "1-op-1 krachttraining op basis van onderzoek | REZA",
+      description:
+        "Persoonlijke training gericht op spierversterking en uitsluitend gebaseerd op onderzoek: de training die een arts of fysiotherapeut u zou aanraden, met iemand naast u die de dosis bewaakt.",
+    },
+    eyebrow: "1-op-1 training",
+    title: "Sterker worden, zoals het onderzoek het voorschrijft",
+    lead: "Uw arts of fysiotherapeut zegt het al jaren: werk aan uw spierkracht. REZA maakt daar een vast plan van. 1-op-1, gericht op spierversterking en uitsluitend gebaseerd op wat onderzoek laat zien.",
+    facts: {
+      formLabel: "Vorm",
+      formValue: "1-op-1",
+      focusLabel: "Focus",
+      focusValue: "Spierversterking",
+      basisLabel: "Basis",
+      basisValue: "Onderzoek, geen trends",
+    },
+    principlesTitle: "Hoe de training werkt",
+    principles: [
+      {
+        title: "Spierversterking als kern",
+        body: "De Gezondheidsraad adviseert volwassenen om minstens twee keer per week spier- en botversterkende activiteiten te doen. Dat advies is het uitgangspunt: de grote spiergroepen, met oefeningen die u ook over tien jaar nog kunt doen.",
+      },
+      {
+        title: "De dosis bewaakt",
+        body: "We beginnen bij wat u nu aankunt en bouwen de belasting stap voor stap op. Naast u staat iemand die elke herhaling ziet, de techniek bijstuurt en het gewicht aanpast aan uw dag in plaats van aan een schema.",
+      },
+      {
+        title: "Alleen wat onderbouwd is",
+        body: "Elke keuze is terug te voeren op onderzoek, en dat onderzoek staat openbaar in de bibliotheek. Waar het bewijs dun is, zeggen we dat. Geen trends, geen beloftes die de wetenschap niet waarmaakt.",
+      },
+    ],
+    forWhomTitle: "Voor wie",
+    forWhom: [
+      "U heeft van uw arts of fysiotherapeut gehoord dat u sterker moet worden, en wilt dat goed en veilig doen.",
+      "U wilt blijven kunnen wat u belangrijk vindt: tillen, traplopen, met de kleinkinderen op de grond spelen.",
+      "U heeft een tijd stilgezeten en wilt weer beginnen, met iemand die het tempo bewaakt.",
+    ],
+    sourcesLabel: "Uit de bibliotheek",
+    sources: [
+      { label: "Momma e.a. 2022: spierversterkende activiteit en risico op ernstige aandoeningen", slug: "spierversterkende-activiteit-risico-ernstige-aandoeningen" },
+      { label: "Lee 2020: knijpkracht en ziektespecifieke sterfte bij ouderen", slug: "knijpkracht-en-sterfte-bij-ouderen" },
+    ],
+    boundaryTitle: "Grenzen van de training",
+    boundary:
+      "REZA traint binnen sport en algemene gezondheid. We stellen geen diagnoses en behandelen geen medische aandoeningen; de training vervangt geen fysiotherapie. Bent u onder behandeling, dan stemmen we af met wat uw arts of fysiotherapeut adviseert.",
+    closing: "Benieuwd of 1-op-1 training bij u past? Stuur een e-mail met uw vraag of situatie. U krijgt een persoonlijk antwoord.",
+    cta: "Mail voor een kennismaking",
+    ctaSecondary: "Lees eerst het onderzoek",
+    microcopy: "Tarieven en planning bespreken we in de kennismaking, zodra duidelijk is wat bij u past.",
+  },
   groepslessen: {
     meta: {
       title: "Groepslessen buiten in Baarn en Amersfoort | REZA",
       description:
-        "Sporten onder begeleiding, in een groep en in de buitenlucht: de groepslessen van Roberto Djaló bij Open Air Baarn en Open Air Amersfoort. Liever 1-op-1? Kijk bij REZA Fit.",
+        "Sporten onder begeleiding, in een groep en in de buitenlucht: de groepslessen van Roberto Djaló bij Open Air Baarn en Open Air Amersfoort. Liever 1-op-1? Dat kan ook bij REZA.",
     },
     eyebrow: "Groepslessen",
     title: "Samen sporten, buiten en onder begeleiding",
@@ -332,13 +402,13 @@ export const nl = {
       ],
     },
     personal: {
-      eyebrow: "Persoonlijke begeleiding",
-      title: "Liever 1-op-1 of 1-op-2?",
-      body: "Wilt u meer persoonlijke begeleiding en een hogere lat? Bij REZA Fit staan gecertificeerde trainers voor u klaar, alleen of samen met iemand anders. Zij helpen u op een laagdrempelige manier fitter en sterker te worden en u beter te voelen, met een plan dat bij u past.",
-      linkLabel: "Naar REZA Fit",
+      eyebrow: "1-op-1 training",
+      title: "Liever 1-op-1?",
+      body: "Wilt u persoonlijke aandacht voor elke herhaling? REZA geeft 1-op-1 training, gericht op sterker worden en uitsluitend gebaseerd op onderzoek: de training die een arts of fysiotherapeut u zou aanraden, met iemand naast u die de dosis bewaakt.",
+      linkLabel: "Bekijk de 1-op-1 training",
     },
     transparency:
-      "Open Air Baarn, Open Air Amersfoort en REZA Fit zijn zelfstandige ondernemingen met een eigen aanbod, eigen tarieven en eigen voorwaarden. Aanmelden gaat via hun eigen website.",
+      "Open Air Baarn en Open Air Amersfoort zijn zelfstandige ondernemingen met een eigen aanbod, eigen tarieven en eigen voorwaarden. Aanmelden gaat via hun eigen website.",
     closing: "Nog niet zover? Lees eerst wat het onderzoek zegt.",
     ctaPrimary: "Lees de blogs",
     ctaSecondary: "Bekijk de onderzoeksbibliotheek",

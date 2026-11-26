@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LogoLockup } from "@/components/ui/Logo";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
@@ -28,6 +28,7 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
       title: footer.groups.reza,
       links: [
         { href: `/${locale}/strength-tracker`, label: nav.strengthTracker },
+        { href: `/${locale}/personal-training`, label: nav.personalTraining },
         { href: `/${locale}/groepslessen`, label: nav.groepslessen },
         { href: `/${locale}/over-reza`, label: nav.overReza },
         { href: `/${locale}/contact`, label: nav.contact },
@@ -47,7 +48,7 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
     <footer className="mt-auto border-t border-rule bg-sheet">
       <div className="page-wrap grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:py-20">
         <div className="max-w-sm">
-          <Image src="/brand/reza-logo-nav.png" alt={dictionary.meta.siteName} width={112} height={112} className="h-20 w-20 sm:h-28 sm:w-28" />
+          <LogoLockup label={dictionary.meta.siteName} />
           <p className="mt-5 text-small text-fg-muted">{footer.tagline}</p>
           <dl className="mt-6 text-small">
             <dt className="label">{footer.locationLabel}</dt>

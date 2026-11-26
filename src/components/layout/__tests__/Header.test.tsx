@@ -73,7 +73,7 @@ describe("Header hoofdmenu", () => {
 
     const desktopNav = container.querySelector('nav[aria-label="Hoofdnavigatie"]');
     const hrefs = [...(desktopNav?.querySelectorAll("a") ?? [])].map((a) => a.getAttribute("href"));
-    expect(hrefs).toEqual(["/nl/onderzoeken", "/nl/strength-tracker", "/nl/groepslessen", "/nl/over-reza"]);
+    expect(hrefs).toEqual(["/nl/onderzoeken", "/nl/strength-tracker", "/nl/personal-training", "/nl/groepslessen", "/nl/over-reza"]);
     expect(desktopNav?.querySelector('a[aria-current="page"]')?.getAttribute("href")).toBe("/nl/onderzoeken");
     for (const path of ["begeleiding", "werkwijze", "maaltijdbriefing", "strength-log", "contact"]) {
       expect(hrefs).not.toContain(`/nl/${path}`);

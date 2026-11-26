@@ -15,8 +15,8 @@ type NavLink = { href: string; label: string; description?: string };
 /**
  * Header (koerswijziging 11 november 2026).
  *
- * Desktop (≥1024px): vier menu-items — Onderzoeksbibliotheek, Strength
- * Tracker, Groepslessen, Over REZA — zonder uitklapmenu. Rechts de taalwissel
+ * Desktop (≥1280px, sinds 26-11-2026): vijf menu-items — Onderzoeksbibliotheek,
+ * Strength Tracker, 1-op-1 training, Groepslessen, Over REZA — zonder uitklapmenu. Rechts de taalwissel
  * en de enige gouden knop: de artikelen, de eerste bestemming van de funnel
  * (Instagram → artikel → bibliotheek).
  *
@@ -43,6 +43,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
   const primary: NavLink[] = [
     { href: `/${locale}/onderzoeken`, label: nav.onderzoeken, description: nav.menu.descriptions.onderzoeken },
     { href: `/${locale}/strength-tracker`, label: nav.strengthTracker, description: nav.menu.descriptions.strengthTracker },
+    { href: `/${locale}/personal-training`, label: nav.personalTraining, description: nav.menu.descriptions.personalTraining },
     { href: `/${locale}/groepslessen`, label: nav.groepslessen, description: nav.menu.descriptions.groepslessen },
     { href: `/${locale}/over-reza`, label: nav.overReza, description: nav.menu.descriptions.overReza },
   ];
@@ -110,7 +111,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
       <div className="page-wrap flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
         <Logo href={`/${locale}`} label={dictionary.meta.siteName} />
 
-        <nav aria-label={dictionary.a11y.mainNav} className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <nav aria-label={dictionary.a11y.mainNav} className="hidden items-center gap-6 xl:flex 2xl:gap-7">
           {primary.map((item) => (
             <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={topLink(isActive(item.href))}>
               {item.label}
@@ -118,7 +119,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
           ))}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-4 lg:flex">
+        <div className="hidden shrink-0 items-center gap-4 xl:flex">
           <Link
             href={switchedPath}
             hrefLang={otherLocale}
@@ -129,12 +130,12 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
           >
             {otherLocale.toUpperCase()}
           </Link>
-          <Button href={ctaHref} data-cta="primary" data-cta-surface="header">
+          <Button href={ctaHref} size="sm" data-cta="primary" data-cta-surface="header">
             {nav.cta}
           </Button>
         </div>
 
-        <div className="-mr-2 flex items-center gap-1 lg:hidden">
+        <div className="-mr-2 flex items-center gap-1 xl:hidden">
           <Link
             href={switchedPath}
             hrefLang={otherLocale}
@@ -167,7 +168,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
         <div
           id={panelId}
           ref={panelRef}
-          className={cn(styles.panel, "fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain border-t border-rule bg-background lg:hidden")}
+          className={cn(styles.panel, "fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain border-t border-rule bg-background xl:hidden")}
         >
           <nav aria-label={dictionary.a11y.mobileNav} className="page-wrap flex min-h-full flex-col pb-8 pt-5">
             <Button href={ctaHref} size="lg" className="w-full" onClick={() => setMenuOpen(false)} data-cta="primary" data-cta-surface="mobile_menu">

@@ -4,7 +4,6 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
-import { partnerUrl } from "@/data/partners";
 import { noBreak } from "@/lib/no-break";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -16,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 /**
  * Contact (11-11-2026): geen formulier meer. Algemene vragen per e-mail;
  * wie wil sporten onder begeleiding, kiest tussen de groepslessen (Open Air)
- * en persoonlijke begeleiding bij REZA Fit.
+ * en de eigen 1-op-1 training (sinds 26-11-2026; REZA Fit vervalt).
  *
  * `?bron=performance-profile` (alleen NL) blijft werken: de uitslag van het
  * Performance Profile linkt hierheen. De bezoeker krijgt een bedankregel en
@@ -77,14 +76,13 @@ export default async function Contact({
               <p className="font-display text-h4 text-fg">{noBreak(routes.personal.title)}</p>
               <p className="mt-2 text-small text-fg-muted">{routes.personal.description}</p>
               <Button
-                href={partnerUrl("rezaFit", vanProfiel ? "contact_profiel" : "contact")}
-                variant="secondary"
+                href={`/${locale}/personal-training`}
+                variant="outline"
                 className="mt-6"
                 data-cta="secondary"
-                data-cta-surface="contact"
+                data-cta-surface={vanProfiel ? "contact_profiel" : "contact"}
               >
                 {routes.personal.linkLabel}
-                <span className="sr-only"> ({dictionary.a11y.externalLink})</span>
               </Button>
             </li>
           </ul>

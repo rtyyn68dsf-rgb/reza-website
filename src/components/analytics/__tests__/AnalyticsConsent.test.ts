@@ -37,10 +37,9 @@ describe("meaningfulActionEvent", () => {
     expect(meaningfulActionEvent("https://example.test/?utm_campaign=performance_profile")).toBe("performance_profile_start");
   });
 
-  it("herkent doorverwijzingen naar de groepslessen en naar REZA Fit", () => {
+  it("herkent doorverwijzingen naar de groepslessen", () => {
     expect(meaningfulActionEvent(partnerUrl("openAirBaarn", "test"))).toBe("group_class_referral");
     expect(meaningfulActionEvent(partnerUrl("openAirAmersfoort", "test"))).toBe("group_class_referral");
-    expect(meaningfulActionEvent(partnerUrl("rezaFit", "test"))).toBe("personal_coaching_referral");
   });
 
   it("behoudt contactattributie en negeert overige links", () => {

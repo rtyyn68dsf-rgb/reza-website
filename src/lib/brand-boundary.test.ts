@@ -13,7 +13,8 @@ function sourceFiles(directory: string): string[] {
 /*
  * Koerswijziging 11-11-2026 (besluit Roberto Djaló): REZA Health & Performance
  * noemt voortaan bewust REZA AI Solutions (mede-ontwikkelaar van de Strength
- * Tracker) en verwijst naar Open Air Baarn, Open Air Amersfoort en REZA Fit.
+ * Tracker) en verwijst naar Open Air Baarn en Open Air Amersfoort. REZA Fit
+ * vervalt op 26-11-2026: de samenwerking gaat niet door.
  * Die namen zijn daarom uit de verboden lijst gehaald. De externe leadmerken
  * blijven buiten de site, en de adressen van de doorverwijzingen staan op één
  * plek (src/data/partners.ts).
@@ -29,6 +30,14 @@ describe("publieke merkgrens", () => {
   it("houdt de lanceerdatum van 2028 geheim: alleen het jaar mag publiek (besluit 11-11-2026)", () => {
     const publicSource = files.map((path) => readFileSync(path, "utf8")).join("\n");
     expect(publicSource).not.toMatch(/1\s+(januari|january)\s+2028|(januari|january)\s+1,?\s+2028|2028-01-01/i);
+  });
+
+  it("noemt REZA Fit nergens meer op de site (26-11-2026)", () => {
+    const publicSource = files
+      .filter((path) => !/\.test\.tsx?$/.test(path))
+      .map((path) => readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ""))
+      .join("\n");
+    expect(publicSource).not.toMatch(/REZA\s?Fit|rezafit\.nl/i);
   });
 
   it("zet de adressen van de doorverwijzingen alleen in src/data/partners.ts", () => {

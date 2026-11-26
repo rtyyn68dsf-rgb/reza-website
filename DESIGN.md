@@ -7,18 +7,18 @@ description: >
   beschrijft exact dezelfde waarden. Wie het een wijzigt, wijzigt het ander mee
   in dezelfde commit. Er bestaat geen tweede of oud systeem naast dit systeem.
 colors:
-  canvas: "#100f0d"
+  canvas: "#0e0d0b"
   sheet: "#181613"
   sheet-raised: "#1f1d19"
-  bone: "#f1ece3"
+  bone: "#f2f0ea"
   bone-muted: "#c9c1b3"
   bone-subtle: "#a39a8b"
-  gold: "#c8a46a"
-  gold-hover: "#d8bc84"
+  gold: "#cfaf78"
+  gold-hover: "#ddc293"
   rule: "rgb(241 236 227 / 13%)"
   rule-strong: "#7d7466"
   error: "#e2665c"
-  evidence-a: "#c8a46a"
+  evidence-a: "#cfaf78"
   evidence-b: "#a8895a"
   evidence-c: "#8a7f6c"
   evidence-d: "#706858"
@@ -38,7 +38,7 @@ typography:
     display: "clamp(2.25rem, 1.55rem + 3.3vw, 4.75rem) / 1.02"
     numeral: "clamp(3rem, 2.2rem + 4vw, 5.5rem) / 1"
 rounded:
-  control: 4px
+  control: 6px
   sheet: 2px
 spacing:
   gutter: "clamp(1.25rem, 0.7rem + 2.6vw, 3rem)"
@@ -73,14 +73,14 @@ Bron van waarheid: `src/app/globals.css`. Deze pagina en die CSS zijn één syst
 
 | Token (CSS) | Tailwind | Waarde | Rol | Contrast op canvas / sheet / raised |
 | --- | --- | --- | --- | --- |
-| `--canvas` | `bg-background` | `#100f0d` | Basisvlak van elke pagina | – |
+| `--canvas` | `bg-background` | `#0e0d0b` (Obsidian Web) | Basisvlak van elke pagina | – |
 | `--sheet` | `bg-sheet` | `#181613` | Het ene hoofdstuk dat moet opvallen, formuliervel | – |
 | `--sheet-raised` | `bg-raised` | `#1f1d19` | Performance Folio, dropdown, cookiebanner | – |
-| `--bone` | `text-fg` | `#f1ece3` | Koppen, primaire tekst | 16,3 / 15,4 / 14,3 |
+| `--bone` | `text-fg` | `#f2f0ea` (Ivory) | Koppen, primaire tekst | 16,3 / 15,4 / 14,3 |
 | `--bone-muted` | `text-fg-muted` | `#c9c1b3` | Lopende tekst, leads | 10,7 / 10,1 / 9,4 |
 | `--bone-subtle` | `text-fg-subtle` | `#a39a8b` | Labels, metadata | 6,9 / 6,5 / 6,1 |
-| `--gold` | `bg-gold`, `text-gold` | `#c8a46a` | Primaire actie, focus, actieve status | 8,2 / 7,7 / 7,2 |
-| `--gold-hover` | `bg-gold-hover` | `#d8bc84` | Hover van de primaire knop | 10,4 / 9,8 / 9,2 |
+| `--gold` | `bg-gold`, `text-gold` | `#cfaf78` (Matte Gold Web) | Primaire actie, focus, actieve status | 8,2 / 7,7 / 7,2 |
+| `--gold-hover` | `bg-gold-hover` | `#ddc293` | Hover van de primaire knop | 10,4 / 9,8 / 9,2 |
 | `--rule` | `border-rule` | `rgb(241 236 227 / 13%)` | Decoratieve haarlijnen tussen rijen en hoofdstukken | 1,4 (decoratief) |
 | `--rule-strong` | `border-rule-strong` | `#7d7466` | Randen van invoervelden en secundaire knoppen | 4,2 / 3,9 / 3,7 |
 | `--error` | `text-error`, `border-error` | `#e2665c` | Foutmeldingen | 5,7 / 5,4 / 5,0 |
@@ -101,7 +101,7 @@ Regels:
 
 | Token | Waarde | Betekenis | Contrast canvas / raised |
 | --- | --- | --- | --- |
-| `--evidence-a` | `#c8a46a` | A, hoog vertrouwen | 8,2 / 7,2 |
+| `--evidence-a` | `#cfaf78` | A, hoog vertrouwen | 8,2 / 7,2 |
 | `--evidence-b` | `#a8895a` | B, redelijk vertrouwen | 5,8 / 5,1 |
 | `--evidence-c` | `#8a7f6c` | C, voorzichtig interpreteren | 4,9 / 4,3 |
 | `--evidence-d` | `#706858` | D, niet bruikbaar als basis | 3,5 / 3,1 |
@@ -138,6 +138,7 @@ Twee families, beide self-hosted onder de SIL Open Font License (`src/fonts/`, l
 Regels:
 
 - **Geen tekst kleiner dan 14px**, ook geen labels. Geen getrackte hoofdletters, geen monospace als decoratie.
+  Uitzondering: het woordmerk in de logo-lockup (Brand Guidelines 2.0); dat is een logotype, geen tekst.
   Enige uitzondering: de regel "Health & Performance" in het logo (`Logo.tsx`, 11px, licht gespatieerd). Die hoort
   bij het beeldmerk en is geen lopende tekst; de naam staat ook in de paginatitel en de footer.
 - Regellengte voor lopende tekst: `measure` (35em, ±65–70 tekens). Leesweergave: `prose-reza` (zelfde breedte).
@@ -168,7 +169,7 @@ Opbouw van een pagina:
 
 ## 4. Randen, radius en diepte
 
-- `--radius-control: 4px` voor knoppen, velden, radio-opties en filterpillen. `--radius-sheet: 2px` voor vellen
+- `--radius-control: 6px` voor knoppen, velden, radio-opties en filterpillen. `--radius-sheet: 2px` voor vellen
   (folio, formuliervel, dropdown). Geen pilvormen, geen ronde kaarten.
 - **Diepte komt van vlakken en lijnen, niet van schaduw.** Drie vlakken (canvas, sheet, raised) en twee lijnen
   (rule, rule-strong). Geen `box-shadow`, geen `backdrop-filter`, geen filmkorrel, geen radial washes. Een test
@@ -314,3 +315,16 @@ Dit systeem vervangt per 14 oktober 2026 het systeem "The Private Atelier" (14 a
 en een radiale goudwas. De volledige motivatie staat in `REDESIGN_AUDIT.md`; de oude waarden staan in de
 git-geschiedenis van dit bestand. De REZA Strength Log-app (repository `rtyyn68dsf-rgb/REZA-`) gebruikt nog een
 eigen, oudere tokenset en is bij deze redesign niet aangepast.
+
+
+## Herziening 26 november 2026: merk 2.0 en bediening
+
+- **Logo:** het Sarcomere-beeldmerk (`src/components/ui/RezaMark.tsx`, vector uit Brand Guidelines 2.0) met het
+  woordmerk in kapitalen (`Logo.tsx`). Favicon, `icon.svg` en `apple-icon.png` volgen hetzelfde merk.
+- **Kleur:** canvas, ivoor en goud gelijkgetrokken met de merkrichtlijnen. Zilver/platina is vervallen.
+- **Knoppen:** één gevuld vlak per scherm (mat goud). Elke tweede route is `outline`/`secondary`: goudrand 52%
+  (≥3:1), ivoren tekst, bij hover volle goudrand en `--gold-wash`. Radius 6px, 1px indrukken bij klikken, geen
+  schaduw. De header gebruikt `size="sm"`.
+- **Ingangen:** `EntryRoutes` toont Blogs, Onderzoeksbibliotheek en Performance Profile (alleen NL) als rustige
+  index in de hero en in de intro van bibliotheek en blogs, in plaats van harde knoppen.
+- **Header:** volledige navigatie vanaf 1280px (vijf items); daaronder het menu.

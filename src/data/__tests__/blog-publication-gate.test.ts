@@ -197,7 +197,7 @@ describe("oktoberblog 2026: minimale effectieve dosis krachttraining", () => {
         expect(href.startsWith(`/${locale}/`), href).toBe(true);
         const blogMatch = href.match(/\/blog\/([^/]+)$/);
         if (blogMatch) expect(getPublishedBlogPost(blogMatch[1]), href).toBeDefined();
-        else expect(href).toBe(`/${locale}/groepslessen`);
+        else expect([`/${locale}/groepslessen`, `/${locale}/personal-training`]).toContain(href);
       }
     }
   });
@@ -271,7 +271,7 @@ describe("maandeditie oktober 2026: creatine naast krachttraining na de vijftig"
         const studieMatch = href.match(/\/onderzoeken\/([^/]+)$/);
         if (blogMatch) expect(getPublishedBlogPost(blogMatch[1]), href).toBeDefined();
         else if (studieMatch) expect(evidence.has(studieMatch[1]), href).toBe(true);
-        else expect(href).toBe(`/${locale}/groepslessen`);
+        else expect([`/${locale}/groepslessen`, `/${locale}/personal-training`]).toContain(href);
       }
     }
   });
@@ -370,7 +370,7 @@ describe("maandeditie november 2026: zwaar of licht tillen", () => {
         const studieMatch = href.match(/\/onderzoeken\/([^/]+)$/);
         if (blogMatch) expect(getPublishedBlogPost(blogMatch[1]), href).toBeDefined();
         else if (studieMatch) expect(evidence.has(studieMatch[1]), href).toBe(true);
-        else expect(href).toBe(`/${locale}/groepslessen`);
+        else expect([`/${locale}/groepslessen`, `/${locale}/personal-training`]).toContain(href);
       }
     }
   });
