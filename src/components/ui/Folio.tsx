@@ -15,6 +15,7 @@ export function Folio({
   statusLabel,
   children,
   footer,
+  footerClassName,
   className,
   as: Tag = "section",
   labelledBy,
@@ -24,6 +25,8 @@ export function Folio({
   statusLabel: string;
   children: ReactNode;
   footer?: ReactNode;
+  /** Extra klassen voor de voetregel (bv. alleen vanaf een breakpoint tonen). */
+  footerClassName?: string;
   className?: string;
   as?: "section" | "aside" | "div";
   labelledBy?: string;
@@ -42,17 +45,17 @@ export function Folio({
         <StatusTag status={status}>{statusLabel}</StatusTag>
       </div>
       <div className="px-5 pb-5 sm:px-6 sm:pb-6">{children}</div>
-      {footer ? <div className="rule-t px-5 py-4 text-fg-subtle sm:px-6">{footer}</div> : null}
+      {footer ? <div className={cn("rule-t px-5 py-4 text-fg-subtle sm:px-6", footerClassName)}>{footer}</div> : null}
     </Tag>
   );
 }
 
 /** Feitenrijen binnen een folio. */
-export function FolioRows({ rows, className }: { rows: Array<{ label: string; value: ReactNode }>; className?: string }) {
+export function FolioRows({ rows, className }: { rows: Array<{ label: string; value: ReactNode; className?: string }>; className?: string }) {
   return (
     <dl className={cn("divide-y divide-rule border-t border-rule", className)}>
       {rows.map((row) => (
-        <div key={row.label} className="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-x-4 py-3">
+        <div key={row.label} className={cn("grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-x-4 py-3", row.className)}>
           <dt className="label">{row.label}</dt>
           <dd className="text-fg">{row.value}</dd>
         </div>

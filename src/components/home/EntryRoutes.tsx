@@ -56,6 +56,7 @@ export function EntryRoutes({
               <span className="min-w-0">
                 <span className="block font-display text-[1.375rem] leading-tight text-fg sm:text-[1.5rem]">{route.title}</span>
                 <span className="mt-1 block text-small text-fg-muted">{route.description}</span>
+                <span className="numerals mt-1.5 block text-meta font-semibold text-gold sm:hidden">{route.meta}</span>
               </span>
               <span className="flex items-center gap-4">
                 <span className="numerals hidden whitespace-nowrap text-meta font-semibold text-fg-subtle sm:inline">{route.meta}</span>
