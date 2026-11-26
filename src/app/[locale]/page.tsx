@@ -3,13 +3,11 @@ import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Chapter } from "@/components/ui/Chapter";
 import { Hero } from "@/components/home/Hero";
 import { LatestArticles } from "@/components/home/LatestArticles";
 import { Evidence } from "@/components/home/Evidence";
 import { Groups } from "@/components/home/Groups";
 import { Ahead } from "@/components/home/Ahead";
-import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
 
 export async function generateMetadata({
   params,
@@ -36,7 +34,8 @@ export async function generateMetadata({
  * 1 Hero met "Stand van REZA" → 2 Nieuwste artikelen (de funnel vanaf
  * Instagram) → 3 De onderzoeksbibliotheek (live stand) → 4 Wat eraan komt:
  * Strength Tracker (zomer 2027) en in het verschiet (2028) → 5 Samen sporten:
- * groepslessen en REZA Fit → 6 Performance Profile (alleen NL).
+ * groepslessen en 1-op-1 training. De Performance Profile staat sinds
+ * 26-11-2026 als derde ingang in de hero (EntryRoutes), niet meer onderaan.
  *
  * De gouden knop gaat naar de artikelen. Waar de vorige versie (1-op-1,
  * proefles) terechtkwam: CONTENT_MIGRATION_LEDGER.md.
@@ -53,11 +52,6 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
       <Evidence locale={locale} dictionary={dictionary} />
       <Ahead locale={locale} dictionary={dictionary} />
       <Groups locale={locale} dictionary={dictionary} />
-      {locale === "nl" ? (
-        <Chapter aria-label="Performance Profile">
-          <PerformanceProfileCard placement="home" className="max-w-[44rem]" />
-        </Chapter>
-      ) : null}
     </>
   );
 }

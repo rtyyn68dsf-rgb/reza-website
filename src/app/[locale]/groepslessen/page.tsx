@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
  * 1 Roberto's passie voor sport en de uitnodiging → 2 de twee Open Air-
  * locaties (gouden knoppen, de primaire actie van deze pagina) → 3 de
  * community → 4 waarom het werkt (buiten, sporten op zich met bron,
- * begeleiding) → 5 persoonlijke begeleiding bij REZA Fit → 6 terug naar de
+ * begeleiding) → 5 de eigen 1-op-1 training → 6 terug naar de
  * kennis voor wie nog niet zover is.
  *
  * Geen lestijden of prijzen: die staan op de websites van de locaties zelf
@@ -141,9 +141,8 @@ export default async function Groepslessen({ params }: { params: Promise<{ local
               {noBreak(t.personal.title)}
             </h2>
             <p className="mt-5 text-fg-muted">{t.personal.body}</p>
-            <Button href={partnerUrl("rezaFit", "groepslessen")} variant="secondary" className="mt-7" data-cta="secondary" data-cta-surface="groepslessen_reza_fit">
+            <Button href={`/${locale}/personal-training`} variant="outline" className="mt-7" data-cta="secondary" data-cta-surface="groepslessen_personal_training">
               {t.personal.linkLabel}
-              {external}
             </Button>
             <p className="mt-8 border-t border-rule pt-5 text-small text-fg-subtle">{t.transparency}</p>
           </div>

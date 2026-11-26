@@ -22,7 +22,7 @@ export function PerformanceProfileButton({
   return (
     <Button
       href={href ?? performanceProfileUrl(placement)}
-      variant="secondary"
+      variant="outline"
       data-cta="secondary"
       data-cta-surface={placement}
       className={cn("h-auto whitespace-normal py-3", className)}

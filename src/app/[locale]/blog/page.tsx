@@ -9,6 +9,7 @@ import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Chapter } from "@/components/ui/Chapter";
 import { PageIntro } from "@/components/ui/PageIntro";
+import { EntryRoutes } from "@/components/home/EntryRoutes";
 import { Spread } from "@/components/ui/Spread";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -38,6 +39,7 @@ export default async function Blog({ params }: { params: Promise<{ locale: Local
         facts={[{ label: dictionary.facts.articlesLabel, value: <span className="numerals">{publishedBlogPosts.length}</span> }]}
       >
         <p className="mt-4 text-meta text-fg-subtle">{blog.lastUpdated}</p>
+        <EntryRoutes locale={locale} dictionary={dictionary} surface="blog_intro" omit="blogs" className="mt-8 max-w-[40rem]" />
       </PageIntro>
       <Chapter tight aria-label={blog.hero.title}>
         <Spread>

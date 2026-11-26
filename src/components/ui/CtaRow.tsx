@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
  * Vaste opbouw van een vervolgstap: één primaire actie (sinds 11-11-2026
  * meestal de blogs), hooguit één tweede route, en een korte notitie met wat
  * er werkelijk gebeurt. De tweede route is standaard een tekstlink; met
- * `variant: "silver"` wordt het een volwaardige zilveren knop (12-11-2026:
+ * `variant: "outline"` wordt het een volwaardige omlijnde knop (12-11-2026:
  * de onderzoeksbibliotheek in de hero, even zwaar als de blogs).
  */
 export function CtaRow({
@@ -17,7 +17,7 @@ export function CtaRow({
   surface,
 }: {
   primary: { href: string; label: string };
-  secondary?: { href: string; label: string; variant?: "text" | "silver" };
+  secondary?: { href: string; label: string; variant?: "text" | "outline" };
   note?: ReactNode;
   className?: string;
   /** Meetpunt voor analytics (`data-cta-surface`); bevat nooit persoonsgegevens. */
@@ -25,12 +25,12 @@ export function CtaRow({
 }) {
   return (
     <div className={cn("flex flex-col items-start gap-3", className)}>
-      <div className={cn("flex w-full flex-col gap-y-2 sm:w-auto sm:flex-row sm:items-center", secondary?.variant === "silver" ? "gap-x-3 gap-y-3" : "gap-x-6")}>
+      <div className={cn("flex w-full flex-col gap-y-2 sm:w-auto sm:flex-row sm:items-center", secondary?.variant === "outline" ? "gap-x-3 gap-y-3" : "gap-x-6")}>
         <Button href={primary.href} size="lg" className="w-full sm:w-auto" data-cta="primary" data-cta-surface={surface}>
           {primary.label}
         </Button>
-        {secondary?.variant === "silver" ? (
-          <Button href={secondary.href} variant="silver" size="lg" className="w-full sm:w-auto" data-cta="secondary" data-cta-surface={surface}>
+        {secondary?.variant === "outline" ? (
+          <Button href={secondary.href} variant="outline" size="lg" className="w-full sm:w-auto" data-cta="secondary" data-cta-surface={surface}>
             {secondary.label}
           </Button>
         ) : secondary ? (

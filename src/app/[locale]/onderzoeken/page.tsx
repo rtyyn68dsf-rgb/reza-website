@@ -9,6 +9,7 @@ import { Chapter } from "@/components/ui/Chapter";
 import { CtaRow } from "@/components/ui/CtaRow";
 import { Folio, FolioRows } from "@/components/ui/Folio";
 import { PageIntro } from "@/components/ui/PageIntro";
+import { EntryRoutes } from "@/components/home/EntryRoutes";
 import { Spread } from "@/components/ui/Spread";
 import { EvidenceDistribution } from "@/components/system/EvidenceDistribution";
 import { ResearchLibrary } from "@/components/research/ResearchLibrary";
@@ -58,6 +59,7 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
         ]}
       >
         <p className="mt-4 measure text-fg-muted">{t.heroIntro[1]}</p>
+        <EntryRoutes locale={locale} dictionary={dictionary} surface="onderzoeken_intro" omit="library" className="mt-8 max-w-[40rem]" />
       </PageIntro>
 
       <Chapter tight aria-label={t.library.folioTitle}>

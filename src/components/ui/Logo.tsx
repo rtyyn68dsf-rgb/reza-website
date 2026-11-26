@@ -1,19 +1,51 @@
-import Image from "next/image";
 import Link from "next/link";
+import { RezaMark } from "@/components/ui/RezaMark";
+import { cn } from "@/lib/cn";
 
 /**
- * Merkmarkering in de header: het schild uit het REZA-logo (uitsnede van
- * brand-assets/raw/01-logo-transparent.png, niet hertekend) met het woordmerk in
- * HTML. Het volledige logo staat in de footer.
+ * Horizontale lockup (Brand Guidelines 2.0): het Sarcomere-beeldmerk in mat
+ * goud, het woordmerk REZA in zware kapitalen met ruime spatiëring en de
+ * descriptor HEALTH & PERFORMANCE klein en licht eronder. Vector, dus scherp
+ * op elk scherm. De lockup blijft ruim boven de minimale 140px breedte.
  */
 export function Logo({ href, label }: { href: string; label: string }) {
   return (
-    <Link href={href} aria-label={label} className="-m-1 inline-flex min-h-11 items-center gap-3 p-1">
-      <Image src="/brand/reza-shield-120.png" alt="" width={37} height={40} priority className="h-10 w-auto" />
-      <span className="grid leading-none" aria-hidden="true">
-        <span className="text-[1.0625rem] font-semibold tracking-[0.22em] text-fg">REZA</span>
-        <span className="mt-1 text-[0.6875rem] font-medium tracking-[0.08em] text-fg-subtle">Health &amp; Performance</span>
-      </span>
+    <Link href={href} aria-label={label} className="-m-1 inline-flex min-h-11 shrink-0 items-center gap-2.5 p-1 sm:gap-3">
+      <RezaMark className="h-8 w-auto text-gold sm:h-9" />
+      <Wordmark />
     </Link>
+  );
+}
+
+export function Wordmark({ size = "sm", className }: { size?: "sm" | "lg"; className?: string }) {
+  return (
+    <span className={cn("grid leading-none", className)} aria-hidden="true">
+      <span
+        className={cn(
+          "whitespace-nowrap font-extrabold uppercase text-fg",
+          size === "sm" ? "text-[1.0625rem] tracking-[0.22em] sm:text-[1.1875rem] sm:tracking-[0.26em]" : "text-[1.75rem] tracking-[0.28em]",
+        )}
+      >
+        REZA
+      </span>
+      <span
+        className={cn(
+          "whitespace-nowrap font-medium uppercase text-fg-subtle",
+          size === "sm" ? "mt-[5px] text-[0.5rem] tracking-[0.19em] sm:text-[0.5625rem] sm:tracking-[0.235em]" : "mt-2 text-[0.75rem] tracking-[0.26em]",
+        )}
+      >
+        Health &amp; Performance
+      </span>
+    </span>
+  );
+}
+
+/** Lockup voor de footer: groter, zonder link. */
+export function LogoLockup({ label, className }: { label: string; className?: string }) {
+  return (
+    <span role="img" aria-label={label} className={cn("inline-flex items-center gap-4", className)}>
+      <RezaMark className="h-14 w-auto text-gold" />
+      <Wordmark size="lg" />
+    </span>
   );
 }

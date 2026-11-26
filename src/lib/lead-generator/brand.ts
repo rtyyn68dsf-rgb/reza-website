@@ -39,8 +39,8 @@ export const BRAND_RULES = {
       "Dank u voor het invullen van uw Performance Profile. Hieronder vindt u de uitkomst nog eens rustig op een rij.",
     actionHeading: "Aanbevolen eerste stap",
     followUp:
-      // 11-11-2026: REZA Health & Performance geeft zelf geen persoonlijke training meer; de knop (bookingUrl) wijst naar /nl/contact, waar de groepslessen en REZA Fit staan.
-      "Wilt u met uw uitslag aan de slag onder begeleiding? Via de knop hieronder ziet u waar dat kan: samen sporten in een groepsles, of persoonlijke begeleiding (1-op-1 of 1-op-2) bij REZA Fit. U kunt ook eenvoudig op deze e-mail antwoorden.",
+      // 26-11-2026: de knop (bookingUrl) wijst naar /nl/contact, waar de groepslessen en de 1-op-1 training staan (REZA Fit vervalt).
+      "Wilt u met uw uitslag aan de slag onder begeleiding? Via de knop hieronder ziet u waar dat kan: samen sporten in een groepsles, of 1-op-1 training bij REZA. U kunt ook eenvoudig op deze e-mail antwoorden.",
     disclaimer:
       "Dit profiel geeft algemene inzichten over training, voeding, gewoontes, prestatie en herstel op basis van uw eigen antwoorden. Het is geen medische diagnose of behandeling. Heeft u pijn, klachten of medische vragen, bespreek die dan met uw huisarts of een andere bevoegde zorgprofessional.",
     signature: ["Met vriendelijke groet,", "", "REZA Health & Performance", "rezahealthandperformance.nl"],
