@@ -312,10 +312,10 @@ export const nl = {
     },
     eyebrow: "1-op-1 training",
     title: "Sterker worden, zoals het onderzoek het voorschrijft",
-    lead: "Uw arts of fysiotherapeut zegt het al jaren: werk aan uw spierkracht. REZA maakt daar een vast plan van. 1-op-1, gericht op spierversterking en uitsluitend gebaseerd op wat onderzoek laat zien.",
+    lead: "Uw arts of fysiotherapeut zegt het al jaren: werk aan uw spierkracht. Yin Yang Health, de personal training van Roberto en David, maakt daar een vast plan van. 1-op-1 of met z'n tweeën, gericht op spierversterking en uitsluitend gebaseerd op wat onderzoek laat zien.",
     facts: {
       formLabel: "Vorm",
-      formValue: "1-op-1",
+      formValue: "1-op-1 of met z'n tweeën",
       focusLabel: "Focus",
       focusValue: "Spierversterking",
       basisLabel: "Basis",
@@ -349,11 +349,11 @@ export const nl = {
     ],
     boundaryTitle: "Grenzen van de training",
     boundary:
-      "REZA traint binnen sport en algemene gezondheid. We stellen geen diagnoses en behandelen geen medische aandoeningen; de training vervangt geen fysiotherapie. Bent u onder behandeling, dan stemmen we af met wat uw arts of fysiotherapeut adviseert.",
-    closing: "Benieuwd of 1-op-1 training bij u past? Stuur een e-mail met uw vraag of situatie. U krijgt een persoonlijk antwoord.",
-    cta: "Mail voor een kennismaking",
+      "Yin Yang Health traint binnen sport en algemene gezondheid. We stellen geen diagnoses en behandelen geen medische aandoeningen; de training vervangt geen fysiotherapie. Bent u onder behandeling, dan stemmen we af met wat uw arts of fysiotherapeut adviseert.",
+    closing: "Benieuwd of personal training bij u past? Op de site van Yin Yang Health leest u hoe het werkt en meldt u zich aan.",
+    cta: "Naar Yin Yang Health",
     ctaSecondary: "Lees eerst het onderzoek",
-    microcopy: "Tarieven en planning bespreken we in de kennismaking, zodra duidelijk is wat bij u past.",
+    microcopy: "De 1-op-1 training loopt via Yin Yang Health, de personal training van Roberto en David. Tarieven en aanmelden vindt u op hun site.",
   },
   groepslessen: {
     meta: {

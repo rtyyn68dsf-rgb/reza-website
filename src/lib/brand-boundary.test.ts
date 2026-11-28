@@ -42,7 +42,7 @@ describe("publieke merkgrens", () => {
 
   it("zet de adressen van de doorverwijzingen alleen in src/data/partners.ts", () => {
     const elders = files.filter(
-      (path) => !path.endsWith(join("data", "partners.ts")) && /openair(baarn|amersfoort)\.nl|rezafit\.nl/i.test(readFileSync(path, "utf8")),
+      (path) => !path.endsWith(join("data", "partners.ts")) && /openair(baarn|amersfoort)\.nl|rezafit\.nl|yinyanghealth\.(nl|com)/i.test(readFileSync(path, "utf8")),
     );
     expect(elders).toEqual([]);
   });

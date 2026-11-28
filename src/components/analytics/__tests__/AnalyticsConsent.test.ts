@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { loadAnalytics, meaningfulActionEvent } from "../AnalyticsConsent";
-import { partnerUrl } from "@/data/partners";
+import { partnerUrl, yinYangHealthUrl } from "@/data/partners";
 
 describe("loadAnalytics", () => {
   afterEach(() => {
@@ -40,6 +40,12 @@ describe("meaningfulActionEvent", () => {
   it("herkent doorverwijzingen naar de groepslessen", () => {
     expect(meaningfulActionEvent(partnerUrl("openAirBaarn", "test"))).toBe("group_class_referral");
     expect(meaningfulActionEvent(partnerUrl("openAirAmersfoort", "test"))).toBe("group_class_referral");
+  });
+
+  it("herkent doorverwijzingen naar de personal training van Yin Yang Health", () => {
+    const url = yinYangHealthUrl("personal_training");
+    expect(url).toBe("https://yinyanghealth.nl/gratis-proeftraject?utm_source=rezahealthandperformance&utm_medium=referral&utm_campaign=personal-training&utm_content=personal_training");
+    expect(meaningfulActionEvent(url)).toBe("personal_training_referral");
   });
 
   it("behoudt contactattributie en negeert overige links", () => {

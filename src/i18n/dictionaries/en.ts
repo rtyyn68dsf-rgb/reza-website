@@ -249,10 +249,10 @@ export const en: Dictionary = {
     },
     eyebrow: "One-on-one training",
     title: "Getting stronger, the way the research prescribes",
-    lead: "Your doctor or physiotherapist has been saying it for years: work on your strength. REZA turns that into a steady plan. One-on-one, focused on building muscle strength and based solely on what research shows.",
+    lead: "Your doctor or physiotherapist has been saying it for years: work on your strength. Yin Yang Health, the personal training practice of Roberto and David, turns that into a steady plan. One-on-one or in pairs, focused on building muscle strength and based solely on what research shows.",
     facts: {
       formLabel: "Format",
-      formValue: "One-on-one",
+      formValue: "One-on-one or in pairs",
       focusLabel: "Focus",
       focusValue: "Muscle strengthening",
       basisLabel: "Basis",
@@ -286,11 +286,11 @@ export const en: Dictionary = {
     ],
     boundaryTitle: "Limits of the training",
     boundary:
-      "REZA trains within sport and general health. We don't diagnose and don't treat medical conditions; the training does not replace physiotherapy. If you're under treatment, we align with what your doctor or physiotherapist advises.",
-    closing: "Wondering whether one-on-one training suits you? Send an email with your question or situation. You'll get a personal reply.",
-    cta: "Email to get acquainted",
+      "Yin Yang Health trains within sport and general health. We don't diagnose and don't treat medical conditions; the training does not replace physiotherapy. If you're under treatment, we align with what your doctor or physiotherapist advises.",
+    closing: "Wondering whether personal training suits you? The Yin Yang Health website (in Dutch) explains how it works and lets you sign up.",
+    cta: "Go to Yin Yang Health",
     ctaSecondary: "Read the research first",
-    microcopy: "We discuss rates and scheduling in the first conversation, once it's clear what suits you.",
+    microcopy: "One-on-one training runs through Yin Yang Health, the personal training practice of Roberto and David. Rates and sign-up are on their site.",
   },
   groepslessen: {
     meta: {

@@ -9,6 +9,7 @@ import { CtaRow } from "@/components/ui/CtaRow";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { Spread } from "@/components/ui/Spread";
 import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
+import { yinYangHealth, yinYangHealthUrl } from "@/data/partners";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -28,12 +29,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
  * de dosis bewaakt, alleen wat onderbouwd is. Bronnen uit de bibliotheek,
  * de gezondheidsgrens als eigen blok, en contact per e-mail (er is geen
  * formulier). Geen prijzen, locatie of trainersnamen tot die vaststaan.
+ *
+ * Sinds 28-11-2026 (besluit Roberto): de training zelf loopt via Yin Yang Health,
+ * de personal training van Roberto en David. De knoppen verwijzen daarheen
+ * (`yinYangHealthUrl`); de uitleg en de bronnen blijven hier.
  */
 export default async function PersonalTraining({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const dictionary = getDictionary(locale);
   const t = dictionary.personalTraining;
-  const email = dictionary.contact.email;
 
   return (
     <>
@@ -56,7 +60,7 @@ export default async function PersonalTraining({ params }: { params: Promise<{ l
         <CtaRow
           className="mt-8"
           surface="personal_training_intro"
-          primary={{ href: `mailto:${email}?subject=${encodeURIComponent(t.eyebrow)}`, label: t.cta }}
+          primary={{ href: yinYangHealthUrl("personal_training_intro"), label: t.cta }}
           secondary={{ href: `/${locale}/onderzoeken`, label: t.ctaSecondary }}
           note={t.microcopy}
         />
@@ -126,12 +130,8 @@ export default async function PersonalTraining({ params }: { params: Promise<{ l
             <CtaRow
               className="mt-8"
               surface="personal_training"
-              primary={{ href: `mailto:${email}?subject=${encodeURIComponent(t.eyebrow)}`, label: t.cta }}
-              note={
-                <p>
-                  {email}
-                </p>
-              }
+              primary={{ href: yinYangHealthUrl("personal_training"), label: t.cta }}
+              note={<p>{yinYangHealth.url.replace("https://", "")}</p>}
             />
           </div>
         </Spread>
