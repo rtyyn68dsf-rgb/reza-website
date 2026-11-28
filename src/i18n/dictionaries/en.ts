@@ -258,6 +258,21 @@ export const en: Dictionary = {
       priceLabel: "Rate",
       priceValue: "{prijs} per session",
     },
+    trial: {
+      title: "Free trial",
+      statusLabel: "This week",
+      rows: {
+        durationLabel: "Length",
+        durationValue: "{weken} weeks",
+        includedLabel: "Included",
+        includedValue: "The full package: sessions, baseline assessment, nutrition plan and support on WhatsApp",
+        costLabel: "Cost",
+        costValue: "Free and without obligation. The trial ends by itself.",
+        spotsLabel: "Places",
+        spotsValue: "At most {aantal} a week. This week's places run until {datum}.",
+      },
+      why: "We take on no more than {aantal} new people a week, so everyone gets real attention from the first session.",
+    },
     included: {
       title: "Always included",
       lead: "Every option comes with the same package. The aim: that after three to four months you know what you're doing, and can carry on by yourself.",
@@ -292,8 +307,10 @@ export const en: Dictionary = {
       timesPerWeek: { 1: "Once a week", 2: "Twice a week" },
       oneOnOne: "One-on-one",
       duo: "For two",
-      savingBlock: "You save {bedrag} compared with single sessions (once a week; twice a week saves double).",
-      savingCard: "You save {bedrag} compared with single sessions.",
+      /** Percentage naar beneden afgerond (src/data/aanbod.ts). */
+      discountTag: "{procent}% off",
+      savingBlock: "You save {bedrag} ({procent}%) compared with single sessions (once a week; twice a week saves double).",
+      savingCard: "You save {bedrag} ({procent}%) compared with single sessions.",
       vormen: {
         vier: { name: "4 weeks", detail: "A fixed rhythm of one or two sessions a week, for four weeks. Paid in advance." },
         acht: { name: "8 weeks", detail: "A fixed rhythm of one or two sessions a week, for eight weeks. Paid in advance." },
@@ -331,13 +348,13 @@ export const en: Dictionary = {
     boundaryTitle: "Limits of the training",
     boundary:
       "REZA trains within sport and general health. We don't diagnose and don't treat medical conditions; the training does not replace physiotherapy. If you're under treatment, we align with what your doctor or physiotherapist advises.",
-    cta: "Request a first conversation",
+    cta: "Start with 2 free weeks",
     ctaSecondary: "See the rates",
     microcopy: "No obligation. You'll hear from us within one working day.",
     form: {
       eyebrow: "Getting acquainted",
-      title: "Let's get acquainted",
-      lead: "Tell us briefly who you are and what you're looking for. We'll contact you within one working day, the way you prefer, to plan a first conversation.",
+      title: "Start with two free weeks",
+      lead: "Tell us briefly who you are and what you're looking for. We'll contact you within one working day, the way you prefer, to plan your baseline assessment and first session.",
       nameLabel: "Name",
       emailLabel: "Email address",
       emailPlaceholder: "name@example.com",

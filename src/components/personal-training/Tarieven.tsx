@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/i18n/dictionaries/nl";
-import { bedrag, formatEuro, FREQUENTIES, VORMEN, voordeel, type Formule, type Vorm } from "@/data/aanbod";
+import { bedrag, besparingProcent, formatEuro, FREQUENTIES, VORMEN, voordeel, type Formule, type Vorm } from "@/data/aanbod";
 
 /*
  * Tarieven personal training (28-11-2026). Server Component: alle bedragen
@@ -38,8 +38,11 @@ function Kaart({ vorm, locale, labels }: { vorm: Vorm; locale: "nl" | "en"; labe
     <li className="flex flex-col rounded-[var(--radius-sheet)] bg-sheet p-6 sm:p-8">
       <h4 className="text-h4">{tekst.name}</h4>
       <p className="mt-2 text-small text-fg-muted">{tekst.detail}</p>
-      <p className="mt-6 font-display text-h2 text-fg">
-        <span className="numerals">{eur(bedrag(vorm, "1-op-1", 1))}</span>
+      <p className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <span className="numerals font-display text-h2 text-fg">{eur(bedrag(vorm, "1-op-1", 1))}</span>
+        <span className="rounded-[var(--radius-control)] border border-gold/60 px-2 py-0.5 text-small font-semibold text-fg">
+          {labels.discountTag.replace("{procent}", String(besparingProcent(vorm, 1)))}
+        </span>
       </p>
       <p className="text-small text-fg-muted">{vorm.soort === "blok" ? labels.headlineBlock : labels.headlineCard}</p>
       <dl className="mt-6 grid gap-4 border-t border-rule pt-5 text-small">
@@ -59,7 +62,7 @@ function Kaart({ vorm, locale, labels }: { vorm: Vorm; locale: "nl" | "en"; labe
         </div>
       </dl>
       <p className="mt-auto pt-5 text-small font-semibold text-fg">
-        {(vorm.soort === "blok" ? labels.savingBlock : labels.savingCard).replace("{bedrag}", eur(voordeel(vorm, "1-op-1", 1)))}
+        {(vorm.soort === "blok" ? labels.savingBlock : labels.savingCard).replace("{bedrag}", eur(voordeel(vorm, "1-op-1", 1))).replace("{procent}", String(besparingProcent(vorm, 1)))}
       </p>
     </li>
   );

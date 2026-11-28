@@ -94,3 +94,35 @@ export function formatEuro(cent: number, locale: "nl" | "en"): string {
     maximumFractionDigits: 2,
   }).format(cent / 100);
 }
+
+/** Besparing in hele procenten ten opzichte van losse lessen, naar beneden afgerond (nooit overdreven). */
+export function besparingProcent(v: Vorm, frequentie: Frequentie): number {
+  const los = lessen(v, frequentie) * PRIJS_PER_LES_CENT;
+  return Math.floor((voordeel(v, "1-op-1", frequentie) / los) * 100);
+}
+
+/*
+ * Gratis proeftraject (28-11-2026, David en Roberto): twee weken het volledige
+ * pakket (trainingen, nulmeting, voedingsplan, WhatsApp), gratis en zonder
+ * verplichtingen. Per week nemen David en Roberto maximaal PLEKKEN_PER_WEEK
+ * nieuwe mensen aan. Die grens moet in de praktijk echt gelden: een
+ * schaarsteclaim die niet klopt is misleidend (Wet oneerlijke
+ * handelspraktijken, art. 6:193g BW). De site toont alleen het maximum en de
+ * lopende week, nooit een verzonnen "nog X plekken".
+ */
+export const PROEFTRAJECT = { weken: 2, plekkenPerWeek: 20 } as const;
+
+/** Datum (Europe/Amsterdam) van de zondag die de lopende week afsluit. */
+export function zondagVanDezeWeek(now: Date): Date {
+  const delen = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit", weekday: "short" })
+    .formatToParts(now)
+    .reduce<Record<string, string>>((acc, p) => ({ ...acc, [p.type]: p.value }), {});
+  const dagIndex = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(delen.weekday);
+  const vandaag = Date.UTC(Number(delen.year), Number(delen.month) - 1, Number(delen.day), 12);
+  return new Date(vandaag + (6 - dagIndex) * 24 * 60 * 60 * 1000);
+}
+
+/** "zondag 6 december" / "Sunday 6 December". */
+export function formatDag(datum: Date, locale: "nl" | "en"): string {
+  return new Intl.DateTimeFormat(locale === "nl" ? "nl-NL" : "en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(datum);
+}

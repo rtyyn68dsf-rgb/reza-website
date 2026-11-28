@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bedrag, basisPrijsPerPersoon, formatEuro, FORMULES, FREQUENTIES, lessen, PRIJS_PER_LES_CENT, vorm, VORMEN, voordeel } from "@/data/aanbod";
+import { bedrag, basisPrijsPerPersoon, besparingProcent, formatDag, formatEuro, FORMULES, FREQUENTIES, lessen, PRIJS_PER_LES_CENT, PROEFTRAJECT, vorm, VORMEN, voordeel, zondagVanDezeWeek } from "@/data/aanbod";
 
 describe("aanbod: tarieven", () => {
   it("houdt de afgesproken bedragen aan: €80 per les, blokken met €20, €50 en €100 korting, kaarten €750 en €1450", () => {
@@ -35,5 +35,23 @@ describe("aanbod: tarieven", () => {
     expect(formatEuro(8000, "nl").replace(/\s/g, " ")).toBe("€ 80");
     expect(formatEuro(7250, "nl").replace(/\s/g, " ")).toBe("€ 72,50");
     expect(formatEuro(7250, "en")).toBe("€72.50");
+  });
+});
+
+describe("aanbod: besparing en proeftraject", () => {
+  it("rondt besparingspercentages naar beneden af", () => {
+    expect(besparingProcent(vorm("vier"), 1)).toBe(6);
+    expect(besparingProcent(vorm("acht"), 1)).toBe(7);
+    expect(besparingProcent(vorm("twaalf"), 1)).toBe(10);
+    expect(besparingProcent(vorm("twaalf"), 2)).toBe(10);
+    expect(besparingProcent(vorm("twintig"), 1)).toBe(9);
+  });
+
+  it("vindt de zondag van de lopende week in Nederlandse tijd", () => {
+    expect(formatDag(zondagVanDezeWeek(new Date("2026-11-30T09:00:00Z")), "nl")).toBe("zondag 6 december");
+    expect(formatDag(zondagVanDezeWeek(new Date("2026-12-06T22:30:00Z")), "nl")).toBe("zondag 6 december");
+    expect(formatDag(zondagVanDezeWeek(new Date("2026-12-06T23:30:00Z")), "nl")).toBe("zondag 13 december");
+    expect(formatDag(zondagVanDezeWeek(new Date("2026-12-06T12:00:00Z")), "en")).toBe("Sunday 6 December");
+    expect(PROEFTRAJECT.plekkenPerWeek).toBe(20);
   });
 });

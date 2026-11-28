@@ -323,6 +323,26 @@ export const nl = {
       /** {prijs} wordt in de pagina ingevuld uit src/data/aanbod.ts. */
       priceValue: "{prijs} per les",
     },
+    /**
+     * Gratis proeftraject (28-11-2026). {weken}, {aantal} en {datum} komen uit
+     * src/data/aanbod.ts (PROEFTRAJECT, zondagVanDezeWeek). Schaarste alleen
+     * zoals die echt geldt: maximaal {aantal} nieuwe mensen per week.
+     */
+    trial: {
+      title: "Gratis proeftraject",
+      statusLabel: "Deze week",
+      rows: {
+        durationLabel: "Duur",
+        durationValue: "{weken} weken",
+        includedLabel: "Inbegrepen",
+        includedValue: "Het volledige pakket: trainingen, nulmeting, voedingsplan en begeleiding via WhatsApp",
+        costLabel: "Kosten",
+        costValue: "Gratis en zonder verplichtingen. Het proeftraject stopt vanzelf.",
+        spotsLabel: "Plekken",
+        spotsValue: "Maximaal {aantal} per week. De plekken van deze week lopen tot en met {datum}.",
+      },
+      why: "We nemen per week niet meer dan {aantal} nieuwe mensen aan, zodat iedereen vanaf de eerste training echte aandacht krijgt.",
+    },
     included: {
       title: "Altijd inbegrepen",
       lead: "Bij elke vorm hoort hetzelfde pakket. Het doel: dat u na drie à vier maanden weet wat u doet, en zelfstandig verder kunt.",
@@ -359,8 +379,10 @@ export const nl = {
       oneOnOne: "1-op-1",
       duo: "1-op-2",
       /** {bedrag} wordt ingevuld. */
-      savingBlock: "U bespaart {bedrag} ten opzichte van losse lessen (1 keer per week; bij 2 keer het dubbele).",
-      savingCard: "U bespaart {bedrag} ten opzichte van losse lessen.",
+      /** Percentage naar beneden afgerond (src/data/aanbod.ts). */
+      discountTag: "{procent}% korting",
+      savingBlock: "U bespaart {bedrag} ({procent}%) ten opzichte van losse lessen (1 keer per week; bij 2 keer het dubbele).",
+      savingCard: "U bespaart {bedrag} ({procent}%) ten opzichte van losse lessen.",
       vormen: {
         vier: { name: "4 weken", detail: "Een vast ritme van één of twee lessen per week, vier weken lang. Vooruit betaald." },
         acht: { name: "8 weken", detail: "Een vast ritme van één of twee lessen per week, acht weken lang. Vooruit betaald." },
@@ -398,14 +420,14 @@ export const nl = {
     boundaryTitle: "Grenzen van de training",
     boundary:
       "REZA traint binnen sport en algemene gezondheid. We stellen geen diagnoses en behandelen geen medische aandoeningen; de training vervangt geen fysiotherapie. Bent u onder behandeling, dan stemmen we af met wat uw arts of fysiotherapeut adviseert.",
-    cta: "Vraag een kennismaking aan",
+    cta: "Start met 2 weken gratis",
     ctaSecondary: "Bekijk de tarieven",
     microcopy: "Vrijblijvend. U hoort binnen één werkdag van ons.",
     /** Kennismakingsformulier (28-11-2026); logica in src/lib/kennismaking*.ts. */
     form: {
       eyebrow: "Kennismaking",
-      title: "Laten we kennismaken",
-      lead: "Vertel kort wie u bent en wat u zoekt. We nemen binnen één werkdag contact op, op de manier die u kiest, om een eerste gesprek te plannen.",
+      title: "Start met twee weken gratis",
+      lead: "Vertel kort wie u bent en wat u zoekt. We nemen binnen één werkdag contact op, op de manier die u kiest, om de nulmeting en uw eerste training te plannen.",
       nameLabel: "Naam",
       emailLabel: "E-mailadres",
       emailPlaceholder: "naam@voorbeeld.nl",

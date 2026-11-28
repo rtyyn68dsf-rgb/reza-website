@@ -11,7 +11,11 @@ import { Spread } from "@/components/ui/Spread";
 import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
 import { Tarieven } from "@/components/personal-training/Tarieven";
 import { KennismakingForm } from "@/components/personal-training/KennismakingForm";
-import { basisPrijsPerPersoon, formatEuro } from "@/data/aanbod";
+import { basisPrijsPerPersoon, formatDag, formatEuro, PROEFTRAJECT, zondagVanDezeWeek } from "@/data/aanbod";
+import { Folio, FolioRows } from "@/components/ui/Folio";
+
+/** Elk uur opnieuw opgebouwd, zodat "de plekken van deze week" altijd de lopende week noemt. */
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -40,6 +44,11 @@ export default async function PersonalTraining({ params }: { params: Promise<{ l
   const lang = locale === "en" ? "en" : "nl";
   const prijs = formatEuro(basisPrijsPerPersoon("1-op-1"), lang);
   const duo = formatEuro(basisPrijsPerPersoon("1-op-2"), lang);
+  const vul = (tekst: string) =>
+    tekst
+      .replace("{weken}", String(PROEFTRAJECT.weken))
+      .replace("{aantal}", String(PROEFTRAJECT.plekkenPerWeek))
+      .replace("{datum}", formatDag(zondagVanDezeWeek(new Date()), lang));
 
   return (
     <>
@@ -67,6 +76,21 @@ export default async function PersonalTraining({ params }: { params: Promise<{ l
           note={t.microcopy}
         />
       </PageIntro>
+
+      <Chapter tight aria-label={t.trial.title}>
+        <Spread>
+          <Folio title={t.trial.title} status="fact" statusLabel={t.trial.statusLabel} className="max-w-[44rem]" footer={<p>{vul(t.trial.why)}</p>}>
+            <FolioRows
+              rows={[
+                { label: t.trial.rows.durationLabel, value: vul(t.trial.rows.durationValue) },
+                { label: t.trial.rows.includedLabel, value: t.trial.rows.includedValue },
+                { label: t.trial.rows.costLabel, value: t.trial.rows.costValue },
+                { label: t.trial.rows.spotsLabel, value: vul(t.trial.rows.spotsValue) },
+              ]}
+            />
+          </Folio>
+        </Spread>
+      </Chapter>
 
       <Chapter aria-labelledby="inbegrepen-kop">
         <Spread margin={<p className="label">{t.included.title}</p>}>
