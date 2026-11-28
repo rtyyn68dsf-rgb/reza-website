@@ -333,9 +333,9 @@ export const nl = {
       statusLabel: "Deze week",
       rows: {
         durationLabel: "Duur",
-        durationValue: "{weken} weken",
+        durationValue: "{weken} weken, 1 training per week",
         includedLabel: "Inbegrepen",
-        includedValue: "Het volledige pakket: trainingen, nulmeting, voedingsplan en begeleiding via WhatsApp",
+        includedValue: "Het volledige pakket: 2 trainingen, nulmeting, voedingsplan en begeleiding via WhatsApp",
         costLabel: "Kosten",
         costValue: "Gratis en zonder verplichtingen. Het proeftraject stopt vanzelf.",
         spotsLabel: "Plekken",

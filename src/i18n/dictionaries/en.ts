@@ -263,9 +263,9 @@ export const en: Dictionary = {
       statusLabel: "This week",
       rows: {
         durationLabel: "Length",
-        durationValue: "{weken} weeks",
+        durationValue: "{weken} weeks, 1 session a week",
         includedLabel: "Included",
-        includedValue: "The full package: sessions, baseline assessment, nutrition plan and support on WhatsApp",
+        includedValue: "The full package: 2 sessions, baseline assessment, nutrition plan and support on WhatsApp",
         costLabel: "Cost",
         costValue: "Free and without obligation. The trial ends by itself.",
         spotsLabel: "Places",
