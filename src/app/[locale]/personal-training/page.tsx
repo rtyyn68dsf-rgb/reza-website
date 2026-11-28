@@ -11,7 +11,7 @@ import { Spread } from "@/components/ui/Spread";
 import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
 import { Tarieven } from "@/components/personal-training/Tarieven";
 import { KennismakingForm } from "@/components/personal-training/KennismakingForm";
-import { formatEuro, PRIJS_PER_LES_CENT, prijsPerLesPerPersoon } from "@/data/aanbod";
+import { basisPrijsPerPersoon, formatEuro } from "@/data/aanbod";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -38,8 +38,8 @@ export default async function PersonalTraining({ params }: { params: Promise<{ l
   const dictionary = getDictionary(locale);
   const t = dictionary.personalTraining;
   const lang = locale === "en" ? "en" : "nl";
-  const prijs = formatEuro(PRIJS_PER_LES_CENT, lang);
-  const duo = formatEuro(prijsPerLesPerPersoon(PRIJS_PER_LES_CENT, "1-op-2"), lang);
+  const prijs = formatEuro(basisPrijsPerPersoon("1-op-1"), lang);
+  const duo = formatEuro(basisPrijsPerPersoon("1-op-2"), lang);
 
   return (
     <>
