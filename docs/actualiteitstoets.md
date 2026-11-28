@@ -158,6 +158,27 @@ volwaardige toets, mits het rapport zegt wat wel en niet kon worden gelezen.
 - Publiceren op een moment dat Roberto het niet heeft gezien.
 - Een test overslaan of de verwachte telling verhogen zonder de bijbehorende wijziging.
 
+## Yin Yang Health (vastgelegd op 28 november 2026)
+
+Yin Yang Health is de personal training van Roberto en David ([yinyanghealth.nl](https://yinyanghealth.nl), eigen repository
+`davidotten96/yinyang-health`). REZA Health & Performance blijft het funnelkanaal (groepslessen, blog, onderzoek) en verwijst
+voor personal training door naar Yin Yang Health. De site van Yin Yang onderbouwt gezondheidsclaims met bronnen (PubMed,
+Voedingscentrum). Voor die claims gelden dezelfde regels als voor de Health-evidence library:
+
+- **Eén plek voor bronnen.** Claims en bronnen staan in `src/content/site.ts` van de Yin Yang-repository. Elke bron heeft een
+  primaire link (PMID of officiële pagina) en een kanttekening. Een claim zonder gelezen bron komt er niet op.
+- **Signalen.** De Hermes-radar (`reza-operations`, rubrieken fitness en gezondheid) schrijft dagelijks
+  `docs/regie/radar/<datum>-yinyang-radar.md` met alleen de signalen voor Yin Yang. Raakt een signaal een claim op de site
+  (nieuwe review, andere conclusie, ingetrokken artikel), dan komt het in de eerstvolgende maandagtoets.
+- **Maandagtoets.** De Health-ronde bekijkt ook de Yin Yang-bronnen: is elke bron nog actueel, klopt de samenvatting op de
+  site nog met het abstract? Uitkomststatus per bron zoals hierboven. Er is nog geen automatische workflow in de
+  Yin Yang-repository; tot die er is, doet de sessie van die dag dit handmatig en zet het rapport in
+  `docs/actualiteit/JJJJ-MM-DD-yinyang.md` van de Health-repository.
+- **Wijzigen.** Een gewijzigde claim of bron komt als concept-PR in de Yin Yang-repository. Roberto en David keuren goed;
+  niets gaat live zonder dat zij het hebben gezien.
+- **Scheiding.** Geen Yin Yang-claims of -cijfers in Legal- of Solutions-content, en naar buiten toe niets van Open Air
+  Fitness in Yin Yang-content.
+
 ## Wat er op 11 oktober 2026 is geleerd
 
 - De Legal-ronde van 5 oktober liep rood zonder dat het iemand opviel; de bank bleef twee weken stilstaan.
