@@ -21,6 +21,8 @@ const STORAGE_KEY = "reza_analytics_consent";
 const CONSENT_EVENT = "reza-analytics-consent";
 /** Wordt door het wachtlijstformulier uitgestuurd na een geslaagde aanmelding; `detail` is de lijst ("app" of "2028"), nooit een e-mailadres. */
 export const WAITLIST_EVENT = "reza-waitlist-signup";
+/** Wordt door het kennismakingsformulier uitgestuurd nadat de server de aanvraag heeft bevestigd; zonder gegevens. */
+export const KENNISMAKING_EVENT = "reza-kennismaking-request";
 
 function subscribeToConsent(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -145,7 +147,11 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
       window.gtag?.("event", "waitlist_signup", { waitlist: list === "app" || list === "2028" ? list : "onbekend" });
     };
     window.addEventListener(WAITLIST_EVENT, onSignup);
+    // Kennismaking personal training: alleen dát er een aanvraag is, nooit de inhoud.
+    const onKennismaking = () => window.gtag?.("event", "form_submit", { form: "kennismaking_personal_training" });
+    window.addEventListener(KENNISMAKING_EVENT, onKennismaking);
     return () => {
+      window.removeEventListener(KENNISMAKING_EVENT, onKennismaking);
       document.removeEventListener("click", trackMeaningfulAction);
       window.removeEventListener(WAITLIST_EVENT, onSignup);
     };
