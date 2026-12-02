@@ -120,9 +120,9 @@ jobs:
           } > melding.md
           nr=$(gh issue list --state open --search "\"$MELDING_ISSUE\" in:title" --json number,title -q ".[] | select(.title==\"$MELDING_ISSUE\") | .number" | head -1)
           if [ -n "$nr" ]; then gh issue comment "$nr" --body-file melding.md; fi
-          gh pr list --state open --label te-reviewen --json title,url \
-            -q '.[] | "\(.title)\t\(.url)"' > "$RUNNER_TEMP/wacht.tsv" 2>/dev/null || : > "$RUNNER_TEMP/wacht.tsv"
-          WACHT_BESTAND="$RUNNER_TEMP/wacht.tsv" node scripts/actualiteit/meld-telegram.mjs || true
+          export WACHT_BESTAND="$RUNNER_TEMP/wacht.tsv"
+          node scripts/actualiteit/wachtlijst.mjs || : > "$WACHT_BESTAND"
+          node scripts/actualiteit/meld-telegram.mjs || true
 
       - name: Melden dat het niet bevestigd is
         if: failure()
@@ -140,8 +140,8 @@ jobs:
           REDEN: ${{ steps.deploy.outputs.reden || steps.live.outputs.reden || 'onbekend, zie de run' }}
         run: |
           export VERVOLGSTAP="Niet aannemen dat het live staat: $REDEN. Controleer de deployments in Vercel, start zo nodig een redeploy van main en kijk daarna zelf op de productiesite. Run: $RUN_URL"
-          gh pr list --state open --label te-reviewen --json title,url \
-            -q '.[] | "\(.title)\t\(.url)"' > "$RUNNER_TEMP/wacht.tsv" 2>/dev/null || : > "$RUNNER_TEMP/wacht.tsv"
-          WACHT_BESTAND="$RUNNER_TEMP/wacht.tsv" node scripts/actualiteit/meld-telegram.mjs || true
+          export WACHT_BESTAND="$RUNNER_TEMP/wacht.tsv"
+          node scripts/actualiteit/wachtlijst.mjs || : > "$WACHT_BESTAND"
+          node scripts/actualiteit/meld-telegram.mjs || true
           nr=$(gh issue list --state open --search "\"$MELDING_ISSUE\" in:title" --json number,title -q ".[] | select(.title==\"$MELDING_ISSUE\") | .number" | head -1)
           if [ -n "$nr" ]; then gh issue comment "$nr" --body "### ❌ Publicatie niet bevestigd — $BANK, $(date -u +%F)"$'\n\n'"@$EIGENAAR"$'\n\n'"$VERVOLGSTAP"; fi
