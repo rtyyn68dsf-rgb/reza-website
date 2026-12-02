@@ -72,6 +72,13 @@ import type { Study } from "@/data/studies";
  *   en sterfte, umbrella review van 12 reviews; eerste record over
  *   beweging op het werk)
  * Rapport: docs/actualiteit/2026-11-15-health-evidence.md.
+ *
+ * Ronde 02-12-2026 (handmatig in een Claude-sessie; de geplande ronde van
+ * 30-11 liep rood), scanvenster 30 november t/m 2 december 2026, voortbouwend
+ * op de rondes van 27 en 30 november (PR #117), één publicatie:
+ * - PMID 43119536 (hogere eiwitinname en vetvrije massa tijdens afvallen,
+ *   meta-analyse van 33 RCT's)
+ * Rapport: docs/actualiteit/2026-12-02-health-evidence.md.
  */
 export const studiesActualiteit: Study[] = [
   {
@@ -685,6 +692,62 @@ export const studiesActualiteit: Study[] = [
     lastUpdated: "2026-09-14",
     relatedStudies: [
       "knijpkracht-en-sterfte-bij-ouderen",
+      "eiwitinname-behoud-spiermassa-functie",
+    ],
+  },
+  {
+    slug: "hogere-eiwitinname-vetvrije-massa-bij-afvallen-2026",
+    pillar: "voeding",
+    rating: "A",
+    authors: "Belfield AE, Korzepa M, Waddell A, Rogers LM, Quinlan JI, Breen L",
+    year: 2026,
+    journal: "The American Journal of Clinical Nutrition",
+    doi: "10.1016/j.ajcnut.2026.101542",
+    pmid: "43119536",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43119536/",
+    studyType: {
+      nl: "Systematische review met meta-analyse en meta-regressie van gerandomiseerde studies",
+      en: "Systematic review with meta-analysis and meta-regression of randomised trials",
+    },
+    topic: {
+      nl: "Hogere eiwitinname en behoud van vetvrije massa tijdens afvallen bij overgewicht",
+      en: "Higher protein intake and preservation of fat-free mass during weight loss with overweight",
+    },
+    summary: {
+      nl: "In 33 gerandomiseerde studies met samen 2.135 deelnemers met overgewicht of obesitas behield een hogere eiwitinname tijdens afvallen door een energietekort iets meer vetvrije massa dan een normale eiwitinname (gemiddeld verschil 0,26 kg; 95% BI 0,04 tot 0,48; I² = 61%) en gaf meer verlies van vetmassa (−0,69 kg; 95% BI −0,95 tot −0,42; I² = 25%). In een verkennende analyse versterkte training het behoud van vetvrije massa bij een hogere eiwitinname (0,49 kg; 95% BI 0,14 tot 0,83). Dat effect was significant bij volwassenen jonger dan 60 jaar (0,60 kg) en niet bij 60-plussers (0,34 kg; 95% BI −0,19 tot 0,87).",
+      en: "Across 33 randomised trials totalling 2,135 participants with overweight or obesity, a higher protein intake during energy-restriction weight loss preserved slightly more fat-free mass than a normal protein intake (mean difference 0.26 kg, 95% CI 0.04 to 0.48, I² = 61%) and produced greater fat mass loss (−0.69 kg, 95% CI −0.95 to −0.42, I² = 25%). In an exploratory analysis, exercise augmented fat-free mass preservation with a higher protein intake (0.49 kg, 95% CI 0.14 to 0.83). The effect was significant in adults younger than 60 (0.60 kg) but not in those aged 60 and over (0.34 kg, 95% CI −0.19 to 0.87).",
+    },
+    practice: {
+      nl: "Dit bevestigt wat we al doen tijdens een afvaltraject: voldoende eiwit én krachttraining. Het maakt ook de verwachting eerlijker: het extra behoud van vetvrije massa is gemiddeld een paar honderd gram, kleiner dan eerdere meta-analyses lieten zien. Eiwit is dus een steun, geen wondermiddel; de training blijft het zwaartepunt.",
+      en: "This confirms what we already do during a weight-loss phase: enough protein and strength training. It also makes expectations more honest: the extra fat-free mass preserved is a few hundred grams on average, smaller than earlier meta-analyses suggested. Protein is a support, not a miracle; training remains the core.",
+    },
+    limitation: {
+      nl: "Het effect op vetvrije massa is klein en de heterogeniteit tussen studies matig (I² = 61%). Het effect van training is een verkennende analyse. Het verschil in eiwitinname bleek in het model met meerdere factoren geen significante moderator (P = 0,21). Een van de auteurs ontving onderzoeksgeld en vergoedingen van zuivel- en eiwitbedrijven; de andere auteurs melden geen belangenconflict.",
+      en: "The effect on fat-free mass is small and heterogeneity between studies moderate (I² = 61%). The exercise effect comes from an exploratory analysis. The difference in protein intake was not a significant moderator in the multivariable model (P = 0.21). One author received research funding and honoraria from dairy and protein companies; the other authors report no conflicts of interest.",
+    },
+    plainTitle: {
+      nl: "Helpt extra eiwit om spiermassa te behouden als je afvalt?",
+      en: "Does extra protein help preserve muscle while losing weight?",
+    },
+    verdict: {
+      nl: "Ja, maar het effect is bescheiden: gemiddeld 0,26 kg meer vetvrije massa behouden (95% BI 0,04 tot 0,48), en meer met training erbij.",
+      en: "Yes, but the effect is modest: on average 0.26 kg more fat-free mass preserved (95% CI 0.04 to 0.48), and more when combined with exercise.",
+    },
+    forWhom: {
+      nl: "Volwassenen met overgewicht of obesitas die afvallen door een energietekort.",
+      en: "Adults with overweight or obesity losing weight through an energy deficit.",
+    },
+    scale: {
+      nl: "33 gerandomiseerde studies met samen 2.135 deelnemers.",
+      en: "33 randomised trials totalling 2,135 participants.",
+    },
+    caveat: {
+      nl: "De eiwitinname in de groepen lag gemiddeld rond 0,79 en 1,25 g per kg lichaamsgewicht per dag; het abstract noemt deze waarden in omgekeerde volgorde. Bij 60-plussers was het extra effect met training niet significant.",
+      en: "Average protein intakes in the groups were around 0.79 and 1.25 g per kg body weight per day; the abstract lists these values in reverse order. In adults aged 60 and over, the additional effect with exercise was not significant.",
+    },
+    lastUpdated: "2026-12-02",
+    relatedStudies: [
+      "caloriebeperking-training-vetvrije-skeletspiermassa",
       "eiwitinname-behoud-spiermassa-functie",
     ],
   },
