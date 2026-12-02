@@ -258,9 +258,12 @@ const studies60: Study[] = [
       nl: "Trainen tot het punt waarop geen herhaling meer lukt is niet noodzakelijk om kracht of spiermassa op te bouwen.",
       en: "Training to the point where no further rep is possible is not necessary to build strength or muscle mass.",
     },
+    // Praktijkzin genuanceerd op 2-12-2026 (besluit Roberto, optie b): CONFLICT met PMID 43090668
+    // (Pang 2026, umbrella review: "preserved adaptation was not established"). Eerder: "zonder
+    // aantoonbaar resultaatverlies". Rest van het record ongewijzigd.
     practice: {
-      nl: "Sets worden zelden tot volledig falen uitgevoerd. Dat scheelt herstelkosten en blessurerisico zonder aantoonbaar resultaatverlies.",
-      en: "At REZA, sets are rarely taken to complete failure. That saves on recovery cost without a demonstrable loss of results.",
+      nl: "Sets worden zelden tot volledig falen uitgevoerd. Dat scheelt herstelkosten en blessurerisico. Een verlies aan resultaat is daarbij niet aangetoond, maar gelijkwaardigheid is ook niet vastgesteld.",
+      en: "At REZA, sets are rarely taken to complete failure. That saves on recovery cost. No loss of results has been shown, but equivalence has not been established either.",
     },
   },
   {

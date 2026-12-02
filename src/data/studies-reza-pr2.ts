@@ -109,32 +109,65 @@ export const studiesRezaPr2: Study[] = [
       en: "Beta-alanine is a niche supplement for specific short anaerobic contexts, not a generally recommended addition for every workout.",
     },
   },
+  /*
+   * Herzien op 2 december 2026 (besluit Roberto Djaló, actualiteitenronde
+   * 2-12-2026). Tot die datum stond hier de meta-analyse van Gordon e.a.
+   * (JAMA Psychiatry 2018, PMID 29800984, 33 RCT's). Die is vervangen door
+   * de bijgewerkte meta-analyse van deels dezelfde onderzoekers (PMID
+   * 43037982). Bibliografische velden uit PubMed E-utilities; elk getal in
+   * summary, verdict, scale en caveat staat letterlijk in het abstract. Het
+   * getal in limitation (6 studies bij klinische depressie) komt uit de
+   * volledige tekst (PMC13776590). De leeslaag staat hier inline; de oude,
+   * op Gordon 2018 gebaseerde leeslaag is uit leeslaag/gegenereerd.json
+   * gehaald. `lastUpdated` is bewust niet gezet: dat veld stuurt het
+   * NIEUW-label en Roberto wil dat label alleen voor nieuwe records.
+   */
   {
     slug: "krachttraining-en-depressieve-klachten",
     pillar: "mentaal",
     rating: "A",
-    authors: "Gordon BR, McDowell CP, Hallgren M, Meyer JD, Lyons M, Herring MP",
-    year: 2018,
-    journal: "JAMA Psychiatry 75(6):566-576",
-    doi: "10.1001/jamapsychiatry.2018.0572",
-    pmid: "29800984",
-    url: "https://pubmed.ncbi.nlm.nih.gov/29800984/",
+    authors: "O'Sullivan D, Rice JM, Meyer JD, Smith S, Gordon BR, McDowell C, Sherwin I, Lyons M, Herring MP",
+    year: 2026,
+    journal: "JAMA Network Open 9(11):e2644254",
+    doi: "10.1001/jamanetworkopen.2026.44254",
+    pmid: "43037982",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43037982/",
     studyType: { nl: "Meta-analyse en meta-regressie van gerandomiseerde studies", en: "Meta-analysis and meta-regression of randomised trials" },
     topic: {
-      nl: "Krachttraining en depressieve klachten: meta-analyse van gerandomiseerde studies",
-      en: "Resistance exercise training and depressive symptoms: meta-analysis and meta-regression of randomised trials",
+      nl: "Krachttraining en depressieve klachten: meta-analyse en meta-regressie van gerandomiseerde studies",
+      en: "Resistance exercise training for depressive symptoms: a meta-analysis and meta-regression analysis",
     },
     summary: {
-      nl: "Krachttraining hangt samen met een merkbare afname van depressieve klachten bij deelnemers aan gecontroleerde studies, onafhankelijk van leeftijd, geslacht, gezondheidsstatus of trainingsvolume, al blijft het een associatief verband en geen bewezen behandeling op zich.",
-      en: "Resistance training is associated with a meaningful reduction in depressive symptoms in participants of controlled trials, regardless of age, sex, health status or training volume, though this remains an associative link and is not a standalone, proven treatment.",
+      nl: "Deze meta-analyse van 80 gerandomiseerde studies met 6.123 deelnemers werkt een eerdere meta-analyse van deels dezelfde onderzoekers bij. Krachttraining ging samen met een klein effect op depressieve klachten (Δ 0,32; 95% BI 0,25 tot 0,39). Tegenover geen behandeling, een wachtlijst of de gewone zorg was het effect groter (Δ 0,54) dan tegenover een andere activiteit, zoals duurtraining of ontspanning (Δ 0,21). Tegenover een andere activiteit was het effect groter bij mensen met een psychische aandoening (Δ 0,40) dan zonder (Δ 0,11). Het blijft een gemiddeld effect, geen bewezen behandeling op zich.",
+      en: "This meta-analysis of 80 randomised trials with 6,123 participants updates an earlier meta-analysis by partly the same researchers. Resistance training was associated with a small effect on depressive symptoms (Δ 0.32; 95% CI 0.25 to 0.39). Against no treatment, a waiting list or usual care the effect was larger (Δ 0.54) than against another activity, such as aerobic training or relaxation (Δ 0.21). Against another activity the effect was larger in people with a mental illness (Δ 0.40) than without (Δ 0.11). It remains an average effect, not a proven standalone treatment.",
     },
     limitation: {
-      nl: "De opgenomen studies hadden wisselende kwaliteit en deelnemers met een klinische diagnose waren ondervertegenwoordigd; krachttraining vervangt geen professionele geestelijke gezondheidszorg.",
-      en: "Included studies varied in quality and clinically diagnosed participants were underrepresented; resistance training does not replace professional mental-health care.",
+      nl: "De verbanden met frequentie, sessieduur en alleen-vrouwengroepen zijn niet door loting getest en berusten deels op weinig effectgroottes. Bij frequentie spreken de samenvatting en een tabel in de tekst elkaar tegen. REZA neemt daarom geen trainingsvoorschrift uit deze analyses over. Er zijn aanwijzingen voor publicatiebias. Studies met verborgen toewijzing vonden kleinere effecten. Slechts 6 studies gingen over mensen met klinische depressie, en geen enkele vergeleek krachttraining met een gangbare behandeling. De auteurs concluderen sterker dan REZA: zij zien steun om krachttraining aan te bevelen bij de behandeling van depressie. Krachttraining vervangt geen professionele geestelijke gezondheidszorg.",
+      en: "The associations with frequency, session duration and all-female groups were not tested by randomisation and partly rest on few effect sizes. For frequency, the abstract and a table in the full text contradict each other. REZA therefore does not adopt any training prescription from these analyses. There are signs of publication bias. Trials with concealed allocation found smaller effects. Only 6 trials involved people with clinical depression, and none compared resistance training with a standard treatment. The authors conclude more strongly than REZA: they see support for recommending resistance training in the treatment of depression. Resistance training does not replace professional mental-health care.",
     },
     practice: {
       nl: "Als onderdeel van een breder traject kan krachttraining bijdragen aan het welbevinden, maar het is geen vervanging voor behandeling bij depressieve klachten.",
       en: "As part of a broader approach, resistance training can contribute to well-being, but it is not a substitute for treatment of depressive symptoms.",
+    },
+    plainTitle: {
+      nl: "Krachttraining en depressieve klachten",
+      en: "Resistance training and depressive symptoms",
+    },
+    verdict: {
+      nl: "Krachttraining ging samen met minder depressieve klachten, een klein effect (Δ 0,32). Tegenover niets doen was het effect groter (Δ 0,54) dan tegenover een andere activiteit (Δ 0,21).",
+      en: "Resistance training was linked to fewer depressive symptoms, a small effect (Δ 0.32). Against doing nothing the effect was larger (Δ 0.54) than against another activity (Δ 0.21).",
+    },
+    forWhom: {
+      nl: "Volwassenen van gemiddeld 57 jaar, ongeveer twee derde vrouw. In 57 van de 80 studies hadden de deelnemers een aandoening.",
+      en: "Adults with a mean age of 57, about two thirds women. In 57 of the 80 trials participants had an illness.",
+    },
+    scale: {
+      nl: "80 gerandomiseerde studies met samen 6.123 deelnemers en 176 effectgroottes.",
+      en: "80 randomised trials with a combined 6,123 participants and 176 effect sizes.",
+    },
+    caveat: {
+      nl: "De uitkomsten liepen uiteen tussen studies. Studies met verborgen toewijzing vonden kleinere effecten. Verbanden met frequentie, sessieduur en geslacht zijn niet door loting getest.",
+      en: "Results varied between trials. Trials with concealed allocation found smaller effects. The links with frequency, session duration and sex were not tested by randomisation.",
     },
   },
   {

@@ -75,6 +75,24 @@ Ongewijzigd overgenomen uit `docs/actualiteit/2026-11-30-health-evidence.md`:
 3. Kandidaten met lage prioriteit: 43092893, 43101084, 43021890, 43069040.
 4. Afwijzen: 43092995 en 43092945.
 
+**Besluiten Roberto, 2 december 2026 (doorgevoerd op dezelfde dag):**
+1. **43037982:** `krachttraining-en-depressieve-klachten` herzien (geen apart record). Bron nu O'Sullivan e.a. 2026 (*JAMA Network
+   Open*) in plaats van Gordon e.a. 2018 (PMID 29800984); summary, limitation, topic en leeslaag herschreven, getallen uit het
+   abstract (80 RCT's, 6.123 deelnemers, Δ 0,32, 0,54, 0,21, 0,40, 0,11). Geen trainingsvoorschrift uit de moderatoranalyses;
+   in de beperking staat waarom (niet gerandomiseerd, weinig effectgroottes, abstract en tabel spreken elkaar tegen bij
+   frequentie). Praktijkzin en rating A ongewijzigd. `lastUpdated` bewust niet gezet, zodat het record geen NIEUW-label krijgt.
+2. **43090668 (CONFLICT), optie (b):** praktijkzin bij 33497853 genuanceerd. Voor: "Sets worden zelden tot volledig falen
+   uitgevoerd. Dat scheelt herstelkosten en blessurerisico zonder aantoonbaar resultaatverlies." Na: "Sets worden zelden tot
+   volledig falen uitgevoerd. Dat scheelt herstelkosten en blessurerisico. Een verlies aan resultaat is daarbij niet aangetoond,
+   maar gelijkwaardigheid is ook niet vastgesteld." (Engelse zin overeenkomstig.) Rest van het record ongewijzigd; 43090668
+   wordt geen record.
+3. **43092995 en 43092945** afgewezen. **43092893, 43101084, 43021890 en 43069040** blijven kandidaat, zonder record.
+   Het aantal records blijft 174.
+
+## Versie
+
+174 records (173 + het record over eiwit en vetvrije massa tijdens afvallen). `LIBRARY_LAST_UPDATED` 2026-12-02, `EVIDENCE_PUBLICATION_VERSION` 2026.12.02. Akkoord van Roberto Djaló op 2 december 2026; merge op dezelfde dag.
+
 ## 5. Controles
 
 - `npm test` (vitest en testinventaris): 309/309. `tsc --noEmit`: schoon.

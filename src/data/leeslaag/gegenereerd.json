@@ -2004,35 +2004,6 @@
       "abstractSha256": "fb48c760e76ad6d7c9132a082d6aa8c8dce54d92b5bdb821f44d7ce242c5497e"
     }
   },
-  "krachttraining-en-depressieve-klachten": {
-    "plainTitle": {
-      "nl": "Krachttraining en depressieve klachten",
-      "en": "Resistance training and depressive symptoms"
-    },
-    "verdict": {
-      "nl": "Krachttraining ging samen met duidelijk minder depressieve klachten, een matig groot effect. Van elke 4 mensen die trainden, liet er één een extra verbetering zien.",
-      "en": "Resistance training was linked to clearly fewer depressive symptoms, a moderate effect. For every 4 people who trained, one showed an additional improvement."
-    },
-    "forWhom": {
-      "nl": "Volwassenen, zowel gezond als met een lichamelijke of psychische aandoening.",
-      "en": "Adults, both healthy and with a physical or mental illness."
-    },
-    "scale": {
-      "nl": "33 onderzoeken waarin deelnemers door loting werden ingedeeld, samen 1877 deelnemers.",
-      "en": "33 randomised trials with a combined 1877 participants."
-    },
-    "caveat": {
-      "nl": "De uitkomsten liepen sterk uiteen tussen onderzoeken. Studies waarin de indeling of meting blind gebeurde, vonden kleinere effecten.",
-      "en": "Results varied widely between trials. Trials with blinded allocation or assessment found smaller effects."
-    },
-    "_bron": {
-      "pmid": "29800984",
-      "doi": "10.1001/jamapsychiatry.2018.0572",
-      "model": "claude-opus-5-5",
-      "datum": "2026-09-25",
-      "abstractSha256": "1b56dc2dc66c66058e50aa2c4c581db07e2b875a8db28e1de94792fdfffe0031"
-    }
-  },
   "krachttraining-fysieke-fitheid-kinderen-adolescenten-umbrella": {
     "plainTitle": {
       "nl": "Wat krachttraining doet voor de fitheid van kinderen en jongeren",
