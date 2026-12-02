@@ -28,7 +28,8 @@ describe("Evidence Library Integrity", () => {
       // + 1 uit de ronde van 19-10-2026 = 171
       // + 1 uit de ronde van 26-10-2026 = 172
       // + 1 uit de ronde van 15-11-2026 = 173
-      expect(studies).toHaveLength(173);
+      // + 1 uit de ronde van 02-12-2026 = 174
+      expect(studies).toHaveLength(174);
     });
 
     it("should have no duplicate slugs", () => {
@@ -158,7 +159,7 @@ describe("Evidence Library Integrity", () => {
       expect(missing.map((s) => s.slug)).toEqual([]);
     });
 
-    it("de sitemap verwijst naar precies 173 unieke studie-detailroutes per taal", () => {
+    it("de sitemap verwijst naar precies 174 unieke studie-detailroutes per taal", () => {
       const urls = sitemap().map((entry) => entry.url);
       expect(new Set(urls).size).toBe(urls.length);
       const nlStudy = urls.filter((u) =>
@@ -167,8 +168,8 @@ describe("Evidence Library Integrity", () => {
       const enStudy = urls.filter((u) =>
         u.startsWith("https://rezahealthandperformance.nl/en/onderzoeken/"),
       );
-      expect(nlStudy).toHaveLength(173);
-      expect(enStudy).toHaveLength(173);
+      expect(nlStudy).toHaveLength(174);
+      expect(enStudy).toHaveLength(174);
 
       const slugs = studies.map((s) => s.slug).sort();
       const nlSlugs = nlStudy.map((u) => u.split("/onderzoeken/")[1]).sort();

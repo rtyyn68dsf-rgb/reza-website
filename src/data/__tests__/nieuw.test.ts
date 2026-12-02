@@ -28,9 +28,12 @@ describe("NIEUW-markering", () => {
     }
   });
 
-  it("de ronde van 15 november markeert alleen het record over beweging op het werk; eerdere records zijn niet meer nieuw", () => {
+  it("de ronde van 2 december markeert alleen het eiwitrecord; eerdere records zijn niet meer nieuw", () => {
     const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug).sort();
-    expect(slugs).toEqual(["fysieke-activiteit-paradox-werk-vrije-tijd-umbrella-2026"]);
+    expect(slugs).toEqual(["hogere-eiwitinname-vetvrije-massa-bij-afvallen-2026"]);
+    // Het record van de ronde van 15 november blijft opgenomen, maar is niet meer nieuw.
+    const werk = studies.find((s) => s.slug === "fysieke-activiteit-paradox-werk-vrije-tijd-umbrella-2026");
+    expect(werk && isNieuwInLaatsteRonde(werk)).toBe(false);
     // Het cafeïne-placeborecord van de inhaalronde van 12 november is niet meer nieuw.
     const cafeine = studies.find((s) => s.slug === "placebo-effect-cafeine-sportprestatie-2026");
     expect(cafeine?.lastUpdated).toBe("2026-11-12");
