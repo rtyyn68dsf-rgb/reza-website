@@ -39,7 +39,7 @@ export const nl = {
     blog: "Blogs",
     strengthTracker: "Strength Tracker",
     groepslessen: "Groepslessen",
-    personalTraining: "1-op-1 training",
+    personalTraining: "Personal training",
     contact: "Contact",
     privacy: "Privacyverklaring",
     cookies: "Cookieverklaring",
@@ -299,27 +299,97 @@ export const nl = {
    * websites van de locaties zelf.
    */
   /**
-   * 1-op-1 training (26-11-2026, besluit Roberto): terug op de site, smal
-   * gehouden. Spierversterking als kern, uitsluitend onderbouwd. Geen
-   * prijzen, locatie of namen van trainers tot die vaststaan; de enige
-   * richtlijnclaim is de Beweegrichtlijn van de Gezondheidsraad (2017).
+   * Personal training (26-11-2026 terug op de site; 28-11-2026 aanbod en
+   * tarieven, voorstel David en Roberto). 1-op-1 of 1-op-2, één of twee keer
+   * per week. Bedragen staan NIET in deze tekst maar in src/data/aanbod.ts
+   * en worden in de pagina ingevuld. De enige richtlijnclaim is de
+   * Beweegrichtlijn van de Gezondheidsraad (2017).
    */
   personalTraining: {
     meta: {
-      title: "1-op-1 krachttraining op basis van onderzoek | REZA",
+      title: "Personal training 1-op-1 of 1-op-2, op basis van onderzoek",
       description:
-        "Persoonlijke training gericht op spierversterking en uitsluitend gebaseerd op onderzoek: de training die een arts of fysiotherapeut u zou aanraden, met iemand naast u die de dosis bewaakt.",
+        "Krachttraining 1-op-1 of met z'n tweeën, één of twee keer per week. Inclusief nulmeting, voedingsplan, check-ins en begeleiding via WhatsApp. Uitsluitend gebaseerd op onderzoek.",
     },
-    eyebrow: "1-op-1 training",
+    eyebrow: "Personal training",
     title: "Sterker worden, zoals het onderzoek het voorschrijft",
-    lead: "Uw arts of fysiotherapeut zegt het al jaren: werk aan uw spierkracht. REZA maakt daar een vast plan van. 1-op-1, gericht op spierversterking en uitsluitend gebaseerd op wat onderzoek laat zien.",
+    lead: "Uw arts of fysiotherapeut zegt het al jaren: werk aan uw spierkracht. REZA maakt daar een vast plan van. 1-op-1 of met z'n tweeën, één of twee keer per week, gericht op spierversterking en uitsluitend gebaseerd op wat onderzoek laat zien.",
     facts: {
       formLabel: "Vorm",
-      formValue: "1-op-1",
-      focusLabel: "Focus",
-      focusValue: "Spierversterking",
-      basisLabel: "Basis",
-      basisValue: "Onderzoek, geen trends",
+      formValue: "1-op-1 of 1-op-2",
+      rhythmLabel: "Ritme",
+      rhythmValue: "1 of 2 keer per week",
+      priceLabel: "Tarief",
+      /** {prijs} wordt in de pagina ingevuld uit src/data/aanbod.ts. */
+      priceValue: "{prijs} per les",
+    },
+    /**
+     * Gratis proeftraject (28-11-2026). {weken}, {aantal} en {datum} komen uit
+     * src/data/aanbod.ts (PROEFTRAJECT, zondagVanDezeWeek). Schaarste alleen
+     * zoals die echt geldt: maximaal {aantal} nieuwe mensen per week.
+     */
+    trial: {
+      title: "Gratis proeftraject",
+      statusLabel: "Deze week",
+      rows: {
+        durationLabel: "Duur",
+        durationValue: "{weken} weken, 1 training per week",
+        includedLabel: "Inbegrepen",
+        includedValue: "Het volledige pakket: 2 trainingen, nulmeting, voedingsplan en begeleiding via WhatsApp",
+        costLabel: "Kosten",
+        costValue: "Gratis en zonder verplichtingen. Het proeftraject stopt vanzelf.",
+        spotsLabel: "Plekken",
+        spotsValue: "Maximaal {aantal} per week. De plekken van deze week lopen tot en met {datum}.",
+      },
+      why: "We nemen per week niet meer dan {aantal} nieuwe mensen aan, zodat iedereen vanaf de eerste training echte aandacht krijgt.",
+    },
+    included: {
+      title: "Altijd inbegrepen",
+      lead: "Bij elke vorm hoort hetzelfde pakket. Het doel: dat u na drie à vier maanden weet wat u doet, en zelfstandig verder kunt.",
+      items: [
+        {
+          title: "Uitgebreide nulmeting en plan vooraf",
+          body: "We beginnen bij waar u nu staat: kracht, beweeglijkheid, belastbaarheid en wat u wilt bereiken. Daaruit volgt uw schema, voordat de eerste training begint.",
+        },
+        {
+          title: "Gepersonaliseerd voedingsplan",
+          body: "Afgestemd op uw doel, uw week en wat u lekker vindt. Geen dieet bij een medische aandoening: daarvoor verwijzen we naar een diëtist.",
+        },
+        {
+          title: "Vaste check-ins",
+          body: "We kijken regelmatig samen hoe het gaat, wat werkt en wat beter kan, en stellen het plan daarop bij.",
+        },
+        {
+          title: "24/7 een vraag stellen via WhatsApp",
+          body: "Een vraag over een oefening, een maaltijd of een drukke week? Stuur hem wanneer het u uitkomt. U staat er tussen de trainingen niet alleen voor.",
+        },
+      ],
+    },
+    pricing: {
+      title: "Tarieven",
+      /** {prijs} en {duo} worden in de pagina ingevuld uit src/data/aanbod.ts. */
+      lead: "Eén les 1-op-1 kost {prijs}. Traint u met z'n tweeën, dan deelt u de les en de prijs: {duo} per persoon. Kiest u een blok van 4, 8 of 12 weken, dan krijgt u korting, en hoe langer het blok, hoe meer.",
+      vatNote: "Alle bedragen zijn inclusief btw.",
+      blocksTitle: "Blokken van 4, 8 of 12 weken",
+      cardsTitle: "Rittenkaarten",
+      headlineBlock: "1-op-1, 1 keer per week",
+      headlineCard: "1-op-1",
+      perPerson: "per persoon",
+      timesPerWeek: { 1: "1 keer per week", 2: "2 keer per week" },
+      oneOnOne: "1-op-1",
+      duo: "1-op-2",
+      /** {bedrag} wordt ingevuld. */
+      /** Percentage naar beneden afgerond (src/data/aanbod.ts). */
+      discountTag: "{procent}% korting",
+      savingBlock: "U bespaart {bedrag} ({procent}%) ten opzichte van losse lessen (1 keer per week; bij 2 keer het dubbele).",
+      savingCard: "U bespaart {bedrag} ({procent}%) ten opzichte van losse lessen.",
+      vormen: {
+        vier: { name: "4 weken", detail: "Een vast ritme van één of twee lessen per week, vier weken lang. Vooruit betaald." },
+        acht: { name: "8 weken", detail: "Een vast ritme van één of twee lessen per week, acht weken lang. Vooruit betaald." },
+        twaalf: { name: "12 weken", detail: "Drie maanden vast ritme, de meeste korting. Vooruit betaald." },
+        tien: { name: "10-rittenkaart", detail: "Tien lessen, in te plannen wanneer het u uitkomt." },
+        twintig: { name: "20-rittenkaart", detail: "Twintig lessen, in te plannen wanneer het u uitkomt." },
+      },
     },
     principlesTitle: "Hoe de training werkt",
     principles: [
@@ -350,10 +420,44 @@ export const nl = {
     boundaryTitle: "Grenzen van de training",
     boundary:
       "REZA traint binnen sport en algemene gezondheid. We stellen geen diagnoses en behandelen geen medische aandoeningen; de training vervangt geen fysiotherapie. Bent u onder behandeling, dan stemmen we af met wat uw arts of fysiotherapeut adviseert.",
-    closing: "Benieuwd of 1-op-1 training bij u past? Stuur een e-mail met uw vraag of situatie. U krijgt een persoonlijk antwoord.",
-    cta: "Mail voor een kennismaking",
-    ctaSecondary: "Lees eerst het onderzoek",
-    microcopy: "Tarieven en planning bespreken we in de kennismaking, zodra duidelijk is wat bij u past.",
+    cta: "Start met 2 weken gratis",
+    ctaSecondary: "Bekijk de tarieven",
+    microcopy: "Vrijblijvend. U hoort binnen één werkdag van ons.",
+    /** Kennismakingsformulier (28-11-2026); logica in src/lib/kennismaking*.ts. */
+    form: {
+      eyebrow: "Kennismaking",
+      title: "Start met twee weken gratis",
+      lead: "Vertel kort wie u bent en wat u zoekt. We nemen binnen één werkdag contact op, op de manier die u kiest, om de nulmeting en uw eerste training te plannen.",
+      nameLabel: "Naam",
+      emailLabel: "E-mailadres",
+      emailPlaceholder: "naam@voorbeeld.nl",
+      phoneLabel: "Telefoonnummer",
+      phoneHint: "Nodig als u gebeld of geappt wilt worden.",
+      optionalLabel: "optioneel",
+      contactLegend: "Hoe wilt u benaderd worden?",
+      contactOptions: { email: "E-mail", telefoon: "Telefoon", whatsapp: "WhatsApp" },
+      formuleLegend: "Waar denkt u aan?",
+      formuleOptions: { "1-op-1": "1-op-1", "1-op-2": "1-op-2, samen met iemand", "weet-niet": "Weet ik nog niet" },
+      messageLabel: "Uw vragen of situatie",
+      messageHint: "Wat wilt u bereiken, en wanneer zou u kunnen trainen? Medische details bespreken we liever persoonlijk.",
+      submit: "Verstuur mijn aanvraag",
+      submitting: "Bezig met versturen…",
+      privacyNote: "We gebruiken uw gegevens alleen om contact met u op te nemen over personal training.",
+      privacyLinkLabel: "Privacyverklaring",
+      successTitle: "Uw aanvraag is binnen.",
+      successBody: "We nemen binnen één werkdag contact met u op.",
+      confirmationSent: "Er is een ontvangstbevestiging onderweg naar uw inbox. Ziet u die niet, kijk dan ook bij ongewenste e-mail.",
+      confirmationFailed: "Uw aanvraag is binnen, maar de ontvangstbevestiging kon niet worden verstuurd.",
+      errors: {
+        required: "Dit veld is verplicht.",
+        invalidEmail: "Vul een geldig e-mailadres in.",
+        invalidPhone: "Vul een geldig telefoonnummer in.",
+        phoneRequired: "Vul uw telefoonnummer in, of kies voor e-mail.",
+        tooLong: "Dit veld is te lang.",
+        rateLimited: "U heeft zojuist al een aanvraag verstuurd. Probeert u het later nog eens.",
+        sendFailed: "Versturen lukte nu niet. Probeer het later opnieuw, of mail naar info@rezahealthandperformance.nl.",
+      },
+    },
   },
   groepslessen: {
     meta: {
