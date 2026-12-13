@@ -22,7 +22,7 @@ export function Chapter({ tone = "canvas", ruled = false, tight = false, as: Tag
     <Tag
       className={cn(
         tight ? "py-[calc(var(--chapter-y)*0.6)]" : ruled ? "pb-[var(--chapter-y)]" : "chapter",
-        tone === "sheet" && "bg-sheet",
+        tone === "sheet" && "vlak-diepte bg-sheet",
         className,
       )}
       {...props}

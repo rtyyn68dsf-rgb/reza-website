@@ -1,0 +1,442 @@
+/* ============================================================
+ * De dieptelaag (13-12-2026, opdracht Roberto: "naar de Fable-maatstaf, met de diepe
+ * levendige achtergronden en effecten").
+ *
+ * Dit is de vertaling van de maatlat van 5 december naar de huisstijl van REZA Health &
+ * Performance. Het herziet bewust "diepte komt van vlakken en lijnen, niet van schaduw"
+ * (DESIGN.md §4, redesign 14-10-2026) voor de onderdelen in dit bestand. Daarom staat de
+ * laag in een eigen bestand: verlopen, schaduw, gloed en glas mogen alléén hier
+ * (`visible-without-js.test.ts` bewaakt dat). Regels:
+ *
+ * - Geen nieuwe kleuren. Alles mengt de bestaande tokens (--canvas, --sheet, --sheet-raised,
+ *   --bone, --gold) met color-mix; alleen zwart voor schaduw.
+ * - Het patroon komt uit het beeldmerk: de filamenten van het sarcomeer (Z-lijn, dunne en
+ *   dikke filamenten), niet de honingraat van REZA Legal.
+ * - Inhoud staat altijd in de HTML. Deze laag is licht en materiaal eroverheen.
+ * - In animaties bewegen alleen transform en opacity; bij aanraking verandert ook het licht
+ *   (schaduw, rand, kleur). Bij prefers-reduced-motion staat alles stil.
+ * ============================================================ */
+
+/* ---------- 1. Diepteveld: vast achter de pagina, de inhoud schuift eroverheen ---------- */
+
+.diepteveld {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Lichtval: een opgelicht vlak bovenin, champagnelicht linksboven (waar de kop staat), een
+   zachte weerschijn rechtsonder en een vignet dat de randen in het donker laat weglopen. */
+.diepteveld-gloed {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 78% 56% at 50% -8%, color-mix(in srgb, var(--sheet-raised) 96%, transparent), transparent 72%),
+    radial-gradient(ellipse 46% 34% at 26% -6%, color-mix(in srgb, var(--gold) 11%, transparent), transparent 70%),
+    radial-gradient(ellipse 58% 44% at 104% 104%, color-mix(in srgb, var(--gold) 5%, transparent), transparent 70%),
+    radial-gradient(ellipse 130% 95% at 50% 35%, transparent 56%, rgb(0 0 0 / 46%));
+}
+
+/* Het filamentenveld: alleen zichtbaar waar het licht valt. Het buitenste element draagt de
+   lichtval (masker), het binnenste het patroon, 30 graden gekanteld zoals de schuine zijden
+   van de hexagon in het beeldmerk. Zo lopen de filamenten nooit gelijk op met een tekstregel. */
+.diepteveld-raster {
+  position: absolute;
+  inset: 0;
+  /* Het gekantelde patroon is groter dan zijn vlak; zonder afsnijden rekt het de pagina op. */
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 86% 66% at 50% 10%, black, transparent 82%);
+  mask-image: radial-gradient(ellipse 86% 66% at 50% 10%, black, transparent 82%);
+}
+
+.sarcomeer {
+  --sarcomeer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='112' viewBox='0 0 240 112' fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath stroke-width='1' d='M120 8V48M56 16H184M56 40H184M0 64V104M240 64V104M0 72H64M176 72H240M0 96H64M176 96H240'/%3E%3Cpath stroke-width='2.2' d='M0 28H76M164 28H240M44 84H196'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: -60%;
+  transform: rotate(-30deg);
+  background-color: color-mix(in srgb, var(--bone) 5%, transparent);
+  -webkit-mask-image: var(--sarcomeer);
+  mask-image: var(--sarcomeer);
+  -webkit-mask-size: 240px 112px;
+  mask-size: 240px 112px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+@media (max-width: 40rem) {
+  .sarcomeer {
+    -webkit-mask-size: 180px 84px;
+    mask-size: 180px 84px;
+  }
+}
+
+/* Een vlak in een andere toon (footer, het hoofdstuk dat opvalt) dekt het diepteveld af en
+   krijgt daarom een eigen lichtkant en een eigen stukje veld. */
+.vlak-diepte {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--bone) 6%, transparent);
+}
+
+.vlak-diepte::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 90% at 88% 0%, color-mix(in srgb, var(--gold) 6%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bone) 2.5%, transparent), transparent 38%);
+}
+
+.vlak-diepte > .diepteveld-raster {
+  z-index: -1;
+  -webkit-mask-image: radial-gradient(ellipse 62% 95% at 86% 20%, black, transparent 78%);
+  mask-image: radial-gradient(ellipse 62% 95% at 86% 20%, black, transparent 78%);
+}
+
+.vlak-diepte > .diepteveld-raster > .sarcomeer {
+  background-color: color-mix(in srgb, var(--bone) 5%, transparent);
+}
+
+/* ---------- 2. Kopbalk: mat glas met een gouden leeslijn ---------- */
+
+/* Het glas zit op een eigen laag en niet op de kopbalk zelf: een backdrop-filter op de
+   kopbalk zou het mobiele menu (position: fixed) aan de kopbalk vastzetten. */
+.kopbalk-glas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--canvas) 74%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--bone) 5%, transparent);
+}
+
+.leeslijn {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-hover));
+}
+
+@keyframes leeslijn {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .leeslijn {
+      animation: leeslijn linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Het beeldmerk in de kopbalk: een zachte gouden gloed, verder niets. */
+.merk-gloed {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--gold) 38%, transparent));
+}
+
+.merk-gloed-groot {
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--gold) 34%, transparent)) drop-shadow(0 8px 14px rgb(0 0 0 / 60%));
+}
+
+/* ---------- 3. Eerste scherm: het veld als voorgrond en licht onder de aanwijzer ---------- */
+
+.hero-diepte {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-diepte > .diepteveld-raster {
+  z-index: -2;
+  inset: -4.5rem 0 0 0;
+  -webkit-mask-image: radial-gradient(ellipse 58% 80% at 86% 20%, black 8%, transparent 74%);
+  mask-image: radial-gradient(ellipse 58% 80% at 86% 20%, black 8%, transparent 74%);
+}
+
+.hero-diepte > .diepteveld-raster > .sarcomeer {
+  background-color: color-mix(in srgb, var(--gold) 9%, transparent);
+  -webkit-mask-size: 360px 168px;
+  mask-size: 360px 168px;
+}
+
+.hero-licht {
+  position: absolute;
+  inset: -4.5rem 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+  background: radial-gradient(460px circle at var(--mx, 30%) var(--my, 30%), color-mix(in srgb, var(--gold) 10%, transparent), transparent 62%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-diepte:hover > .hero-licht {
+    opacity: 1;
+  }
+}
+
+/* Telefoon: geen aanwijzer, dus een vast, zacht licht achter de kop. */
+@media (hover: none), (pointer: coarse) {
+  .hero-licht {
+    opacity: 0.8;
+  }
+}
+
+/* ---------- 4. Knoppen als materiaal ---------- */
+
+/* Goud: gefreesd metaal. Lichtval van boven, een glanskant, een donkere onderkant en een
+   knop die bij indrukken 1px zakt. Op een telefoon is dat de enige "hover" die er is. */
+.knop-metaal {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--bone) 16%, transparent), transparent 55%, color-mix(in srgb, var(--canvas) 12%, transparent));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--bone) 46%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--canvas) 24%, transparent),
+    0 1px 0 rgb(0 0 0 / 40%),
+    0 10px 20px -14px color-mix(in srgb, var(--gold) 38%, transparent);
+  transition:
+    transform 120ms var(--ease-out),
+    box-shadow 250ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+  overflow: hidden;
+}
+
+/* Eén glanslijn die bij hover over het metaal trekt. */
+.knop-metaal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--bone) 26%, transparent) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 700ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .knop-metaal:hover {
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--bone) 56%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--canvas) 24%, transparent),
+      0 1px 0 rgb(0 0 0 / 40%),
+      0 12px 24px -14px color-mix(in srgb, var(--gold) 50%, transparent);
+  }
+
+  .knop-metaal:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+.knop-metaal:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 32%),
+    inset 0 -1px 0 color-mix(in srgb, var(--bone) 18%, transparent);
+}
+
+/* Lijnknop: een glasplaatje met een lichte bovenkant in plaats van een lege rand. */
+.knop-lijn {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--bone) 7%, transparent), color-mix(in srgb, var(--bone) 1.5%, transparent));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--bone) 10%, transparent),
+    0 12px 20px -18px rgb(0 0 0 / 90%);
+  transition:
+    transform 120ms var(--ease-out),
+    box-shadow 250ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .knop-lijn:hover,
+  .group:hover .knop-lijn-groep {
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--bone) 14%, transparent),
+      0 0 0 4px color-mix(in srgb, var(--gold) 9%, transparent);
+  }
+}
+
+.knop-lijn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 45%);
+}
+
+/* ---------- 5. Platen: folio, vellen, meldingen ---------- */
+
+/* Een plaat zweeft boven het veld: lichtkant bovenin, een haarlijn van licht eromheen en een
+   slagschaduw eronder. */
+.plaat {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--bone) 4%, transparent), transparent 46%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--bone) 8%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--bone) 4%, transparent),
+    0 26px 44px -30px rgb(0 0 0 / 92%);
+}
+
+/* Het folio is het signatuurstuk: iets meer licht en een warme weerschijn eronder. */
+.plaat-folio {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--bone) 5%, transparent), transparent 40%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--bone) 9%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--bone) 5%, transparent),
+    0 34px 60px -34px rgb(0 0 0 / 95%),
+    0 22px 70px -40px color-mix(in srgb, var(--gold) 26%, transparent);
+}
+
+/* Een melding met gouden rand (nieuw onderzoek): de rand geeft licht af. */
+.plaat-goud {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--gold) 7%, transparent), transparent 70%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--bone) 8%, transparent),
+    0 16px 30px -22px color-mix(in srgb, var(--gold) 34%, transparent);
+  transition:
+    border-color 200ms var(--ease-out),
+    box-shadow 250ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plaat-goud:hover {
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--bone) 10%, transparent),
+      0 18px 34px -20px color-mix(in srgb, var(--gold) 46%, transparent);
+  }
+}
+
+/* Een verzonken vak in een raster (de vier omgevingen van de Strength Tracker). */
+.vak {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--bone) 3%, transparent), transparent 60%);
+}
+
+/* ---------- 6. Rijen die een link zijn: licht dat meekomt ---------- */
+
+.rij-licht {
+  position: relative;
+  isolation: isolate;
+}
+
+.rij-licht::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--gutter) * -0.5);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 7%, transparent), color-mix(in srgb, var(--gold) 2%, transparent) 55%, transparent);
+  transition: opacity 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rij-licht:hover::after {
+    opacity: 1;
+  }
+}
+
+.rij-licht:active::after,
+.rij-licht:focus-visible::after {
+  opacity: 1;
+}
+
+/* ---------- 7. Levend signaal: de status "live uit de data" ---------- */
+
+.live-stip::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--gold);
+  animation: live-ping 2.4s var(--ease-out) infinite;
+}
+
+@keyframes live-ping {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  80%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+/* ---------- 8. Velden en staven ---------- */
+
+/* Een invoerveld ligt in het vlak: schaduw bovenin, een lichtrand onderin, en bij focus een
+   zachte gouden kring. */
+main :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), textarea, select) {
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 55%),
+    0 1px 0 color-mix(in srgb, var(--bone) 5%, transparent);
+  transition:
+    border-color 200ms var(--ease-out),
+    box-shadow 250ms var(--ease-out);
+}
+
+main :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), textarea, select):focus-visible {
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 55%),
+    0 0 0 4px color-mix(in srgb, var(--gold) 14%, transparent);
+}
+
+/* De bewijsbalk: segmenten als staven met een lichtkant. */
+.staaf {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--bone) 28%, transparent), transparent 55%, rgb(0 0 0 / 22%));
+}
+
+/* Een gouden haarlijn die naar de randen wegloopt (bovenkant footer). */
+.haarlijn-goud {
+  position: relative;
+}
+
+.haarlijn-goud::after {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 55%, transparent) 22%, color-mix(in srgb, var(--gold) 22%, transparent) 60%, transparent);
+}
+
+/* ---------- 9. Uitwegen ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .live-stip::after,
+  .knop-metaal::after {
+    display: none;
+  }
+
+  .knop-metaal,
+  .knop-lijn,
+  .plaat-goud,
+  .rij-licht::after,
+  .hero-licht {
+    transition: none;
+  }
+
+  .knop-metaal:active,
+  .knop-lijn:active {
+    transform: none;
+  }
+}
+
+@media print {
+  .diepteveld,
+  .diepteveld-raster,
+  .hero-licht,
+  .leeslijn,
+  .kopbalk-glas,
+  .vlak-diepte::before {
+    display: none !important;
+  }
+}

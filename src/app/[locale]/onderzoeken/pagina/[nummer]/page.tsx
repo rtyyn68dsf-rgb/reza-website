@@ -26,7 +26,12 @@ async function pageData({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const { locale, page, title, d } = await pageData(props);
-  return buildPageMetadata({ locale, path: libraryPagePath(page), title, description: d.onderzoeken.heroIntro[0], siteName: d.meta.siteName });
+  // Eigen beschrijving per pagina (13-12-2026): elke vervolgpagina had dezelfde lange inleiding als de eerste.
+  const description =
+    locale === "nl"
+      ? `Onderzoeksbibliotheek van ${d.meta.siteName}, pagina ${page}: per onderzoek de conclusie, de bewijskracht en een link naar de originele publicatie.`
+      : `Research library of ${d.meta.siteName}, page ${page}: for each study the conclusion, the strength of evidence and a link to the original publication.`;
+  return buildPageMetadata({ locale, path: libraryPagePath(page), title, description, siteName: d.meta.siteName });
 }
 
 export default async function LibraryPage(props: Props) {

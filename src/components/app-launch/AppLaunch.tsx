@@ -25,14 +25,21 @@ function PhoneShell({ children }: { children: React.ReactNode }) {
   );
 }
 
+/*
+ * In de kantlijn (vanaf 1024px, ruim 200px breed) staat het label boven de
+ * waarde: naast elkaar brak de waarde per woord en stak een lang woord uit
+ * (13-12-2026). Daaronder is het vel paginabreed en blijft het label links.
+ */
+const stacked = "lg:grid-cols-1 lg:gap-y-1";
+
 export function AppStatusFolio({ t }: { t: Dictionary["appLaunch"] }) {
   return (
     <Folio title={t.folioTitle} status="pending" statusLabel={t.folioStatus} labelledBy="app-status">
       <FolioRows
         rows={[
-          { label: t.dateLabel, value: t.dateValue },
-          { label: t.platformLabel, value: t.platformValue },
-          { label: t.statusLabel, value: t.statusValue },
+          { label: t.dateLabel, value: t.dateValue, className: stacked },
+          { label: t.platformLabel, value: t.platformValue, className: stacked },
+          { label: t.statusLabel, value: t.statusValue, className: stacked },
         ]}
       />
       <p className="mt-4 text-small text-fg-muted">{t.disclaimer}</p>

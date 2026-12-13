@@ -124,7 +124,7 @@ const studies60: Study[] = [
       en: "An official position stand from the American College of Sports Medicine, built from an overarching analysis of existing systematic reviews on strength-training prescriptions for healthy adults.",
     },
     practice: {
-      nl: "Dit is het zwaarstwegende document in de hele bibliotheek en het vertrekpunt voor de programmering. Waar dit stand afwijkt van individuele studies, weegt dit stand zwaarder.",
+      nl: "Dit is het zwaarstwegende document in de hele bibliotheek en het vertrekpunt voor de programmering. Waar dit standpunt afwijkt van individuele studies, weegt dit standpunt zwaarder.",
       en: "The heaviest-weighing document in the library and the starting point for REZA's programming.",
     },
   },

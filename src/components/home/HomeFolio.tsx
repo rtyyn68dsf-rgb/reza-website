@@ -2,7 +2,8 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { Folio, FolioRows } from "@/components/ui/Folio";
 import { publishedBlogPosts } from "@/data/blog";
-import { fill, getLibraryStats } from "@/lib/library-stats";
+import { getLibraryStats } from "@/lib/library-stats";
+import { metTelOp } from "@/components/diepte/met-tel-op";
 
 /**
  * "Stand van REZA" (11-11-2026), de signatuur van de homepage: op één vel
@@ -22,10 +23,10 @@ export function HomeFolio({ locale, dictionary }: { locale: Locale; dictionary: 
     <Folio title={t.title} status="fact" statusLabel={t.status} footer={<p className="text-meta">{t.footer}</p>} footerClassName="max-lg:hidden" labelledBy="stand-van-reza">
       <FolioRows
         rows={[
-          { label: t.libraryLabel, value: <span className="numerals">{fill(t.libraryValue, { count: stats.total, date: nbsp(stats.lastUpdated) })}</span>, className: "max-lg:hidden" },
-          { label: t.articlesLabel, value: <span className="numerals">{fill(t.articlesValue, { count: publishedBlogPosts.length })}</span>, className: "max-lg:hidden" },
-          { label: t.appLabel, value: t.appValue },
-          { label: t.groupsLabel, value: t.groupsValue },
+          { label: t.libraryLabel, value: <span className="numerals">{metTelOp(t.libraryValue, stats.total, { date: nbsp(stats.lastUpdated) })}</span>, className: "max-lg:hidden" },
+          { label: t.articlesLabel, value: <span className="numerals">{metTelOp(t.articlesValue, publishedBlogPosts.length)}</span>, className: "max-lg:hidden" },
+          { label: t.appLabel, value: t.appValue, href: `/${locale}/strength-tracker` },
+          { label: t.groupsLabel, value: t.groupsValue, href: `/${locale}/groepslessen` },
           { label: t.nextLabel, value: <span className="numerals">{t.nextValue}</span> },
         ]}
       />

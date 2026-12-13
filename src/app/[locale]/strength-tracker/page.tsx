@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Chapter } from "@/components/ui/Chapter";
 import { Button } from "@/components/ui/Button";
@@ -10,12 +10,29 @@ import { waitlistLabels } from "@/components/waitlist/waitlist-labels";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { Spread } from "@/components/ui/Spread";
 import { AppPreview, AppStatusFolio } from "@/components/app-launch/AppLaunch";
+import { renderWithLinks } from "@/components/blog/ArticleText";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDictionary(locale);
   return buildPageMetadata({ locale, path: "/strength-tracker", title: d.strengthTracker.meta.title, description: d.strengthTracker.meta.description, siteName: d.meta.siteName });
 }
+
+/**
+ * Woordgroepen die naar hun bestemming linken (13-12-2026): de wachtlijst
+ * onderaan deze pagina en de onderzoeksbibliotheek. De zinnen zelf staan in
+ * het woordenboek.
+ */
+const textLinks = {
+  nl: [
+    { phrase: "Zet uzelf op de wachtlijst", path: "/strength-tracker#wachtlijst" },
+    { phrase: "dezelfde onderzoeksbibliotheek als op deze website", path: "/onderzoeken" },
+  ],
+  en: [
+    { phrase: "Join the waitlist", path: "/strength-tracker#wachtlijst" },
+    { phrase: "the same research library as on this website", path: "/onderzoeken" },
+  ],
+};
 
 /**
  * REZA Strength Tracker (11-11-2026, was Strength Log; /strength-log verwijst
@@ -31,16 +48,23 @@ export default async function StrengthTracker({ params }: { params: Promise<{ lo
   const t = dictionary.strengthTracker;
   const app = dictionary.appLaunch;
   const waitlist = waitlistLabels(dictionary.waitlist, "app");
+  const links = textLinks[locale].map((link) => ({ phrase: link.phrase, href: `/${locale}${link.path}` }));
 
   return (
     <>
       <JsonLd
-        data={buildBreadcrumb([
-          { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
-          { name: dictionary.nav.strengthTracker },
+        data={buildBreadcrumbJsonLd(locale, [
+          { name: dictionary.meta.siteName, path: "" },
+          { name: dictionary.nav.strengthTracker, path: "/strength-tracker" },
         ])}
       />
-      <PageIntro label={t.eyebrow} title={t.title} lead={t.lead} facts={[{ label: dictionary.facts.statusLabel, value: dictionary.home.app.status }]} />
+      <PageIntro label={t.eyebrow} title={t.title} lead={t.lead} facts={[{ label: dictionary.facts.statusLabel, value: dictionary.home.app.status }]}>
+        <p className="mt-5">
+          <a href="#wachtlijst" className="link inline-flex min-h-11 items-center gap-1.5 font-semibold">
+            {waitlist.copy.submit} <span aria-hidden="true">↓</span>
+          </a>
+        </p>
+      </PageIntro>
 
       <Chapter aria-labelledby="omgevingen-kop">
         <p className="label">{t.pillarsEyebrow}</p>
@@ -55,7 +79,7 @@ export default async function StrengthTracker({ params }: { params: Promise<{ lo
                 {String(i + 1).padStart(2, "0")}
               </p>
               <h3 className="mt-3 text-h3">{pillar.title}</h3>
-              <p className="mt-3 text-small text-fg-muted">{pillar.body}</p>
+              <p className="mt-3 text-small text-fg-muted">{renderWithLinks(pillar.body, links)}</p>
             </li>
           ))}
         </ol>
@@ -81,9 +105,7 @@ export default async function StrengthTracker({ params }: { params: Promise<{ lo
             <ul className="mt-4 divide-y divide-rule">
               {t.coach.items.map((item) => (
                 <li key={item} className="flex gap-3 py-3 text-fg">
-                  <span aria-hidden="true" className="text-gold">
-                    —
-                  </span>
+                  <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 bg-gold" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -102,7 +124,7 @@ export default async function StrengthTracker({ params }: { params: Promise<{ lo
                 </h2>
                 {section.body.map((paragraph) => (
                   <p key={paragraph} className="mt-5 text-fg-muted">
-                    {paragraph}
+                    {renderWithLinks(paragraph, links)}
                   </p>
                 ))}
               </section>
@@ -133,7 +155,7 @@ export default async function StrengthTracker({ params }: { params: Promise<{ lo
               {waitlist.copy.title}
             </h2>
             <p className="mt-5 text-fg-muted">{waitlist.copy.lead}</p>
-            <div className="mt-8 rounded-[var(--radius-sheet)] bg-sheet p-5 sm:p-8">
+            <div className="plaat mt-8 rounded-[var(--radius-sheet)] bg-sheet p-5 sm:p-8">
               <WaitlistForm locale={locale} topic="app" labels={waitlist} emphasis />
             </div>
           </div>

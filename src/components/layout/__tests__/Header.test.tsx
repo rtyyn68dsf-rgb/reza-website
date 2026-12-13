@@ -82,6 +82,29 @@ describe("Header hoofdmenu", () => {
     const cta = container.querySelector('[data-cta-surface="header"]');
     expect(cta?.textContent).toBe("Lees de blogs");
     expect(cta?.getAttribute("href")).toBe("/nl/blog");
+    expect(cta?.className).toContain("knop-metaal");
+  });
+
+  it("maakt de blogknop omlijnd op pagina's met een eigen gouden hoofdactie (13-12-2026)", () => {
+    for (const [locale, dictionary] of [["nl", nl], ["en", en]] as const) {
+      for (const page of ["personal-training", "groepslessen"]) {
+        pathname = `/${locale}/${page}`;
+        const { container } = render(<Header locale={locale} dictionary={dictionary} />);
+        const cta = container.querySelector('[data-cta-surface="header"]');
+        expect(cta?.getAttribute("href")).toBe(`/${locale}/blog`);
+        expect(cta?.className).toContain("knop-lijn");
+        expect(cta?.className).not.toContain("knop-metaal");
+
+        act(() => {
+          fireEvent.click(container.querySelector("button[aria-controls]")!);
+        });
+        const mobileCta = container.querySelector('[data-cta-surface="mobile_menu"]');
+        expect(mobileCta?.className).toContain("knop-lijn");
+        expect(mobileCta?.className).not.toContain("knop-metaal");
+        cleanup();
+        document.body.style.overflow = "";
+      }
+    }
   });
 });
 

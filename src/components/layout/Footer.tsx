@@ -5,6 +5,8 @@ import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { company, companyAddressLine } from "@/data/company";
 import { ConsentSettingsLink } from "@/components/analytics/ConsentSettingsLink";
 import { Button } from "@/components/ui/Button";
+import { Filamenten } from "@/components/diepte/Diepteveld";
+import { strengthGuidePath, strengthGuideTitle } from "@/lib/strength-guide";
 
 /**
  * Footer (11-11-2026): het volledige REZA-logo, één rustige actie naar de
@@ -22,6 +24,7 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
       links: [
         { href: `/${locale}/blog`, label: nav.blog },
         { href: `/${locale}/onderzoeken`, label: nav.onderzoeken },
+        { href: `/${locale}${strengthGuidePath}`, label: strengthGuideTitle[locale] },
       ],
     },
     {
@@ -45,7 +48,8 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
   ];
 
   return (
-    <footer className="mt-auto border-t border-rule bg-sheet">
+    <footer className="vlak-diepte haarlijn-goud mt-auto border-t border-rule bg-sheet">
+      <Filamenten />
       <div className="page-wrap grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:py-20">
         <div className="max-w-sm">
           <LogoLockup label={dictionary.meta.siteName} />
@@ -55,7 +59,7 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
             <dd className="mt-1 text-fg">{companyAddressLine}</dd>
             <dt className="label mt-3">{dictionary.contact.emailLabel}</dt>
             <dd className="mt-1">
-              <a href={`mailto:${dictionary.contact.email}`} className="link [overflow-wrap:anywhere]">
+              <a href={`mailto:${dictionary.contact.email}`} className="link -my-3 inline-flex min-h-11 items-center [overflow-wrap:anywhere]">
                 {dictionary.contact.email}
               </a>
             </dd>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
-import { studies } from "@/data/studies";
+import { LIBRARY_LAST_UPDATED, studies } from "@/data/studies";
 import { publishedBlogPosts } from "@/data/blog";
 import { locales } from "@/i18n/config";
 
@@ -31,10 +31,18 @@ describe("sitemap", () => {
     }
   });
 
-  it("geeft elke URL hreflang-alternatieven voor alle talen", () => {
+  it("geeft elke URL hreflang-alternatieven voor alle talen, plus x-default naar de Nederlandse pagina", () => {
     for (const entry of entries) {
-      expect(Object.keys(entry.alternates?.languages ?? {}).sort()).toEqual([...locales].sort());
+      const languages = (entry.alternates?.languages ?? {}) as Record<string, string>;
+      expect(Object.keys(languages).sort()).toEqual([...locales, "x-default"].sort());
+      expect(languages["x-default"]).toBe(languages.nl);
     }
+  });
+
+  it("geeft het blogoverzicht en de bibliotheek hun eigen wijzigingsdatum (13-12-2026)", () => {
+    const nieuwsteBlog = publishedBlogPosts.map((post) => post.gepubliceerdOp).sort().at(-1);
+    expect(entries.find((entry) => entry.url.endsWith("/nl/blog"))?.lastModified).toBe(nieuwsteBlog);
+    expect(entries.find((entry) => entry.url.endsWith("/nl/onderzoeken"))?.lastModified).toBe(LIBRARY_LAST_UPDATED);
   });
 
   it("zet een vaste lastModified in plaats van de builddatum", () => {

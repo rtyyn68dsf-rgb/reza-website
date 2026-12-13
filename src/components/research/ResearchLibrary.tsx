@@ -247,7 +247,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken, page = 1 }: Rese
             label={controls.ratingLabel}
             value={rating}
             onChange={(value) => setRating(value as RatingFilter)}
-            options={[{ value: "alles", label: controls.ratingAll }, ...ratingOrder.map((grade) => ({ value: grade, label: `${grade} — ${ratingLabelOf(grade)}` }))]}
+            options={[{ value: "alles", label: controls.ratingAll }, ...ratingOrder.map((grade) => ({ value: grade, label: `${grade} · ${ratingLabelOf(grade)}` }))]}
           />
           <SelectField label={controls.sortLabel} value={sort} onChange={(value) => setSort(value as SortValue)} options={sortOptions} />
         </div>
@@ -327,7 +327,7 @@ export function ResearchLibrary({ studies, locale, onderzoeken, page = 1 }: Rese
           {!hasFilters && filtered.length > PAGE_SIZE ? (
             <nav className="mt-8 flex flex-wrap gap-4" aria-label={locale === "nl" ? "Bibliotheekpagina’s" : "Library pages"}>
               {Array.from({ length: Math.ceil(filtered.length / PAGE_SIZE) }, (_, i) => (
-                <a key={i} className="link p-2" aria-current={page === i + 1 ? "page" : undefined} href={`/${locale}${libraryPagePath(i + 1)}#bibliotheek`}>{i + 1}</a>
+                <a key={i} className="link inline-flex min-h-11 min-w-11 items-center justify-center p-2" aria-current={page === i + 1 ? "page" : undefined} href={`/${locale}${libraryPagePath(i + 1)}#bibliotheek`}>{i + 1}</a>
               ))}
             </nav>
           ) : null}

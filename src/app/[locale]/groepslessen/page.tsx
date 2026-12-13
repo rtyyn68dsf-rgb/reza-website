@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Chapter } from "@/components/ui/Chapter";
@@ -11,6 +11,7 @@ import { PageIntro } from "@/components/ui/PageIntro";
 import { MarginNote, Spread } from "@/components/ui/Spread";
 import { partners, partnerUrl, type PartnerKey } from "@/data/partners";
 import { noBreak } from "@/lib/no-break";
+import { strengthGuideLabels, strengthGuidePath } from "@/lib/strength-guide";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -42,9 +43,9 @@ export default async function Groepslessen({ params }: { params: Promise<{ local
   return (
     <>
       <JsonLd
-        data={buildBreadcrumb([
-          { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
-          { name: dictionary.nav.groepslessen },
+        data={buildBreadcrumbJsonLd(locale, [
+          { name: dictionary.meta.siteName, path: "" },
+          { name: dictionary.nav.groepslessen, path: "/groepslessen" },
         ])}
       />
       <PageIntro
@@ -64,14 +65,14 @@ export default async function Groepslessen({ params }: { params: Promise<{ local
           </h2>
           <ul className="mt-8 grid gap-6 md:grid-cols-2">
             {locations.map((location) => (
-              <li key={location.key} className="rounded-[var(--radius-sheet)] bg-raised">
+              <li key={location.key} className="plaat min-w-0 rounded-[var(--radius-sheet)] bg-raised">
                 <div className="maatlat text-fg-subtle" aria-hidden="true" />
                 <div className="p-6 sm:p-8">
                   <p className="label">{location.place}</p>
                   <p className="mt-2 font-display text-h3 text-fg">{partners[location.key].name}</p>
                   <Button
                     href={partnerUrl(location.key, "groepslessen")}
-                    className="mt-6 w-full sm:w-auto"
+                    className="mt-6 w-full max-w-full py-2 whitespace-normal! sm:w-auto"
                     data-cta="primary"
                     data-cta-surface={`groepslessen_${location.place.toLowerCase()}`}
                   >
@@ -153,10 +154,15 @@ export default async function Groepslessen({ params }: { params: Promise<{ local
         <Spread>
           <div className="measure">
             <p className="text-lead text-fg">{t.closing}</p>
+            <p className="mt-3">
+              <Link href={`/${locale}${strengthGuidePath}`} className="link inline-flex min-h-11 items-center">
+                {strengthGuideLabels[locale].link}
+              </Link>
+            </p>
             <CtaRow
-              className="mt-8"
+              className="mt-6"
               surface="groepslessen"
-              primary={{ href: `/${locale}/blog`, label: t.ctaPrimary }}
+              primary={{ href: `/${locale}/blog`, label: t.ctaPrimary, variant: "outline" }}
               secondary={{ href: `/${locale}/onderzoeken`, label: t.ctaSecondary }}
             />
           </div>

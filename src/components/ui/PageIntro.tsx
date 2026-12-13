@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Filamenten } from "@/components/diepte/Diepteveld";
 import { cn } from "@/lib/cn";
 
 /**
@@ -37,7 +38,8 @@ export function PageIntro({
     ) : null;
 
   return (
-    <header className={cn("pt-10 sm:pt-16 lg:pt-20", className)}>
+    <header className={cn("hero-diepte pt-10 sm:pt-16 lg:pt-20", className)}>
+      <Filamenten />
       <div className="page-wrap">
         <div className="spread">
           <div className="min-w-0 lg:pt-3">

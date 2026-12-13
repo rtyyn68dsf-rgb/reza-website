@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Rating } from "@/data/studies";
 import { cn } from "@/lib/cn";
 
@@ -23,7 +24,8 @@ export function EvidenceDistribution({
 }: {
   data: Array<{ grade: Rating; count: number }>;
   labels: Record<Rating, string>;
-  caption: string;
+  /** Tekst, of een link naar de uitleg van de schaal. */
+  caption: ReactNode;
   className?: string;
 }) {
   const total = data.reduce((sum, d) => sum + d.count, 0) || 1;
@@ -32,7 +34,7 @@ export function EvidenceDistribution({
       <figcaption className="label">{caption}</figcaption>
       <div aria-hidden="true" className="draw-in-view mt-3 flex h-3 w-full gap-[2px] overflow-hidden">
         {data.map((d) =>
-          d.count > 0 ? <span key={d.grade} className={cn("h-full", tone[d.grade])} style={{ flexGrow: d.count, flexBasis: 0, minWidth: 3 }} /> : null,
+          d.count > 0 ? <span key={d.grade} className={cn("staaf h-full", tone[d.grade])} style={{ flexGrow: d.count, flexBasis: 0, minWidth: 3 }} /> : null,
         )}
       </div>
       <dl className="mt-3 grid grid-cols-1 gap-y-1.5">

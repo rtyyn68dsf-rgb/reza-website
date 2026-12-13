@@ -19,7 +19,7 @@ function Waitlist({ locale, dictionary, topic }: { locale: Locale; dictionary: D
   const labels = waitlistLabels(dictionary.waitlist, topic);
   const headingId = `wachtlijst-${topic}-kop`;
   return (
-    <div id={`wachtlijst-${topic}`} className="mt-8 scroll-mt-24 rounded-[var(--radius-sheet)] bg-sheet p-5 sm:p-6" role="group" aria-labelledby={headingId}>
+    <div id={`wachtlijst-${topic}`} className="mt-8 scroll-mt-24 plaat rounded-[var(--radius-sheet)] bg-sheet p-5 sm:p-6" role="group" aria-labelledby={headingId}>
       <p className="label">{labels.copy.eyebrow}</p>
       <h3 id={headingId} className="mt-2 font-display text-h4 text-fg">
         {labels.copy.title}
@@ -46,7 +46,7 @@ export function Ahead({ locale, dictionary }: { locale: Locale; dictionary: Dict
           <p className="mt-3 measure text-fg-muted">{app.lead}</p>
           <dl className="mt-6 grid gap-px overflow-hidden rounded-[var(--radius-sheet)] border border-rule bg-rule sm:grid-cols-2">
             {app.pillars.map((pillar) => (
-              <div key={pillar.title} className="bg-background p-4">
+              <div key={pillar.title} className="vak bg-background p-4">
                 <dt className="text-small font-semibold text-fg">{pillar.title}</dt>
                 <dd className="mt-1 text-small text-fg-muted">{pillar.body}</dd>
               </div>

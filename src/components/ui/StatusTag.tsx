@@ -16,8 +16,8 @@ export function StatusTag({ status, children, className }: { status: Status; chi
       <span
         aria-hidden="true"
         className={cn(
-          "relative inline-block h-2 w-2 shrink-0 overflow-hidden border",
-          status === "fact" ? "border-gold bg-gold" : status === "pending" ? "border-gold" : "border-fg-subtle",
+          "relative inline-block h-2 w-2 shrink-0 border",
+          status === "fact" ? "live-stip border-gold bg-gold" : status === "pending" ? "overflow-hidden border-gold" : "border-fg-subtle",
         )}
       >
         {status === "pending" ? <span className="absolute inset-y-0 left-0 w-1/2 bg-gold" /> : null}

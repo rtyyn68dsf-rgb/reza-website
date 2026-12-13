@@ -57,6 +57,27 @@ export function renderInline(text: string): ReactNode[] {
   return nodes;
 }
 
+/**
+ * Zet vaste woordgroepen in een woordenboekzin om in links (13-12-2026), zonder
+ * de zin zelf te wijzigen. Per woordgroep wordt alleen de eerste vindplaats
+ * gekoppeld; staat de woordgroep er niet (meer) in, dan blijft de zin gewone
+ * tekst. De woordenboeken blijven zo platte tekst en de links staan bij de pagina.
+ */
+export function renderWithLinks(text: string, links: ReadonlyArray<{ phrase: string; href: string }>): ReactNode[] {
+  const found = links
+    .map((link) => ({ ...link, start: text.indexOf(link.phrase) }))
+    .filter((link) => link.start >= 0)
+    .sort((a, b) => a.start - b.start);
+  let marked = "";
+  let last = 0;
+  for (const link of found) {
+    if (link.start < last) continue; // overlapt een eerdere link
+    marked += `${text.slice(last, link.start)}[${link.phrase}](${link.href})`;
+    last = link.start + link.phrase.length;
+  }
+  return renderInline(marked + text.slice(last));
+}
+
 /** Alle links in een tekst, voor tests en controles. */
 export function extractLinks(text: string): { label: string; href: string }[] {
   return Array.from(text.matchAll(INLINE_LINK))

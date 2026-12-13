@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
-import { studies } from "@/data/studies";
+import { LIBRARY_LAST_UPDATED, studies } from "@/data/studies";
 import { publishedBlogPosts } from "@/data/blog";
-
-const BASE_URL = "https://rezahealthandperformance.nl";
+import { BASE_URL, buildHreflang } from "@/lib/seo";
 
 type RouteConfig = {
   path: string;
@@ -29,17 +28,28 @@ const ROUTES: RouteConfig[] = [
   { path: "/disclaimer", priority: 0.3, changeFrequency: "yearly" },
 ];
 
+/** hreflang per taal plus `x-default` (de Nederlandse pagina), gelijk aan de tags op de pagina zelf. */
 function alternates(route: string) {
-  return {
-    languages: Object.fromEntries(locales.map((l) => [l, `${BASE_URL}/${l}${route}`])),
-  };
+  return { languages: buildHreflang(route) };
 }
+
+/**
+ * Wijzigingsdatum van de twee overzichten (13-12-2026): het blogoverzicht
+ * verandert als er een blog bij komt, de bibliotheek bij elke ronde. De andere
+ * vaste pagina's hebben geen vaste datum in de data en krijgen er dus geen.
+ */
+const nieuwsteBlog = publishedBlogPosts.map((post) => post.gepubliceerdOp).sort().at(-1);
+const ROUTE_LAST_MODIFIED: Record<string, string | undefined> = {
+  "/blog": nieuwsteBlog,
+  "/onderzoeken": LIBRARY_LAST_UPDATED,
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return locales.flatMap((locale) => [
     // Vaste pagina's met expliciete priority/changeFrequency
     ...ROUTES.map((route) => ({
       url: `${BASE_URL}/${locale}${route.path}`,
+      ...(ROUTE_LAST_MODIFIED[route.path] ? { lastModified: ROUTE_LAST_MODIFIED[route.path] } : {}),
       changeFrequency: route.changeFrequency,
       priority: route.priority,
       alternates: alternates(route.path),

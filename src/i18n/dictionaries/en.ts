@@ -76,7 +76,7 @@ export const en: Dictionary = {
     meta: {
       title: "Research and blog posts on strength, health and performance | REZA",
       description:
-        "An open research library and blog posts on training, nutrition and recovery, in plain language and expanded every week. Plus the REZA Strength Tracker, expected in summer 2027.",
+        "REZA Health & Performance, Amersfoort: an open research library and blog posts on training, nutrition and recovery, in plain language.",
     },
     hero: {
       kicker: "Knowledge on strength, health and performance",
@@ -126,7 +126,7 @@ export const en: Dictionary = {
     articles: {
       eyebrow: "Blog",
       title: "Latest blog posts",
-      lead: "Every month a blog post on a question from practice, linked to the studies in the library. It often starts with a question someone asks, on Instagram or after a class.",
+      lead: "It often starts with a question someone asks, on Instagram or after a class. Every month we work one out in a blog post, linked to the studies in the library.",
       ctaLabel: "All blog posts",
     },
     app: {
@@ -166,7 +166,7 @@ export const en: Dictionary = {
     },
     hero: {
       eyebrow: "Contact",
-      title: "Contact",
+      title: "Ask your question by email",
       lead: "A question about a blog post or a study in the library, an idea for a collaboration or an interest in the Strength Tracker? Send an email. You'll get a personal reply.",
       note: "Would you like to train with a coach? Below are the two options: in a group or one-on-one.",
     },
@@ -190,14 +190,14 @@ export const en: Dictionary = {
   },
   overReza: {
     meta: {
-      title: "About REZA: from lawyer to entrepreneur in sport",
+      title: "About REZA: Roberto Djaló, lawyer and entrepreneur in sport | REZA",
       description:
         "Who is behind REZA Health & Performance, why the knowledge is open to everyone and where REZA is heading: the Strength Tracker and, in 2028, something new.",
     },
     eyebrow: "About REZA",
     margin: [
       { label: "Founder", value: "Roberto Djaló" },
-      { label: "Background", value: "Lawyer, and entrepreneur in sport" },
+      { label: "Background", value: "Lawyer and entrepreneur in sport" },
       { label: "Legal form", value: "Sole proprietorship" },
       { label: "Registered in", value: "Amersfoort" },
     ],
@@ -217,21 +217,21 @@ export const en: Dictionary = {
       body: [
         "Knowledge comes first. The research library is expanded every week and a new blog post appears every month. Anyone can read it, without an account and without a sales pitch. Where the evidence is thin, it says so.",
         "Alongside that, REZA Health & Performance is building the REZA Strength Tracker: the health centre in your pocket, with training, nutrition, walking and health in one app and a coach who looks along with you. It is being developed together with REZA Legal and REZA AI Solutions and is expected in summer 2027.",
-        "And more is in preparation, in Indoor High Performance Training. More on that in 2028.",
+        "And we are preparing something else: Indoor High Performance Training. We will say more about that in 2028.",
         "If you want to train personally, REZA offers one-on-one training: focused on building strength and based solely on what research shows. Roberto is also on the floor every week, teaching group classes at Open Air Baarn and Open Air Amersfoort.",
       ],
     },
     naam: {
       title: "The name",
-      body: "REZA is a family name. It refers to the people this work exists for in the first place. That's more than a sentimental detail: it's the reason health here goes further than a number on a scale. Staying strong means being able to keep doing what matters to you, for the people who count on you.",
+      body: "REZA is a family name. It refers to the people this work exists for in the first place. That is why health here goes further than a number on a scale. Staying strong means being able to keep doing what matters to you, for the people who count on you.",
     },
     values: {
       title: "Five values, every day",
       items: [
         { title: "Strength", description: "Growing physically and mentally stronger, at your pace." },
-        { title: "Results-driven", description: "Results you feel, in your daily life and beyond." },
+        { title: "Results-driven", description: "Results you feel when lifting and on the stairs." },
         { title: "Family", description: "Health that benefits the people around you too." },
-        { title: "Health", description: "Lasting vitality, not a quick fix." },
+        { title: "Health", description: "Staying healthy in the long run, not a quick fix." },
         { title: "Science", description: "Evidence-based, not assumed." },
       ],
     },
@@ -313,24 +313,24 @@ export const en: Dictionary = {
       eyebrow: "Community",
       title: "Would you like to belong somewhere?",
       body: [
-        "The most underrated benefit of a group class isn't the training itself, but the group. You're expected. If you're not there one time, people notice. After a few weeks you know the names, and the names know you.",
-        "That makes the difference on the evenings you'd rather stay home. Motivation fluctuates; an appointment with people you know stays put.",
+        "What people underestimate most about a group class is the group. You're expected. If you're not there one time, people notice. After a few weeks you know the names, and the names know you.",
+        "That makes the difference on the evenings you'd rather stay home. Motivation fluctuates. An appointment with people you know stays put.",
       ],
     },
     benefits: {
-      title: "Why this works",
+      title: "Why an outdoor group class works",
       items: [
         {
           title: "Training outdoors",
           body: "Outdoors there is space, daylight and fresh air, and a session feels less like an obligation between four walls. For many people that is exactly what lowers the threshold to start, and to keep coming.",
         },
         {
-          title: "Training as such",
+          title: "The training itself",
           body: "Population research shows an association between muscle-strengthening activity and a lower risk of serious conditions. That is observational research, so caution about cause and effect is warranted, but the direction is stable enough to take regular training seriously.",
         },
         {
           title: "Coaching",
-          body: "A coach who watches sees what you can't see yourself: a knee caving in, a weight that is too heavy or too light. The exercise is adjusted to what you can handle at that moment, and corrections happen in the moment rather than afterwards.",
+          body: "A coach who watches sees what you can't see yourself: a knee caving in, a weight that is too heavy or too light. The coach adjusts the exercise to what you can handle at that moment and corrects right away, not afterwards.",
         },
       ],
       sourcesLabel: "Source",
@@ -373,7 +373,7 @@ export const en: Dictionary = {
       deep: {
         label: "\u201cI want to look at the underlying studies.\u201d",
         description:
-          "For anyone who wants the methodology, limitations, evidence rating and direct source link \u2014 via each study's detail page.",
+          "For anyone who wants the methodology, limitations, evidence rating and direct source link: go via each study's detail page.",
       },
     },
     method: {
@@ -470,6 +470,7 @@ export const en: Dictionary = {
       authorsLabel: "Authors",
       contextualCta: "Read the blog",
       contextualSecondary: "Getting started yourself? See the group classes",
+      discussedIn: "Discussed in",
       methodology: "Methodology",
       essence: "Key conclusion",
       /* Layered study page (11-09-2026); see the Dutch dictionary. */
@@ -508,17 +509,17 @@ export const en: Dictionary = {
   },
   strengthTracker: {
     meta: {
-      title: "REZA Strength Tracker: the health centre in your pocket, expected in summer 2027",
+      title: "REZA Strength Tracker: training, nutrition and health in one app | REZA",
       description:
-        "Training, nutrition, walking and health in one app, with a coach who sees what you see. The REZA Strength Tracker is in development with REZA Legal and REZA AI Solutions and is expected in summer 2027.",
+        "Training, nutrition, walking and health in one app, with a coach who sees what you see. The REZA Strength Tracker is expected in summer 2027.",
     },
     eyebrow: "REZA Strength Tracker",
     title: "The health centre in your pocket",
-    lead: "Training, nutrition, walking and health in one app, and a coach who looks along with you. Most apps count reps. The Strength Tracker shows what they mean: how your body is adapting, how you recover and what the next step is. And your coach sees exactly the same picture.",
+    lead: "Training, nutrition, walking and health in one app. Most apps count reps. The Strength Tracker shows what they mean: how your body is adapting, how you recover and what the next step is. Your coach looks along with you and sees exactly the same picture.",
     scopeNote: "What this page describes is being built and tested now. Some things may still change before launch.",
     pillarsEyebrow: "What's inside",
     pillarsTitle: "Four areas, one picture",
-    pillarsLead: "Each part works on its own. The strength is in how they connect: what you eat, how much you walk and how you feel sits next to what you do in training. Only then do you see why a week went well or badly.",
+    pillarsLead: "Each part works on its own. It gets interesting when you put them side by side. What you eat, how much you walk and how you feel then sits next to what you do in training. Only then do you see why a week went well or badly.",
     pillars: [
       {
         title: "Training",
@@ -540,7 +541,7 @@ export const en: Dictionary = {
     coach: {
       eyebrow: "Coach and client",
       title: "Your coach looks along with you",
-      lead: "This is where it differs from an ordinary training app. If you train under guidance, you link the app to your coach. Your coach then sees not just what was on the programme, but what actually happened.",
+      lead: "This is where it differs from an ordinary training app. If you train under guidance, you link the app to your coach. Your coach then sees what was on the programme and what actually happened.",
       itemsLabel: "What your coach sees",
       items: [
         "Today's reps and weights, set by set",
@@ -555,11 +556,11 @@ export const en: Dictionary = {
     },
     sections: [
       {
-        title: "Why recording is more than keeping track",
+        title: "Why after eight weeks you no longer know where you started",
         body: [
           "Many people overestimate their own consistency and underestimate how gradually progress happens. That's not a character flaw but a memory problem: after eight weeks, you rarely remember exactly what weight you started with in week two.",
           "With a few months of data you see things that are invisible in the moment. Whether your upper body progresses faster than your legs. Whether your performance drops in the week after a trip. Whether the weeks you felt worst were the weeks with the biggest jump in load. And whether a three-week plateau coincides with something outside the gym.",
-          "Those are exactly the patterns you adjust a programme on. Without data, that adjustment is an estimate. With data, it's a decision.",
+          "Those are the patterns you adjust a programme on. Without data that is an estimate, with data a decision.",
         ],
       },
       {
@@ -646,19 +647,19 @@ export const en: Dictionary = {
     meta: {
       title: "Blog posts on training, nutrition and recovery",
       description:
-        "Blog posts from REZA Health & Performance on training, nutrition, recovery and behavior and habits.",
+        "A monthly blog post from REZA Health & Performance on strength training, nutrition, recovery and habits, linked to the studies in the research library.",
     },
     hero: {
       eyebrow: "Blog",
       title: "Blog posts on training, nutrition and recovery",
-      lead: "Practical context alongside the research library, written from practice. A new blog post every month.",
+      lead: "Every month one question from practice, explained in plain language and with the studies from the library alongside.",
     },
     searchLabel: "Search the blog",
     categoryLabel: "Category",
     authorLabel: "Author",
     publishedLabel: "Published",
     readLabel: "Read the post",
-    lastUpdated: "Structure last updated: 25 August 2026",
+    latestPost: "Latest post: {date}",
     emptyState: {
       title: "No blog posts published yet",
       body: "No blog posts have been published in this selection yet.",

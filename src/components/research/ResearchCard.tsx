@@ -54,10 +54,10 @@ export function ResearchCard({ study, locale, pillarLabel, labels, newLabel, rat
           <p className="text-fg-muted">{authorLine}</p>
           <p className="text-fg-subtle">{journalLine}</p>
         </div>
-        <p className="flex items-center gap-2 text-meta text-fg-muted" aria-label={`${labels.viewDetail}: ${study.rating} — ${ratingLabel}`}>
+        <p className="flex items-center gap-2 text-meta text-fg-muted" aria-label={`${labels.viewDetail}: ${study.rating} · ${ratingLabel}`}>
           <span aria-hidden="true" className={cn("inline-block h-2.5 w-2.5", ratingTone[study.rating])} />
           <span className="font-semibold text-fg">{study.rating}</span>
-          {" — "}
+          {" · "}
           {ratingLabel}
         </p>
       </div>

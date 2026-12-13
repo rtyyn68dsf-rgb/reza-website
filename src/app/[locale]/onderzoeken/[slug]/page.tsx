@@ -1,4 +1,5 @@
-import { guideStudySlugs, strengthGuideTitle, strengthGuidePath } from "@/lib/strength-guide";
+import { guideStudySlugs, strengthGuideLabels, strengthGuidePath } from "@/lib/strength-guide";
+import { publishedBlogPosts } from "@/data/blog";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,7 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   if (!study) return {};
   const d = getDictionary(locale);
   const heading = study.plainTitle?.[locale] ?? study.topic[locale];
-  const title = `${heading} | ${d.onderzoeken.eyebrow}`;
+  // Alleen de kop: het layout-sjabloon voegt het merk toe (was "kop | Onderzoeksbibliotheek | merk").
+  const title = heading;
   // Meta-omschrijvingen boven ~160 tekens worden afgekapt; inkorten op een woordgrens.
   const description = truncateForMeta(study.summary[locale]);
   return {
@@ -54,6 +56,10 @@ export default async function StudyDetail({ params }: { params: Promise<{ locale
   const rating = t.ratings.find((r) => r.grade === study.rating);
   const { previous, next } = getAdjacentStudiesInPillar(slug);
   const isNew = isNieuwInLaatsteRonde(study);
+  // Omkering van `evidenceSlugs` in src/data/blog.ts: de gepubliceerde blogs die deze studie als bron gebruiken, nieuwste eerst.
+  const besprokenIn = publishedBlogPosts
+    .filter((post) => post.evidenceSlugs.includes(slug))
+    .sort((a, b) => b.gepubliceerdOp.localeCompare(a.gepubliceerdOp));
 
   const breadcrumbItems = [
     { name: t.detail.breadcrumbHome, path: "" },
@@ -89,7 +95,9 @@ export default async function StudyDetail({ params }: { params: Promise<{ locale
             buildScholarlyArticleJsonLd({
               locale,
               slug,
-              headline: study.topic[locale],
+              topic: study.topic[locale],
+              plainTitle: study.plainTitle?.[locale],
+              libraryName: t.eyebrow,
               description: study.summary[locale],
               dateModified: study.lastUpdated,
               citationUrl: study.url,
@@ -255,7 +263,29 @@ export default async function StudyDetail({ params }: { params: Promise<{ locale
         </Spread>
       </Chapter>
 
-      {guideStudySlugs.has(slug) && <Chapter tight><Link className="link" href={`/${locale}${strengthGuidePath}`}>{strengthGuideTitle[locale]}</Link></Chapter>}
+      {besprokenIn.length > 0 || guideStudySlugs.has(slug) ? (
+        <Chapter tight>
+          {besprokenIn.length > 0 ? (
+            <ul className="grid gap-2">
+              {besprokenIn.map((post) => (
+                <li key={post.slug}>
+                  <span className="text-fg-muted">{t.detail.discussedIn}: </span>
+                  <Link className="link" href={`/${locale}/blog/${post.slug}`}>
+                    {post.titel[locale]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {guideStudySlugs.has(slug) ? (
+            <p className={besprokenIn.length > 0 ? "mt-4" : undefined}>
+              <Link className="link" href={`/${locale}${strengthGuidePath}`}>
+                {strengthGuideLabels[locale].partOf}
+              </Link>
+            </p>
+          ) : null}
+        </Chapter>
+      ) : null}
       {previous || next ? (
         <Chapter tight ruled aria-label={pillarLabel}>
           <nav aria-label={pillarLabel} className="grid gap-6 sm:grid-cols-2">
@@ -281,10 +311,15 @@ export default async function StudyDetail({ params }: { params: Promise<{ locale
         </Chapter>
       ) : null}
 
-      <Chapter tone="sheet" tight aria-label={t.detail.contextualCta}>
+      {/* Bestaat er een blog over deze studie, dan gaat de eerste vervolgstap daarheen; anders naar het blogoverzicht. */}
+      <Chapter tone="sheet" tight aria-label={besprokenIn.length > 0 ? dictionary.blog.readLabel : t.detail.contextualCta}>
         <CtaRow
           surface="onderzoek_detail"
-          primary={{ href: `/${locale}/blog`, label: t.detail.contextualCta }}
+          primary={
+            besprokenIn.length > 0
+              ? { href: `/${locale}/blog/${besprokenIn[0].slug}`, label: dictionary.blog.readLabel, variant: "outline" }
+              : { href: `/${locale}/blog`, label: t.detail.contextualCta, variant: "outline" }
+          }
           secondary={{ href: `/${locale}/groepslessen`, label: t.detail.contextualSecondary }}
         />
       </Chapter>

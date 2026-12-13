@@ -26,19 +26,19 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: cn(
-    "rounded-[var(--radius-control)] bg-gold text-background",
+    "knop-metaal rounded-[var(--radius-control)] bg-gold text-background",
     "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-gold-hover",
   ),
   outline: cn(
-    "rounded-[var(--radius-control)] border border-gold-line bg-transparent text-fg",
+    "knop-lijn rounded-[var(--radius-control)] border border-gold-line bg-transparent text-fg",
     "[@media(hover:hover)_and_(pointer:fine)]:hover:border-gold [@media(hover:hover)_and_(pointer:fine)]:hover:bg-gold-wash",
   ),
   /* Zelfde vorm als outline: één knoptaal op de hele site (26-11-2026). */
   secondary: cn(
-    "rounded-[var(--radius-control)] border border-gold-line bg-transparent text-fg",
+    "knop-lijn rounded-[var(--radius-control)] border border-gold-line bg-transparent text-fg",
     "[@media(hover:hover)_and_(pointer:fine)]:hover:border-gold [@media(hover:hover)_and_(pointer:fine)]:hover:bg-gold-wash",
   ),
-  text: "min-h-11 justify-start whitespace-normal px-0 text-left font-semibold text-fg",
+  text: "min-h-11 justify-start whitespace-normal! px-0 text-left font-semibold text-fg",
 };
 
 /* De pijl schuift 3px op bij hover: richting, geen lift of schaal. */

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Chapter } from "@/components/ui/Chapter";
 import { CtaRow } from "@/components/ui/CtaRow";
@@ -38,9 +38,9 @@ export default async function PersonalTraining({ params }: { params: Promise<{ l
   return (
     <>
       <JsonLd
-        data={buildBreadcrumb([
-          { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
-          { name: dictionary.nav.personalTraining },
+        data={buildBreadcrumbJsonLd(locale, [
+          { name: dictionary.meta.siteName, path: "" },
+          { name: dictionary.nav.personalTraining, path: "/personal-training" },
         ])}
       />
       <PageIntro
@@ -102,7 +102,7 @@ export default async function PersonalTraining({ params }: { params: Promise<{ l
               </li>
             ))}
           </ul>
-          <section aria-labelledby="grenzen-kop" className="mt-10 max-w-[44rem] rounded-[var(--radius-sheet)] bg-raised p-6 sm:p-8">
+          <section aria-labelledby="grenzen-kop" className="mt-10 max-w-[44rem] plaat rounded-[var(--radius-sheet)] bg-raised p-6 sm:p-8">
             <h3 id="grenzen-kop" className="text-h4">
               {t.boundaryTitle}
             </h3>

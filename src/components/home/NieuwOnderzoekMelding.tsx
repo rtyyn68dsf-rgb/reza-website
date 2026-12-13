@@ -38,7 +38,7 @@ export function NieuwOnderzoekMelding({
   return (
     <Link
       href={`/${locale}/onderzoeken/${eerste.slug}`}
-      className={`group flex max-w-[40rem] items-start gap-3 border border-gold/60 bg-sheet px-4 py-3 transition-colors hover:border-gold ${className}`}
+      className={`group flex max-w-[40rem] items-start gap-3 plaat-goud rounded-[var(--radius-sheet)] border border-gold/60 bg-sheet px-4 py-3 hover:border-gold ${className}`}
       data-testid="nieuw-onderzoek"
     >
       <span className="mt-0.5 shrink-0 bg-gold px-1.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-background">
