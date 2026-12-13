@@ -47,7 +47,7 @@ export function EntryRoutes({
               href={route.href}
               data-cta={route.key === "blogs" ? "primary" : "secondary"}
               data-cta-surface={surface}
-              className="group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 border-t border-rule py-4 sm:py-5"
+              className="rij-licht group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 border-t border-rule py-4 sm:py-5"
             >
               <span
                 aria-hidden="true"
@@ -62,7 +62,7 @@ export function EntryRoutes({
                 <span className="numerals hidden whitespace-nowrap text-meta font-semibold text-fg-subtle sm:inline">{route.meta}</span>
                 <span
                   aria-hidden="true"
-                  className="grid size-10 place-items-center rounded-full border border-gold-line text-gold transition-[background-color,border-color,color,transform] duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-gold [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-gold [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-background"
+                  className="knop-lijn knop-lijn-groep grid size-10 place-items-center rounded-full border border-gold-line text-gold duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-gold [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-gold [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-background"
                 >
                   {route.external ? "↗" : "→"}
                 </span>

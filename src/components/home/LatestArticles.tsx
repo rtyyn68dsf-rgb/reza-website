@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Chapter } from "@/components/ui/Chapter";
 import { publishedBlogPosts } from "@/data/blog";
 import { formatLongDate } from "@/lib/format-date";
+import { strengthGuideLabels, strengthGuidePath } from "@/lib/strength-guide";
 
 /**
  * De drie nieuwste gepubliceerde artikelen (11-11-2026). Alleen wat de
@@ -28,6 +29,11 @@ export function LatestArticles({ locale, dictionary }: { locale: Locale; diction
           <Button href={`/${locale}/blog`} variant="secondary" className="mt-7">
             {t.ctaLabel}
           </Button>
+          <p className="mt-4 text-small">
+            <Link href={`/${locale}${strengthGuidePath}`} className="link inline-flex min-h-11 items-center">
+              {strengthGuideLabels[locale].link}
+            </Link>
+          </p>
         </div>
         <ul className="border-t border-rule">
           {latest.map((post) => (

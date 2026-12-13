@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { StatusTag, type Status } from "@/components/ui/StatusTag";
@@ -35,7 +36,7 @@ export function Folio({
   return (
     <Tag
       aria-labelledby={Tag === "div" ? undefined : headingId}
-      className={cn("rounded-[var(--radius-sheet)] bg-raised text-small", className)}
+      className={cn("plaat-folio rounded-[var(--radius-sheet)] bg-raised text-small", className)}
     >
       <div className="maatlat text-fg-subtle" aria-hidden="true" />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 pt-4 pb-3 sm:px-6">
@@ -50,13 +51,24 @@ export function Folio({
   );
 }
 
-/** Feitenrijen binnen een folio. */
-export function FolioRows({ rows, className }: { rows: Array<{ label: string; value: ReactNode; className?: string }>; className?: string }) {
+/**
+ * Feitenrijen binnen een folio. Met `href` linkt het rijlabel naar de pagina waar het over gaat;
+ * die link is 44px hoog (de rij zelf wordt er niet hoger van: de marge vangt het verschil op).
+ */
+export function FolioRows({ rows, className }: { rows: Array<{ label: string; value: ReactNode; className?: string; href?: string }>; className?: string }) {
   return (
     <dl className={cn("divide-y divide-rule border-t border-rule", className)}>
       {rows.map((row) => (
         <div key={row.label} className={cn("grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-x-4 py-3", row.className)}>
-          <dt className="label">{row.label}</dt>
+          <dt className="label">
+            {row.href ? (
+              <Link href={row.href} className="-my-3 inline-flex min-h-11 items-center underline decoration-rule-strong underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-gold">
+                {row.label}
+              </Link>
+            ) : (
+              row.label
+            )}
+          </dt>
           <dd className="text-fg">{row.value}</dd>
         </div>
       ))}

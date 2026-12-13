@@ -24,7 +24,7 @@ export const leeslaagTraining: LeeslaagMap = {
       en: "Overview of 137 systematic reviews with >30,000 participants.",
     },
     caveat: {
-      nl: "Position stand, geen nieuwe meta-analyse; aanbevelingen gebaseerd op bestaande reviews. Deels vervangt ACSM-standpunt van 2009.",
+      nl: "Position stand, geen nieuwe meta-analyse; aanbevelingen gebaseerd op bestaande reviews. Vervangt deels het ACSM-standpunt van 2009.",
       en: "Position stand, not a new meta-analysis; recommendations based on existing reviews. Partly supersedes 2009 ACSM position stand.",
     },
   },

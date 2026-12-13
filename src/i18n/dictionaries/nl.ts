@@ -99,7 +99,7 @@ export const nl = {
     meta: {
       title: "Onderzoek en blogs over kracht, gezondheid en prestatie | REZA",
       description:
-        "Een openbare onderzoeksbibliotheek en blogs over training, voeding en herstel, in gewone taal en elke week aangevuld. Plus de REZA Strength Tracker, verwacht in de zomer van 2027.",
+        "REZA Health & Performance in Amersfoort: openbare onderzoeksbibliotheek en blogs over training, voeding en herstel, in gewone taal.",
     },
     /**
      * Hero (11-11-2026): binnen vijf seconden wat dit is (kennis, openbaar),
@@ -143,7 +143,7 @@ export const nl = {
       libraryLabel: "Bibliotheek",
       libraryValue: "{count} publicaties, bijgewerkt op {date}",
       articlesLabel: "Blogs",
-      articlesValue: "{count} gepubliceerd, elke maand een nieuw",
+      articlesValue: "{count} gepubliceerd, elke maand een nieuwe",
       appLabel: "Strength Tracker",
       appValue: "In ontwikkeling, verwacht in de zomer van 2027",
       groupsLabel: "Groepslessen",
@@ -166,7 +166,7 @@ export const nl = {
     articles: {
       eyebrow: "Blogs",
       title: "Nieuwste blogs",
-      lead: "Elke maand een blog over een vraag uit de praktijk, gekoppeld aan de studies in de bibliotheek. Vaak begint het met een vraag die iemand stelt, op Instagram of na een les.",
+      lead: "Het begint vaak met een vraag die iemand stelt, op Instagram of na een les. Elke maand werken we er één uit in een blog, gekoppeld aan de studies in de bibliotheek.",
       ctaLabel: "Alle blogs",
     },
     app: {
@@ -195,7 +195,7 @@ export const nl = {
     next: {
       eyebrow: "In het verschiet",
       title: "Indoor High Performance Training",
-      lead: "REZA Health & Performance bereidt iets nieuws voor op het gebied van high performance training, binnen. Meer daarover in 2028.",
+      lead: "REZA Health & Performance bereidt iets nieuws voor: high performance training, binnen. Meer daarover in 2028.",
       status: "Aangekondigd · 2028",
     },
   },
@@ -211,7 +211,7 @@ export const nl = {
     },
     hero: {
       eyebrow: "Contact",
-      title: "Contact",
+      title: "Stel uw vraag per e-mail",
       lead: "Een vraag over een blog of een onderzoek in de bibliotheek, een idee voor een samenwerking of interesse in de Strength Tracker? Stuur een e-mail. U krijgt een persoonlijk antwoord.",
       note: "Wilt u sporten onder begeleiding? Hieronder ziet u de twee mogelijkheden: in een groep of 1-op-1.",
     },
@@ -237,7 +237,7 @@ export const nl = {
   },
   overReza: {
     meta: {
-      title: "Over REZA: van jurist naar ondernemer in de sport",
+      title: "Over REZA: Roberto Djaló, jurist en ondernemer in de sport | REZA",
       description:
         "Wie achter REZA Health & Performance zit, waarom de kennis openbaar is en waar REZA naartoe gaat: de Strength Tracker en, in 2028, iets nieuws.",
     },
@@ -245,13 +245,13 @@ export const nl = {
     /** Kantlijn bij het verhaal: alleen feiten die vaststaan. */
     margin: [
       { label: "Oprichter", value: "Roberto Djaló" },
-      { label: "Achtergrond", value: "Jurist, en ondernemer in de sport" },
+      { label: "Achtergrond", value: "Jurist en ondernemer in de sport" },
       { label: "Rechtsvorm", value: "Eenmanszaak" },
       { label: "Vestiging", value: "Amersfoort" },
     ],
     title: "Waarom REZA bestaat",
     heroIntro:
-      "Over training, voeding en herstel is geen gebrek aan meningen. Wat schaars is, is uitleg die laat zien waar een advies op rust en waar het bewijs ophoudt. REZA Health & Performance maakt die uitleg openbaar, in een onderzoeksbibliotheek en in blogs die iedereen kan lezen.",
+      "Meningen over training, voeding en herstel zijn er genoeg. Schaars is uitleg die laat zien waar een advies op rust en waar het bewijs ophoudt. REZA Health & Performance maakt die uitleg openbaar, in een onderzoeksbibliotheek en in blogs die iedereen kan lezen.",
     achtergrond: {
       title: "Van juridisch werk naar de sport",
       body: [
@@ -265,21 +265,21 @@ export const nl = {
       body: [
         "De kennis staat voorop. De onderzoeksbibliotheek wordt elke week aangevuld en elke maand verschijnt er een nieuwe blog. Iedereen kan het lezen, zonder account en zonder verkooppraatje. Waar het bewijs dun is, staat dat erbij.",
         "Daarnaast bouwt REZA Health & Performance aan de REZA Strength Tracker: het gezondheidscentrum in uw broekzak, met training, voeding, wandelen en gezondheid in één app en een coach die meekijkt. Dat gebeurt samen met REZA Legal en REZA AI Solutions. De app wordt verwacht in de zomer van 2027.",
-        "En er is meer in voorbereiding, op het gebied van Indoor High Performance Training. Daarover volgt meer in 2028.",
+        "En we bereiden nog iets voor: Indoor High Performance Training. Daarover vertellen we meer in 2028.",
         "Wie persoonlijk wil trainen, kan bij REZA terecht voor 1-op-1 training: gericht op spierversterking en uitsluitend gebaseerd op wat onderzoek laat zien. Daarnaast staat Roberto elke week op de vloer, in de groepslessen van Open Air Baarn en Open Air Amersfoort.",
       ],
     },
     naam: {
       title: "De naam",
-      body: "REZA is een familienaam. Hij verwijst naar de mensen voor wie dit werk in de eerste plaats bestaat. Dat is meer dan een sentimenteel detail: het is de reden dat gezondheid hier verder gaat dan een cijfer op een weegschaal. Sterk blijven betekent kunnen blijven doen wat u belangrijk vindt, voor de mensen die op u rekenen.",
+      body: "REZA is een familienaam. Hij verwijst naar de mensen voor wie dit werk in de eerste plaats bestaat. Daarom gaat gezondheid hier verder dan een cijfer op een weegschaal. Sterk blijven betekent kunnen blijven doen wat u belangrijk vindt, voor de mensen die op u rekenen.",
     },
     values: {
       title: "Vijf waarden, iedere dag",
       items: [
         { title: "Krachtig", description: "Fysiek en mentaal sterker worden, op uw tempo." },
-        { title: "Prestatiegericht", description: "Resultaat dat u voelt, in uw dagelijks leven en daarbuiten." },
+        { title: "Prestatiegericht", description: "Resultaat dat u voelt bij het tillen en op de trap." },
         { title: "Familie", description: "Gezondheid die ook aan de mensen om u heen ten goede komt." },
-        { title: "Gezondheid", description: "Duurzame vitaliteit, geen snelle oplossing." },
+        { title: "Gezondheid", description: "Gezond blijven op de lange termijn, geen snelle oplossing." },
         { title: "Wetenschap", description: "Onderbouwd, niet aangenomen." },
       ],
     },
@@ -363,7 +363,7 @@ export const nl = {
     },
     eyebrow: "Groepslessen",
     title: "Samen sporten, buiten en onder begeleiding",
-    lead: "Sport is voor Roberto meer dan werk. Die liefde deelt hij het liefst buiten, in een groep waarin iedereen welkom is. Dat doet hij bij Open Air Baarn en Open Air Amersfoort. Wilt u op een laagdrempelige manier met hem trainen? Dan is een groepsles de plek om te beginnen.",
+    lead: "Sport is voor Roberto meer dan werk. Die liefde deelt hij het liefst buiten, in een groep waarin iedereen welkom is. Dat doet hij bij Open Air Baarn en Open Air Amersfoort. Wilt u gewoon eens met hem meetrainen? Dan is een groepsles de plek om te beginnen.",
     formValue: "In een groep, buiten",
     locationsValue: "Baarn en Amersfoort",
     locations: {
@@ -373,27 +373,27 @@ export const nl = {
       amersfoort: { place: "Amersfoort", linkLabel: "Vraag een proefles aan in Amersfoort" },
     },
     community: {
-      eyebrow: "Community",
+      eyebrow: "De groep",
       title: "Wilt u ergens bij horen?",
       body: [
-        "Het meest onderschatte voordeel van een groepsles is niet de training zelf, maar de groep. U wordt verwacht. Bent u er een keer niet, dan valt dat op. Na een paar weken kent u de namen, en de namen kennen u.",
-        "Dat maakt het verschil op de avonden dat u eigenlijk geen zin heeft. Motivatie schommelt; een afspraak met mensen die u kent, blijft staan.",
+        "Wat mensen het meest onderschatten aan een groepsles, is de groep. U wordt verwacht. Bent u er een keer niet, dan valt dat op. Na een paar weken kent u de namen, en de namen kennen u.",
+        "Dat maakt het verschil op de avonden dat u eigenlijk geen zin heeft. Motivatie schommelt. Een afspraak met mensen die u kent, blijft staan.",
       ],
     },
     benefits: {
-      title: "Waarom dit werkt",
+      title: "Waarom een groepsles buiten werkt",
       items: [
         {
           title: "Buiten sporten",
           body: "Buiten is er ruimte, daglicht en frisse lucht, en voelt een training minder als een verplichting binnen vier muren. Voor veel mensen is dat precies wat de drempel verlaagt om te beginnen, en om te blijven komen.",
         },
         {
-          title: "Sporten op zich",
+          title: "De training zelf",
           body: "Uit bevolkingsonderzoek komt een samenhang tussen spierversterkende activiteit en een lager risico op ernstige aandoeningen. Dat is observationeel onderzoek, dus voorzichtigheid met oorzaak en gevolg is op zijn plaats, maar de richting is stabiel genoeg om regelmatig trainen serieus te nemen.",
         },
         {
           title: "Begeleiding",
-          body: "Een trainer die meekijkt, ziet wat u zelf niet ziet: een knie die naar binnen valt, een gewicht dat te zwaar is of juist te licht. De oefening wordt aangepast aan wat u op dat moment aankunt, en er wordt bijgestuurd op het moment zelf in plaats van achteraf.",
+          body: "Een trainer die meekijkt, ziet wat u zelf niet ziet: een knie die naar binnen valt, een gewicht dat te zwaar is of juist te licht. De trainer past de oefening aan op wat u op dat moment aankunt en stuurt direct bij, niet achteraf.",
         },
       ],
       sourcesLabel: "Bron",
@@ -557,6 +557,8 @@ export const nl = {
       /** Vervolgstap onder een studie (11-11-2026): verder lezen, of zelf gaan sporten. */
       contextualCta: "Lees de blogs",
       contextualSecondary: "Zelf aan de slag? Bekijk de groepslessen",
+      /** Boven de links naar de blogs die deze studie als bron gebruiken (13-12-2026). */
+      discussedIn: "Besproken in",
       methodology: "Methodologie",
       essence: "Kernconclusie",
       /*
@@ -610,18 +612,18 @@ export const nl = {
    */
   strengthTracker: {
     meta: {
-      title: "REZA Strength Tracker: het gezondheidscentrum in uw broekzak, verwacht in de zomer van 2027",
+      title: "REZA Strength Tracker: training, voeding en gezondheid in één app | REZA",
       description:
-        "Training, voeding, wandelen en gezondheid in één app, met een coach die meekijkt. De REZA Strength Tracker is in ontwikkeling met REZA Legal en REZA AI Solutions en wordt verwacht in de zomer van 2027.",
+        "Training, voeding, wandelen en gezondheid in één app, met een coach die meekijkt. De REZA Strength Tracker wordt verwacht in de zomer van 2027.",
     },
     eyebrow: "REZA Strength Tracker",
     title: "Het gezondheidscentrum in uw broekzak",
-    lead: "Training, voeding, wandelen en gezondheid in één app, en een coach die meekijkt. De meeste apps tellen herhalingen. De Strength Tracker laat zien wat ze betekenen: hoe uw lichaam zich aanpast, hoe u herstelt en wat de volgende stap is. En uw coach ziet precies hetzelfde beeld.",
+    lead: "Training, voeding, wandelen en gezondheid in één app. De meeste apps tellen herhalingen. De Strength Tracker laat zien wat ze betekenen: hoe uw lichaam zich aanpast, hoe u herstelt en wat de volgende stap is. Uw coach kijkt mee en ziet precies hetzelfde beeld.",
     /** Eerlijkheid over de status: dit wordt gebouwd, niet alles is af. */
     scopeNote: "Wat op deze pagina staat, wordt nu gebouwd en getest. Tot de lancering kan er nog iets veranderen.",
     pillarsEyebrow: "Wat erin zit",
     pillarsTitle: "Vier omgevingen, één beeld",
-    pillarsLead: "Elk onderdeel werkt op zichzelf. De kracht zit in de samenhang: wat u eet, hoeveel u loopt en hoe u zich voelt, staat naast wat u in de training doet. Pas dan ziet u waarom een week goed of slecht ging.",
+    pillarsLead: "Elk onderdeel werkt op zichzelf. Interessant wordt het als u ze naast elkaar legt. Wat u eet, hoeveel u loopt en hoe u zich voelt, staat dan naast wat u in de training doet. Pas dan ziet u waarom een week goed of slecht ging.",
     pillars: [
       {
         title: "Training",
@@ -643,7 +645,7 @@ export const nl = {
     coach: {
       eyebrow: "Coach en klant",
       title: "Uw coach kijkt mee",
-      lead: "Hier zit het verschil met een gewone trainingsapp. Wie onder begeleiding traint, koppelt de app aan de coach. Die ziet dan niet alleen wat er op het programma stond, maar wat er werkelijk gebeurde.",
+      lead: "Hier zit het verschil met een gewone trainingsapp. Wie onder begeleiding traint, koppelt de app aan de coach. Die ziet dan wat er op het programma stond en wat er werkelijk gebeurde.",
       itemsLabel: "Wat uw coach ziet",
       items: [
         "De herhalingen en gewichten van vandaag, set voor set",
@@ -658,11 +660,11 @@ export const nl = {
     },
     sections: [
       {
-        title: "Waarom vastleggen meer is dan bijhouden",
+        title: "Waarom u na acht weken niet meer weet waar u begon",
         body: [
           "Veel mensen overschatten hun eigen consistentie en onderschatten hoe geleidelijk vooruitgang gaat. Dat is geen karakterfout maar een geheugenkwestie: na acht weken weet u zelden nog precies met welk gewicht u in week twee begon.",
           "Met een paar maanden aan gegevens ziet u dingen die in het moment onzichtbaar zijn. Of uw bovenlichaam sneller vooruitgaat dan uw benen. Of uw prestaties in de week na een reis terugvallen. Of de weken waarin u zich het slechtst voelde, de weken waren met de grootste sprong in belasting. En of een plateau van drie weken samenvalt met iets buiten de gym.",
-          "Dat zijn precies de patronen waarop u een programma bijstuurt. Zonder gegevens is die bijsturing een inschatting. Met gegevens is het een beslissing.",
+          "Op zulke patronen stuurt u een programma bij. Zonder gegevens is dat een inschatting, met gegevens een beslissing.",
         ],
       },
       {
@@ -741,7 +743,7 @@ export const nl = {
     app: {
       eyebrow: "Wachtlijst",
       title: "Kijk mee terwijl we bouwen",
-      lead: "De Strength Tracker wordt gebouwd door REZA Health & Performance, samen met REZA Legal en REZA AI Solutions. Op de wachtlijst kijkt u mee achter de schermen: periodiek een update over nieuwe features, de keuzes die we maken en sneak peeks van wat eraan komt. En u hoort het als eerste wanneer de app live gaat.",
+      lead: "De Strength Tracker wordt gebouwd door REZA Health & Performance, samen met REZA Legal en REZA AI Solutions. Op de wachtlijst kijkt u mee achter de schermen: periodiek een update over nieuwe functies, de keuzes die we maken en een voorproefje van wat eraan komt. En u hoort het als eerste wanneer de app live gaat.",
       consent: "Ja, houd mij periodiek op de hoogte van de ontwikkeling van de REZA Strength Tracker.",
       submit: "Zet mij op de wachtlijst",
       successBody: "U krijgt periodiek een update over het bouwproces, en bericht zodra de app live gaat.",
@@ -765,19 +767,20 @@ export const nl = {
     meta: {
       title: "Blogs over training, voeding en herstel",
       description:
-        "Blogs van REZA Health & Performance over training, voeding, herstel en gedrag en gewoontes.",
+        "Elke maand een blog van REZA Health & Performance over krachttraining, voeding, herstel en gewoontes, gekoppeld aan de studies in de onderzoeksbibliotheek.",
     },
     hero: {
       eyebrow: "Blog",
       title: "Blogs over training, voeding en herstel",
-      lead: "Praktische duiding naast de onderzoeksbibliotheek, geschreven vanuit de praktijk. Elke maand een nieuwe blog.",
+      lead: "Elke maand één vraag uit de praktijk, uitgelegd in gewone taal en met de studies uit de bibliotheek erbij.",
     },
     searchLabel: "Zoek in de blogs",
     categoryLabel: "Categorie",
     authorLabel: "Auteur",
     publishedLabel: "Gepubliceerd",
     readLabel: "Lees de blog",
-    lastUpdated: "Structuur laatst bijgewerkt: 25 augustus 2026",
+    /** `{date}` is de publicatiedatum van de nieuwste gepubliceerde blog, uit de data (13-12-2026). */
+    latestPost: "Nieuwste blog: {date}",
     emptyState: {
       title: "Nog geen blogs gepubliceerd",
       body: "Er zijn nog geen blogs in deze selectie gepubliceerd.",

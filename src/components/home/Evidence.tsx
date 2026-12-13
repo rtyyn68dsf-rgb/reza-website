@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/nl";
 import type { Rating } from "@/data/studies";
@@ -32,7 +33,15 @@ export function Evidence({ locale, dictionary }: { locale: Locale; dictionary: D
         </div>
         {/* Geen tweede folio op de homepage; de verdeling is het bewijs, de stand staat al in "Stand van REZA". */}
         <div className="self-center">
-          <EvidenceDistribution data={stats.byRating} labels={ratingLabels} caption={t.distributionLabel} />
+          <EvidenceDistribution data={stats.byRating} labels={ratingLabels} caption={
+              <Link
+                href={`/${locale}/onderzoeken#beoordeling`}
+                className="-my-3 inline-flex min-h-11 items-center underline decoration-rule-strong underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-gold"
+              >
+                {t.distributionLabel}
+              </Link>
+            }
+          />
           <div className="mt-5 border-t border-rule pt-4 text-small text-fg-muted">
             <StatusTag status="fact">{t.folioStatus}</StatusTag>
             <p className="mt-1">

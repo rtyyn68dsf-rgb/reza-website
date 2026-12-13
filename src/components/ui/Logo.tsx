@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 export function Logo({ href, label }: { href: string; label: string }) {
   return (
     <Link href={href} aria-label={label} className="-m-1 inline-flex min-h-11 shrink-0 items-center gap-2.5 p-1 sm:gap-3">
-      <RezaMark className="h-8 w-auto text-gold sm:h-9" />
+      <RezaMark className="merk-gloed h-8 w-auto text-gold sm:h-9" />
       <Wordmark />
     </Link>
   );
@@ -44,7 +44,7 @@ export function Wordmark({ size = "sm", className }: { size?: "sm" | "lg"; class
 export function LogoLockup({ label, className }: { label: string; className?: string }) {
   return (
     <span role="img" aria-label={label} className={cn("inline-flex items-center gap-4", className)}>
-      <RezaMark className="h-14 w-auto text-gold" />
+      <RezaMark className="merk-gloed-groot h-14 w-auto text-gold" />
       <Wordmark size="lg" />
     </span>
   );

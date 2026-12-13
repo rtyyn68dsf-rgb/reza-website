@@ -143,7 +143,7 @@ export const blogPosts: BlogPost[] = [
         "en": "This article is general explanation and not personal training advice. How hard a set should be for you depends on your capacity and your goal."
       }
     ],
-    gerelateerdeSlugs: [],
+    gerelateerdeSlugs: ["zwaar-of-licht-krachttraining-spiergroei", "minimale-effectieve-dosis-krachttraining"],
     evidenceSlugs: ["trainen-tot-spierfalen-kracht-hypertrofie"],
     status: "published",
     review: {
@@ -234,7 +234,7 @@ export const blogPosts: BlogPost[] = [
         "en": "This article is general explanation and not nutritional or medical advice. If you have a condition or take medication, discuss your protein intake with your doctor or a dietitian."
       }
     ],
-    gerelateerdeSlugs: [],
+    gerelateerdeSlugs: ["creatine-krachttraining-na-vijftig", "spierverlies-begint-rond-dertig-feestdagen"],
     evidenceSlugs: ["eiwitinname-en-timing"],
     status: "published",
     review: {
@@ -321,7 +321,7 @@ export const blogPosts: BlogPost[] = [
         "en": "This article is general explanation and not medical advice. If you have been sleeping badly for some time, discuss it with your GP."
       }
     ],
-    gerelateerdeSlugs: [],
+    gerelateerdeSlugs: ["gewoontes-vormen-voor-consistentie", "minimale-effectieve-dosis-krachttraining"],
     evidenceSlugs: ["acuut-slaaptekort-fysieke-prestaties"],
     status: "published",
     review: {
@@ -408,7 +408,7 @@ export const blogPosts: BlogPost[] = [
         "en": "The research promises no time frame within which a habit sticks, and it does not work the same for everyone. This article is general explanation and does not replace personal guidance."
       }
     ],
-    gerelateerdeSlugs: [],
+    gerelateerdeSlugs: ["minimale-effectieve-dosis-krachttraining", "spierverlies-begint-rond-dertig-feestdagen"],
     evidenceSlugs: ["gewoontevorming-en-beweeggedrag"],
     status: "published",
     review: {

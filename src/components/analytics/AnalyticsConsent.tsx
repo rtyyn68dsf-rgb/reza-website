@@ -171,7 +171,7 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
 
   return (
     <aside
-      className="rise fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-5xl rounded-[var(--radius-sheet)] border border-rule-strong bg-raised px-4 py-3 [--rise-step:8] sm:inset-x-6 sm:bottom-4 sm:px-5 lg:flex lg:items-center lg:gap-6"
+      className="rise fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-5xl plaat rounded-[var(--radius-sheet)] border border-rule-strong bg-raised px-4 py-3 [--rise-step:8] sm:inset-x-6 sm:bottom-4 sm:px-5 lg:flex lg:items-center lg:gap-6"
       aria-label={isEnglish ? "Analytics preferences" : "Analyticsvoorkeuren"}
     >
       <p className="text-meta text-fg-muted lg:flex-1">

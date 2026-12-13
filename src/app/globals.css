@@ -379,3 +379,23 @@
     animation-delay: 0ms !important;
   }
 }
+
+/* Afdrukken (13-12-2026): donkere vlakken worden papier, ivoren tekst wordt inkt. Alleen de
+   tokens wisselen; de opmaak blijft die van het scherm. De dieptelaag valt weg in diepte.css. */
+@media print {
+  :root {
+    color-scheme: light;
+    --canvas: #ffffff;
+    --sheet: #ffffff;
+    --sheet-raised: #ffffff;
+    --bone: #111111;
+    --bone-muted: #333333;
+    --bone-subtle: #555555;
+    --gold: #6b5526;
+    --gold-hover: #6b5526;
+    --gold-line: #6b5526;
+    --gold-wash: transparent;
+    --rule: #cccccc;
+    --rule-strong: #888888;
+  }
+}

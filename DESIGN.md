@@ -92,8 +92,11 @@ Regels:
 - **Goud is een signaal, geen decoratie.** Massief goud alleen voor de gratis proefles (knop in header, hero,
   hoofdstukken en verzendknop). Daarnaast mag goud als dunne lijn (aanhaling, "één plan" in het pijlerdiagram),
   als statusvierkantje en als focusring. Nooit twee massief gouden vlakken in één viewport.
-- Geen tweede accentkleur. Geen gradients, geen gloed, geen transparante goudwassen.
-- De site is altijd donker (`color-scheme: dark`); er is geen lichte modus.
+- Geen tweede accentkleur. Verlopen, gloed en goudwassen bestaan alleen in de dieptelaag (`src/app/diepte.css`,
+  herziening 13 december 2026) en mengen uitsluitend deze tokens; in `globals.css` en in losse klassen blijven ze
+  verboden.
+- De site is altijd donker (`color-scheme: dark`); er is geen lichte modus. Alleen bij afdrukken wisselen de tokens naar
+  inkt op papier (`@media print` onderaan `globals.css`).
 - Randen van bedieningselementen gebruiken `rule-strong` (≥3:1, WCAG 1.4.11). `rule` is alleen voor
   scheidingslijnen die geen functie dragen.
 
@@ -171,16 +174,19 @@ Opbouw van een pagina:
 
 - `--radius-control: 6px` voor knoppen, velden, radio-opties en filterpillen. `--radius-sheet: 2px` voor vellen
   (folio, formuliervel, dropdown). Geen pilvormen, geen ronde kaarten.
-- **Diepte komt van vlakken en lijnen, niet van schaduw.** Drie vlakken (canvas, sheet, raised) en twee lijnen
-  (rule, rule-strong). Geen `box-shadow`, geen `backdrop-filter`, geen filmkorrel, geen radial washes. Een test
-  (`visible-without-js.test.ts`) bewaakt dit in de CSS en in de componenten.
+- **Diepte komt van vlakken, lijnen en één dieptelaag.** De basis blijft: drie vlakken (canvas, sheet, raised)
+  en twee lijnen (rule, rule-strong). Sinds 13 december 2026 ligt daar de dieptelaag overheen (zie de
+  herziening onderaan). `box-shadow`, `backdrop-filter` en radiale verlopen staan uitsluitend in
+  `src/app/diepte.css`; in `globals.css` en als losse Tailwind-klasse (`shadow-*`, `blur-*`) blijven ze verboden.
+  Geen filmkorrel. Een test (`visible-without-js.test.ts`) bewaakt beide kanten.
 
 ## 5. Motion
 
 - Eén easing (`--ease-out`), twee duren: 160ms voor kleur en onderstreping, 200ms voor het mobiele menupaneel.
-- Alleen kleur, rand en onderstreping veranderen bij hover, en alleen bij een fijne aanwijzer
-  (`@media (hover: hover) and (pointer: fine)`). Geen lift, geen schaal, geen parallax. Enige beweging bij
-  hover: de pijl van een knop schuift 3px op.
+- Bij hover veranderen kleur, rand, onderstreping en (sinds 13 december 2026) het licht op het materiaal, en
+  alleen bij een fijne aanwijzer (`@media (hover: hover) and (pointer: fine)`). Geen lift, geen schaal, geen
+  parallax. Beweging bij hover: de pijl van een knop schuift 3px op en over de gouden knop trekt één glanslijn.
+  Elke knop zakt bij indrukken 1px; dat werkt ook op een telefoon.
 - **Inhoud is altijd zichtbaar zonder JavaScript.** Er bestaat geen scroll-reveal via JavaScript; de
   bibliotheek en de artikellijst staan volledig in de statische HTML. Ook dit bewaakt
   `visible-without-js.test.ts`.
@@ -192,7 +198,10 @@ Opbouw van een pagina:
   - `in-view`: een hoofdstuk komt 16px omhoog terwijl het het beeld in schuift (CSS-scroll-tijdlijn; waar de
     browser die niet kent gebeurt er niets).
   - `draw-in-view`: de bewijsbalk tekent zich van links naar rechts terwijl hij in beeld komt.
-  Geen beweging die herhaalt, geen parallax, geen tellers, niets dat op JavaScript wacht.
+  Daarbij komen uit de dieptelaag (13 december 2026): de **leeslijn** onder de kopbalk (CSS-scroll-tijdlijn), de
+  **live-stip** op een statusregel die uit de data komt (de enige beweging die herhaalt) en **oplopende
+  cijfers** in het folio van het eerste scherm (`TelOp`: de echte waarde staat in de HTML, het oplopen is een
+  laagje eroverheen). Geen parallax, niets dat op JavaScript wacht om inhoud te tonen.
 - Menu en dropdown hebben een korte inkomst (200 / 160ms). Bij `prefers-reduced-motion: reduce` wordt dat een
   korte fade zonder beweging en valt smooth scrolling weg.
 
@@ -301,9 +310,10 @@ Amersfoort.*
 
 **Niet doen**
 
-- Een tweede accentkleur, gradient, schaduw, gloed, blur of filmkorrel toevoegen.
+- Een tweede accentkleur of filmkorrel toevoegen, of een verloop, schaduw, gloed of blur buiten
+  `src/app/diepte.css` zetten.
 - Cursieve koppen of getrackte hoofdletters terugbrengen.
-- Inhoud pas tonen na een JS-animatie, of beweging toevoegen buiten de vier vormen van §5.
+- Inhoud pas tonen na een JS-animatie, of beweging toevoegen buiten de vormen van §5.
 - Een folio vullen met verzonnen meetwaarden, prijzen, testimonials of certificaten.
 - Massief goud gebruiken voor iets anders dan de gratis proefles.
 - Deze waarden wijzigen zonder `src/app/globals.css` in dezelfde commit mee te nemen.
@@ -328,3 +338,41 @@ eigen, oudere tokenset en is bij deze redesign niet aangepast.
 - **Ingangen:** `EntryRoutes` toont Blogs, Onderzoeksbibliotheek en Performance Profile (alleen NL) als rustige
   index in de hero en in de intro van bibliotheek en blogs, in plaats van harde knoppen.
 - **Header:** volledige navigatie vanaf 1280px (vijf items); daaronder het menu.
+
+
+## Herziening 13 december 2026: de dieptelaag (Fable-maatstaf)
+
+Opdracht van Roberto: de site naar de Fable-maatstaf, "met de diepe levendige achtergronden en effecten". Dit
+herziet bewust de regel "geen schaduw, geen gloed" uit de redesign van 14 oktober, maar alleen binnen één
+bestand: `src/app/diepte.css`, geladen in `src/app/[locale]/layout.tsx`. `globals.css` blijft het vlakke
+systeem. Wie de dieptelaag wijzigt, wijzigt deze paragraaf in dezelfde commit.
+
+**Regels van de laag**
+
+- Geen nieuwe kleuren: alles mengt de bestaande tokens met `color-mix`; alleen zwart voor schaduw.
+- Het patroon komt uit het beeldmerk: de filamenten van het sarcomeer (Z-lijn, dunne en dikke filamenten), 30
+  graden gekanteld. Geen honingraat (dat is REZA Legal).
+- Inhoud staat altijd in de HTML. De laag is licht en materiaal eroverheen en valt bij
+  `prefers-reduced-motion`, bij afdrukken en zonder ondersteuning stil weg.
+- In animaties bewegen alleen `transform` en `opacity`. Bij aanraking verandert daarnaast het licht op het
+  materiaal (schaduw, rand, kleur), als overgang.
+- Het patroon is alleen zichtbaar waar het licht valt en ligt nooit vol onder een tekstkolom.
+
+**Bouwstenen**
+
+| Bouwsteen | Klasse of component | Waar |
+| --- | --- | --- |
+| Diepteveld (lichtval, vignet, filamenten), vast achter de pagina | `<Diepteveld />` | `layout.tsx` |
+| Eigen stuk veld op een afwijkend vlak | `.vlak-diepte` + `<Filamenten />` | footer, `Chapter tone="sheet"` |
+| Glazen kopbalk en gouden leeslijn | `.kopbalk-glas`, `.leeslijn` | `Header.tsx` |
+| Gloed achter het beeldmerk | `.merk-gloed`, `.merk-gloed-groot` | `Logo.tsx` |
+| Eerste scherm: veld op de voorgrond, goudlicht onder de aanwijzer | `.hero-diepte`, `<HeroLicht />` | `Hero.tsx` |
+| Gouden knop als gefreesd metaal, lijnknop als glas | `.knop-metaal`, `.knop-lijn` | `Button.tsx` |
+| Plaat met lichtkant en slagschaduw | `.plaat`, `.plaat-folio`, `.plaat-goud`, `.vak` | folio, vellen, melding, vakken |
+| Rij die oplicht bij aanraking | `.rij-licht` | `EntryRoutes.tsx` |
+| Levend signaal | `.live-stip` | `StatusTag` met status `fact` |
+| Oplopende cijfers | `<TelOp />`, `metTelOp()` | `HomeFolio.tsx` |
+| Verzonken velden, bewijsbalk als staven, gouden haarlijn | veldselector, `.staaf`, `.haarlijn-goud` | formulieren, bewijsbalk, footer |
+
+Het aanwijzerlicht (`HeroLicht`) en `TelOp` zijn de enige twee clientcomponenten van de laag. Geen van beide
+bepaalt of inhoud zichtbaar is.

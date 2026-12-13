@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildSocialCard, buildBreadcrumb } from "@/lib/seo";
+import { buildAlternates, buildSocialCard, buildBreadcrumbJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { JuridischDocument } from "@/components/legal/JuridischDocument";
 import { disclaimer } from "@/data/juridisch/disclaimer";
@@ -38,9 +38,9 @@ export default async function Disclaimer({ params }: { params: Promise<{ locale:
   return (
     <>
       <JsonLd
-        data={buildBreadcrumb([
-          { name: dictionary.meta.siteName, url: `https://rezahealthandperformance.nl/${locale}` },
-          { name: doc.titel },
+        data={buildBreadcrumbJsonLd(locale, [
+          { name: dictionary.meta.siteName, path: "" },
+          { name: doc.titel, path: "/disclaimer" },
         ])}
       />
       <JuridischDocument doc={doc} labels={LABELS[taal]} />

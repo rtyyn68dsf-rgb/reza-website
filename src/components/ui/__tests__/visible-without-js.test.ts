@@ -18,6 +18,8 @@ function sourceFiles(directory: string): string[] {
 const root = join(process.cwd(), "src");
 const sources = sourceFiles(root).map((path) => ({ path, text: readFileSync(path, "utf8") }));
 const css = readFileSync(join(root, "app", "globals.css"), "utf8");
+// De dieptelaag (herziening 13-12-2026): de enige plek waar verloop, schaduw, gloed en glas mogen.
+const diepte = readFileSync(join(root, "app", "diepte.css"), "utf8");
 
 describe("inhoud zonder JavaScript", () => {
   it("gebruikt nergens meer scroll-reveals", () => {
@@ -47,9 +49,36 @@ describe("inhoud zonder JavaScript", () => {
     expect(observers.map(({ path }) => path)).toEqual([]);
   });
 
-  it("bevat geen glows, schaduwen of filmkorrel in het ontwerpsysteem", () => {
+  it("bevat geen glows, schaduwen of filmkorrel buiten de dieptelaag", () => {
     expect(css).not.toMatch(/box-shadow|backdrop-filter|feTurbulence|radial-gradient/);
     const shadowClasses = sources.filter(({ text }) => /\bshadow-\[|\bshadow-(sm|md|lg|xl|2xl)\b|\bblur-\[/.test(text));
     expect(shadowClasses.map(({ path }) => path)).toEqual([]);
+  });
+
+  it("houdt de dieptelaag binnen haar regels (DESIGN.md, herziening 13-12-2026)", () => {
+    const zonderPatroon = diepte.replace(/url\("data:[^"]*"\)/g, "");
+    // Geen nieuwe kleuren: geen hex, alleen tokens; rgb() uitsluitend voor zwart (schaduw en vignet).
+    expect(zonderPatroon.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []).toEqual([]);
+    const rgb = zonderPatroon.match(/rgba?\([^)]*\)/g) ?? [];
+    expect(rgb.filter((value) => !/^rgb\(0 0 0 \//.test(value))).toEqual([]);
+    expect(zonderPatroon).not.toMatch(/\bhsl\(|\boklch\(|\blab\(/);
+    // In keyframes bewegen alleen transform en opacity.
+    const keyframes = diepte.match(/@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}/g) ?? [];
+    expect(keyframes.length).toBeGreaterThan(0);
+    const properties = keyframes.flatMap((block) => [...block.matchAll(/([a-z-]+)\s*:/g)].map((match) => match[1]));
+    expect(properties.filter((property) => property !== "transform" && property !== "opacity")).toEqual([]);
+    // De scroll-tijdlijn staat achter @supports en prefers-reduced-motion.
+    expect(diepte.split("animation-timeline: scroll(").length - 1).toBe(2); // één in de @supports-voorwaarde, één als declaratie
+    expect(diepte).toMatch(/@supports \(animation-timeline: scroll\(\)\)\s*\{\s*@media \(prefers-reduced-motion: no-preference\)/);
+    // Uitwegen: stil bij verminderde beweging, weg bij afdrukken. Geen filmkorrel.
+    expect(diepte).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
+    expect(diepte).toMatch(/@media print/);
+    expect(diepte).not.toMatch(/feTurbulence/);
+    // Het gekantelde patroon wordt afgesneden; anders wordt de pagina breder dan het scherm (mobiel menu).
+    expect(diepte).toMatch(/\.diepteveld-raster \{[^}]*overflow: hidden/);
+    // De laag bepaalt nooit of inhoud zichtbaar is: de twee clientcomponenten gebruiken geen observer.
+    const laag = sources.filter(({ path }) => path.includes(join("components", "diepte")));
+    expect(laag.length).toBeGreaterThan(0);
+    expect(laag.filter(({ text }) => /IntersectionObserver|display:\s*"none"|visibility/.test(text)).map(({ path }) => path)).toEqual([]);
   });
 });

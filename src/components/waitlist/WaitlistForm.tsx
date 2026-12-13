@@ -182,7 +182,7 @@ export function WaitlistForm({
         <Submit label={labels.copy.submit} pendingLabel={labels.submitting} emphasis={emphasis} />
         <p id={ids.note} className="text-meta text-fg-subtle">
           {labels.privacyNote}{" "}
-          <Link href={`/${locale}/privacy`} className="link">
+          <Link href={`/${locale}/privacy`} className="link -my-3 inline-flex min-h-11 items-center">
             {labels.privacyLinkLabel}
           </Link>
         </p>

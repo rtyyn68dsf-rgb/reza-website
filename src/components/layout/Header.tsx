@@ -18,7 +18,8 @@ type NavLink = { href: string; label: string; description?: string };
  * Desktop (≥1280px, sinds 26-11-2026): vijf menu-items — Onderzoeksbibliotheek,
  * Strength Tracker, 1-op-1 training, Groepslessen, Over REZA — zonder uitklapmenu. Rechts de taalwissel
  * en de enige gouden knop: de artikelen, de eerste bestemming van de funnel
- * (Instagram → artikel → bibliotheek).
+ * (Instagram → artikel → bibliotheek). Op 1-op-1 training en Groepslessen,
+ * die een eigen gouden hoofdactie hebben, is die knop omlijnd (13-12-2026).
  *
  * Mobiel: taalwissel en een knop met het woord "Menu" (niet alleen een
  * icoon). Het menu is een volledig scherm onder de balk: scroll-lock op de
@@ -49,6 +50,11 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
   ];
 
   const ctaHref = `/${locale}/blog`;
+  // Eén gouden vlak per scherm (13-12-2026): op de pagina's met een eigen gouden hoofdactie is de blogknop een lijnknop.
+  const ownGoldAction =
+    [`/${locale}/personal-training`, `/${locale}/groepslessen`, `/${locale}/strength-tracker`].some((href) => pathname === href || pathname.startsWith(`${href}/`)) ||
+    pathname.startsWith(`/${locale}/blog/`);
+  const ctaVariant = ownGoldAction ? "outline" : "primary";
   const otherLocale: Locale = locale === "nl" ? "en" : "nl";
   // Alleen het localeprefix vervangen; een slug die met "nl"/"en" begint blijft heel.
   const switchedPath = pathname.startsWith(`/${locale}`) ? `/${otherLocale}${pathname.slice(locale.length + 1)}` : `/${otherLocale}`;
@@ -107,7 +113,9 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
     );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-rule bg-background">
+    <header className="sticky top-0 z-50 border-b border-rule print:hidden">
+      <div className="kopbalk-glas" aria-hidden="true" />
+      <div className="leeslijn" aria-hidden="true" />
       <div className="page-wrap flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
         <Logo href={`/${locale}`} label={dictionary.meta.siteName} />
 
@@ -130,7 +138,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
           >
             {otherLocale.toUpperCase()}
           </Link>
-          <Button href={ctaHref} size="sm" data-cta="primary" data-cta-surface="header">
+          <Button href={ctaHref} size="sm" variant={ctaVariant} data-cta="primary" data-cta-surface="header">
             {nav.cta}
           </Button>
         </div>
@@ -171,7 +179,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
           className={cn(styles.panel, "fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain border-t border-rule bg-background xl:hidden")}
         >
           <nav aria-label={dictionary.a11y.mobileNav} className="page-wrap flex min-h-full flex-col pb-8 pt-5">
-            <Button href={ctaHref} size="lg" className="w-full" onClick={() => setMenuOpen(false)} data-cta="primary" data-cta-surface="mobile_menu">
+            <Button href={ctaHref} size="lg" variant={ctaVariant} className="w-full" onClick={() => setMenuOpen(false)} data-cta="primary" data-cta-surface="mobile_menu">
               {nav.cta}
             </Button>
             <ul className="mt-6 border-t border-rule">

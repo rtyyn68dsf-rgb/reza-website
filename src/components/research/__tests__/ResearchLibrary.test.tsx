@@ -88,10 +88,10 @@ describe("ResearchLibrary (Nederlands & Engels)", () => {
     render(<ResearchLibrary studies={mockStudies} locale="nl" onderzoeken={nl.onderzoeken} />);
 
     expect(
-      screen.getAllByLabelText(`${nl.onderzoeken.studyLabels.viewDetail}: A — Hoog vertrouwen`),
+      screen.getAllByLabelText(`${nl.onderzoeken.studyLabels.viewDetail}: A · Hoog vertrouwen`),
     ).toHaveLength(2);
     expect(
-      screen.getByLabelText(`${nl.onderzoeken.studyLabels.viewDetail}: B — Redelijk vertrouwen`),
+      screen.getByLabelText(`${nl.onderzoeken.studyLabels.viewDetail}: B · Redelijk vertrouwen`),
     ).toBeDefined();
   });
 

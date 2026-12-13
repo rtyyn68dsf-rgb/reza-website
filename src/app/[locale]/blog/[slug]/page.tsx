@@ -1,4 +1,4 @@
-import { guideArticles, strengthGuideTitle, strengthGuidePath } from "@/lib/strength-guide";
+import { guideArticles, strengthGuideLabels, strengthGuidePath } from "@/lib/strength-guide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,7 +6,8 @@ import { getPublishedBlogPost, publishedBlogPosts } from "@/data/blog";
 import { getStudyBySlug } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildAlternates, buildBlogArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildAlternates, buildBlogArticleJsonLd, buildBreadcrumbJsonLd, stripBrandSuffix } from "@/lib/seo";
+import { resolveOgImage } from "@/lib/og-image";
 import { formatLongDate } from "@/lib/format-date";
 import { Chapter } from "@/components/ui/Chapter";
 import { CtaRow } from "@/components/ui/CtaRow";
@@ -28,6 +29,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { locale, slug } = await params;
   const post = getPublishedBlogPost(slug);
   if (!post) return {};
+  const siteName = getDictionary(locale).meta.siteName;
+  // Deelkaart zonder " | merk": het merk staat al in og:site_name.
+  const socialTitle = stripBrandSuffix(post.seoTitle[locale], siteName);
+  // Bestaat het eigen deelbeeld niet in public/, dan het algemene beeld in de taal van de pagina.
+  const ogImage = resolveOgImage(post.ogImage, locale);
 
   return {
     // seoTitle bevat het merk al; `absolute` voorkomt een dubbel merk via het layout-template.
@@ -35,22 +41,22 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description: post.seoDescription[locale],
     alternates: buildAlternates(locale, `/blog/${slug}`),
     openGraph: {
-      title: post.seoTitle[locale],
+      title: socialTitle,
       description: post.seoDescription[locale],
       type: "article",
       publishedTime: post.gepubliceerdOp,
       modifiedTime: post.laatstBijgewerktOp,
       authors: [post.auteur.naam],
       url: `/${locale}/blog/${slug}`,
-      siteName: "REZA Health & Performance",
+      siteName,
       locale: locale === "nl" ? "nl_NL" : "en_US",
-      images: [post.ogImage ?? `/og/reza-og-${locale}.png`],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
-      title: post.seoTitle[locale],
+      title: socialTitle,
       description: post.seoDescription[locale],
-      images: [post.ogImage ?? `/og/reza-og-${locale}.png`],
+      images: [ogImage],
     },
   };
 }
@@ -71,9 +77,9 @@ export default async function BlogArtikel({ params }: { params: Promise<{ locale
     description: post.seoDescription[locale],
     datePublished: post.gepubliceerdOp,
     dateModified: post.laatstBijgewerktOp,
-    authorName: post.auteur.naam,
     authorRole: post.auteur.rol[locale],
-    image: post.ogImage,
+    image: resolveOgImage(post.ogImage, locale),
+    evidenceSlugs: post.evidenceSlugs,
   });
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
     { name: blog.hero.eyebrow, path: "/blog" },
@@ -104,7 +110,9 @@ export default async function BlogArtikel({ params }: { params: Promise<{ locale
                 <div>
                   <dt className="label">{blog.authorLabel}</dt>
                   <dd className="mt-1 text-fg">
-                    {post.auteur.naam}
+                    <Link href={`/${locale}/over-reza`} className="link">
+                      {post.auteur.naam}
+                    </Link>
                     <span className="block text-fg-subtle">{post.auteur.rol[locale]}</span>
                   </dd>
                 </div>
@@ -179,7 +187,7 @@ export default async function BlogArtikel({ params }: { params: Promise<{ locale
         </Spread>
       </Chapter>
 
-      {guideArticles.some(article => article.slug === post.slug) && <Chapter tight><Link className="link" href={`/${locale}${strengthGuidePath}`}>{strengthGuideTitle[locale]}</Link></Chapter>}
+      {guideArticles.some(article => article.slug === post.slug) && <Chapter tight><Link className="link" href={`/${locale}${strengthGuidePath}`}>{strengthGuideLabels[locale].partOf}</Link></Chapter>}
       {gerelateerd.length > 0 ? (
         <Chapter tight ruled aria-labelledby="gerelateerd">
           <Spread margin={<h2 id="gerelateerd" className="label">{blog.relatedTitle}</h2>}>

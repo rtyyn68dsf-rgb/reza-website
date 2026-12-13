@@ -11,6 +11,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { buildAlternates, buildOrganizationJsonLd } from "@/lib/seo";
 import { newsreader, plusJakarta } from "@/fonts";
 import "../globals.css";
+import "../diepte.css";
+import { Diepteveld } from "@/components/diepte/Diepteveld";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -65,6 +67,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${plusJakarta.variable} ${newsreader.variable} h-full`}>
       <body className="flex min-h-full flex-col bg-background text-fg">
+        <Diepteveld />
         {/* Site-brede Organization JSON-LD (Fase 5, technische
             inventarisatie 20-08-2026: "JSON-LD structured data" ontbrak
             sitebreed). Eén keer per pagina, in de layout i.p.v. per
@@ -72,7 +75,7 @@ export default async function LocaleLayout({
         <script
           type="application/ld+json"
            
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildOrganizationJsonLd()) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildOrganizationJsonLd({ email: dictionary.contact.email })) }}
         />
         {/* Toetsenbordgebruikers kunnen zo de header/nav overslaan; alleen
             zichtbaar bij focus (WCAG 2.4.1 "Bypass Blocks"). */}

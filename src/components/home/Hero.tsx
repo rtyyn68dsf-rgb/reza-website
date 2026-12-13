@@ -3,6 +3,10 @@ import type { Dictionary } from "@/i18n/dictionaries/nl";
 import { EntryRoutes } from "@/components/home/EntryRoutes";
 import { HomeFolio } from "@/components/home/HomeFolio";
 import { NieuwOnderzoekMelding } from "@/components/home/NieuwOnderzoekMelding";
+import { Filamenten } from "@/components/diepte/Diepteveld";
+import { HeroLicht } from "@/components/diepte/HeroLicht";
+import { renderWithLinks } from "@/components/blog/ArticleText";
+import { FOUNDER_NAME } from "@/lib/seo";
 
 /**
  * Hero (11-11-2026). Binnen vijf seconden: wat dit is (onderbouwde kennis
@@ -13,7 +17,9 @@ import { NieuwOnderzoekMelding } from "@/components/home/NieuwOnderzoekMelding";
 export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { hero } = dictionary.home;
   return (
-    <section className="pb-[var(--chapter-y)] pt-6 sm:pt-12 lg:pt-20">
+    <section className="hero-diepte pb-[var(--chapter-y)] pt-6 sm:pt-12 lg:pt-20">
+      <Filamenten />
+      <HeroLicht />
       <div className="page-wrap grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-16 xl:gap-24">
         <div>
           <NieuwOnderzoekMelding locale={locale} dictionary={dictionary} className="rise mb-6 sm:mb-8" />
@@ -23,7 +29,7 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
           <EntryRoutes locale={locale} dictionary={dictionary} surface="hero" className="rise mt-8 [--rise-step:3] sm:mt-10" />
           <div className="rise mt-6 text-small text-fg-subtle [--rise-step:3]">
             <p>{hero.facts}</p>
-            <p className="mt-1">{hero.human}</p>
+            <p className="mt-1">{renderWithLinks(hero.human, [{ phrase: FOUNDER_NAME, href: `/${locale}/over-reza` }])}</p>
           </div>
         </div>
         <div className="rise [--rise-step:4] lg:pt-3">

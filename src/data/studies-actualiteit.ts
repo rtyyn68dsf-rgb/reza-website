@@ -726,7 +726,7 @@ export const studiesActualiteit: Study[] = [
       en: "The effect on fat-free mass is small and heterogeneity between studies moderate (I² = 61%). The exercise effect comes from an exploratory analysis. The difference in protein intake was not a significant moderator in the multivariable model (P = 0.21). One author received research funding and honoraria from dairy and protein companies; the other authors report no conflicts of interest.",
     },
     plainTitle: {
-      nl: "Helpt extra eiwit om spiermassa te behouden als je afvalt?",
+      nl: "Helpt extra eiwit om spiermassa te behouden als u afvalt?",
       en: "Does extra protein help preserve muscle while losing weight?",
     },
     verdict: {

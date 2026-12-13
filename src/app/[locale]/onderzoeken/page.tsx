@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { studies, toStudySummaries, type Rating } from "@/data/studies";
+import Link from "next/link";
+import { LIBRARY_LAST_UPDATED, studies, toStudySummaries, type Rating } from "@/data/studies";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildBreadcrumb, buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildPageMetadata } from "@/lib/seo";
+import { strengthGuideLabels, strengthGuidePath } from "@/lib/strength-guide";
 import { fill, getLibraryStats } from "@/lib/library-stats";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Chapter } from "@/components/ui/Chapter";
@@ -44,10 +46,19 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
   return (
     <>
       <JsonLd
-        data={buildBreadcrumb([
-          { name: dictionary.nav.home, url: `https://rezahealthandperformance.nl/${locale}` },
-          { name: dictionary.nav.onderzoeken },
+        data={buildBreadcrumbJsonLd(locale, [
+          { name: dictionary.nav.home, path: "" },
+          { name: dictionary.nav.onderzoeken, path: "/onderzoeken" },
         ])}
+      />
+      <JsonLd
+        data={buildCollectionPageJsonLd({
+          locale,
+          path: "/onderzoeken",
+          name: dictionary.nav.onderzoeken,
+          description: fill(t.meta.description, { count: studies.length }),
+          dateModified: LIBRARY_LAST_UPDATED,
+        })}
       />
       <PageIntro
         label={t.eyebrow}
@@ -74,9 +85,9 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
                           label: t.library.newLabel,
                           value: (
                             <>
-                              {fill(t.library.newValue, { count: stats.newCount, date: stats.lastUpdated })}{" "}
-                              {/* Gewone link (volledige navigatie): de bibliotheek leest de filterstand bij het laden. */}
-                              <a href={`/${locale}/onderzoeken?nieuw=ja#bibliotheek`} className="link">
+                              <span className="block">{fill(t.library.newValue, { count: stats.newCount, date: stats.lastUpdated })}</span>
+                              {/* Gewone link (volledige navigatie): de bibliotheek leest de filterstand bij het laden. Eigen regel, zodat de zin en de link niet aan elkaar lezen. */}
+                              <a href={`/${locale}/onderzoeken?nieuw=ja#bibliotheek`} className="link inline-flex min-h-11 items-center">
                                 {t.library.newLink}
                               </a>
                             </>
@@ -115,6 +126,14 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
                   <div key={entry.label} className="border-l border-rule-strong pl-4">
                     <p className="text-small font-semibold text-fg">{entry.label}</p>
                     <p className="mt-1 text-small text-fg-muted">{entry.description}</p>
+                    {/* Wie vooral wil weten wat te doen, begint bij het dossier (13-12-2026). */}
+                    {entry === t.twoEntries.practical ? (
+                      <p className="mt-2 text-small">
+                        <Link href={`/${locale}${strengthGuidePath}`} className="link">
+                          {strengthGuideLabels[locale].link}
+                        </Link>
+                      </p>
+                    ) : null}
                   </div>
                 ))}
               </div>
@@ -164,7 +183,7 @@ export default async function Onderzoeken({ params }: { params: Promise<{ locale
             <CtaRow
               className="mt-8"
               surface="onderzoeken"
-              primary={{ href: `/${locale}/blog`, label: t.ctaPrimary }}
+              primary={{ href: `/${locale}/blog`, label: t.ctaPrimary, variant: "outline" }}
               secondary={{ href: `/${locale}/groepslessen`, label: t.ctaSecondary }}
             />
           </div>
