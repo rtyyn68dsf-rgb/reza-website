@@ -22,6 +22,9 @@ PubMed filtert op dag; het venster overlapt daarom met de ronde van 2 december. 
 - PubMed: 80 records, alle 80 nieuw ten opzichte van de repository.
 - `scripts/actualiteit/haal-bronnen.py`: zie de tabel hieronder voor de opgenomen records en de kandidaten (SHA-256 van de
   opgehaalde PubMed-XML).
+- `haal-bronnen.py` is na 30 minuten afgebroken (de sessie heeft een tijdslimiet; het ophalen ging traag) voordat alle 80
+  bronnen binnen waren; `index.json` is daardoor niet geschreven. De 8 records in de tabel zijn wel volledig opgehaald en
+  gecontroleerd. De overige abstracts zijn gelezen uit de scanuitvoer (`pubmed.json`, eveneens rechtstreeks van PubMed).
 - Lezing op abstract (het Health-minimum). Volledige teksten zijn niet gelezen; de records steunen alleen op het abstract.
 
 | PMID | Bytes (XML) | SHA-256 | Uitkomst |
