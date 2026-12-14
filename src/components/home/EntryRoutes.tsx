@@ -45,7 +45,7 @@ export function EntryRoutes({
           <li key={route.key}>
             <Link
               href={route.href}
-              data-cta={route.key === "blogs" ? "primary" : "secondary"}
+              data-cta={route.key === "library" ? "primary" : "secondary"}
               data-cta-surface={surface}
               className="rij-licht group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 border-t border-rule py-4 sm:py-5"
             >
@@ -62,7 +62,12 @@ export function EntryRoutes({
                 <span className="numerals hidden whitespace-nowrap text-meta font-semibold text-fg-subtle sm:inline">{route.meta}</span>
                 <span
                   aria-hidden="true"
-                  className="knop-lijn knop-lijn-groep grid size-10 place-items-center rounded-full border border-gold-line text-gold duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-gold [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-gold [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-background"
+                  className={
+                    route.key === "library"
+                      ? /* De onderzoeksbibliotheek is de ene primaire route (besluit Roberto 14-12-2026): gevulde gouden pijl. */
+                        "knop-metaal grid size-10 place-items-center rounded-full border border-gold bg-gold text-background duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-gold-hover"
+                      : "knop-lijn knop-lijn-groep grid size-10 place-items-center rounded-full border border-gold-line text-gold duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-gold [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-gold [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-background"
+                  }
                 >
                   {route.external ? "↗" : "→"}
                 </span>

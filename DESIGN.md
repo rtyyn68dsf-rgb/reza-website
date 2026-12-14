@@ -59,6 +59,7 @@ components:
   field: { background: "{colors.canvas}", border: "1px {colors.rule-strong}", focus-border: "{colors.gold}", fontSize: 17px, height: 52px, radius: "{rounded.control}" }
   folio: { background: "{colors.sheet-raised}", top: maatlat, radius: "{rounded.sheet}" }
   route-arrow: { size: 40px, border: "1px {colors.gold-line}", text: "{colors.gold}", radius: 9999px, note: "enige ronde vorm, alleen als pijl in EntryRoutes" }
+  route-arrow-primary: { size: 40px, background: "{colors.gold}", text: "{colors.canvas}", hover: "{colors.gold-hover}", radius: 9999px, note: "alleen de ingang Onderzoeksbibliotheek" }
   badge-nieuw: { background: "{colors.gold}", text: "{colors.canvas}", size: meta, weight: 600, case: zoals geschreven }
 ---
 
@@ -393,13 +394,16 @@ niet meer klopt, staat hier; bij een tegenstrijdigheid geldt deze paragraaf.
   front-matter en de kleurtabel. De tweede knopvorm heet in code `outline` (en `secondary`, identiek): rand
   `gold-line`, niet `rule-strong`.
 - **Primaire actie:** de gratis proefles bestaat niet meer op de site. Daarmee zijn de regel "massief goud alleen
-  voor de proefles" (§1) en het CTA-woordenboek (§9) vervallen. Op dit moment staat er op geen enkele pagina een
-  gevulde gouden knop; elke actie is een lijnknop. Welke route de ene gouden knop per scherm krijgt, is een
-  besluit van Roberto (open punt). Tot dat besluit: hooguit één gevulde gouden knop per viewport.
+  voor de proefles" (§1) en het CTA-woordenboek (§9) vervallen. **Besluit Roberto 14 december 2026: de
+  onderzoeksbibliotheek is de primaire route.** Gevuld goud krijgen de knop "Bekijk de onderzoeksbibliotheek" in
+  het bibliotheekhoofdstuk van de homepage en de pijl van de ingang "Onderzoeksbibliotheek" in `EntryRoutes`
+  (hero, blogoverzicht); beide dragen `data-cta="primary"`. Hooguit één gevulde gouden knop per viewport.
+- **Header:** onder 1280px taalwissel + "Menu"; vanaf 1280px de volledige navigatie (Onderzoeksbibliotheek,
+  Strength Tracker, 1-op-1 training, Groepslessen, Over REZA) en de knop "Lees de blogs". Die knop is goud,
+  behalve op pagina's met een eigen gouden hoofdactie: homepage, blogoverzicht en blogartikelen, 1-op-1 training,
+  Groepslessen en Strength Tracker. Daar is hij een lijnknop (`Header.tsx`, `ownGoldAction`).
 - **Massief goud** komt verder alleen voor als het label "Nieuw" in de melding van de laatste ronde (14px, 600,
   gewone schrijfwijze; sinds deze herziening geen 11px en geen getrackte hoofdletters meer) en in de bewijsbalk.
-- **Header:** altijd taalwissel + "Menu"; er is op geen breedte een uitgeschreven navigatie (de regel "volledige
-  navigatie vanaf 1280px" van 26 november is vervallen).
 - **Logo:** Sarcomere-beeldmerk + woordmerk. De regel "Health & Performance" is in de header 8px (mobiel) en 9px
   (vanaf 640px), in de footer 12px. Dat is een logotype en valt buiten de 14px-regel, maar onder 11px is het niet
   leesbaar; de naam staat daarom altijd ook als tekst op de pagina (titel, footer).
