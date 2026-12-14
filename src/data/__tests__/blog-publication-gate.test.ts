@@ -46,11 +46,20 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("publiceert precies acht tweetalige, gereviewde artikelen en heeft geen concepten achter de poort", () => {
+  it("publiceert precies acht tweetalige, gereviewde artikelen en houdt vier concepten achter de poort", () => {
     // 01-11-2026: novembereditie (zwaar of licht tillen) van review naar published; merge van de PR is het akkoord.
     // 13-11-2026: tweede novemberartikel (spierverlies vanaf dertig en de feestdagen) gepubliceerd na lezing en akkoord van Roberto.
-    expect(blogPosts).toHaveLength(8);
-    expect(draftBlogPosts).toHaveLength(0);
+    // 14-12-2026: vier concepten (december 2026 en januari 2027) toegevoegd met status draft; geen ervan is gepubliceerd.
+    expect(blogPosts).toHaveLength(12);
+    expect(draftBlogPosts.map((post) => post.slug).sort()).toEqual([
+      "goede-voornemens-die-januari-overleven",
+      "krachttraining-volle-agenda-ondernemers",
+      "trainingsschema-van-chatgpt-wat-onderzoek-zegt",
+      "twee-weken-minder-trainen-wat-verliest-u",
+    ]);
+    for (const post of draftBlogPosts) {
+      expect(getPublishedBlogPost(post.slug), post.slug).toBeUndefined();
+    }
     expect(blogPosts.filter((post) => post.status === "review")).toEqual([]);
     expect(publishedBlogPosts).toHaveLength(8);
 

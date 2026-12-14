@@ -1050,6 +1050,728 @@ export const blogPosts: BlogPost[] = [
     "gepubliceerdOp": "2026-11-13",
     "laatstBijgewerktOp": "2026-11-13"
   },
+  // ---- CONCEPT December 2026 (gepland 18-12): krachttraining in een volle agenda. Status draft; niet live tot Roberto heeft gelezen en het reviewblok is ingevuld. ----
+  // Bronnen: alleen de PubMed-abstracts gelezen op 14-12-2026 via E-utilities (Remmert 2026, PMID 43155272; Zhang 2026, PMID 43173202;
+  // Pelland 2026, PMID 41343037; Schoenfeld 2019, PMID 30558493). Alle vier staan in de evidence library; auteurs, jaar, tijdschrift en DOI vergeleken met het PubMed-record.
+  {
+    slug: "krachttraining-volle-agenda-ondernemers",
+    categorie: { nl: "Training", en: "Training" },
+    titel: {
+      nl: "Krachttraining in een volle agenda: verdeel het werk over de week",
+      en: "Strength training in a packed schedule: spread the work across the week",
+    },
+    samenvatting: {
+      nl: "Wie werk, een eigen bedrijf en een gezin combineert, verliest de lange training het eerst. Recent onderzoek naar sets per training, verdeling over de week en het tijdstip laat zien dat er meer speelruimte is dan veel mensen denken.",
+      en: "When work, a business and a family all compete for time, the long training session is the first thing to go. Recent research on sets per session, weekly distribution and time of day shows there is more room to manoeuvre than many people assume.",
+    },
+    auteur: {
+      naam: "Roberto",
+      rol: {
+        nl: "Oprichter, REZA Health & Performance",
+        en: "Founder, REZA Health & Performance",
+      },
+    },
+    seoTitle: {
+      nl: "Krachttraining in een volle agenda | REZA Health & Performance",
+      en: "Strength training in a packed schedule | REZA Health & Performance",
+    },
+    seoDescription: {
+      nl: "Weinig tijd? Wat onderzoek zegt over sets per training, verdeling over de week en ochtend of avond, plus een plan B voor de week die misloopt.",
+      en: "Short on time? What research says about sets per session, spreading training across the week and morning or evening, plus a plan B for the week that goes wrong.",
+    },
+    ogImage: "/og/reza-og-nl.png",
+    inhoud: [
+      {
+        nl: "Wie onderneemt, werkt en thuis een gezin heeft, weet meestal wel dat krachttraining de moeite waard is. Het probleem zit zelden in de kennis. Het zit in de agenda. Een training van anderhalf uur op een vaste avond is het eerste wat sneuvelt als een klant belt of een kind ziek thuis zit.",
+        en: "If you run a business, hold down a job and have a family at home, you probably already know that strength training is worth it. The problem is rarely knowledge. It is the diary. A ninety-minute session on a fixed evening is the first thing to go when a client calls or a child is home sick.",
+      },
+      {
+        nl: "In ons artikel over [hoe weinig krachttraining genoeg is](/nl/blog/minimale-effectieve-dosis-krachttraining) schreven we dat u klein mag beginnen. Dit artikel gaat over de vraag daarna: als vaststaat hoeveel u ongeveer wilt doen, hoe verdeelt u dat over een week die nooit hetzelfde is? Twee analyses uit 2026 helpen daarbij, samen met eerder onderzoek naar volume en frequentie.",
+        en: "In our article on [how little strength training is enough](/en/blog/minimale-effectieve-dosis-krachttraining) we explained that you can start small. This article deals with the next question: once you know roughly how much you want to do, how do you fit it into a week that is never the same twice? Two analyses from 2026 help here, together with earlier research on volume and frequency.",
+      },
+      {
+        nl: "## De week telt, niet de losse training",
+        en: "## The week counts, not the single session",
+      },
+      {
+        nl: "Pelland en collega's bundelden 67 studies met samen 2.058 deelnemers in een reeks meta-regressies. Meer sets per week ging samen met meer spiergroei en meer krachttoename, maar met afnemende meeropbrengst. Bij kracht vlakte die opbrengst duidelijk sterker af dan bij spiergroei. De samenvatting staat in onze bibliotheek onder [de dosis-respons van krachttraining](/nl/onderzoeken/dosis-respons-krachttraining-volume-frequentie).",
+        en: "Pelland and colleagues pooled 67 studies with a combined 2,058 participants in a series of meta-regressions. More sets per week went with more muscle growth and greater strength gains, but with diminishing returns. For strength, those returns levelled off considerably more than for muscle growth. The summary is in our library under [the resistance training dose response](/en/onderzoeken/dosis-respons-krachttraining-volume-frequentie).",
+      },
+      {
+        nl: "Over hoe vaak per week u traint, liepen de uitkomsten uiteen. Voor spiergroei was vaker trainen niet duidelijk beter: de uitkomst paste bij een verwaarloosbaar effect. Voor kracht nam de winst wel toe met een hogere frequentie, ook daar met afnemende meeropbrengst. Een eerdere meta-analyse van Schoenfeld en collega's uit 2019, met 25 studies, vond bij gelijk wekelijks volume geen significant verschil in spiergroei tussen vaker en minder vaak trainen. Hun conclusie was dat u bij een gegeven volume de frequentie kunt kiezen op basis van persoonlijke voorkeur. Zie [trainingsfrequentie en spiergroei](/nl/onderzoeken/trainingsfrequentie-optimum-hypertrofie).",
+        en: "On how often you train each week, the findings diverged. For muscle growth, training more often was not clearly better: the result was compatible with a negligible effect. For strength, gains did rise with higher frequency, again with diminishing returns. An earlier meta-analysis of 25 studies by Schoenfeld and colleagues, published in 2019, found no significant difference in muscle growth between training more or less often when weekly volume was equal. Their conclusion was that, for a given volume, you can choose your frequency based on personal preference. See [training frequency and muscle growth](/en/onderzoeken/trainingsfrequentie-optimum-hypertrofie).",
+      },
+      {
+        nl: "Voor wie weinig ruimte heeft, is dat bruikbaar. Voor spiergroei lijkt vooral het totaal over de week te tellen, en veel minder hoe u dat in stukken knipt.",
+        en: "If your time is tight, that is useful to know. For muscle growth it is mainly the weekly total that seems to count, and much less how you cut it into pieces.",
+      },
+      {
+        nl: "## Hoeveel sets in één training nog iets toevoegen",
+        en: "## How many sets in one session still add something",
+      },
+      {
+        nl: "Remmert en collega's, deels dezelfde onderzoeksgroep, keken in een systematische review naar sets per training in plaats van per week. Ook daar gaven meer sets meer kracht en meer spiergroei, met afnemende meeropbrengst. De onderzoekers zochten het punt waarna een extra set in dezelfde training geen aantoonbaar groter resultaat meer gaf. Voor kracht lag dat rond 2 directe sets. Voor spiergroei lag het rond 11 sets, waarbij een indirecte set als een halve set meetelde. U vindt dit onderzoek onder [setvolume per training](/nl/onderzoeken/setvolume-per-training-kracht-spiergroei-2026).",
+        en: "Remmert and colleagues, partly the same research group, ran a systematic review that looked at sets per session rather than per week. Here too, more sets brought more strength and more muscle growth, with diminishing returns. The researchers looked for the point beyond which one more set in the same session no longer produced a detectably larger result. For strength, that point was around 2 direct sets. For muscle growth it was around 11 sets, with each indirect set counted as half a set. You can find this study under [set volume per session](/en/onderzoeken/setvolume-per-training-kracht-spiergroei-2026).",
+      },
+      {
+        nl: "Een directe set traint precies wat er gemeten werd, bijvoorbeeld een kniebuiging als de kracht in de kniebuiging wordt getest. Een indirecte set raakt dezelfde spieren minder specifiek. Dat een indirecte set als een halve set telt, is een aanname van de onderzoekers en niet vastgesteld. Met een andere waarde schuiven de drempels op. Er waren ook weinig gegevens over zeer veel sets per training. De auteurs vragen zelf om voorzichtigheid bij deze getallen, en die voorzichtigheid nemen wij over.",
+        en: "A direct set trains exactly what was measured, for example a squat when squat strength is being tested. An indirect set works the same muscles less specifically. Counting an indirect set as half a set is an assumption by the researchers, not something they established. A different value would move the thresholds. There was also little data on very high numbers of sets per session. The authors themselves urge caution with these figures, and we do the same.",
+      },
+      {
+        nl: "## Wat dat betekent voor een volle agenda",
+        en: "## What this means for a packed schedule",
+      },
+      {
+        nl: "Leg de twee analyses naast elkaar en er ontstaat een praktisch beeld. Het weekvolume bepaalt veel. Binnen één training neemt de opbrengst van elke volgende set af, en voor kracht gebeurt dat al na een paar sets. Wie zijn sets over twee of drie kortere trainingen verdeelt, doet er minder op het punt waar ze weinig meer toevoegen. Dat is een afleiding uit deze cijfers en geen uitkomst van een onderzoek: geen van beide analyses heeft korte trainingen bij drukbezette mensen getest.",
+        en: "Put the two analyses side by side and a practical picture emerges. Weekly volume matters a great deal. Within a single session each additional set returns less, and for strength that happens after only a few sets. If you spread your sets over two or three shorter sessions, fewer of them land at the point where they add little. That is an inference from these figures, not a research finding: neither analysis tested short sessions in busy people.",
+      },
+      {
+        nl: "Een voorbeeld ter illustratie, geen voorschrift. Stel dat u voor kracht zes sets per week van dezelfde beenoefening doet. In één lange training liggen vier daarvan voorbij het punt dat Remmert en collega's vonden. Verdeeld over drie korte trainingen van twee sets blijft elke training rond dat punt. Voor spiergroei ligt het omslagpunt veel hoger, rond 11 sets, dus daar maakt de verdeling binnen een gewone week minder uit.",
+        en: "An illustration, not a prescription. Suppose you do six sets a week of the same leg exercise with strength as your goal. In one long session, four of those sets fall beyond the point Remmert and colleagues identified. Split across three short sessions of two sets, each session stays around that point. For muscle growth the turning point is much higher, at around 11 sets, so the split within an ordinary week matters less there.",
+      },
+      {
+        nl: "Een korte training heeft nog een voordeel dat niet in deze studies staat: hij past tussen twee afspraken, en u hoeft er geen avond voor vrij te maken.",
+        en: "A short session has another advantage that is not in these studies: it fits between two appointments, and you do not have to clear an evening for it.",
+      },
+      {
+        nl: "## Ochtend of avond maakt weinig uit",
+        en: "## Morning or evening makes little difference",
+      },
+      {
+        nl: "Dan het tijdstip. Er gaan verhalen rond dat trainen voor het ontbijt beter is, of juist 's avonds. Zhang en collega's bundelden 21 trials met samen 737 deelnemers met overgewicht of obesitas. Trainen in de ochtend verschilde niet significant van trainen later op de dag. Alleen in verkennende deelanalyses van duurtraining zagen ze kleine verschillen, in beide richtingen: de ochtend voor cholesterol, de avond voor de onderdruk. Nuchter trainen verlaagde de triglyceriden, een bloedvet, iets meer dan trainen na het eten. Dat resultaat hield geen stand in de gevoeligheidsanalyses en de zekerheid van het bewijs was laag. De auteurs vinden het bewijs onvoldoende om een bepaald tijdstip aan te raden. Zie [het tijdstip van trainen](/nl/onderzoeken/tijdstip-van-trainen-overgewicht-2026).",
+        en: "Then there is the time of day. You will hear that training before breakfast is better, or that the evening is. Zhang and colleagues pooled 21 trials with a combined 737 participants living with overweight or obesity. Morning training did not differ significantly from training later in the day. Only in exploratory subgroup analyses of aerobic exercise did they see small differences, pointing both ways: mornings for cholesterol, evenings for diastolic blood pressure. Fasted exercise lowered triglycerides, a type of blood fat, slightly more than exercise after eating. That result did not hold up in sensitivity analyses and the certainty of the evidence was low. The authors consider the evidence insufficient to recommend any particular time of day. See [the timing of exercise](/en/onderzoeken/tijdstip-van-trainen-overgewicht-2026).",
+      },
+      {
+        nl: "Twee kanttekeningen. Het onderzoek ging over mensen met overgewicht of obesitas, en over lichaamssamenstelling en hart- en stofwisselingswaarden, niet over kracht of spiergroei. Voor kracht zegt deze analyse dus niets. Wat ze wel geeft, is ruimte: er is geen goed bewijs dat u een vast uur moet afdwingen. Lukt de ochtend niet, dan is er op grond van dit onderzoek geen reden om de avond als tweede keus te zien. Heeft u een vast moment dat werkt, houd het dan vast. Waarom, leest u in ons artikel over [gewoontes vormen](/nl/blog/gewoontes-vormen-voor-consistentie).",
+        en: "Two caveats. The research concerned people with overweight or obesity, and its outcomes were body composition and cardiometabolic markers, not strength or muscle growth. On strength, this analysis says nothing. What it does give you is latitude: there is no good evidence that you need to force a fixed hour. If the morning does not work, this research gives no reason to treat the evening as second best. If you already have a fixed time that works, keep it. Our article on [forming habits](/en/blog/gewoontes-vormen-voor-consistentie) explains why.",
+      },
+      {
+        nl: "## Een plan B voor de week die misloopt",
+        en: "## A plan B for the week that goes wrong",
+      },
+      {
+        nl: "Iedereen met een eigen bedrijf kent de week waarin alles tegelijk komt. Dat een verkorte training dan beter is dan niets, schreven we al in het artikel over de minimale dosis. De vraag is wat u in die korte training houdt, en daar helpen de cijfers hierboven.",
+        en: "Anyone who runs a business knows the week when everything arrives at once. We already noted in the article on the minimum dose that a shortened session beats none at all. The question is what to keep in that short session, and this is where the figures above help.",
+      },
+      {
+        nl: "Bepaal op een rustig moment wat de kern van elke training is: de eerste sets van de belangrijkste oefeningen. Omdat de opbrengst per training afneemt naarmate er sets bij komen, leveren juist de eerste sets relatief het meest op. Wat erna komt, kan in een krappe week vervallen. Ook dat is een afleiding en geen geteste aanpak.",
+        en: "Decide at a calm moment what the core of each session is: the first sets of the most important exercises. Because returns within a session shrink as sets are added, it is precisely those first sets that deliver the most, relatively speaking. What comes after can be dropped in a tight week. That too is an inference, not a tested approach.",
+      },
+      {
+        nl: "Valt een training uit, dan hoeft u de gemiste sets niet allemaal in de volgende training te proppen. Voor spiergroei telde in het onderzoek vooral het weekvolume en maakte de frequentie bij gelijk volume weinig uit. U kunt ze dus over de resterende trainingen van die week verdelen. Een training die 's ochtends niet lukt, kan 's avonds. En lukt het een hele week niet, dan pakt u de week erna het plan op dat er al lag.",
+        en: "If a session falls through, there is no need to cram all the missed sets into the next one. For muscle growth, the research found that weekly volume mattered most and that frequency made little difference when volume was equal. So you can spread those sets over the remaining sessions that week. A session that does not happen in the morning can happen in the evening. And if a whole week is lost, you pick up the plan you already had the week after.",
+      },
+      {
+        nl: "Schrijf dat plan B op voordat u het nodig heeft. In een volle week is er weinig ruimte om opnieuw na te denken over wat er moet.",
+        en: "Write that plan B down before you need it. In a full week there is little room to think again about what has to be done.",
+      },
+      {
+        nl: "## Voor wie dit onderzoek geldt",
+        en: "## Who this research applies to",
+      },
+      {
+        nl: "De deelnemers in de analyse van Pelland en collega's waren gemiddeld 25 jaar en voor 79 procent man. Het abstract van Remmert en collega's noemt geen leeftijden en geen aantallen deelnemers. Zhang en collega's onderzochten mensen met overgewicht of obesitas, en ook het abstract van Schoenfeld en collega's noemt geen leeftijden. Voor iemand tussen de 40 en 70 zijn dit dus aanwijzingen en geen direct bewijs. Het zijn bovendien groepsgemiddelden. Onderzoek bij 60-plussers bespraken we in het artikel over de minimale dosis.",
+        en: "Participants in the analysis by Pelland and colleagues averaged 25 years of age, and 79 percent were men. The abstract by Remmert and colleagues reports neither ages nor participant numbers. Zhang and colleagues studied people with overweight or obesity, and the abstract by Schoenfeld and colleagues does not report ages either. For someone between 40 and 70 these are therefore pointers, not direct evidence. They are also group averages. We covered research in people over 60 in the article on the minimum dose.",
+      },
+      {
+        nl: "## Wanneer u beter eerst overlegt",
+        en: "## When to check first",
+      },
+      {
+        nl: "Heeft u een hart- of vaatziekte, een te hoge bloeddruk, gewrichts- of rugklachten of een blessure, of gebruikt u medicatie? Overleg dan met uw arts of fysiotherapeut voordat u met krachttraining begint of uw schema verandert. Wilt u vaker op een nuchtere maag trainen en heeft u diabetes of gebruikt u medicijnen die uw bloedsuiker beïnvloeden, bespreek dat dan eerst met uw arts.",
+        en: "Do you have a heart or vascular condition, high blood pressure, joint or back complaints or an injury, or do you take medication? Then talk to your doctor or physiotherapist before you start strength training or change your routine. If you are thinking of training on an empty stomach more often and you have diabetes or take medication that affects your blood sugar, discuss it with your doctor first.",
+      },
+      {
+        nl: "Dit artikel is algemene uitleg. Persoonlijke begeleiding gaat verder: daar wordt gekeken naar uw situatie, uw belastbaarheid en uw doelen, en naar een schema dat in uw week past. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=december_2026_volle_agenda). Dat kost ongeveer vier minuten en laat zien welke factor uw vooruitgang op dit moment het meest begrenst. Wilt u trainen onder begeleiding? Kijk dan bij de [groepslessen](/nl/groepslessen), of bij de [1-op-1 training](/nl/personal-training).",
+        en: "This article is general education. Personal coaching goes further: it looks at your situation, your capacity and your goals, and at a routine that fits your week. Would you like to train with a coach? See the [group classes](/en/groepslessen), or [one-on-one training](/en/personal-training).",
+      },
+    ],
+    gerelateerdeSlugs: ["minimale-effectieve-dosis-krachttraining", "gewoontes-vormen-voor-consistentie"],
+    evidenceSlugs: [
+      "setvolume-per-training-kracht-spiergroei-2026",
+      "tijdstip-van-trainen-overgewicht-2026",
+      "dosis-respons-krachttraining-volume-frequentie",
+      "trainingsfrequentie-optimum-hypertrofie",
+    ],
+    aanvullendeBronnen: [],
+    profielCtaUrl:
+      "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=december_2026_volle_agenda",
+    status: "draft",
+    geplandVoor: "2026-12-18",
+  },
+  // ---- CONCEPT December 2026 (gepland 22-12): twee weken minder trainen. Status draft; niet live tot Roberto heeft gelezen en het reviewblok is ingevuld. ----
+  // December 2026: Training, korte trainingspauze in de feestdagen. Bronnen: alleen de PubMed-abstracts gelezen op 14-12-2026
+  // (Bosquet 2013, Hwang 2017, Ogasawara 2011 en 2013, Grgic 2022, Yang 2022, Spiering 2021, Sharples 2023, Rahmati 2022, Borde 2015);
+  // auteurs, jaargang, nummer en pagina's van de citaten zijn vergeleken met het PubMed-record.
+  {
+    "slug": "twee-weken-minder-trainen-wat-verliest-u",
+    "categorie": {
+      "nl": "Training",
+      "en": "Training"
+    },
+    "titel": {
+      "nl": "Twee weken minder trainen in december: wat verliest u echt?",
+      "en": "Training less for two weeks in December: what do you actually lose?"
+    },
+    "samenvatting": {
+      "nl": "Een korte trainingspauze liet in kleine studies geen aantoonbare daling in kracht zien; langer stoppen kost wel. Wat meta-analyses zeggen over stoppen, en hoe weinig training nodig is om vast te houden wat u heeft.",
+      "en": "In small studies a short training break showed no measurable drop in strength; stopping for longer does cost you. What meta-analyses say about stopping, and how little training it takes to hold on to what you have."
+    },
+    "auteur": {
+      "naam": "Roberto",
+      "rol": {
+        "nl": "Oprichter, REZA Health & Performance",
+        "en": "Founder, REZA Health & Performance"
+      }
+    },
+    "seoTitle": {
+      "nl": "Twee weken minder trainen: wat verliest u? | REZA Health & Performance",
+      "en": "Two weeks of less training: what do you lose? | REZA Health & Performance"
+    },
+    "seoDescription": {
+      "nl": "Wat kost een trainingspauze in december aan kracht en spiermassa, en hoe weinig training is genoeg om het vast te houden? Wat het onderzoek laat zien.",
+      "en": "What does a December training break cost in strength and muscle, and how little training is enough to keep it? What the research shows, and what it does not."
+    },
+    "ogImage": "/og/reza-og-nl.png",
+    "inhoud": [
+      {
+        "nl": "In december schuift de training vaak naar achteren. Er zijn etentjes, het werk moet voor de jaarwisseling af, de kinderen zijn thuis en de sportschool heeft andere openingstijden. Voor veel mensen worden het een of twee weken waarin ze minder trainen, of helemaal niet.",
+        "en": "In December, training often slides down the list. There are dinners, work has to be wrapped up before the new year, the children are home and the gym keeps different hours. For many people that adds up to a week or two of training less, or not at all."
+      },
+      {
+        "nl": "Dan rijst de vraag of u daarmee kwijtraakt wat u het afgelopen jaar heeft opgebouwd. Het onderzoek geeft een geruststellend antwoord, maar geen vrijblijvend.",
+        "en": "Which raises the question of whether you lose what you built up over the past year. The research gives a reassuring answer, though not a free pass."
+      },
+      {
+        "nl": "Over de feestdagen zelf, het eten en de weegschaal schreven we al in [Ik word 33](/nl/blog/spierverlies-begint-rond-dertig-feestdagen). Dit artikel gaat alleen over de training: wat een korte pauze kost en hoe weinig nodig is om vast te houden wat u heeft.",
+        "en": "We already wrote about the holidays themselves, the food and the scales in [I am turning 33](/en/blog/spierverlies-begint-rond-dertig-feestdagen). This article is only about training: what a short break costs, and how little it takes to hold on to what you have."
+      },
+      {
+        "nl": "## Wat stoppen kost",
+        "en": "## What stopping costs"
+      },
+      {
+        "nl": "De grootste analyse over dit onderwerp is een meta-analyse van Bosquet en collega's uit 2013. Zij bundelden 103 studies waarin mensen stopten met krachttraining. Het stoppen ging ten koste van elke gemeten vorm van spierkracht, van maximale kracht tot explosief vermogen. Hoe langer de pauze duurde, hoe groter het verlies.",
+        "en": "The largest analysis on this question is a 2013 meta-analysis by Bosquet and colleagues. They pooled 103 studies in which people stopped strength training. Stopping took its toll on every type of muscular strength that was measured, from maximal strength to explosive power. The longer the break, the bigger the loss."
+      },
+      {
+        "nl": "Twee groepen leverden meer in. Bij mensen ouder dan 65 was het effect groter. Ook mensen die verder weinig actief waren, verloren meer maximale kracht en explosief vermogen dan recreatieve sporters. De samenvatting noemt geen termijn in weken waarna het verlies begint. Voor een vraag over twee weken moeten we dus naar kleinere studies kijken.",
+        "en": "Two groups lost more. In people over 65 the effect was larger. People who were otherwise inactive also lost more maximal strength and explosive power than recreational athletes. The abstract gives no number of weeks after which the decline sets in. For a question about two weeks, then, we have to look at smaller studies."
+      },
+      {
+        "nl": "## Twee tot drie weken pauze",
+        "en": "## A break of two to three weeks"
+      },
+      {
+        "nl": "Die studies bestaan, maar ze zijn klein en gaan over jonge mannen. In een gerandomiseerde studie van Hwang en collega's uit 2017 trainden twintig mannen van rond de 21 jaar met trainingservaring vier weken, stopten twee weken en trainden daarna weer vier weken. Het onderzoek ging eigenlijk over een eiwitsupplement, maar de uitkomst over de pauze is het noemen waard: hun beenperskracht nam na de twee weken rust niet af.",
+        "en": "Those studies exist, but they are small and involve young men. In a 2017 randomised study by Hwang and colleagues, twenty trained men of around 21 trained for four weeks, stopped for two weeks and then trained for another four. The study was really about a protein supplement, but its finding on the break is worth noting: their leg press strength did not drop after the two weeks off."
+      },
+      {
+        "nl": "Ogasawara en collega's lieten in 2011 vijftien jonge mannen die nog niet trainden bankdrukken. De ene groep trainde vijftien weken door, de andere stopte na zes weken voor drie weken. Na die drie weken waren spieromvang en maximale kracht niet aantoonbaar gedaald, en na vijftien weken was de winst in beide groepen vergelijkbaar. In een vervolgstudie uit 2013 met veertien jonge mannen wisselden zes weken training en drie weken pauze elkaar af. Na 24 weken waren spieromvang en kracht net zo toegenomen als in de groep die steeds doortrainde.",
+        "en": "In 2011, Ogasawara and colleagues had fifteen young men who did not yet train do the bench press. One group trained for fifteen weeks straight; the other stopped for three weeks after the first six. After those three weeks, muscle size and maximal strength had not dropped measurably, and after fifteen weeks the gains in both groups were similar. In a 2013 follow-up with fourteen young men, six weeks of training alternated with three weeks off. After 24 weeks, muscle size and strength had increased as much as in the group that trained without a break."
+      },
+      {
+        "nl": "Dit zijn kleine studies bij jonge mannen, twee ervan met maar één oefening. Voor iemand van 55 bewijzen ze niets. Ze laten wel zien dat een pauze van twee of drie weken in deze groepen geen aantoonbare daling gaf.",
+        "en": "These are small studies in young men, two of them using a single exercise. For someone of 55 they prove nothing. What they do show is that a break of two or three weeks produced no measurable decline in these groups."
+      },
+      {
+        "nl": "## Oudere volwassenen en langere pauzes",
+        "en": "## Older adults and longer breaks"
+      },
+      {
+        "nl": "Voor oudere volwassenen bundelde Grgic in 2022 zes studies naar spieromvang. Na negen tot 24 weken training waren de spieren gegroeid; na het stoppen namen ze weer af. Bij een pauze van 12 tot 24 weken was die afname niet significant, bij 31 tot 52 weken wel. De auteur concludeert dat het verlies waarschijnlijk samenhangt met de duur van de pauze, en dat het precieze verloop in de tijd nog moet worden onderzocht.",
+        "en": "For older adults, Grgic pooled six studies on muscle size in 2022. After nine to 24 weeks of training the muscles had grown; after stopping they shrank again. With a break of 12 to 24 weeks that decrease was not significant; with 31 to 52 weeks it was. The author concludes that the loss is probably linked to how long the break lasts, and that the exact time course still needs to be studied."
+      },
+      {
+        "nl": "Yang en collega's keken in 2022 naar vijftien gerandomiseerde studies met 383 mensen van middelbare en oudere leeftijd, en naar hun beenkracht. Wie korter dan 24 weken had getraind en daarna niet langer stopte dan de trainingsperiode, hield de winst vast, maar alleen na zware training. Was de pauze langer dan de trainingsperiode, dan bleef de winst ook na zware training niet behouden. Wie 24 weken of langer had getraind, hield de winst vast, ook na een pauze die even lang of langer duurde en ook na training met een gemiddelde of lichte intensiteit.",
+        "en": "In 2022, Yang and colleagues looked at fifteen randomised trials involving 383 middle-aged and older people, and at their leg strength. Those who had trained for less than 24 weeks and then stopped for no longer than they had trained kept their gains, but only after high-intensity training. When the break was longer than the training period, the gains were not maintained, even after high-intensity training. Those who had trained for 24 weeks or more kept their gains, even after a break as long as or longer than the training period, and even after moderate or low-intensity training."
+      },
+      {
+        "nl": "Wie het hele jaar heeft getraind, zet twee weken in december dus af tegen maanden opbouw. Dat is mijn optelsom van deze studies, geen uitkomst die iemand precies zo heeft gemeten.",
+        "en": "If you have trained all year, two weeks in December sit against months of build-up. That is my reading of these studies taken together, not a result anyone has measured in exactly that form."
+      },
+      {
+        "nl": "## Hoe weinig genoeg is om vast te houden",
+        "en": "## How little is enough to hold on"
+      },
+      {
+        "nl": "Kunt u wel iets doen, maar minder dan normaal? Spiering en collega's schreven in 2021 een kort overzichtsartikel, geen systematische review, over de kleinste hoeveelheid training die nodig is om prestaties te behouden. Ze beginnen bij iets herkenbaars: bijna iedereen die sport, heeft periodes waarin de tijd ontbreekt door persoonlijke, familie- of werkverplichtingen.",
+        "en": "What if you can do something, just less than usual? In 2021, Spiering and colleagues wrote a brief narrative review, not a systematic one, on the smallest amount of training needed to maintain performance. They start from something familiar: almost everyone who exercises has periods when personal, family or work commitments leave little time."
+      },
+      {
+        "nl": "Hun samenvatting: kracht en spieromvang bleven, in elk geval bij jongere mensen, tot 32 weken behouden met één krachttraining per week en één set per oefening, zolang de relatieve belasting gelijk bleef. Bij ouderen kan het voor spieromvang nodig zijn om tot twee keer per week te trainen, met twee tot drie sets per oefening, opnieuw met dezelfde belasting. De auteurs noemen de intensiteit de belangrijkste factor. Frequentie en volume kunnen flink omlaag; de zwaarte van de training moet blijven.",
+        "en": "Their summary: strength and muscle size were maintained for up to 32 weeks, at least in younger people, with a single strength session a week and one set per exercise, as long as the relative load stayed the same. In older people, maintaining muscle size may take up to two sessions a week with two to three sets per exercise, again at the same load. The authors single out intensity as the key factor. Frequency and volume can come down a long way; how hard the training is should stay."
+      },
+      {
+        "nl": "Die twee keer per week met twee tot drie sets komt ook terug in een meta-analyse over het opbouwen van kracht bij gezonde 65-plussers, met de kanttekening dat de onderliggende studies van lage kwaliteit waren. U vindt die in onze bibliotheek onder [dosis-respons bij oudere volwassenen](/nl/onderzoeken/dosis-respons-krachttraining-gezonde-oudere-volwassenen). Hoe klein u kunt beginnen, leest u in ons artikel over [hoe weinig krachttraining genoeg is](/nl/blog/minimale-effectieve-dosis-krachttraining).",
+        "en": "Those two sessions a week with two to three sets also appear in a meta-analysis on building strength in healthy adults over 65, with the caveat that the underlying studies were of low quality. You can find it in our library under [dose-response in older adults](/en/onderzoeken/dosis-respons-krachttraining-gezonde-oudere-volwassenen). How small you can start is covered in our article on [how little strength training is enough](/en/blog/minimale-effectieve-dosis-krachttraining)."
+      },
+      {
+        "nl": "## Wat dit kan betekenen voor december",
+        "en": "## What this can mean for December"
+      },
+      {
+        "nl": "Vertaald naar een volle decemberweek: één korte training met een paar grote oefeningen, op het gewicht dat u gewend bent, past bij wat het overzicht van Spiering beschrijft. Minder sets en minder dagen zijn daarin niet het probleem. Wat de auteurs wel benadrukken, is dat de zwaarte gelijk blijft.",
+        "en": "Translated to a busy week in December: one short session with a few big exercises, at the weight you are used to, fits what the Spiering review describes. Fewer sets and fewer days are not the issue there. What the authors do stress is keeping the load the same."
+      },
+      {
+        "nl": "Lukt ook dat niet, dan wijzen de kleine studies hierboven erop dat een pauze van twee weken weinig meetbaar verlies geeft, al gaan ze over jonge mannen. Het belangrijkste is dan dat de pauze een pauze blijft. Over het weer oppakken van een vaste routine schreven we in [gewoontes vormen](/nl/blog/gewoontes-vormen-voor-consistentie).",
+        "en": "If even that does not work out, the small studies above suggest that a two-week break leads to little measurable loss, although they involve young men. What matters most then is that the break stays a break. We wrote about getting back into a fixed routine in [building habits](/en/blog/gewoontes-vormen-voor-consistentie)."
+      },
+      {
+        "nl": "## Onthouden spieren eerdere training?",
+        "en": "## Do muscles remember earlier training?"
+      },
+      {
+        "nl": "Daar lijkt het op. Sharples en Turner beschrijven in een overzichtsartikel uit 2023, geen systematische review, onderzoek waaruit blijkt dat spierweefsel door eerdere training kan worden 'voorbereid', zodat het later beter reageert op opnieuw trainen, ook na een flinke periode zonder training. In de studie van Ogasawara uit 2011 groeiden de spieren na de pauze van drie weken net zo goed als in de eerste trainingsperiode.",
+        "en": "It looks that way. In a 2023 narrative review, not a systematic one, Sharples and Turner describe research showing that muscle tissue can be 'primed' by earlier training, so that it responds better to retraining later, even after a substantial period without exercise. In the 2011 Ogasawara study, the muscles grew as well after the three-week break as they had in the first training phase."
+      },
+      {
+        "nl": "Hoe dat geheugen werkt, is nog niet duidelijk. Een veelgenoemde verklaring is dat spiercellen de extra celkernen die ze bij training aanmaken blijvend bewaren. Een meta-analyse van Rahmati en collega's uit 2022 vond dat bij mensen niet terug: bij spierafname en met het ouder worden gingen celkernen verloren. De auteurs denken dat andere mechanismen, zoals epigenetische veranderingen in hoe genen worden afgelezen, een grotere rol spelen.",
+        "en": "How this memory works is not yet clear. A popular explanation is that muscle cells permanently keep the extra nuclei they gain through training. A 2022 meta-analysis by Rahmati and colleagues did not find that in humans: nuclei were lost when muscle shrank and with ageing. The authors suggest that other mechanisms, such as epigenetic changes in how genes are read, play a bigger role."
+      },
+      {
+        "nl": "## Wat dit artikel niet zegt",
+        "en": "## What this article does not say"
+      },
+      {
+        "nl": "Het zegt niet dat een pauze voor iedereen onschuldig is. De studies over korte pauzes gingen over jonge mannen, en volgens de meta-analyse van Bosquet verliezen 65-plussers bij stoppen meer. Gedwongen rust door ziekte, een operatie of bedrust is een andere situatie, die hier niet is besproken. En het zijn groepsgemiddelden: hoe het bij u uitpakt, hangt onder meer af van hoe lang en hoe zwaar u trainde.",
+        "en": "It does not say that a break is harmless for everyone. The studies on short breaks involved young men, and according to the Bosquet meta-analysis people over 65 lose more when they stop. Enforced rest because of illness, surgery or bed rest is a different situation that is not covered here. And these are group averages: how it works out for you depends, among other things, on how long and how hard you had been training."
+      },
+      {
+        "nl": "## Wanneer u beter eerst overlegt",
+        "en": "## When to check first"
+      },
+      {
+        "nl": "Pakt u de training weer op na ziekte, een blessure of een operatie, heeft u een hart- of vaatziekte of een te hoge bloeddruk, of gebruikt u medicatie? Overleg dan met uw arts of fysiotherapeut voordat u de belasting weer opvoert. Een uitkomst bij onderzochte groepen zegt niets over uw situatie.",
+        "en": "Are you returning to training after illness, an injury or surgery, do you have a heart or vascular condition or high blood pressure, or do you take medication? Then talk to your doctor or physiotherapist before you increase your loading again. A result in the groups studied says nothing about your situation."
+      },
+      {
+        "nl": "Dit artikel is algemene uitleg. Persoonlijke begeleiding gaat verder: daar wordt gekeken naar uw situatie, uw belastbaarheid en uw doelen, en naar hoe u na een drukke periode weer opbouwt. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=december_2026_trainingspauze). Dat kost ongeveer vier minuten en laat zien welke factor uw vooruitgang op dit moment het meest begrenst. Wilt u trainen onder begeleiding? Kijk dan bij de [groepslessen](/nl/groepslessen), of bij de [1-op-1 training](/nl/personal-training).",
+        "en": "This article is general education. Personal coaching goes further: it looks at your situation, your capacity and your goals, and at how you build back up after a busy period. Would you like to train with a coach? See the [group classes](/en/groepslessen), or [one-on-one training](/en/personal-training)."
+      }
+    ],
+    "gerelateerdeSlugs": [
+      "spierverlies-begint-rond-dertig-feestdagen",
+      "minimale-effectieve-dosis-krachttraining"
+    ],
+    "evidenceSlugs": [
+      "dosis-respons-krachttraining-gezonde-oudere-volwassenen"
+    ],
+    "aanvullendeBronnen": [
+      {
+        "citaat": "Bosquet L, Berryman N, Dupuy O, Mekary S, et al. Effect of training cessation on muscular performance: a meta-analysis. Scand J Med Sci Sports 2013;23(3):e140-e149.",
+        "doi": "10.1111/sms.12047",
+        "pmid": "23347054"
+      },
+      {
+        "citaat": "Hwang PS, Andre TL, McKinley-Barnard SK, Morales Marroquín FE, et al. Resistance Training-Induced Elevations in Muscular Strength in Trained Men Are Maintained After 2 Weeks of Detraining and Not Differentially Affected by Whey Protein Supplementation. J Strength Cond Res 2017;31(4):869-881.",
+        "doi": "10.1519/JSC.0000000000001807",
+        "pmid": "28328712"
+      },
+      {
+        "citaat": "Ogasawara R, Yasuda T, Sakamaki M, Ozaki H, Abe T. Effects of periodic and continued resistance training on muscle CSA and strength in previously untrained men. Clin Physiol Funct Imaging 2011;31(5):399-404.",
+        "doi": "10.1111/j.1475-097X.2011.01031.x",
+        "pmid": "21771261"
+      },
+      {
+        "citaat": "Ogasawara R, Yasuda T, Ishii N, Abe T. Comparison of muscle hypertrophy following 6-month of continuous and periodic strength training. Eur J Appl Physiol 2013;113(4):975-985.",
+        "doi": "10.1007/s00421-012-2511-9",
+        "pmid": "23053130"
+      },
+      {
+        "citaat": "Grgic J. Use It or Lose It? A Meta-Analysis on the Effects of Resistance Training Cessation (Detraining) on Muscle Size in Older Adults. Int J Environ Res Public Health 2022;19(21):14048.",
+        "doi": "10.3390/ijerph192114048",
+        "pmid": "36360927"
+      },
+      {
+        "citaat": "Yang Y, Chen SC, Chen CN, Hsu CW, et al. Training Session and Detraining Duration Affect Lower Limb Muscle Strength Maintenance in Middle-Aged and Older Adults: A Systematic Review and Meta-Analysis. J Aging Phys Act 2022;30(3):552-566.",
+        "doi": "10.1123/japa.2020-0493",
+        "pmid": "34510028"
+      },
+      {
+        "citaat": "Spiering BA, Mujika I, Sharp MA, Foulis SA. Maintaining Physical Performance: The Minimal Dose of Exercise Needed to Preserve Endurance and Strength Over Time. J Strength Cond Res 2021;35(5):1449-1458.",
+        "doi": "10.1519/JSC.0000000000003964",
+        "pmid": "33629972"
+      },
+      {
+        "citaat": "Sharples AP, Turner DC. Skeletal muscle memory. Am J Physiol Cell Physiol 2023;324(6):C1274-C1294.",
+        "doi": "10.1152/ajpcell.00099.2023",
+        "pmid": "37154489"
+      },
+      {
+        "citaat": "Rahmati M, McCarthy JJ, Malakoutinia F. Myonuclear permanence in skeletal muscle memory: a systematic review and meta-analysis of human and animal studies. J Cachexia Sarcopenia Muscle 2022;13(5):2276-2297.",
+        "doi": "10.1002/jcsm.13043",
+        "pmid": "35961635"
+      }
+    ],
+    "profielCtaUrl": "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=december_2026_trainingspauze",
+    "status": "draft",
+    "geplandVoor": "2026-12-22"
+  },
+  // ---- CONCEPT December 2026 (gepland 29-12): goede voornemens. Status draft; niet live tot Roberto heeft gelezen en het reviewblok is ingevuld. ----
+  // Bronnen: alleen de PubMed-abstracts gelezen op 14-12-2026 (Norcross 2002, Oscarsson 2020, Peng 2022, Lin 2022, Kompf 2020, Michie 2009, French 2014, plus Ma 2023 uit de bibliotheek);
+  // auteurs, jaargang, nummer en pagina's van de citaten zijn vergeleken met het PubMed-record. Concept: gaat pas live na lezing door Roberto via de PR.
+  {
+    slug: "goede-voornemens-die-januari-overleven",
+    categorie: { nl: "Gedrag & Gewoontes", en: "Behaviour & Habits" },
+    titel: {
+      nl: "Goede voornemens die januari overleven",
+      en: "New Year's resolutions that outlast January",
+    },
+    samenvatting: {
+      nl: "Een voornemen om meer te bewegen is niet zinloos, maar de manier waarop u het opschrijft lijkt ertoe te doen. Wat onderzoek zegt over iets gaan doen in plaats van iets laten, over als-dan-plannen en over bijhouden, en waar dat onderzoek ophoudt.",
+      en: "A resolution to be more active is not pointless, but the way you write it down seems to matter. What research says about aiming to do something rather than avoid something, about if-then plans and about keeping track, and where that research stops.",
+    },
+    auteur: {
+      naam: "Roberto",
+      rol: {
+        nl: "Oprichter, REZA Health & Performance",
+        en: "Founder, REZA Health & Performance",
+      },
+    },
+    seoTitle: {
+      nl: "Goede voornemens die januari overleven | REZA Health & Performance",
+      en: "New Year's resolutions that outlast January | REZA Health & Performance",
+    },
+    seoDescription: {
+      nl: "Iets gaan doen werkt vaker dan iets laten, en een plan voor wanneer en waar helpt. Wat onderzoek zegt over voornemens rond bewegen, en wat niet.",
+      en: "Aiming to do something works more often than aiming to avoid something, and a plan for when and where helps. What research says about exercise resolutions.",
+    },
+    ogImage: "/og/reza-og-nl.png",
+    inhoud: [
+      {
+        nl: "Een voornemen voor het nieuwe jaar maakt u meestal op een rustige avond tussen kerst en oud en nieuw. Dan lijkt drie keer per week trainen goed te doen. In de tweede week van januari is de agenda weer vol, ligt er werk dat af moet en staat er een ouderavond op school. Het voornemen was niet verkeerd. Het was alleen gemaakt voor een week die zelden bestaat.",
+        en: "Most people make a New Year's resolution on a quiet evening somewhere between Christmas and New Year's Eve. On that evening, training three times a week looks perfectly doable. By the second week of January the diary is full again, there is work that has to be finished and one of the children has a parents' evening. The resolution was not wrong. It was simply made for a week that rarely exists.",
+      },
+      {
+        nl: "Dit artikel gaat niet over discipline. Het gaat over hoe u een voornemen rond bewegen opschrijft, zodat het een drukke week aankan. Daar is meer onderzoek naar dan u misschien verwacht, al is niet al dat onderzoek even stevig.",
+        en: "This article is not about discipline. It is about how you write down a resolution to be more active so that it can survive a busy week. There is more research on this than you might expect, although not all of it is equally solid.",
+      },
+      {
+        nl: "## Heeft een goed voornemen zin?",
+        en: "## Is a resolution worth making?",
+      },
+      {
+        nl: "Norcross en collega's volgden 159 mensen met een goed voornemen voor het nieuwe jaar een half jaar lang, en daarnaast 123 vergelijkbare mensen die ook iets wilden veranderen maar daar later mee wilden beginnen. Afvallen, beginnen met een trainingsprogramma en stoppen met roken waren de meest gekozen doelen. Na zes maanden was het 46 procent van de mensen met een voornemen zonder onderbreking gelukt. Bij de mensen zonder voornemen was dat 4 procent. Wie vóór 1 januari al vertrouwen had in eigen kunnen, wist hoe hij het moest aanpakken en er klaar voor was, had meer kans van slagen.",
+        en: "Norcross and colleagues followed 159 people with a New Year's resolution for six months, alongside 123 comparable people who also wanted to change something but planned to start later. Losing weight, starting an exercise programme and quitting smoking were the most common goals. After six months, 46 percent of those with a resolution had succeeded without interruption, compared with 4 percent of those without one. People who, before 1 January, already felt confident they could do it, knew how they would go about it and felt ready, were more likely to succeed.",
+      },
+      {
+        nl: "Dat is één kleine studie uit 2002, met telefonische interviews en uitkomsten die de deelnemers zelf rapporteerden. De twee groepen leken op elkaar in achtergrond en doelen, maar ze waren niet door loting ingedeeld. Het zegt dus niet dat de jaarwisseling het verschil maakte.",
+        en: "This is one small study from 2002, based on telephone interviews and on outcomes the participants reported themselves. The two groups were similar in background and goals, but they were not assigned at random. So it does not show that the turn of the year made the difference.",
+      },
+      {
+        nl: "Een grotere studie verscheen in 2020. Oscarsson en collega's lieten 1.066 mensen uit het algemene publiek zelf een voornemen formuleren. De populairste gingen over lichamelijke gezondheid, afvallen en eetgewoontes. Na een jaar vond 55 procent van de mensen die toen nog reageerden, dat ze hun voornemen hadden volgehouden. Ook dat is zelfrapportage, en wie niet meer reageerde, telt in dat percentage niet mee.",
+        en: "A larger study appeared in 2020. Oscarsson and colleagues asked 1,066 members of the general public to formulate a resolution of their own. The most popular ones concerned physical health, weight loss and eating habits. After a year, 55 percent of those who still responded felt they had kept their resolution. That too is self-report, and people who no longer responded are not counted in that percentage.",
+      },
+      {
+        nl: "## Iets gaan doen, of iets laten",
+        en: "## Doing something, or avoiding something",
+      },
+      {
+        nl: "In dezelfde studie keken de onderzoekers naar hoe het doel was geformuleerd. Een benaderend doel beschrijft iets wat u gaat doen, bijvoorbeeld twee keer per week krachttraining. Een vermijdend doel beschrijft iets wat u wilt laten, bijvoorbeeld minder op de bank zitten. Mensen met een benaderend doel waren vaker succesvol dan mensen met een vermijdend doel: 58,9 tegenover 47,1 procent.",
+        en: "In the same study the researchers looked at how each goal was phrased. An approach goal describes something you will do, such as strength training twice a week. An avoidance goal describes something you want to stop, such as spending less time on the sofa. People with approach goals were more often successful than people with avoidance goals: 58.9 versus 47.1 percent.",
+      },
+      {
+        nl: "De deelnemers kozen hun formulering zelf. Dit is dus een verband en geen bewijs dat het herschrijven van uw voornemen het verschil maakt. Het herschrijven kost wel weinig.",
+        en: "Participants chose their own wording. So this is an association, not proof that rewording your resolution will make the difference. Rewording it does cost very little, though.",
+      },
+      {
+        nl: "Een tweede uitkomst krijgt minder aandacht. De deelnemers waren door loting verdeeld over een controlegroep, een groep die wat informatie en oefeningen over doelen stellen kreeg, en een groep met uitgebreide ondersteuning. Alleen de groep met wat ondersteuning deed het beter dan de andere twee. Meer informatie en meer oefeningen leverden in deze studie dus geen beter resultaat op.",
+        en: "A second finding gets less attention. Participants were randomly assigned to a control group, a group that received some information and exercises on goal setting, and a group that received extended support. Only the group with some support did better than the other two. In this study, more information and more exercises did not lead to a better result.",
+      },
+      {
+        nl: "## Wanneer, waar, en wat als het tegenzit",
+        en: "## When, where, and what if it goes wrong",
+      },
+      {
+        nl: "Een voornemen zegt wat u wilt. Een plan zegt wanneer en waar u het doet. In de gedragswetenschap heet zo'n plan een implementatie-intentie. In gewone taal is het een als-dan-plan: als het dinsdag zeven uur 's ochtends is, dan pak ik mijn tas en ga ik trainen.",
+        en: "A resolution says what you want. A plan says when and where you will do it. Behavioural scientists call this an implementation intention. In plain terms it is an if-then plan: if it is seven o'clock on Tuesday morning, then I pick up my bag and go and train.",
+      },
+      {
+        nl: "Peng en collega's zetten in 2022 de gerandomiseerde studies naar zulke planningsinterventies op een rij: 41 studies met samen 5.439 deelnemers, waarvan 35 in de meta-analyse. Wie een plan maakte, bewoog meer dan de controlegroep. De uitkomsten liepen wel uiteen tussen studies. Plannen werkte beter bij mannen en bij patiënten, bij actieplanning, wanneer het plan in een persoonlijk gesprek werd gemaakt en wanneer het later in het traject nog eens werd bekrachtigd.",
+        en: "In 2022, Peng and colleagues brought together the randomised trials of these planning interventions: 41 trials with 5,439 participants in total, 35 of which went into the meta-analysis. People who made a plan were more physically active than the control groups, although results varied between trials. Planning worked better in men and in patients, with action planning, when the plan was made in a face-to-face session and when it was reinforced again later on.",
+      },
+      {
+        nl: "Een andere meta-analyse uit 2022, van Lin en collega's, ging over 54 studies bij thuiswonende mensen met een chronische aandoening. Daar hadden als-dan-plannen een klein effect op bewegen. Bij oudere deelnemers was het effect groter.",
+        en: "Another meta-analysis from 2022, by Lin and colleagues, covered 54 studies in people with a chronic condition living at home. There, if-then plans had a small effect on physical activity. The effect was larger in older participants.",
+      },
+      {
+        nl: "Voor wie werkt zo'n plan? Kompf zocht dat in 2020 uit in een systematische review van 24 studies, zonder meta-analyse. Zijn conclusie: vooral voor mensen die al echt van plan zijn om te bewegen en erop vertrouwen dat ze het kunnen. Een plan maakt van een vage wens dus geen voornemen. Het helpt een voornemen dat er al is, de week in.",
+        en: "Who does such a plan work for? Kompf examined this in a 2020 systematic review of 24 studies, without a meta-analysis. His conclusion: mainly for people who already firmly intend to be active and are confident they can do it. So a plan does not turn a vague wish into a resolution. It helps a resolution you already have to find its place in the week.",
+      },
+      {
+        nl: "In de meta-analyse die we bespreken in ons artikel over [gewoontevorming](/nl/blog/gewoontes-vormen-voor-consistentie) hing één onderdeel samen met een beter resultaat: probleemoplossing. Vooraf één als-dan-plan maken voor het obstakel dat u het vaakst tegenkomt, is daar een eenvoudige vorm van. Dat laatste is mijn vertaling naar de praktijk, geen uitkomst van die studie. De samenvatting van het onderzoek staat in onze bibliotheek onder [gewoontevorming en beweeggedrag](/nl/onderzoeken/gewoontevorming-en-beweeggedrag).",
+        en: "In the meta-analysis we discuss in our article on [habit formation](/en/blog/gewoontes-vormen-voor-consistentie), one component was linked to better results: problem solving. Making one if-then plan in advance for the obstacle you run into most often is a simple form of it. That last step is my own translation into practice, not a finding of the study. The summary of the research is in our library under [habit formation and physical activity](/en/onderzoeken/gewoontevorming-en-beweeggedrag).",
+      },
+      {
+        nl: "## Bijhouden, maar niet voor iedereen op dezelfde manier",
+        en: "## Keeping track, but not the same way for everyone",
+      },
+      {
+        nl: "Michie en collega's analyseerden in 2009 122 evaluaties van programma's voor meer bewegen en gezonder eten, met samen 44.747 volwassenen. Van alle technieken verklaarde zelfmonitoring, zelf bijhouden wat u doet, het grootste deel van de verschillen tussen de studies. Programma's die bijhouden combineerden met minstens één andere techniek voor zelfsturing, waren effectiever dan de andere programma's.",
+        en: "In 2009, Michie and colleagues analysed 122 evaluations of programmes to increase physical activity and healthy eating, involving 44,747 adults in total. Of all the techniques, self-monitoring, keeping track of what you do, explained the largest share of the differences between studies. Programmes that combined self-monitoring with at least one other self-regulation technique were more effective than the others.",
+      },
+      {
+        nl: "Een systematische review van French en collega's uit 2014 zet daar een kanttekening bij. Die ging over 24 studies bij thuiswonende mensen van 60 jaar en ouder zonder medische aandoening. Daar gingen technieken als gedragsdoelen stellen, laten bijhouden, plannen voor terugval en terugkoppeling over prestaties juist samen met minder vertrouwen in eigen kunnen en minder bewegen. De auteurs concluderen dat veel technieken die bij jongere volwassenen werken, bij ouderen mogelijk niet werken.",
+        en: "A 2014 systematic review by French and colleagues adds a caveat. It covered 24 studies in community-dwelling people aged 60 and over without a medical condition. In that group, techniques such as setting behavioural goals, prompting self-monitoring, planning for relapses and giving feedback on performance were in fact linked to lower confidence and to less physical activity. The authors conclude that many techniques that work for younger adults may not work for older adults.",
+      },
+      {
+        nl: "Dat is een verband tussen onderdelen van programma's en hun uitkomst, geen bewijs dat bijhouden schaadt. Plannen voor terugval stond in dat rijtje, terwijl probleemoplossing in de meta-analyse over gewoontes juist samenging met een beter resultaat. De onderzoeken wijzen hier niet allemaal dezelfde kant op, en geen ervan zegt waar tussen 40 en 70 jaar een grens zou liggen. Mijn lezing: houd het bijhouden eenvoudig en gebruik het om te zien wat er gebeurt, niet om uzelf te beoordelen. Hoe dagelijks wegen werkte in een studie naar de feestdagen, leest u in ons artikel over [spierverlies en december](/nl/blog/spierverlies-begint-rond-dertig-feestdagen).",
+        en: "This is an association between programme components and their outcomes, not proof that keeping track does harm. Planning for relapses was on that list, while problem solving was linked to better results in the meta-analysis on habits. The studies do not all point the same way here, and none of them says where between 40 and 70 a line might lie. My reading: keep the tracking simple and use it to see what is happening, not to judge yourself. How daily weighing worked in a study on the holidays is covered in our article on [muscle loss and December](/en/blog/spierverlies-begint-rond-dertig-feestdagen).",
+      },
+      {
+        nl: "## Wat ik ervan meeneem",
+        en: "## What I take from it",
+      },
+      {
+        nl: "Schrijf op wat u gaat doen, niet wat u wilt laten. Zet erbij op welke dagen en waar. Bedenk één als-dan voor de week die tegenzit: als het dinsdag niet lukt, dan train ik donderdag. Zet na elke training een streep in de agenda en kijk aan het eind van de maand terug. Dit is een vertaling van het onderzoek naar de praktijk en geen voorschrift.",
+        en: "Write down what you will do, not what you want to stop. Add which days and where. Think of one if-then for the week that goes wrong: if Tuesday doesn't work, then I train on Thursday. Put a mark in your diary after each session and look back at the end of the month. This is a translation of the research into practice, not a prescription.",
+      },
+      {
+        nl: "Een voornemen hoeft ook niet groot te zijn om te tellen. Hoe weinig krachttraining al genoeg is om vooruit te gaan, leest u in ons artikel over [de minimale dosis krachttraining](/nl/blog/minimale-effectieve-dosis-krachttraining).",
+        en: "A resolution does not have to be big to count either. How little strength training is already enough to make progress is explained in our article on [the minimum dose of strength training](/en/blog/minimale-effectieve-dosis-krachttraining).",
+      },
+      {
+        nl: "## Wat dit niet zegt",
+        en: "## What this does not say",
+      },
+      {
+        nl: "De studies naar goede voornemens rekenen met wat deelnemers zelf rapporteerden. De studies naar plannen en bijhouden gaan over groepen die niet precies uw leeftijd en situatie hebben, van patiënten met een chronische aandoening tot mensen boven de 60. Geen van deze onderzoeken belooft dat uw voornemen februari haalt. Ze laten zien welke manier van formuleren en plannen in groepen vaker samenging met volhouden.",
+        en: "The studies on resolutions rely on what participants reported themselves. The studies on planning and keeping track involve groups that do not exactly match your age and situation, from patients with a chronic condition to people over 60. None of this research promises that your resolution will make it to February. It shows which ways of phrasing and planning were, in groups, more often linked to keeping going.",
+      },
+      {
+        nl: "## Wanneer u beter eerst overlegt",
+        en: "## When to check first",
+      },
+      {
+        nl: "Bent u lange tijd weinig actief geweest, heeft u een hart- of vaatziekte, een te hoge bloeddruk, klachten aan gewrichten of rug, of gebruikt u medicatie? Overleg dan met uw arts of fysiotherapeut voordat u met krachttraining begint of uw training flink uitbreidt. Een uitkomst bij onderzochte groepen zegt niets over uw situatie.",
+        en: "Have you been inactive for a long time, or do you have a heart or vascular condition, high blood pressure, joint or back complaints, or take medication? Then talk to your doctor or physiotherapist before you start strength training or step up your training considerably. A result in the groups studied says nothing about your situation.",
+      },
+      {
+        nl: "Dit artikel is algemene uitleg. Persoonlijke begeleiding gaat verder: daar wordt gekeken naar uw week, uw belastbaarheid en uw doelen, en naar een plan dat daarin past. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=december_2026_voornemens). Dat kost ongeveer vier minuten en laat zien welke factor uw vooruitgang op dit moment het meest begrenst. Wilt u trainen onder begeleiding? Kijk dan bij de [groepslessen](/nl/groepslessen), of bij de [1-op-1 training](/nl/personal-training).",
+        en: "This article is general education. Personal coaching goes further: it looks at your week, your capacity and your goals, and at a plan that fits them. Would you like to train with a coach? See the [group classes](/en/groepslessen), or [one-on-one training](/en/personal-training).",
+      },
+    ],
+    gerelateerdeSlugs: ["gewoontes-vormen-voor-consistentie", "minimale-effectieve-dosis-krachttraining"],
+    evidenceSlugs: ["gewoontevorming-en-beweeggedrag"],
+    aanvullendeBronnen: [
+      {
+        citaat: "Norcross JC, Mrykalo MS, Blagys MD. Auld lang syne: success predictors, change processes, and self-reported outcomes of New Year's resolvers and nonresolvers. J Clin Psychol 2002;58(4):397-405.",
+        doi: "10.1002/jclp.1151",
+        pmid: "11920693",
+      },
+      {
+        citaat: "Oscarsson M, Carlbring P, Andersson G, Rozental A. A large-scale experiment on New Year's resolutions: Approach-oriented goals are more successful than avoidance-oriented goals. PLoS One 2020;15(12):e0234097.",
+        doi: "10.1371/journal.pone.0234097",
+        pmid: "33296385",
+      },
+      {
+        citaat: "Peng S, Othman AT, Yuan F, Liang J. The Effectiveness of Planning Interventions for Improving Physical Activity in the General Population: A Systematic Review and Meta-Analysis of Randomized Controlled Trials. Int J Environ Res Public Health 2022;19(12):7337.",
+        doi: "10.3390/ijerph19127337",
+        pmid: "35742582",
+      },
+      {
+        citaat: "Lin H, Yu P, Yang M, Wu D, et al. Making Specific Plan Improves Physical Activity and Healthy Eating for Community-Dwelling Patients With Chronic Conditions: A Systematic Review and Meta-Analysis. Front Public Health 2022;10:721223.",
+        doi: "10.3389/fpubh.2022.721223",
+        pmid: "35664117",
+      },
+      {
+        citaat: "Kompf J. Implementation Intentions for Exercise and Physical Activity: Who Do They Work For? A Systematic Review. J Phys Act Health 2020;17(3):349-359.",
+        doi: "10.1123/jpah.2018-0720",
+        pmid: "31923898",
+      },
+      {
+        citaat: "Michie S, Abraham C, Whittington C, McAteer J, Gupta S. Effective techniques in healthy eating and physical activity interventions: a meta-regression. Health Psychol 2009;28(6):690-701.",
+        doi: "10.1037/a0016136",
+        pmid: "19916637",
+      },
+      {
+        citaat: "French DP, Olander EK, Chisholm A, Mc Sharry J. Which behaviour change techniques are most effective at increasing older adults' self-efficacy and physical activity behaviour? A systematic review. Ann Behav Med 2014;48(2):225-234.",
+        doi: "10.1007/s12160-014-9593-z",
+        pmid: "24648017",
+      },
+    ],
+    profielCtaUrl:
+      "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=december_2026_voornemens",
+    status: "draft",
+    geplandVoor: "2026-12-29",
+  },
+  // ---- CONCEPT Januari 2027 (gepland 05-01): trainingsschema van ChatGPT. Status draft; niet live tot Roberto heeft gelezen en het reviewblok is ingevuld. ----
+  // Bronnen: alleen de PubMed-abstracts gelezen op 14-12-2026 (Wu 2026, Macías-Toronjo 2026; voor de bibliotheeklink ook Currier 2026, ACSM);
+  // auteurs, jaargang, nummer, pagina's, DOI en PMID van de citaten zijn overgenomen uit het PubMed-record (E-utilities, efetch XML).
+  {
+    slug: "trainingsschema-van-chatgpt-wat-onderzoek-zegt",
+    categorie: { nl: "Training", en: "Training" },
+    titel: {
+      nl: "Een trainingsschema van ChatGPT: wat zegt het onderzoek?",
+      en: "A training plan from ChatGPT: what does the research say?",
+    },
+    samenvatting: {
+      nl: "Veel mensen vragen in januari een trainingsschema aan een AI-chatbot. Twee systematische reviews uit december 2026 laten zien wat zo'n schema goed doet, waar het tekortschiet en welke vragen u kunt stellen voordat u ermee begint.",
+      en: "In January many people ask an AI chatbot for a training plan. Two systematic reviews from December 2026 show what such a plan gets right, where it falls short and which questions to ask before you start.",
+    },
+    auteur: {
+      naam: "Roberto",
+      rol: {
+        nl: "Oprichter, REZA Health & Performance",
+        en: "Founder, REZA Health & Performance",
+      },
+    },
+    seoTitle: {
+      nl: "Trainingsschema van ChatGPT: wat zegt onderzoek? | REZA Health & Performance",
+      en: "A training plan from ChatGPT: what does research say? | REZA Health & Performance",
+    },
+    seoDescription: {
+      nl: "Twee systematische reviews over trainingsschema's van AI: herkenbare opbouw, maar zwak in dosis, opbouw, personalisatie en veiligheid. Met zes controlevragen.",
+      en: "Two systematic reviews on AI training plans: recognisable structure, but weak on dose, progression, personalisation and safety. Six questions to check.",
+    },
+    ogImage: "/og/reza-og-nl.png",
+    inhoud: [
+      {
+        nl: "Het is januari en u wilt weer gaan trainen. Een trainingsschema vragen aan ChatGPT of een andere AI-chatbot kost bijna geen moeite: het is gratis, het antwoord staat er binnen een minuut en het ziet er verzorgd uit. De vraag is of het ook klopt, en of het veilig is voor iemand in uw situatie.",
+        en: "It is January and you want to get back into training. Asking ChatGPT or another AI chatbot for a training plan takes almost no effort: it is free, the answer appears within a minute and it looks polished. The question is whether it is also right, and whether it is safe for someone in your situation.",
+      },
+      {
+        nl: "In december 2026 verschenen twee systematische reviews die precies dat onderzochten. Ze komen los van elkaar tot een vergelijkbaar beeld. AI maakt schema's die er goed uitzien en soms ook goed worden beoordeeld. Het gaat mis bij de details die een schema persoonlijk en veilig maken.",
+        en: "In December 2026 two systematic reviews were published that looked at exactly this. Working independently, they arrive at a similar picture. AI produces plans that look good and are sometimes rated well. Where it goes wrong is in the details that make a plan personal and safe.",
+      },
+      {
+        nl: "## Wat er is onderzocht",
+        en: "## What was studied",
+      },
+      {
+        nl: "Wu en collega's zochten naar onderzoek uit januari 2022 tot en met oktober 2026 waarin trainingsvoorschriften of trainingsschema's van algemene AI-taalmodellen werden beoordeeld. Van de 9.828 gevonden publicaties voldeden er 52: 12 over trainingsschema's en 40 over trainingsvoorschriften. In 47 daarvan werd de tekst beoordeeld die het model schreef. Slechts zes keken naar wat er gebeurde bij mensen die het advies ook uitvoerden.",
+        en: "Wu and colleagues searched for research published from January 2022 through October 2026 that assessed exercise prescriptions or training plans written by general-purpose AI language models. Of the 9,828 records they found, 52 qualified: 12 on training plans and 40 on exercise prescriptions. In 47 of them, the text the model wrote was what got assessed. Only six looked at what happened when people actually followed the advice.",
+      },
+      {
+        nl: "Macías-Toronjo en collega's richtten zich op oefentherapie: oefenadvies en oefenprogramma's van AI voor mensen met een aandoening, zoals in de revalidatie en de fysiotherapie. Zij vonden elf studies, over aandoeningen van spieren en gewrichten, neurologische aandoeningen, longaandoeningen, kanker en stofwisselingsziekten. In de meeste studies ging het om GPT-modellen, vooral GPT-4, de modelfamilie achter ChatGPT.",
+        en: "Macías-Toronjo and colleagues focused on therapeutic exercise: exercise advice and programmes from AI for people with a medical condition, as used in rehabilitation and physiotherapy. They found eleven studies, covering musculoskeletal, neurological, respiratory, oncological and metabolic conditions. Most of them tested GPT models, particularly GPT-4, the model family behind ChatGPT.",
+      },
+      {
+        nl: "Geen van beide samenvattingen noemt aparte uitkomsten voor mensen van 40 tot 70 jaar. De tweede review gaat over patiënten, niet over gezonde mensen die willen gaan trainen. Lees de bevindingen dus als een beeld van wat AI-modellen in het algemeen doen, niet als een oordeel over het schema dat u zelf krijgt.",
+        en: "Neither abstract reports separate results for people aged 40 to 70. The second review is about patients, not about healthy people who want to start training. So read the findings as a picture of what AI models tend to do, not as a verdict on the plan you will get yourself.",
+      },
+      {
+        nl: "## Wat AI volgens de reviews wel kan",
+        en: "## What AI can do, according to the reviews",
+      },
+      {
+        nl: "Het beeld is niet alleen negatief. Volgens Wu en collega's maakten de modellen schema's met een herkenbare opbouw, en gaven deskundigen er soms een gunstig oordeel over. Macías-Toronjo en collega's concluderen dat AI kan helpen bij het opstellen van oefenadvies.",
+        en: "The picture is not all negative. According to Wu and colleagues, the models produced plans with a recognisable structure, and experts sometimes rated them favourably. Macías-Toronjo and colleagues conclude that AI may support the drafting of exercise advice.",
+      },
+      {
+        nl: "Ook de vraag die u stelt, doet ertoe. Een uitgebreidere vraag gaf bij sommige taken een beter oordeel, maar dat effect was niet consequent. Meer over uzelf vertellen helpt dus soms, en garandeert niets.",
+        en: "The way you ask matters too. A more detailed prompt improved some ratings in some tasks, but the benefit was inconsistent. Telling the chatbot more about yourself sometimes helps, and guarantees nothing.",
+      },
+      {
+        nl: "## Waar het tekortschiet",
+        en: "## Where it falls short",
+      },
+      {
+        nl: "Bij Wu en collega's kwamen steeds dezelfde zwakke plekken terug: de dosis (hoeveel en hoe zwaar), de opbouw over de weken, het afstemmen op de persoon en de aanwijzingen voor veiligheid.",
+        en: "Wu and colleagues kept running into the same weak spots: the dose (how much and how hard), progression over the weeks, tailoring to the individual, and safety guidance.",
+      },
+      {
+        nl: "Macías-Toronjo en collega's zagen dat de juistheid wisselde. Relevante medische informatie ontbrak vaak, de programma's waren weinig persoonlijk en kwamen niet consequent overeen met wat deskundigen of richtlijnen aanbevelen. Over veiligheid noemden de studies onder meer ontbrekende contra-indicaties (situaties waarin een oefening beter niet gedaan kan worden), te weinig aandacht voor andere aandoeningen die iemand heeft, en weinig aanpassing aan hoe iemand op de oefeningen reageert.",
+        en: "Macías-Toronjo and colleagues found that accuracy varied. Relevant clinical information was often missing, the programmes were poorly personalised, and they did not consistently match what experts or guidelines recommend. On safety, the studies reported concerns such as missing contraindications (situations in which an exercise is best avoided), too little attention to other conditions a person has, and little adaptation to how someone responds to the exercises.",
+      },
+      {
+        nl: "Een punt dat minder vaak ter sprake komt, is leesbaarheid. De antwoorden van AI waren vaak moeilijker geschreven dan wordt aanbevolen voor gezondheidsinformatie. Volgens de onderzoekers kan dat het begrip en een veilige uitvoering in de weg zitten.",
+        en: "A point that comes up less often is readability. AI answers were often written above the recommended reading level for health information. According to the researchers, that can get in the way of understanding the advice and carrying it out safely.",
+      },
+      {
+        nl: "## Hoe zeker is dit?",
+        en: "## How certain is this?",
+      },
+      {
+        nl: "Minder zeker dan de conclusies misschien doen vermoeden. Macías-Toronjo en collega's beoordelen de zekerheid van het bewijs als zeer laag, voor juistheid en voor veiligheid. Veiligheid werd maar in 5 van de 11 studies formeel onderzocht, met uiteenlopende en meestal niet gevalideerde meetinstrumenten. Wu en collega's hebben de zekerheid van het bewijs niet formeel beoordeeld; de studies verschilden te veel om ze in een meta-analyse samen te voegen.",
+        en: "Less certain than the conclusions might suggest. Macías-Toronjo and colleagues rate the certainty of the evidence as very low, for both accuracy and safety. Safety was formally assessed in only 5 of the 11 studies, with varied and mostly unvalidated instruments. Wu and colleagues did not formally assess the certainty of the evidence; the studies differed too much to be pooled in a meta-analysis.",
+      },
+      {
+        nl: "De zes studies waarin mensen met het advies aan de slag gingen, waren klein en kort, met onder meer ontbrekende gegevens en een onduidelijke indeling van de groepen. Ze lieten geen consistent voordeel in de vergelijking zien en toonden niet aan dat een AI-schema zonder toezicht veilig is of op langere termijn werkt.",
+        en: "The six studies in which people actually used the advice were small and short, with problems such as missing data and unclear group allocation. They did not show a consistent benefit in comparison, nor did they establish that an AI plan without supervision is safe or works over the longer term.",
+      },
+      {
+        nl: "Er speelt nog iets. Veel studies vermeldden niet met welke instellingen het model werkte, wanneer de vraag werd gesteld en of dezelfde vraag vaker is gesteld. Modellen worden bovendien steeds vernieuwd. Wat u vandaag krijgt, is dus niet per se wat in deze studies is beoordeeld, in gunstige of ongunstige zin. Die laatste twee zinnen zijn onze redenering, geen uitkomst van de reviews.",
+        en: "There is one more thing. Many studies did not report the model settings, when the question was asked, or whether the same question was asked more than once. Models are also updated all the time. What you get today is therefore not necessarily what these studies assessed, for better or worse. Those last two sentences are our reasoning, not a finding of the reviews.",
+      },
+      {
+        nl: "Beide reviews concluderen dat AI vakmensen op dit moment niet kan vervangen, en dat een AI-schema een concept is dat iemand met kennis van zaken moet nakijken. Dat is ook een conclusie die een trainingsbedrijf als het onze goed uitkomt. Lees haar daarom met dezelfde kritische blik als een AI-schema: ze rust op beperkt bewijs.",
+        en: "Both reviews conclude that AI cannot currently replace professionals, and that an AI plan is a draft that someone with the right expertise should review. That is also a conclusion that suits a training business like ours. So read it with the same critical eye as an AI plan: it rests on limited evidence.",
+      },
+      {
+        nl: "## Zes vragen voor een AI-schema",
+        en: "## Six questions for an AI plan",
+      },
+      {
+        nl: "Wilt u een schema van AI gebruiken? Leg het dan eerst langs deze vragen. Ze volgen uit de zwakke plekken die de reviews noemen. Een keurmerk zijn ze niet: een schema dat overal goed op scoort, kan voor u nog steeds niet passen.",
+        en: "Planning to use a plan from AI? Run it past these questions first. They follow from the weak spots the reviews identify. They are not a seal of approval: a plan that passes all of them can still be wrong for you.",
+      },
+      {
+        nl: "Gaat het over u? Heeft u uw leeftijd, trainingservaring, klachten, medicatie en beschikbare tijd genoemd, en ziet u die terug in het schema? Een schema dat er voor iedereen hetzelfde uit zou zien, is niet op u afgestemd. Vraag anders door. Een uitgebreidere vraag hielp in sommige studies, al niet altijd.",
+        en: "Is it about you? Did you mention your age, training experience, complaints, medication and available time, and can you see them reflected in the plan? A plan that would look the same for anyone has not been tailored to you. If not, ask again with more detail. A fuller prompt helped in some studies, though not always.",
+      },
+      {
+        nl: "Staat er hoeveel? Per oefening hoort er te staan hoeveel sets en herhalingen, hoe zwaar of hoe vermoeiend, en hoe vaak per week. Ontbreekt dat, dan heeft u een oefenlijst en geen schema. Hoe weinig al genoeg kan zijn om te beginnen, leest u in [hoe weinig krachttraining genoeg is](/nl/blog/minimale-effectieve-dosis-krachttraining). Over het gewicht schreven we in [moet u zwaar tillen om spier op te bouwen](/nl/blog/zwaar-of-licht-krachttraining-spiergroei).",
+        en: "Does it say how much? For each exercise it should state the number of sets and repetitions, how heavy or how tiring, and how often per week. If that is missing, you have a list of exercises, not a plan. How little can be enough to get started is covered in [how little strength training is enough](/en/blog/minimale-effectieve-dosis-krachttraining). We wrote about the weight itself in [do you have to lift heavy to build muscle](/en/blog/zwaar-of-licht-krachttraining-spiergroei).",
+      },
+      {
+        nl: "Hoe gaat het verder? Staat er wat u in week vier of acht anders doet dan in week één, en waaraan u merkt dat het tijd is om te verzwaren? Het ACSM-standpunt in onze bibliotheek adviseert gezonde volwassenen [progressieve krachttraining](/nl/onderzoeken/acsm-position-stand-krachttraining), dus training die geleidelijk zwaarder wordt. Een schema zonder opbouw mist dat.",
+        en: "What happens next? Does it say what you will do differently in week four or eight compared with week one, and how you can tell it is time to increase the load? The ACSM position stand in our library advises healthy adults to do [progressive strength training](/en/onderzoeken/acsm-position-stand-krachttraining), meaning training that gradually gets harder. A plan without progression misses that.",
+      },
+      {
+        nl: "Wat als het niet gaat? Zegt het schema wanneer u moet stoppen of aanpassen, bijvoorbeeld bij pijn of duizeligheid? Vraagt het naar aandoeningen en medicijnen, en houdt het er rekening mee als u die noemt? Juist hier vonden de onderzoekers ontbrekende contra-indicaties en weinig aanpassing aan hoe iemand reageert.",
+        en: "What if it does not go well? Does the plan say when to stop or adjust, for example if you feel pain or dizziness? Does it ask about conditions and medication, and does it take them into account when you mention them? This is exactly where the researchers found missing contraindications and little adaptation to how a person responds.",
+      },
+      {
+        nl: "Begrijpt u alles? Weet u bij elke oefening hoe die gaat en wat elk woord betekent? Zo niet, vraag dan om uitleg in gewone taal, of laat de oefening liggen tot iemand haar heeft voorgedaan.",
+        en: "Do you understand all of it? Do you know how each exercise is done and what every term means? If not, ask for an explanation in plain language, or leave the exercise out until someone has shown it to you.",
+      },
+      {
+        nl: "Klopt het met een betrouwbare bron? De overeenkomst met richtlijnen wisselde in de studies. Leg de grote lijnen daarom naast een bron die u vertrouwt, zoals de onderzoeken in onze Evidence Library of het advies van uw fysiotherapeut.",
+        en: "Does it match a reliable source? Agreement with guidelines varied across the studies. So compare the broad lines with a source you trust, such as the studies in our Evidence Library or the advice of your physiotherapist.",
+      },
+      {
+        nl: "## Wat dit artikel niet zegt",
+        en: "## What this article does not say",
+      },
+      {
+        nl: "Het zegt niet dat een schema van AI gevaarlijk of waardeloos is, en ook niet dat een schema van een mens altijd beter is. De meeste studies beoordeelden tekst op papier, niet mensen die maandenlang trainden. Of AI-hulp naast professionele begeleiding iets toevoegt, moet volgens Wu en collega's nog met goed vergelijkend onderzoek worden uitgezocht.",
+        en: "It does not say that a plan from AI is dangerous or worthless, nor that a plan written by a person is always better. Most studies assessed text on paper, not people training for months. Whether AI assistance adds anything to professional care, according to Wu and colleagues, still needs to be tested in proper comparative research.",
+      },
+      {
+        nl: "## Wanneer u beter eerst overlegt",
+        en: "## When to check first",
+      },
+      {
+        nl: "Heeft u een hart- of vaatziekte, een te hoge bloeddruk, gewrichts- of rugklachten of een blessure, of gebruikt u medicatie? Overleg dan met uw arts of fysiotherapeut voordat u met een schema begint, ook als het van AI komt. Een chatbot weet alleen wat u hem vertelt, en een uitkomst bij onderzochte groepen zegt niets over uw situatie.",
+        en: "Do you have a heart or vascular condition, high blood pressure, joint or back complaints or an injury, or do you take medication? Then talk to your doctor or physiotherapist before starting any plan, including one from AI. A chatbot only knows what you tell it, and a result in the groups studied says nothing about yours.",
+      },
+      {
+        nl: "Dit artikel is algemene uitleg. Persoonlijke begeleiding gaat verder: daar wordt gekeken naar uw situatie, uw belastbaarheid en uw doelen, en naar wat voor u de volgende stap is. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_ai_schema). Dat kost ongeveer vier minuten en laat zien welke factor uw vooruitgang op dit moment het meest begrenst. Wilt u trainen onder begeleiding? Kijk dan bij de [groepslessen](/nl/groepslessen), of bij de [1-op-1 training](/nl/personal-training).",
+        en: "This article is general education. Personal coaching goes further: it looks at your situation, your capacity and your goals, and at what the next step is for you. Would you like to train with a coach? See the [group classes](/en/groepslessen), or [one-on-one training](/en/personal-training).",
+      },
+    ],
+    gerelateerdeSlugs: ["minimale-effectieve-dosis-krachttraining", "zwaar-of-licht-krachttraining-spiergroei"],
+    evidenceSlugs: ["acsm-position-stand-krachttraining"],
+    aanvullendeBronnen: [
+      {
+        citaat: "Wu J, Yu X, Ho IMK, Poon ET, et al. Large Language Model-Generated Exercise Prescriptions and Training Plans: A Systematic Review of Content Evaluation and Implementation Evidence. J Sports Sci Med 2026;25(4):1078-1108.",
+        doi: "10.52082/jssm.2026.1078",
+        pmid: "43129713",
+      },
+      {
+        citaat: "Macías-Toronjo I, Fagundo-Rivera J, Allande-Cussó R, El-Khoury-Moreno L, et al. Accuracy and Safety of Therapeutic Exercise Recommendations and Programs Provided by Large Language Models: Systematic Review. J Med Internet Res 2026;28:e107244.",
+        doi: "10.2196/107244",
+        pmid: "43137929",
+      },
+    ],
+    profielCtaUrl:
+      "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_ai_schema",
+    status: "draft",
+    geplandVoor: "2027-01-05",
+  },
 ];
 
 const evidenceSlugs = new Set(studies.map((study) => study.slug));
