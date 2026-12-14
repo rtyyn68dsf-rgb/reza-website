@@ -62,15 +62,18 @@ export function Ahead({ locale, dictionary }: { locale: Locale; dictionary: Dict
           <Waitlist locale={locale} dictionary={dictionary} topic="app" />
         </section>
         <section aria-labelledby="in-het-verschiet" className="border-t border-rule pt-10 lg:border-l lg:border-t-0 lg:pl-20 lg:pt-0">
-          <p className="label">{next.eyebrow}</p>
-          <h2 id="in-het-verschiet" className="mt-3 max-w-[16ch]">
-            {next.title}
-          </h2>
-          <StatusTag status="pending" className="mt-4">
-            {next.status}
-          </StatusTag>
-          <p className="mt-4 measure text-fg-muted">{next.lead}</p>
-          <Waitlist locale={locale} dictionary={dictionary} topic="2028" />
+          {/* De linkerkolom is veel langer; vanaf 1024px schuift dit blok mee, zodat er geen lege kolom ontstaat (14-12-2026). */}
+          <div className="lg:sticky lg:top-28">
+            <p className="label">{next.eyebrow}</p>
+            <h2 id="in-het-verschiet" className="mt-3 max-w-[16ch]">
+              {next.title}
+            </h2>
+            <StatusTag status="pending" className="mt-4">
+              {next.status}
+            </StatusTag>
+            <p className="mt-4 measure text-fg-muted">{next.lead}</p>
+            <Waitlist locale={locale} dictionary={dictionary} topic="2028" />
+          </div>
         </section>
       </div>
     </Chapter>

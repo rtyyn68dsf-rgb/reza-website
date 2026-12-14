@@ -405,10 +405,13 @@ niet meer klopt, staat hier; bij een tegenstrijdigheid geldt deze paragraaf.
 - **Massief goud** komt verder alleen voor als het label "Nieuw" in de melding van de laatste ronde (14px, 600,
   gewone schrijfwijze; sinds deze herziening geen 11px en geen getrackte hoofdletters meer) en in de bewijsbalk.
 - **Logo:** Sarcomere-beeldmerk + woordmerk. De regel "Health & Performance" is in de header 8px (mobiel) en 9px
-  (vanaf 640px), in de footer 12px. Dat is een logotype en valt buiten de 14px-regel, maar onder 11px is het niet
-  leesbaar; de naam staat daarom altijd ook als tekst op de pagina (titel, footer).
-- **Ronde vormen:** de enige toegestane ronde vorm is de 40px-routepijl in `EntryRoutes` (en de pijl in
-  `AppLaunch`). Kaarten, knoppen en labels blijven 6px / 2px.
+  (vanaf 640px), in de footer 12px. Dat is een logotype en valt buiten de 14px-regel. De regel loopt precies even
+  breed als "REZA" (lockup uit Brand Guidelines 2.0); groter maken zonder de lockup te herzien breekt die
+  uitlijning. **Besluit 14-12-2026: lockup blijft zoals hij is.** De naam staat altijd ook als leesbare tekst op de
+  pagina (paginatitel, footer, toegankelijke naam van de logolink).
+- **Ronde vormen (besluit 14-12-2026: blijven rond):** de enige toegestane ronde vorm is de 40px-routepijl in
+  `EntryRoutes` (en de pijl in `AppLaunch`). Kaarten, knoppen en labels blijven 6px / 2px.
 - **Pagina-opbouw home (stand 14-12):** hero met NIEUW-melding, ingangen en het folio "Stand van REZA"; nieuwste
   blogs; onderzoeksbibliotheek met bewijsverdeling; Strength Tracker en Indoor High Performance Training naast
-  elkaar, elk met een wachtlijst; "Liever zelf in beweging?" (groepslessen, 1-op-1); footer.
+  elkaar, elk met een wachtlijst (vanaf 1024px schuift het rechterblok mee met `lg:sticky lg:top-28`, zodat de
+  rechterkolom niet leeg valt naast de langere linkerkolom); "Liever zelf in beweging?" (groepslessen, 1-op-1); footer.
