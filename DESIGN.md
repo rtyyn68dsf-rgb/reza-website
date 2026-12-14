@@ -1,5 +1,5 @@
 ---
-version: "2.0"
+version: "2.1"
 name: REZA Health & Performance — Het Folio
 description: >
   Canoniek ontwerpsysteem van rezahealthandperformance.nl sinds de redesign van
@@ -15,7 +15,9 @@ colors:
   bone-subtle: "#a39a8b"
   gold: "#cfaf78"
   gold-hover: "#ddc293"
-  rule: "rgb(241 236 227 / 13%)"
+  gold-line: "rgb(207 175 120 / 52%)"
+  gold-wash: "rgb(207 175 120 / 8%)"
+  rule: "rgb(242 240 234 / 12%)"
   rule-strong: "#7d7466"
   error: "#e2665c"
   evidence-a: "#cfaf78"
@@ -51,11 +53,13 @@ motion:
   dur-fast: 160ms
   dur-base: 200ms
 components:
-  button-primary: { background: "{colors.gold}", text: "{colors.canvas}", hover: "{colors.gold-hover}", radius: "{rounded.control}", minHeight: 48px }
-  button-secondary: { background: transparent, border: "1px {colors.rule-strong}", text: "{colors.bone}", hover-border: "{colors.bone-muted}", radius: "{rounded.control}", minHeight: 48px }
+  button-primary: { background: "{colors.gold}", text: "{colors.canvas}", hover: "{colors.gold-hover}", radius: "{rounded.control}", minHeight: 48px, class: knop-metaal }
+  button-outline: { background: transparent, border: "1px {colors.gold-line}", text: "{colors.bone}", hover-border: "{colors.gold}", hover-background: "{colors.gold-wash}", radius: "{rounded.control}", minHeight: 48px, class: knop-lijn }
   button-text: { text: "{colors.bone}", underline: "1px {colors.rule-strong} → {colors.gold} bij hover", minHeight: 44px }
   field: { background: "{colors.canvas}", border: "1px {colors.rule-strong}", focus-border: "{colors.gold}", fontSize: 17px, height: 52px, radius: "{rounded.control}" }
   folio: { background: "{colors.sheet-raised}", top: maatlat, radius: "{rounded.sheet}" }
+  route-arrow: { size: 40px, border: "1px {colors.gold-line}", text: "{colors.gold}", radius: 9999px, note: "enige ronde vorm, alleen als pijl in EntryRoutes" }
+  badge-nieuw: { background: "{colors.gold}", text: "{colors.canvas}", size: meta, weight: 600, case: zoals geschreven }
 ---
 
 # Het Folio — ontwerpsysteem REZA Health & Performance
@@ -81,7 +85,9 @@ Bron van waarheid: `src/app/globals.css`. Deze pagina en die CSS zijn één syst
 | `--bone-subtle` | `text-fg-subtle` | `#a39a8b` | Labels, metadata | 6,9 / 6,5 / 6,1 |
 | `--gold` | `bg-gold`, `text-gold` | `#cfaf78` (Matte Gold Web) | Primaire actie, focus, actieve status | 8,2 / 7,7 / 7,2 |
 | `--gold-hover` | `bg-gold-hover` | `#ddc293` | Hover van de primaire knop | 10,4 / 9,8 / 9,2 |
-| `--rule` | `border-rule` | `rgb(241 236 227 / 13%)` | Decoratieve haarlijnen tussen rijen en hoofdstukken | 1,4 (decoratief) |
+| `--gold-line` | `border-gold-line` | `rgb(207 175 120 / 52%)` | Rand van lijnknoppen en routepijlen | ≥3:1 |
+| `--gold-wash` | `bg-gold-wash` | `rgb(207 175 120 / 8%)` | Hoverwas van lijnknoppen | – |
+| `--rule` | `border-rule` | `rgb(242 240 234 / 12%)` | Decoratieve haarlijnen tussen rijen en hoofdstukken | 1,4 (decoratief) |
 | `--rule-strong` | `border-rule-strong` | `#7d7466` | Randen van invoervelden en secundaire knoppen | 4,2 / 3,9 / 3,7 |
 | `--error` | `text-error`, `border-error` | `#e2665c` | Foutmeldingen | 5,7 / 5,4 / 5,0 |
 
@@ -376,3 +382,29 @@ systeem. Wie de dieptelaag wijzigt, wijzigt deze paragraaf in dezelfde commit.
 
 Het aanwijzerlicht (`HeroLicht`) en `TelOp` zijn de enige twee clientcomponenten van de laag. Geen van beide
 bepaalt of inhoud zichtbaar is.
+
+
+## Herziening 14 december 2026: DESIGN.md gelijkgetrokken met de live site
+
+Toets met de design-md-werkwijze (live gemeten op 1215px en 375px, vergeleken met `globals.css`). Wat hierboven
+niet meer klopt, staat hier; bij een tegenstrijdigheid geldt deze paragraaf.
+
+- **Tokens:** `--rule` is `rgb(242 240 234 / 12%)`; `--gold-line` (52%) en `--gold-wash` (8%) staan nu ook in de
+  front-matter en de kleurtabel. De tweede knopvorm heet in code `outline` (en `secondary`, identiek): rand
+  `gold-line`, niet `rule-strong`.
+- **Primaire actie:** de gratis proefles bestaat niet meer op de site. Daarmee zijn de regel "massief goud alleen
+  voor de proefles" (§1) en het CTA-woordenboek (§9) vervallen. Op dit moment staat er op geen enkele pagina een
+  gevulde gouden knop; elke actie is een lijnknop. Welke route de ene gouden knop per scherm krijgt, is een
+  besluit van Roberto (open punt). Tot dat besluit: hooguit één gevulde gouden knop per viewport.
+- **Massief goud** komt verder alleen voor als het label "Nieuw" in de melding van de laatste ronde (14px, 600,
+  gewone schrijfwijze; sinds deze herziening geen 11px en geen getrackte hoofdletters meer) en in de bewijsbalk.
+- **Header:** altijd taalwissel + "Menu"; er is op geen breedte een uitgeschreven navigatie (de regel "volledige
+  navigatie vanaf 1280px" van 26 november is vervallen).
+- **Logo:** Sarcomere-beeldmerk + woordmerk. De regel "Health & Performance" is in de header 8px (mobiel) en 9px
+  (vanaf 640px), in de footer 12px. Dat is een logotype en valt buiten de 14px-regel, maar onder 11px is het niet
+  leesbaar; de naam staat daarom altijd ook als tekst op de pagina (titel, footer).
+- **Ronde vormen:** de enige toegestane ronde vorm is de 40px-routepijl in `EntryRoutes` (en de pijl in
+  `AppLaunch`). Kaarten, knoppen en labels blijven 6px / 2px.
+- **Pagina-opbouw home (stand 14-12):** hero met NIEUW-melding, ingangen en het folio "Stand van REZA"; nieuwste
+  blogs; onderzoeksbibliotheek met bewijsverdeling; Strength Tracker en Indoor High Performance Training naast
+  elkaar, elk met een wachtlijst; "Liever zelf in beweging?" (groepslessen, 1-op-1); footer.

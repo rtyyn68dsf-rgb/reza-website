@@ -41,11 +41,11 @@ export function NieuwOnderzoekMelding({
       className={`group flex max-w-[40rem] items-start gap-3 plaat-goud rounded-[var(--radius-sheet)] border border-gold/60 bg-sheet px-4 py-3 hover:border-gold ${className}`}
       data-testid="nieuw-onderzoek"
     >
-      <span className="mt-0.5 shrink-0 bg-gold px-1.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-background">
+      <span className="mt-0.5 shrink-0 bg-gold px-1.5 py-px text-meta font-semibold text-background">
         {t.badge}
       </span>
       <span className="min-w-0 text-small leading-snug">
-        <span className="block text-meta text-fg-subtle sm:uppercase sm:tracking-[0.1em]">
+        <span className="block text-meta text-fg-subtle">
           {t.label} · <time dateTime={LAATSTE_RONDE}>{formatLongDate(LAATSTE_RONDE, locale)}</time>
         </span>
         <span className="mt-1 line-clamp-2 block text-fg group-hover:text-gold">
