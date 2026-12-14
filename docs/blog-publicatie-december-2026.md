@@ -1,10 +1,15 @@
-# Blogs december 2026 en januari 2027: publicatieverslag (concepten)
+# Blogs december 2026 en januari 2027: publicatieverslag
 
 Datum: 14 december 2026. Handmatig in een Claude-sessie; de workflow Maandblog van 1 december faalde (zie
 `docs/actualiteit/2026-12-14-health-evidence.md`, §6). Roberto koos op 14-12 alle vier voorgestelde onderwerpen.
 Uitvoering: vier parallelle schrijvers (Claude) volgens `scripts/blog/opdracht.md`; daarna controle door de hoofdsessie.
 
-**Status: alle vier `draft`. Niets is gepubliceerd.** Publiceren vraagt per artikel: lezing door Roberto, een volledig
+**Status: alle vier gepubliceerd op 14 december 2026**, op verzoek en met akkoord van Roberto Djaló in de sessie
+("Akkoord op alle vier. Ik wil ze alle vier nu LIVE"). De geplande data hieronder zijn daarmee vervallen. Reviewblok per
+artikel: reviewer Roberto Djaló, gereviewd 14-12-2026, beperkingen en medische disclaimer ingevuld door de sessie.
+De ⚠️-punten hieronder zijn niet meer vooraf opgelost; ze blijven staan als suggesties voor een latere bijwerking.
+
+Oorspronkelijke status: alle vier `draft`. Publiceren vraagt per artikel: lezing door Roberto, een volledig
 `review`-blok (reviewer, `gereviewdOp`, `evidenceGeverifieerd`, `vertalingenGeverifieerd`, beperkingen, disclaimer),
 `gepubliceerdOp`, `laatstBijgewerktOp` en de tellingen in `blog-publication-gate.test.ts`.
 

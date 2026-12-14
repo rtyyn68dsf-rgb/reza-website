@@ -1050,7 +1050,7 @@ export const blogPosts: BlogPost[] = [
     "gepubliceerdOp": "2026-11-13",
     "laatstBijgewerktOp": "2026-11-13"
   },
-  // ---- CONCEPT December 2026 (gepland 18-12): krachttraining in een volle agenda. Status draft; niet live tot Roberto heeft gelezen en het reviewblok is ingevuld. ----
+  // ---- December 2026 (oorspronkelijk gepland 18-12): krachttraining in een volle agenda. Gepubliceerd 14-12-2026 met akkoord van Roberto. ----
   // Bronnen: alleen de PubMed-abstracts gelezen op 14-12-2026 via E-utilities (Remmert 2026, PMID 43155272; Zhang 2026, PMID 43173202;
   // Pelland 2026, PMID 41343037; Schoenfeld 2019, PMID 30558493). Alle vier staan in de evidence library; auteurs, jaar, tijdschrift en DOI vergeleken met het PubMed-record.
   {
@@ -1196,10 +1196,27 @@ export const blogPosts: BlogPost[] = [
     aanvullendeBronnen: [],
     profielCtaUrl:
       "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=december_2026_volle_agenda",
-    status: "draft",
-    geplandVoor: "2026-12-18",
+    status: "published",
+    // Gepubliceerd 14-12-2026 op verzoek en met akkoord van Roberto Djaló in de sessie ("Akkoord op alle vier. Ik wil ze alle vier nu LIVE").
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-12-14",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: {
+        nl: "De analyses over volume en frequentie gingen grotendeels over jonge volwassenen of noemen geen leeftijd; het onderzoek naar het tijdstip ging over mensen met overgewicht of obesitas en over stofwisselingsuitkomsten, niet over kracht. De drempels per training hangen af van een niet vastgestelde rekenregel voor indirecte sets. Het verdelen over korte trainingen is een afleiding, geen geteste aanpak. Het artikel schrijft geen persoonlijk schema voor.",
+        en: "The analyses on volume and frequency mostly involved young adults or report no age; the research on timing involved people with overweight or obesity and metabolic outcomes, not strength. The per-session thresholds depend on an unvalidated rule for counting indirect sets. Spreading training over short sessions is an inference, not a tested approach. The article does not prescribe a personal programme.",
+      },
+      medischeDisclaimer: {
+        nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch- of trainingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Raadpleeg een arts of fysiotherapeut voordat u met krachttraining begint of uw training aanpast, zeker bij gewrichts- of rugklachten, een blessure, een hart- of vaatziekte, een te hoge bloeddruk, diabetes of medicatiegebruik.",
+        en: "This article is intended solely as general educational information. It is not medical or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor or physiotherapist before starting strength training or changing your training, especially if you have joint or back complaints, an injury, a heart or vascular condition, high blood pressure, diabetes or take medication.",
+      },
+    },
+    gepubliceerdOp: "2026-12-14",
+    laatstBijgewerktOp: "2026-12-14",
   },
-  // ---- CONCEPT December 2026 (gepland 22-12): twee weken minder trainen. Status draft; niet live tot Roberto heeft gelezen en het reviewblok is ingevuld. ----
+  // ---- December 2026 (oorspronkelijk gepland 22-12): twee weken minder trainen. Gepubliceerd 14-12-2026 met akkoord van Roberto. ----
   // December 2026: Training, korte trainingspauze in de feestdagen. Bronnen: alleen de PubMed-abstracts gelezen op 14-12-2026
   // (Bosquet 2013, Hwang 2017, Ogasawara 2011 en 2013, Grgic 2022, Yang 2022, Spiering 2021, Sharples 2023, Rahmati 2022, Borde 2015);
   // auteurs, jaargang, nummer en pagina's van de citaten zijn vergeleken met het PubMed-record.
@@ -1406,10 +1423,27 @@ export const blogPosts: BlogPost[] = [
       }
     ],
     "profielCtaUrl": "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=december_2026_trainingspauze",
-    "status": "draft",
-    "geplandVoor": "2026-12-22"
+    status: "published",
+    // Gepubliceerd 14-12-2026 op verzoek en met akkoord van Roberto Djaló in de sessie ("Akkoord op alle vier. Ik wil ze alle vier nu LIVE").
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-12-14",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: {
+        nl: "Korte pauzes van een tot twee weken zijn alleen onderzocht in kleine groepen jonge mannen; de meta-analyses gaan over langere pauzes en geven groepsgemiddelden. De samenvattingen noemen geen aparte uitkomsten voor mensen van 40 tot 70 jaar. Het artikel schrijft geen persoonlijke trainingsdosis voor.",
+        en: "Short breaks of one to two weeks have only been studied in small groups of young men; the meta-analyses cover longer breaks and report group averages. The abstracts report no separate results for people aged 40 to 70. The article does not prescribe a personal training dose.",
+      },
+      medischeDisclaimer: {
+        nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch- of trainingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Raadpleeg een arts of fysiotherapeut voordat u met krachttraining begint of uw training aanpast, zeker bij gewrichts- of rugklachten, een blessure, een hart- of vaatziekte, een te hoge bloeddruk, diabetes of medicatiegebruik.",
+        en: "This article is intended solely as general educational information. It is not medical or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor or physiotherapist before starting strength training or changing your training, especially if you have joint or back complaints, an injury, a heart or vascular condition, high blood pressure, diabetes or take medication.",
+      },
+    },
+    gepubliceerdOp: "2026-12-14",
+    laatstBijgewerktOp: "2026-12-14"
   },
-  // ---- CONCEPT December 2026 (gepland 29-12): goede voornemens. Status draft; niet live tot Roberto heeft gelezen en het reviewblok is ingevuld. ----
+  // ---- December 2026 (oorspronkelijk gepland 29-12): goede voornemens. Gepubliceerd 14-12-2026 met akkoord van Roberto. ----
   // Bronnen: alleen de PubMed-abstracts gelezen op 14-12-2026 (Norcross 2002, Oscarsson 2020, Peng 2022, Lin 2022, Kompf 2020, Michie 2009, French 2014, plus Ma 2023 uit de bibliotheek);
   // auteurs, jaargang, nummer en pagina's van de citaten zijn vergeleken met het PubMed-record. Concept: gaat pas live na lezing door Roberto via de PR.
   {
@@ -1594,10 +1628,27 @@ export const blogPosts: BlogPost[] = [
     ],
     profielCtaUrl:
       "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=december_2026_voornemens",
-    status: "draft",
-    geplandVoor: "2026-12-29",
+    status: "published",
+    // Gepubliceerd 14-12-2026 op verzoek en met akkoord van Roberto Djaló in de sessie ("Akkoord op alle vier. Ik wil ze alle vier nu LIVE").
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-12-14",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: {
+        nl: "De studies naar goede voornemens berusten op zelfrapportage. De studies naar plannen en bijhouden gaan over volwassenen, patiënten met een chronische aandoening en mensen boven de 60, niet specifiek over 40 tot 70 jaar. Het artikel schrijft geen persoonlijk plan of trainingsvolume voor en is geen psychologische behandeling.",
+        en: "The studies on New Year's resolutions rely on self-report. The studies on planning and self-monitoring involve adults, patients with a chronic condition and people over 60, not specifically 40 to 70. The article does not prescribe a personal plan or training volume and is not psychological treatment.",
+      },
+      medischeDisclaimer: {
+        nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch- of trainingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Raadpleeg een arts of fysiotherapeut voordat u met krachttraining begint of uw training aanpast, zeker bij gewrichts- of rugklachten, een blessure, een hart- of vaatziekte, een te hoge bloeddruk, diabetes of medicatiegebruik.",
+        en: "This article is intended solely as general educational information. It is not medical or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor or physiotherapist before starting strength training or changing your training, especially if you have joint or back complaints, an injury, a heart or vascular condition, high blood pressure, diabetes or take medication.",
+      },
+    },
+    gepubliceerdOp: "2026-12-14",
+    laatstBijgewerktOp: "2026-12-14",
   },
-  // ---- CONCEPT Januari 2027 (gepland 05-01): trainingsschema van ChatGPT. Status draft; niet live tot Roberto heeft gelezen en het reviewblok is ingevuld. ----
+  // ---- Januari 2027 (oorspronkelijk gepland 05-01): trainingsschema van ChatGPT. Gepubliceerd 14-12-2026 met akkoord van Roberto. ----
   // Bronnen: alleen de PubMed-abstracts gelezen op 14-12-2026 (Wu 2026, Macías-Toronjo 2026; voor de bibliotheeklink ook Currier 2026, ACSM);
   // auteurs, jaargang, nummer, pagina's, DOI en PMID van de citaten zijn overgenomen uit het PubMed-record (E-utilities, efetch XML).
   {
@@ -1769,8 +1820,25 @@ export const blogPosts: BlogPost[] = [
     ],
     profielCtaUrl:
       "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_ai_schema",
-    status: "draft",
-    geplandVoor: "2027-01-05",
+    status: "published",
+    // Gepubliceerd 14-12-2026 op verzoek en met akkoord van Roberto Djaló in de sessie ("Akkoord op alle vier. Ik wil ze alle vier nu LIVE").
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-12-14",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: {
+        nl: "De zekerheid van het bewijs is in beide reviews zeer laag of niet formeel beoordeeld. De review naar oefentherapie ging over patiënten in revalidatie en fysiotherapie. AI-modellen veranderen snel, dus de bevindingen kunnen verouderen. Het artikel beoordeelt geen specifiek AI-programma.",
+        en: "Certainty of evidence is very low or was not formally assessed in both reviews. The review on therapeutic exercise involved patients in rehabilitation and physiotherapy. AI models change quickly, so the findings may date. The article does not assess any specific AI tool.",
+      },
+      medischeDisclaimer: {
+        nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch- of trainingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Raadpleeg een arts of fysiotherapeut voordat u met krachttraining begint of uw training aanpast, zeker bij gewrichts- of rugklachten, een blessure, een hart- of vaatziekte, een te hoge bloeddruk, diabetes of medicatiegebruik.",
+        en: "This article is intended solely as general educational information. It is not medical or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor or physiotherapist before starting strength training or changing your training, especially if you have joint or back complaints, an injury, a heart or vascular condition, high blood pressure, diabetes or take medication.",
+      },
+    },
+    gepubliceerdOp: "2026-12-14",
+    laatstBijgewerktOp: "2026-12-14",
   },
 ];
 

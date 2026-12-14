@@ -144,7 +144,7 @@ De kerngetallen van de vier opgenomen records zijn tegen deze opgehaalde XML gec
 
 ## Versie
 
-178 records (174 + 4). `LIBRARY_LAST_UPDATED` 2026-12-14, `EVIDENCE_PUBLICATION_VERSION` 2026.12.14. Akkoord van Roberto open.
+178 records (174 + 4). `LIBRARY_LAST_UPDATED` 2026-12-14, `EVIDENCE_PUBLICATION_VERSION` 2026.12.14. **Akkoord van Roberto Djaló op 14 december 2026** ("Akkoord op alle vier"); merge op dezelfde dag.
 
 ## 7. Controles
 

@@ -46,22 +46,15 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("publiceert precies acht tweetalige, gereviewde artikelen en houdt vier concepten achter de poort", () => {
+  it("publiceert precies twaalf tweetalige, gereviewde artikelen en heeft geen concepten achter de poort", () => {
     // 01-11-2026: novembereditie (zwaar of licht tillen) van review naar published; merge van de PR is het akkoord.
     // 13-11-2026: tweede novemberartikel (spierverlies vanaf dertig en de feestdagen) gepubliceerd na lezing en akkoord van Roberto.
-    // 14-12-2026: vier concepten (december 2026 en januari 2027) toegevoegd met status draft; geen ervan is gepubliceerd.
+    // 14-12-2026: vier artikelen (volle agenda, trainingspauze, goede voornemens, trainingsschema van ChatGPT)
+    // gepubliceerd op verzoek en met akkoord van Roberto.
     expect(blogPosts).toHaveLength(12);
-    expect(draftBlogPosts.map((post) => post.slug).sort()).toEqual([
-      "goede-voornemens-die-januari-overleven",
-      "krachttraining-volle-agenda-ondernemers",
-      "trainingsschema-van-chatgpt-wat-onderzoek-zegt",
-      "twee-weken-minder-trainen-wat-verliest-u",
-    ]);
-    for (const post of draftBlogPosts) {
-      expect(getPublishedBlogPost(post.slug), post.slug).toBeUndefined();
-    }
+    expect(draftBlogPosts).toHaveLength(0);
     expect(blogPosts.filter((post) => post.status === "review")).toEqual([]);
-    expect(publishedBlogPosts).toHaveLength(8);
+    expect(publishedBlogPosts).toHaveLength(12);
 
     for (const post of publishedBlogPosts) {
       expect(post.status).toBe("published");
@@ -98,7 +91,7 @@ describe("medische blogpublicatiepoort", () => {
   });
 
   it("sluit een niet-bestaand concept uit van lookup en metadata", async () => {
-    expect(generateStaticParams()).toHaveLength(8);
+    expect(generateStaticParams()).toHaveLength(12);
     const urls = sitemap().map((entry) => entry.url);
 
     expect(getPublishedBlogPost("tijdelijk-concept")).toBeUndefined();
@@ -318,6 +311,11 @@ describe("artikeltekst: tussenkoppen en inline links", () => {
       "slaaptekort-en-prestatie",
       "gewoontes-vormen-voor-consistentie",
       "spierverlies-begint-rond-dertig-feestdagen",
+      // 14-12-2026: de vier nieuwe artikelen hebben koppen en interne links.
+      "krachttraining-volle-agenda-ondernemers",
+      "twee-weken-minder-trainen-wat-verliest-u",
+      "goede-voornemens-die-januari-overleven",
+      "trainingsschema-van-chatgpt-wat-onderzoek-zegt",
     ];
     for (const post of publishedBlogPosts.filter((p) => !opgemaakt.includes(p.slug))) {
       for (const alinea of post.inhoud) {
