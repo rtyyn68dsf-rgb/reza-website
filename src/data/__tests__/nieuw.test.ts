@@ -28,9 +28,18 @@ describe("NIEUW-markering", () => {
     }
   });
 
-  it("de ronde van 2 december markeert alleen het eiwitrecord; eerdere records zijn niet meer nieuw", () => {
+  it("de ronde van 14 december markeert alleen haar vier records; eerdere records zijn niet meer nieuw", () => {
     const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug).sort();
-    expect(slugs).toEqual(["hogere-eiwitinname-vetvrije-massa-bij-afvallen-2026"]);
+    expect(slugs).toEqual([
+      "buiten-bewegen-depressieve-klachten-2026",
+      "setvolume-per-training-kracht-spiergroei-2026",
+      "tijdstip-van-trainen-overgewicht-2026",
+      "vitamine-d-spiermassa-kracht-functie-2026",
+    ]);
+    // Het eiwitrecord van de ronde van 2 december blijft opgenomen, maar is niet meer nieuw.
+    const eiwit = studies.find((s) => s.slug === "hogere-eiwitinname-vetvrije-massa-bij-afvallen-2026");
+    expect(eiwit?.lastUpdated).toBe("2026-12-02");
+    expect(eiwit && isNieuwInLaatsteRonde(eiwit)).toBe(false);
     // Het record van de ronde van 15 november blijft opgenomen, maar is niet meer nieuw.
     const werk = studies.find((s) => s.slug === "fysieke-activiteit-paradox-werk-vrije-tijd-umbrella-2026");
     expect(werk && isNieuwInLaatsteRonde(werk)).toBe(false);

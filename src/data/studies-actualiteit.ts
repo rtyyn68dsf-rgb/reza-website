@@ -79,8 +79,242 @@ import type { Study } from "@/data/studies";
  * - PMID 43119536 (hogere eiwitinname en vetvrije massa tijdens afvallen,
  *   meta-analyse van 33 RCT's)
  * Rapport: docs/actualiteit/2026-12-02-health-evidence.md.
+ *
+ * Ronde 14-12-2026 (handmatig in een Claude-sessie; de geplande rondes sinds
+ * 9-11 liepen rood), scanvenster 2 t/m 14 december 2026, vier publicaties:
+ * - PMID 43155272 (setvolume per training, kracht en spiergroei; aanvulling
+ *   op de meta-regressies over wekelijks volume van dezelfde groep)
+ * - PMID 43173202 (tijdstip van trainen bij overgewicht; eerste record over
+ *   ochtend of avond en nuchter trainen)
+ * - PMID 43162628 (vitamine D met of zonder calcium en spiermassa, kracht en
+ *   functie, 54 RCT's; eerste record over vitamine D)
+ * - PMID 43168740 (buiten bewegen en depressieve klachten, 23 RCT's)
+ * Rapport: docs/actualiteit/2026-12-14-health-evidence.md.
  */
 export const studiesActualiteit: Study[] = [
+  {
+    slug: "setvolume-per-training-kracht-spiergroei-2026",
+    pillar: "training",
+    rating: "B",
+    authors: "Remmert JF, Pelland JC, Robinson ZP, Hinson SR, Zourdos MC",
+    year: 2026,
+    journal: "Sports Medicine",
+    doi: "10.1007/s40279-026-02590-6",
+    pmid: "43155272",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43155272/",
+    studyType: {
+      nl: "Systematische review met meta-regressies",
+      en: "Systematic review with meta-regressions",
+    },
+    topic: {
+      nl: "Setvolume per training en de toename van kracht en spiermassa: wanneer houdt extra sets op iets toe te voegen?",
+      en: "Per-session set volume and gains in strength and muscle size: when do extra sets stop adding anything?",
+    },
+    summary: {
+      nl: "Meer sets per training voor een spiergroep hangt samen met meer krachttoename en meer spiergroei, maar met afnemende meeropbrengst. Het punt waarop extra sets geen aantoonbaar groter resultaat meer gaven, lag rond 2 directe sets per training voor kracht en rond 11 sets per training voor spiergroei (waarbij indirecte sets als een halve set tellen). Voor kracht vlakt de opbrengst sterker af dan voor spiergroei.",
+      en: "More sets per session for a muscle group are associated with greater strength gains and more muscle growth, but with diminishing returns. The point beyond which extra sets no longer produced a detectably larger result was around 2 direct sets per session for strength and around 11 sets per session for hypertrophy (counting indirect sets as half a set). Returns diminish more strongly for strength than for hypertrophy.",
+    },
+    practice: {
+      nl: "Een bruikbare vuistregel voor wie weinig tijd heeft: zet het weekvolume niet in één lange training, maar verdeel het over twee of meer korte trainingen. Voor kracht zijn een paar zware sets per oefening per training genoeg; voor spiergroei loont meer volume, maar ook daar wordt elke extra set per training minder waard.",
+      en: "A useful rule of thumb for people short on time: do not put the weekly volume into one long session, but spread it over two or more short sessions. For strength, a few heavy sets per exercise per session are enough; for hypertrophy more volume pays off, but there too each extra set per session is worth less.",
+    },
+    limitation: {
+      nl: "Er zijn weinig gegevens over zeer hoge aantallen sets per training, dus het is onbekend of nog meer sets helpen of juist schaden. Dat een indirecte set als een halve set telt, is een aanname en niet empirisch vastgesteld; een andere waarde verschuift de drempels. De drempels zijn daarom indicaties, geen voorschriften. Het abstract noemt geen totaal aantal studies of deelnemers.",
+      en: "There are few data on very high per-session set volumes, so it is unknown whether even more sets help or harm. Counting an indirect set as half a set is an assumption, not empirically derived; a different value would shift the thresholds. The thresholds are therefore indications, not prescriptions. The abstract does not report the total number of studies or participants.",
+    },
+    plainTitle: {
+      nl: "Hoeveel sets per training zijn zinvol voor kracht en spiergroei?",
+      en: "How many sets per session are worthwhile for strength and muscle growth?",
+    },
+    verdict: {
+      nl: "Meer sets per training helpen, maar steeds minder: voor kracht ligt het omslagpunt rond 2 directe sets, voor spiergroei rond 11 sets per spiergroep per training.",
+      en: "More sets per session help, but less and less: for strength the turning point is around 2 direct sets, for hypertrophy around 11 sets per muscle group per session.",
+    },
+    forWhom: {
+      nl: "Volwassenen die aan krachttraining doen; de analyses zijn gecorrigeerd voor trainingsstatus en duur van de studie.",
+      en: "Adults doing resistance training; the analyses were adjusted for training status and study duration.",
+    },
+    scale: {
+      nl: "Een reeks meta-regressies over gepubliceerde trainingsstudies; het abstract noemt het aantal studies en deelnemers niet.",
+      en: "A series of meta-regressions across published training studies; the abstract does not state the number of studies or participants.",
+    },
+    caveat: {
+      nl: "De drempels hangen af van hoe indirecte sets worden meegeteld, en er zijn weinig studies met zeer veel sets per training.",
+      en: "The thresholds depend on how indirect sets are counted, and few studies used very high set numbers per session.",
+    },
+    lastUpdated: "2026-12-14",
+    relatedStudies: [
+      "dosis-respons-krachttraining-volume-frequentie",
+      "dosis-respons-trainingsvolume-spiermassa",
+      "trainingsfrequentie-spierhypertrofie",
+    ],
+  },
+  {
+    slug: "tijdstip-van-trainen-overgewicht-2026",
+    pillar: "training",
+    rating: "B",
+    authors: "Zhang Z, Jiang Y, Guan R, Geng W",
+    year: 2026,
+    journal: "International Journal of Obesity",
+    doi: "10.1038/s41366-026-02281-2",
+    pmid: "43173202",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43173202/",
+    studyType: {
+      nl: "Systematische review met meta-analyse",
+      en: "Systematic review with meta-analysis",
+    },
+    topic: {
+      nl: "Maakt het uit wanneer u traint? Ochtend of avond, nuchter of na het eten, bij overgewicht",
+      en: "Does it matter when you exercise? Morning or evening, fasted or fed, in people with overweight",
+    },
+    summary: {
+      nl: "In 21 trials met samen 737 deelnemers met overgewicht of obesitas verschilde trainen in de ochtend niet wezenlijk van trainen in de middag of avond voor lichaamssamenstelling en de meeste metabole uitkomsten. Nuchter trainen verlaagde triglyceriden iets meer dan trainen na het eten (Hedges' g 0,29; 95% BI 0,01 tot 0,56), maar die bevinding hield geen stand in de gevoeligheidsanalyses en de zekerheid was laag. Volgens de auteurs is er onvoldoende bewijs om een bepaald tijdstip aan te bevelen.",
+      en: "Across 21 trials totalling 737 participants with overweight or obesity, morning exercise did not differ meaningfully from afternoon or evening exercise for body composition and most metabolic outcomes. Fasted exercise lowered triglycerides slightly more than fed exercise (Hedges' g 0.29, 95% CI 0.01 to 0.56), but this finding was not robust in sensitivity analyses and certainty was low. According to the authors, the evidence is insufficient to recommend a specific time of day.",
+    },
+    practice: {
+      nl: "Het beste moment om te trainen is het moment dat u volhoudt. Voor wie werk, gezin en een eigen bedrijf combineert, is dat een geruststelling: plan de training waar uw week ruimte laat, en stop geen energie in het zoeken naar het ideale tijdstip.",
+      en: "The best time to train is the time you can sustain. For anyone combining work, family and running a business, that is reassuring: schedule training where your week has room, and spend no energy searching for the ideal hour.",
+    },
+    limitation: {
+      nl: "Kleine studies (737 deelnemers in totaal) en zowel gerandomiseerde als niet-gerandomiseerde opzetten. De verschillen in subgroepen (ochtend voor cholesterol, avond voor diastolische bloeddruk) zijn verkennend. De zekerheid van het bewijs liep uiteen van hoog tot zeer laag.",
+      en: "Small studies (737 participants in total) and both randomised and non-randomised designs. The subgroup differences (morning for cholesterol, evening for diastolic blood pressure) are exploratory. Certainty of evidence ranged from high to very low.",
+    },
+    plainTitle: {
+      nl: "Is trainen in de ochtend beter dan in de avond?",
+      en: "Is training in the morning better than in the evening?",
+    },
+    verdict: {
+      nl: "Nee, niet aantoonbaar: ochtend en middag of avond verschilden niet wezenlijk, en het voordeel van nuchter trainen voor triglyceriden was niet robuust.",
+      en: "Not demonstrably: morning and afternoon or evening did not differ meaningfully, and the benefit of fasted exercise for triglycerides was not robust.",
+    },
+    forWhom: {
+      nl: "Volwassenen met overgewicht of obesitas.",
+      en: "Adults with overweight or obesity.",
+    },
+    scale: {
+      nl: "21 trials met samen 737 deelnemers.",
+      en: "21 trials totalling 737 participants.",
+    },
+    caveat: {
+      nl: "Verkennende subgroepen gaven kleine verschillen: aerobe training in de ochtend voor totaal- en LDL-cholesterol, in de avond voor de diastolische bloeddruk. Dat is te onzeker voor een advies.",
+      en: "Exploratory subgroups showed small differences: morning aerobic exercise for total and LDL cholesterol, evening for diastolic blood pressure. That is too uncertain for advice.",
+    },
+    lastUpdated: "2026-12-14",
+    relatedStudies: [
+      "intermitterend-vasten-krachttraining-lichaamssamenstelling",
+    ],
+  },
+  {
+    slug: "vitamine-d-spiermassa-kracht-functie-2026",
+    pillar: "voeding",
+    rating: "A",
+    authors: "Yu W, Jin K, Zhang Y, Wang H, Cai J",
+    year: 2026,
+    journal: "Frontiers in Nutrition 13:1986255",
+    doi: "10.3389/fnut.2026.1986255",
+    pmid: "43162628",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43162628/",
+    studyType: {
+      nl: "Systematische review met bayesiaanse netwerk-meta-analyse van gerandomiseerde studies",
+      en: "Systematic review with Bayesian network meta-analysis of randomised trials",
+    },
+    topic: {
+      nl: "Vitamine D in verschillende doseringen, met of zonder calcium, en spiermassa, spierkracht en fysiek functioneren",
+      en: "Dose-stratified vitamin D, with or without calcium, and muscle mass, strength and physical performance",
+    },
+    summary: {
+      nl: "In 54 gerandomiseerde studies met samen 10.107 deelnemers verbeterde vitamine D, met of zonder calcium en in geen van de doseringsgroepen (van 500 IE of minder tot meer dan 2.000 IE per dag), de spiermassa, de beenkracht of het fysiek functioneren (zoals loopsnelheid en opstaan uit een stoel). Alleen voor knijpkracht gaf meer dan 2.000 IE per dag plus calcium een kleine verbetering ten opzichte van placebo (1,36 kg; 95% CrI 0,02 tot 2,69), onder de klinisch relevante grens en niet robuust in de gevoeligheidsanalyses.",
+      en: "Across 54 randomised trials totalling 10,107 participants, vitamin D, with or without calcium and in none of the dose groups (from 500 IU or less to more than 2,000 IU per day), improved muscle mass, leg strength or physical performance (such as gait speed and rising from a chair). Only for handgrip strength did more than 2,000 IU per day plus calcium give a small improvement over placebo (1.36 kg, 95% CrI 0.02 to 2.69), below the minimal clinically important difference and not robust in sensitivity analyses.",
+    },
+    practice: {
+      nl: "Vitamine D is geen middel om sterker te worden of spiermassa op te bouwen. Krachttraining en voldoende eiwit blijven daarvoor de basis. Of iemand vitamine D nodig heeft om andere redenen, is een vraag voor de huisarts en valt buiten onze begeleiding.",
+      en: "Vitamin D is not a way to get stronger or build muscle. Strength training and adequate protein remain the foundation for that. Whether someone needs vitamin D for other reasons is a question for their GP and falls outside our coaching.",
+    },
+    limitation: {
+      nl: "De review is opgezet rond sarcopenie; het abstract beschrijft de deelnemers niet nader, dus de uitkomst geldt vooral voor de onderzochte groepen en niet per se voor mensen met een vastgesteld tekort. Of specifieke groepen of doseringsschema's wel baat hebben, is nog niet onderzocht met voldoende goede studies.",
+      en: "The review was framed around sarcopenia; the abstract does not describe participants further, so the result applies mainly to the groups studied and not necessarily to people with a diagnosed deficiency. Whether specific populations or dosing strategies benefit has not yet been studied in enough high-quality trials.",
+    },
+    plainTitle: {
+      nl: "Word je sterker van vitamine D?",
+      en: "Does vitamin D make you stronger?",
+    },
+    verdict: {
+      nl: "Nee: in 54 gerandomiseerde studies gaf vitamine D, ook met calcium, geen klinisch relevante winst in spiermassa, kracht of fysiek functioneren.",
+      en: "No: across 54 randomised trials, vitamin D, also with calcium, gave no clinically meaningful gain in muscle mass, strength or physical performance.",
+    },
+    forWhom: {
+      nl: "Volwassenen in gerandomiseerde studies naar vitamine D en spiergezondheid, in het kader van sarcopenie.",
+      en: "Adults in randomised trials of vitamin D and muscle health, framed around sarcopenia.",
+    },
+    scale: {
+      nl: "54 gerandomiseerde studies met samen 10.107 deelnemers.",
+      en: "54 randomised trials totalling 10,107 participants.",
+    },
+    caveat: {
+      nl: "Het enige positieve signaal, knijpkracht bij meer dan 2.000 IE per dag plus calcium, was klein (1,36 kg) en verdween na het weglaten van studies met een hoog risico op vertekening.",
+      en: "The only positive signal, handgrip strength with more than 2,000 IU per day plus calcium, was small (1.36 kg) and disappeared after excluding studies at high risk of bias.",
+    },
+    lastUpdated: "2026-12-14",
+    relatedStudies: [
+      "krachttrainingsvoorschrift-sarcopenie-ouderen",
+      "wei-eiwit-met-of-zonder-krachttraining-sarcopenie",
+    ],
+  },
+  {
+    slug: "buiten-bewegen-depressieve-klachten-2026",
+    pillar: "mentaal",
+    rating: "B",
+    authors: "Zhu Y, Peng Z, Zhang X, Zeng S",
+    year: 2026,
+    journal: "Frontiers in Public Health 14:2002006",
+    doi: "10.3389/fpubh.2026.2002006",
+    pmid: "43168740",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43168740/",
+    studyType: {
+      nl: "Systematische review met meta-analyse van gerandomiseerde studies",
+      en: "Systematic review with meta-analysis of randomised trials",
+    },
+    topic: {
+      nl: "Bewegen in de buitenlucht en depressieve klachten, over de hele levensloop",
+      en: "Outdoor physical activity and depressive symptoms across the lifespan",
+    },
+    summary: {
+      nl: "In 23 gerandomiseerde studies met samen 2.394 deelnemers verminderde bewegen in een echte buitenomgeving depressieve klachten aan het eind van de interventie (Hedges' g −0,69; 95% BI −0,96 tot −0,41). De studies verschilden sterk (I² = 90,4%) en het 95%-voorspellingsinterval omvatte nul. Het extra effect van de buitenomgeving zelf (g −0,89) verschilde niet significant van het totale effect (g −0,65). Leeftijd, mate van klachten bij de start en duur van de interventie veranderden het effect niet. De zekerheid van het bewijs was laag.",
+      en: "Across 23 randomised trials totalling 2,394 participants, physical activity in a real outdoor setting reduced depressive symptoms at the end of the intervention (Hedges' g −0.69, 95% CI −0.96 to −0.41). The trials varied greatly (I² = 90.4%) and the 95% prediction interval crossed zero. The added effect of the outdoor environment itself (g −0.89) did not differ significantly from the total effect (g −0.65). Age, baseline depression status and intervention duration did not moderate the effect. Certainty of evidence was low.",
+    },
+    practice: {
+      nl: "Bewegen werkt op de stemming, en buiten bewegen is een laagdrempelige manier om dat te doen. Of de buitenlucht zelf iets toevoegt bovenop de beweging, is nog niet aangetoond. Bij depressieve klachten blijft de huisarts of een behandelaar het eerste aanspreekpunt; training is een aanvulling, geen behandeling.",
+      en: "Exercise affects mood, and exercising outdoors is an accessible way to do it. Whether the outdoor setting itself adds anything on top of the exercise has not been shown. For depressive symptoms, a GP or therapist remains the first point of contact; training is a complement, not a treatment.",
+    },
+    limitation: {
+      nl: "Zeer grote verschillen tussen studies (I² = 90,4%), een voorspellingsinterval dat nul omvat en een lage zekerheid van bewijs. Het effect bleef wel bestaan na het weglaten van studies met een hoog risico op vertekening en van interventies korter dan 7 dagen (g −0,64). Er zijn studies met goed vergelijkbare actieve controlegroepen nodig.",
+      en: "Very large differences between trials (I² = 90.4%), a prediction interval that crosses zero, and low certainty of evidence. The effect did persist after excluding high-risk-of-bias studies and interventions shorter than 7 days (g −0.64). Trials with well-matched active control groups are needed.",
+    },
+    plainTitle: {
+      nl: "Helpt buiten bewegen tegen sombere gevoelens?",
+      en: "Does exercising outdoors help with low mood?",
+    },
+    verdict: {
+      nl: "Waarschijnlijk wel: buiten bewegen verminderde depressieve klachten (g −0,69), maar de studies verschillen sterk en de zekerheid is laag.",
+      en: "Probably: outdoor activity reduced depressive symptoms (g −0.69), but the trials vary greatly and certainty is low.",
+    },
+    forWhom: {
+      nl: "Mensen van alle leeftijden, met en zonder depressieve klachten bij de start.",
+      en: "People of all ages, with and without depressive symptoms at baseline.",
+    },
+    scale: {
+      nl: "23 gerandomiseerde studies met samen 2.394 deelnemers.",
+      en: "23 randomised trials totalling 2,394 participants.",
+    },
+    caveat: {
+      nl: "Dat de buitenomgeving meer doet dan de beweging zelf, is een belofte, geen bewezen feit: het verschil was niet significant.",
+      en: "That the outdoor environment does more than the exercise itself is a promising signal, not an established fact: the difference was not significant.",
+    },
+    lastUpdated: "2026-12-14",
+    relatedStudies: [
+      "krachttraining-en-depressieve-klachten",
+    ],
+  },
   {
     slug: "fysieke-activiteit-paradox-werk-vrije-tijd-umbrella-2026",
     pillar: "training",
