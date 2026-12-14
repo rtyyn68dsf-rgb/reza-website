@@ -1146,6 +1146,18 @@ export const blogPosts: BlogPost[] = [
         en: "Two caveats. The research concerned people with overweight or obesity, and its outcomes were body composition and cardiometabolic markers, not strength or muscle growth. On strength, this analysis says nothing. What it does give you is latitude: there is no good evidence that you need to force a fixed hour. If the morning does not work, this research gives no reason to treat the evening as second best. If you already have a fixed time that works, keep it. Our article on [forming habits](/en/blog/gewoontes-vormen-voor-consistentie) explains why.",
       },
       {
+        nl: "## Een moment dat van u is",
+        en: "## A moment that is yours",
+      },
+      {
+        nl: "Voor mij is dat moment de vroege ochtend. Elke dag sta ik tussen kwart over vijf en zes uur in de gym, voordat mijn dames wakker zijn, het werk begint en kantoor aan mij trekt. In die drie kwartier hoeft de buitenwereld even niets van mij. De uren daarna voel ik me fris genoeg om goed door te werken, en de dag is al van mij voordat hij voor een ander begint.",
+        en: "For me, that moment is early morning. Every day I am in the gym between a quarter past five and six, before my girls wake up, before work starts and before the office starts pulling at me. For those forty-five minutes the outside world wants nothing from me. In the hours after, I feel fresh enough to work well, and the day is already mine before it belongs to anyone else.",
+      },
+      {
+        nl: "Dat is mijn ervaring, geen uitkomst van onderzoek, en de vroege ochtend is niet voor iedereen het juiste moment. Het onderzoek hierboven laat juist zien dat het tijdstip weinig uitmaakt. Kies daarom een moment in de dag dat van u is: een tijd waarop niemand iets van u hoeft. Of dat nu vroeg in de ochtend is, in de lunchpauze of als de kinderen in bed liggen.",
+        en: "That is my experience, not a research finding, and early morning is not the right time for everyone. The research above shows that the time of day matters little. So choose a moment in your day that is yours: a time when nobody needs anything from you. Whether that is early in the morning, at lunchtime or once the children are in bed.",
+      },
+      {
         nl: "## Een plan B voor de week die misloopt",
         en: "## A plan B for the week that goes wrong",
       },
