@@ -24,7 +24,19 @@ PubMed filtert op dag; het venster overlapt daarom met de ronde van 2 december. 
   opgehaalde PubMed-XML).
 - Lezing op abstract (het Health-minimum). Volledige teksten zijn niet gelezen; de records steunen alleen op het abstract.
 
-<!-- BRONTABEL -->
+| PMID | Bytes (XML) | SHA-256 | Uitkomst |
+| --- | --- | --- | --- |
+| 43155272 | 65202 | `3d02dfb05977f61f518e4c1787f18bcbf5ea5e86437e3856e4478b6df122315d` | opgenomen, abstract gelezen |
+| 43173202 | 37469 | `7f91eaa3bf108ef66df02eac427acf5b7f9b050d3b9dda66d8560371b048771a` | opgenomen, abstract gelezen |
+| 43162628 | 50356 | `f372f4d6db82281de23ea124554428ecd7171669845d2526b6740c233bd07b5a` | opgenomen, abstract gelezen |
+| 43168740 | 36742 | `66e0b352bf83b133a0b15633939cca006af8cac8f8fc6d3cbeb0298c524db46f` | opgenomen, abstract gelezen |
+| 43129713 | 44174 | `c2bd2839d9e1af239770911d3261b5f0befaccad662ec37cb7268f443f5ad546` | kandidaat, abstract gelezen |
+| 43137929 | 40637 | `425055b165b083667fc672e774639542943566ec2b0c3ba286abddb224d40776` | kandidaat, abstract gelezen |
+| 43139663 | 60560 | `7a70cf9e8260ff9e60a96883b9952dba3e26d896be740c96f067a9bf8e125b31` | kandidaat, abstract gelezen |
+| 43157291 | 29954 | `c424d3346be74b297dfb119a4b7511412eebca7a8e74fc4c0b6b32203040e64f` | kandidaat, abstract gelezen |
+
+De kerngetallen van de vier opgenomen records zijn tegen deze opgehaalde XML gecontroleerd (o.a. ~2 en ~11 sets, n = 737,
+10.107 en 95% CrI 0,02 tot 2,69, n = 2.394 en I² = 90,4%).
 
 ## 2. Opgenomen (NEW EVIDENCE)
 
