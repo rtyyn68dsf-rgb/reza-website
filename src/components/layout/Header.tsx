@@ -53,7 +53,10 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
   // Eén gouden vlak per scherm (13-12-2026): op de pagina's met een eigen gouden hoofdactie is de blogknop een lijnknop.
   const ownGoldAction =
     [`/${locale}/personal-training`, `/${locale}/groepslessen`, `/${locale}/strength-tracker`].some((href) => pathname === href || pathname.startsWith(`${href}/`)) ||
-    pathname.startsWith(`/${locale}/blog/`);
+    pathname.startsWith(`/${locale}/blog`) ||
+    // Homepage: de onderzoeksbibliotheek is daar de ene gouden route (besluit Roberto 14-12-2026).
+    pathname === `/${locale}` ||
+    pathname === "/";
   const ctaVariant = ownGoldAction ? "outline" : "primary";
   const otherLocale: Locale = locale === "nl" ? "en" : "nl";
   // Alleen het localeprefix vervangen; een slug die met "nl"/"en" begint blijft heel.

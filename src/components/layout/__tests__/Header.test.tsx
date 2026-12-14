@@ -87,8 +87,8 @@ describe("Header hoofdmenu", () => {
 
   it("maakt de blogknop omlijnd op pagina's met een eigen gouden hoofdactie (13-12-2026)", () => {
     for (const [locale, dictionary] of [["nl", nl], ["en", en]] as const) {
-      for (const page of ["personal-training", "groepslessen"]) {
-        pathname = `/${locale}/${page}`;
+      for (const page of ["personal-training", "groepslessen", "", "blog"]) {
+        pathname = page ? `/${locale}/${page}` : `/${locale}`;
         const { container } = render(<Header locale={locale} dictionary={dictionary} />);
         const cta = container.querySelector('[data-cta-surface="header"]');
         expect(cta?.getAttribute("href")).toBe(`/${locale}/blog`);

@@ -27,7 +27,7 @@ export function Evidence({ locale, dictionary }: { locale: Locale; dictionary: D
             {t.title}
           </h2>
           <p className="mt-5 measure text-fg-muted">{t.lead}</p>
-          <Button href={`/${locale}/onderzoeken`} variant="outline" className="mt-7">
+          <Button href={`/${locale}/onderzoeken`} variant="primary" arrow className="mt-7" data-cta="primary" data-cta-surface="home_evidence">
             {t.ctaLabel}
           </Button>
         </div>
