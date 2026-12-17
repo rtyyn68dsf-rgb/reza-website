@@ -25,6 +25,7 @@ permissions:
   pull-requests: write
   issues: write
   actions: write
+  deployments: read
 
 concurrency:
   group: blog
@@ -197,8 +198,7 @@ jobs:
           WACHT_BESTAND: ${{ runner.temp }}/wacht.tsv
           REZA_ROLBERICHT_KEY: ${{ secrets.REZA_ROLBERICHT_KEY }}
         run: |
-          gh pr list --state open --label te-reviewen --json title,url \
-            -q '.[] | "\(.title)\t\(.url)"' > "$WACHT_BESTAND" 2>/dev/null || : > "$WACHT_BESTAND"
+          node scripts/actualiteit/wachtlijst.mjs
           node scripts/actualiteit/meld-telegram.mjs
 
       - name: Rood bij mislukte editie
