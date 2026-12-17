@@ -1852,6 +1852,163 @@ export const blogPosts: BlogPost[] = [
     gepubliceerdOp: "2026-12-14",
     laatstBijgewerktOp: "2026-12-14",
   },
+  // ---- December 2026: jaaroverzicht "Wat er in 2026 veranderde in fitness". Gepubliceerd 17-12-2026 op verzoek van Roberto ----
+  // (sessie 17-12-2026: "relevante onderzoeken van dit jaar ... als afsluiter een blog"). Bronnen: de acht records van de ronde van
+  // 17-12-2026 (PubMed-abstracts via E-utilities; Yao & Niu volledige tekst bij Frontiers, nog geen PMID) plus de ACSM position stand.
+  // Creatine: alleen de EU-geautoriseerde claim (Verordening (EU) nr. 432/2012), letterlijk, bij 3 g per dag. Eindredactie 17-12-2026 verwerkt.
+  {
+    slug: "wat-er-in-2026-veranderde-in-fitness",
+    categorie: { nl: "Training", en: "Training" },
+    titel: {
+      nl: "Wat er in 2026 veranderde in fitness",
+      en: "What changed in fitness in 2026",
+    },
+    samenvatting: {
+      nl: "Geen magische nieuwe methode, wel een stille verschuiving: minder dogma, meer duidelijkheid over wat werkt na uw veertigste. Vijf inzichten uit het onderzoek van 2026, met de kanttekeningen erbij, en wat er over creatine wel en niet te zeggen valt.",
+      en: "No magic new method, but a quiet shift: less dogma, more clarity about what works after forty. Five insights from the 2026 research, caveats included, and what can and cannot be said about creatine.",
+    },
+    auteur: {
+      naam: "Roberto",
+      rol: {
+        nl: "Oprichter, REZA Health & Performance",
+        en: "Founder, REZA Health & Performance",
+      },
+    },
+    seoTitle: {
+      nl: "Wat er in 2026 veranderde in fitness | REZA Health & Performance",
+      en: "What changed in fitness in 2026 | REZA Health & Performance",
+    },
+    seoDescription: {
+      nl: "Geen magische nieuwe methode, wel minder dogma: vijf inzichten uit het fitnessonderzoek van 2026, met kanttekeningen. Kracht, falen, conditie, slaap en creatine.",
+      en: "No magic new method, but less dogma: five insights from 2026 fitness research, with caveats. Strength, failure, endurance, sleep and creatine.",
+    },
+    ogImage: "/og/reza-og-nl.png",
+    inhoud: [
+      {
+        nl: "Even eerlijk: een echte doorbraak is in fitness zeldzaam. Niemand heeft in 2026 de spier opnieuw uitgevonden. Wat wel gebeurde, is nuttiger: een aantal grote overzichtsstudies zette dogma's op losse schroeven waar u misschien nog steeds door wordt gestuurd. Ik loop er vijf met u langs, met de kanttekeningen erbij. Een kanttekening is in dit vak geen zwaktebod, maar hoort bij het antwoord.",
+        en: "Let me be honest: a real breakthrough is rare in fitness. Nobody reinvented muscle in 2026. What did happen is more useful: several large reviews challenged long-held beliefs that may still be steering you. I will walk you through five of them, caveats included. In this field a caveat is not a sign of weakness, but part of the answer.",
+      },
+      {
+        nl: "## 1. Te oud blijkt minder snel een reden dan gedacht",
+        en: "## 1. Being too old is less of a reason than thought",
+      },
+      {
+        nl: "Isenmann en collega's bundelden 126 studies met samen 4.019 gezonde vrouwen, gemiddeld rond de 51 jaar, van wie twee derde na de overgang. Krachttraining maakte vrouwen sterker, en dat gold voor vrouwen voor en na de overgang in vrijwel dezelfde mate. Leeftijd, trainingsfrequentie en trainingsduur hingen niet samen met de uitkomst. De auteurs schrijven dat algemene richtlijnen ook voor vrouwen kunnen gelden, en dat individualisering belangrijker is dan een strikte indeling op leeftijd of overgang. U leest de samenvatting in de bibliotheek bij [krachttraining bij vrouwen over de levensloop](/nl/onderzoeken/krachttraining-vrouwen-levensloop-kracht-lichaamssamenstelling-2026).",
+        en: "Isenmann and colleagues pooled 126 studies with a total of 4,019 healthy women, on average around 51 years old, two thirds of them postmenopausal. Strength training made women stronger, and it did so to almost the same degree before and after menopause. Age, training frequency and training duration were not associated with the outcome. The authors write that general guidelines can also apply to women, and that individualisation matters more than strict divisions by age or menopause. You can read the summary in the library under [strength training in women across the lifespan](/en/onderzoeken/krachttraining-vrouwen-levensloop-kracht-lichaamssamenstelling-2026).",
+      },
+      {
+        nl: "De kanttekening: dit zijn groepsgemiddelden uit studies van wisselende kwaliteit, en een gemiddelde is geen belofte voor u. Maar de boodschap \"daar bent u te oud voor\" is in elk geval niet wat de data zeggen.",
+        en: "The caveat: these are group averages from studies of varying quality, and an average is not a promise for you. But the message \"you are too old for that\" is certainly not what the data say.",
+      },
+      {
+        nl: "## 2. Tot het gaatje gaan hoeft niet",
+        en: "## 2. You do not have to go all the way",
+      },
+      {
+        nl: "Een meta-analyse van 20 studies met 556 deelnemers vergeleek trainen tot spierfalen met trainen met een paar herhalingen over. Voor spiergroei en spieruithoudingsvermogen vonden de onderzoekers geen verschil. Voor dynamische kracht was stoppen vóór falen zelfs een klein beetje beter. Voor wie 's ochtends een vergadering heeft en 's avonds een gezin, is dat goed nieuws: u hoeft zich niet leeg te trainen om resultaat te zien. Zie [niet tot falen versus tot falen](/nl/onderzoeken/krachttraining-niet-tot-falen-versus-falen-2026).",
+        en: "A meta-analysis of 20 studies with 556 participants compared training to muscular failure with stopping a few repetitions short. For muscle growth and muscular endurance the researchers found no difference. For dynamic strength, stopping before failure was even slightly better. If you have a meeting in the morning and a family in the evening, that is good news: you do not have to empty the tank to see results. See [non-failure versus failure](/en/onderzoeken/krachttraining-niet-tot-falen-versus-falen-2026).",
+      },
+      {
+        nl: "De kanttekening: het ging om gezonde volwassenen, en de auteurs vragen zelf om onderzoek bij andere groepen en trainingsniveaus. \"Nooit tot falen\" is dus ook geen wet. Het is gereedschap, geen gebod.",
+        en: "The caveat: the participants were healthy adults, and the authors themselves call for research in other groups and training levels. \"Never to failure\" is not a law either. It is a tool, not a rule.",
+      },
+      {
+        nl: "## 3. Geen trucje verslaat de basis",
+        en: "## 3. No trick beats the basics",
+      },
+      {
+        nl: "Dropsets, rest-pauzeschema's, flywheeltraining: de sportwereld is dol op geavanceerde methoden. Een Bayesiaanse netwerkmeta-analyse van Cowley en collega's vond voor kracht en vermogen geen aantoonbaar verschil tussen de methoden, en voor spiergroei geen methode die steeds beter was dan gewone, goed uitgevoerde krachttraining. Alleen bij springen deed flywheeltraining het beter. De conclusie van de auteurs: bij onervaren tot gemiddeld getrainde mensen hebben de geavanceerde varianten geen duidelijk voordeel. Ze kunnen nuttig zijn, maar ze zijn niet zaligmakend. Zie [geavanceerde trainingsmethoden](/nl/onderzoeken/geavanceerde-krachttrainingsmethoden-netwerk-meta-analyse-2026).",
+        en: "Drop sets, rest-pause schemes, flywheel training: the sports world loves advanced methods. A Bayesian network meta-analysis by Cowley and colleagues found no demonstrable difference between methods for strength and power, and for muscle growth no method that was consistently better than ordinary, well-executed strength training. Only for jumping did flywheel training do better. The authors' conclusion: in untrained to moderately trained people the advanced variants have no clear advantage. They can be useful, but they are no cure-all. See [advanced training methods](/en/onderzoeken/geavanceerde-krachttrainingsmethoden-netwerk-meta-analyse-2026).",
+      },
+      {
+        nl: "Dat sluit aan bij de [position stand van het ACSM uit 2026](/nl/onderzoeken/acsm-position-stand-krachttraining), het vertrekpunt van de bibliotheek. Begin bij de basis. Regelmaat wint het van vernuft.",
+        en: "That fits the [2026 ACSM position stand](/en/onderzoeken/acsm-position-stand-krachttraining), the starting point of the library. Start with the basics. Consistency beats cleverness.",
+      },
+      {
+        nl: "## 4. Conditie: kort en pittig of lang en rustig",
+        en: "## 4. Cardiovascular fitness: short and hard, or long and easy",
+      },
+      {
+        nl: "De Cochrane-review over intervaltraining (58 studies, 2.075 gezonde, inactieve volwassenen van 18 tot 64 jaar) is een mooi voorbeeld van eerlijk bewijs. Vergeleken met niet bewegen verbeterde intervaltraining de conditie duidelijk: gemiddeld bijna 6 ml/min/kg meer VO2max, met bewijs van gemiddelde zekerheid. Vergeleken met matig intensieve duurtraining was het verschil klein, ongeveer 1,4 ml/min/kg, en de zekerheid daarvan is laag. Alle studies waren onder begeleiding uitgevoerd. Zie [intervaltraining bij inactieve volwassenen](/nl/onderzoeken/hiit-cardiometabole-gezondheid-inactieve-volwassenen-cochrane-2026).",
+        en: "The Cochrane review on interval training (58 trials, 2,075 healthy, sedentary adults aged 18 to 64) is a good example of honest evidence. Compared with no exercise, interval training clearly improved cardiorespiratory fitness: on average almost 6 mL/min/kg more VO2max, with moderate-certainty evidence. Compared with moderate-intensity continuous training the difference was small, about 1.4 mL/min/kg, and the certainty of that is low. All studies were supervised. See [interval training in sedentary adults](/en/onderzoeken/hiit-cardiometabole-gezondheid-inactieve-volwassenen-cochrane-2026).",
+      },
+      {
+        nl: "Daarnaast is er een Finse meta-analyse over rustig, laagintensief duurwerk bij werkende volwassenen tot 65 jaar. Ook dat verbeterde de conditie, met een groot effect (effectgrootte 0,94), al liepen de resultaten tussen studies sterk uiteen. Hogere intensiteit ging wel samen met meer winst. Beide lijken dus te werken. Welke u kiest, hangt af van uw agenda, uw knieën en uw geduld, niet van een goeroe. Zie [laagintensieve duurtraining](/nl/onderzoeken/laagintensief-duurtraining-conditie-cardiometabool-werkende-volwassenen-2026).",
+        en: "There is also a Finnish meta-analysis on easy, low-intensity endurance work in working-age adults up to 65. That also improved fitness, with a large effect (effect size 0.94), although results varied strongly between studies. Higher intensity did go with greater gains. So both appear to work. Which one you choose depends on your diary, your knees and your patience, not on a guru. See [low-intensity endurance training](/en/onderzoeken/laagintensief-duurtraining-conditie-cardiometabool-werkende-volwassenen-2026).",
+      },
+      {
+        nl: "## 5. Slaap: beweging hielp, volgens de studies",
+        en: "## 5. Sleep: exercise helped, according to the studies",
+      },
+      {
+        nl: "Een netwerkmeta-analyse van 132 studies (10.872 deelnemers van 50 jaar en ouder met slaapproblemen) vergeleek 25 aanpakken zonder medicijnen. Het grootste verschil in slaapkwaliteit zag men bij een combinatie van duurtraining en krachttraining, gevolgd door acupressuur en duurtraining alleen. Let op: het gaat om mensen mét slaapklachten, en om slaapkwaliteit gemeten met een vragenlijst. Aanhoudende slaapproblemen bespreekt u met uw huisarts, niet met een blog. Maar het is een mooi tegengeluid voor wie denkt dat trainen alleen vermoeit. Zie [slaapkwaliteit na uw vijftigste](/nl/onderzoeken/slaapkwaliteit-niet-medicamenteuze-interventies-50-plus-netwerk-2026).",
+        en: "A network meta-analysis of 132 trials (10,872 participants aged 50 and over with sleep problems) compared 25 approaches without medication. The largest difference in sleep quality was seen with a combination of endurance and strength training, followed by acupressure and endurance training alone. Note: this concerns people with sleep complaints, and sleep quality measured with a questionnaire. Persistent sleep problems are something to discuss with your GP, not a blog. But it is a welcome counterpoint for anyone who thinks training only tires you out. See [sleep quality after 50](/en/onderzoeken/slaapkwaliteit-niet-medicamenteuze-interventies-50-plus-netwerk-2026).",
+      },
+      {
+        nl: "## En creatine? Bemoedigend, niet bewezen",
+        en: "## And creatine? Encouraging, not proven",
+      },
+      {
+        nl: "Begin december verscheen in Frontiers in Nutrition een meta-analyse van Yao en Niu over creatine naast krachttraining bij mensen van middelbare leeftijd en ouder. Vijf studies leverden bruikbare gegevens over opstaan uit een stoel (sit-to-stand): een effect van gemiddelde grootte (Hedges' g = 0,50; 95%-betrouwbaarheidsinterval 0,09 tot 0,91). Het interval is breed, bij alle vijf de studies waren er \"enige zorgen\" over vertekening, en over lopen, balans en vallen was het bewijs te beperkt om iets te zeggen. Zie [creatine en opstaan uit een stoel](/nl/onderzoeken/creatine-krachttraining-sit-to-stand-middelbaar-oud-2026).",
+        en: "In early December Frontiers in Nutrition published a meta-analysis by Yao and Niu on creatine alongside strength training in middle-aged and older adults. Five trials provided usable data on rising from a chair (sit-to-stand): a moderate effect (Hedges' g = 0.50; 95% confidence interval 0.09 to 0.91). The interval is wide, all five trials had \"some concerns\" about bias, and for walking, balance and falls the evidence was too limited to say anything. See [creatine and rising from a chair](/en/onderzoeken/creatine-krachttraining-sit-to-stand-middelbaar-oud-2026).",
+      },
+      {
+        nl: "Een umbrella review in Nutrients (45 reviews) zegt hetzelfde met een grotere bril op: gunstige effecten op sommige maten van kracht, vermogen, vetvrije massa en fysieke functie, vooral samen met krachttraining. Maar geen enkele review haalde een hoge betrouwbaarheid, en bijna de helft werd als kritisch laag beoordeeld. Zie [45 reviews over creatine](/nl/onderzoeken/creatine-umbrella-review-gezondheid-prestatie-2026).",
+        en: "An umbrella review in Nutrients (45 reviews) says the same through a wider lens: favourable effects on some measures of strength, power, lean mass and physical function, mainly alongside strength training. But no review reached high confidence, and almost half were rated critically low. See [45 reviews on creatine](/en/onderzoeken/creatine-umbrella-review-gezondheid-prestatie-2026).",
+      },
+      {
+        nl: "Wat mag ik als aanbieder zeggen? De EU staat voor creatine één gezondheidsclaim toe: \"Creatine verhoogt de fysieke prestaties bij opeenvolgende korte, zeer intensieve inspanningen.\" Die geldt bij een dagelijkse inname van 3 gram creatine. Meer mag ik er niet over zeggen. Heeft u een nieraandoening of gebruikt u medicijnen, overleg dan eerst met uw arts of apotheker. En de training zelf blijft het belangrijkste deel.",
+        en: "What may I say as a provider? The EU authorises one health claim for creatine: \"Creatine increases physical performance in successive bursts of short-term, high intensity exercise.\" It applies to a daily intake of 3 grams of creatine. That is all I may say about it. If you have kidney disease or take medication, talk to your doctor or pharmacist first. And the training itself remains the most important part.",
+      },
+      {
+        nl: "## Wat u hiermee doet",
+        en: "## What to do with this",
+      },
+      {
+        nl: "Wat ik u meegeef. Plan vaste krachtsessies in uw week en houd ze vol. De methode waar u het langst mee doorgaat, is voor u de beste. Stop soms een paar herhalingen voor het gaatje. Dat is geen luiheid, het geeft uw lichaam ruimte om te herstellen. En kies conditiewerk dat bij uw week past. Kort en pittig of lang en rustig, voor allebei is er bewijs.",
+        en: "What I would leave you with. Plan regular strength sessions into your week and keep them up. The method you stick with longest is the best one for you. Sometimes stop a few repetitions short of the limit. That is not laziness, it gives your body room to recover. And choose endurance work that fits your week. Short and hard or long and easy, there is evidence for both.",
+      },
+      {
+        nl: "## Liever niet alleen?",
+        en: "## Rather not on your own?",
+      },
+      {
+        nl: "Dit artikel geeft algemene uitleg. Uw situatie vraagt soms om meer. Wilt u persoonlijke begeleiding, 1-op-1 en in de buitenlucht? Dan kunt u terecht bij [Yin Yang Health](https://yinyanghealth.nl), in de regio Amersfoort en Baarn. Traint u liever in een groep? Dan zijn er ook de [groepslessen](/nl/groepslessen). En wilt u gewoon verder lezen? Alle onderzoeken uit dit artikel staan in de [onderzoeksbibliotheek](/nl/onderzoeken).",
+        en: "This article offers general information. Your situation sometimes calls for more. Would you like personal coaching, one-on-one and outdoors? Then you are welcome at [Yin Yang Health](https://yinyanghealth.nl) in the Amersfoort and Baarn area. Prefer to train in a group? Then there are also the [group classes](/en/groepslessen). And if you simply want to read on: every study in this article is in the [research library](/en/onderzoeken).",
+      },
+    ],
+    gerelateerdeSlugs: ["trainen-tot-falen-of-niet", "trainingsschema-van-chatgpt-wat-onderzoek-zegt"],
+    evidenceSlugs: [
+      "krachttraining-vrouwen-levensloop-kracht-lichaamssamenstelling-2026",
+      "krachttraining-niet-tot-falen-versus-falen-2026",
+      "geavanceerde-krachttrainingsmethoden-netwerk-meta-analyse-2026",
+      "acsm-position-stand-krachttraining",
+      "hiit-cardiometabole-gezondheid-inactieve-volwassenen-cochrane-2026",
+      "laagintensief-duurtraining-conditie-cardiometabool-werkende-volwassenen-2026",
+      "slaapkwaliteit-niet-medicamenteuze-interventies-50-plus-netwerk-2026",
+      "creatine-krachttraining-sit-to-stand-middelbaar-oud-2026",
+      "creatine-umbrella-review-gezondheid-prestatie-2026",
+    ],
+    status: "published",
+    // Gepubliceerd 17-12-2026 op verzoek van Roberto Djaló; eindredactie door de redactie, cijfers tegen de abstracts gecontroleerd.
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Redactie REZA Health",
+      gereviewdOp: "2026-12-17",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: {
+        nl: "Het artikel bespreekt systematische reviews en meta-analyses; de zekerheid van het bewijs wisselt per uitkomst van hoog tot zeer laag. De meeste studies gingen over gezonde volwassenen; de slaapstudie alleen over 50-plussers met slaapklachten. Bij de creatinestudie van Yao en Niu ging het om vijf kleine studies met enige zorgen over vertekening. Groepsgemiddelden zeggen niets over uw persoonlijke uitkomst.",
+        en: "The article discusses systematic reviews and meta-analyses; certainty of evidence ranges from high to very low depending on the outcome. Most studies involved healthy adults; the sleep study only adults aged 50 and over with sleep complaints. The creatine study by Yao and Niu rested on five small trials with some concerns about bias. Group averages say nothing about your personal outcome.",
+      },
+      medischeDisclaimer: {
+        nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch-, voedings- of trainingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Raadpleeg een arts voordat u met krachttraining of intervaltraining begint of een supplement gebruikt, zeker bij een hart- of vaatziekte, een nieraandoening, slaapklachten, een blessure of medicatiegebruik.",
+        en: "This article is intended solely as general educational information. It is not medical, nutritional or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor before starting strength or interval training or using a supplement, especially if you have a heart or vascular condition, kidney disease, sleep complaints, an injury or take medication.",
+      },
+    },
+    gepubliceerdOp: "2026-12-17",
+    laatstBijgewerktOp: "2026-12-17",
+  },
 ];
 
 const evidenceSlugs = new Set(studies.map((study) => study.slug));

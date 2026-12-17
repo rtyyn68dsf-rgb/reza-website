@@ -46,15 +46,16 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("publiceert precies twaalf tweetalige, gereviewde artikelen en heeft geen concepten achter de poort", () => {
+  it("publiceert precies dertien tweetalige, gereviewde artikelen en heeft geen concepten achter de poort", () => {
     // 01-11-2026: novembereditie (zwaar of licht tillen) van review naar published; merge van de PR is het akkoord.
     // 13-11-2026: tweede novemberartikel (spierverlies vanaf dertig en de feestdagen) gepubliceerd na lezing en akkoord van Roberto.
     // 14-12-2026: vier artikelen (volle agenda, trainingspauze, goede voornemens, trainingsschema van ChatGPT)
     // gepubliceerd op verzoek en met akkoord van Roberto.
-    expect(blogPosts).toHaveLength(12);
+    // 17-12-2026: jaaroverzicht "Wat er in 2026 veranderde in fitness" gepubliceerd op verzoek van Roberto.
+    expect(blogPosts).toHaveLength(13);
     expect(draftBlogPosts).toHaveLength(0);
     expect(blogPosts.filter((post) => post.status === "review")).toEqual([]);
-    expect(publishedBlogPosts).toHaveLength(12);
+    expect(publishedBlogPosts).toHaveLength(13);
 
     for (const post of publishedBlogPosts) {
       expect(post.status).toBe("published");
@@ -91,7 +92,7 @@ describe("medische blogpublicatiepoort", () => {
   });
 
   it("sluit een niet-bestaand concept uit van lookup en metadata", async () => {
-    expect(generateStaticParams()).toHaveLength(12);
+    expect(generateStaticParams()).toHaveLength(13);
     const urls = sitemap().map((entry) => entry.url);
 
     expect(getPublishedBlogPost("tijdelijk-concept")).toBeUndefined();
@@ -316,6 +317,8 @@ describe("artikeltekst: tussenkoppen en inline links", () => {
       "twee-weken-minder-trainen-wat-verliest-u",
       "goede-voornemens-die-januari-overleven",
       "trainingsschema-van-chatgpt-wat-onderzoek-zegt",
+      // 17-12-2026: jaaroverzicht 2026 met koppen en links naar de bibliotheek.
+      "wat-er-in-2026-veranderde-in-fitness",
     ];
     for (const post of publishedBlogPosts.filter((p) => !opgemaakt.includes(p.slug))) {
       for (const alinea of post.inhoud) {

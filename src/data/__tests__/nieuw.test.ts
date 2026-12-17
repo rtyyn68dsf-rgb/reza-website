@@ -28,14 +28,29 @@ describe("NIEUW-markering", () => {
     }
   });
 
-  it("de ronde van 14 december markeert alleen haar vier records; eerdere records zijn niet meer nieuw", () => {
+  it("de ronde van 17 december markeert alleen haar acht records; eerdere records zijn niet meer nieuw", () => {
     const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug).sort();
     expect(slugs).toEqual([
+      "creatine-krachttraining-sit-to-stand-middelbaar-oud-2026",
+      "creatine-umbrella-review-gezondheid-prestatie-2026",
+      "geavanceerde-krachttrainingsmethoden-netwerk-meta-analyse-2026",
+      "hiit-cardiometabole-gezondheid-inactieve-volwassenen-cochrane-2026",
+      "krachttraining-niet-tot-falen-versus-falen-2026",
+      "krachttraining-vrouwen-levensloop-kracht-lichaamssamenstelling-2026",
+      "laagintensief-duurtraining-conditie-cardiometabool-werkende-volwassenen-2026",
+      "slaapkwaliteit-niet-medicamenteuze-interventies-50-plus-netwerk-2026",
+    ]);
+    // De vier records van de ronde van 14 december blijven opgenomen, maar zijn niet meer nieuw.
+    for (const slug of [
       "buiten-bewegen-depressieve-klachten-2026",
       "setvolume-per-training-kracht-spiergroei-2026",
       "tijdstip-van-trainen-overgewicht-2026",
       "vitamine-d-spiermassa-kracht-functie-2026",
-    ]);
+    ]) {
+      const record = studies.find((s) => s.slug === slug);
+      expect(record?.lastUpdated, slug).toBe("2026-12-14");
+      expect(record && isNieuwInLaatsteRonde(record), slug).toBe(false);
+    }
     // Het eiwitrecord van de ronde van 2 december blijft opgenomen, maar is niet meer nieuw.
     const eiwit = studies.find((s) => s.slug === "hogere-eiwitinname-vetvrije-massa-bij-afvallen-2026");
     expect(eiwit?.lastUpdated).toBe("2026-12-02");
