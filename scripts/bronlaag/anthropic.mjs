@@ -23,8 +23,24 @@ function headers() {
   return workspace ? { ...base, "anthropic-workspace-id": workspace } : base;
 }
 
+// Zonder limiet kan een hangende verbinding een run eindeloos laten wachten.
+// 10 minuten is ruim voor één niet-gestreamd antwoord; aan te passen via env.
+const TIMEOUT_MS = Number(process.env.ANTHROPIC_TIMEOUT_MS || 600_000);
+
 async function call(path, init = {}, attempt = 1) {
-  const response = await fetch(`${API}${path}`, { ...init, headers: { ...headers(), ...(init.headers ?? {}) } });
+  let response;
+  try {
+    response = await fetch(`${API}${path}`, {
+      ...init,
+      headers: { ...headers(), ...(init.headers ?? {}) },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  } catch (error) {
+    const timedOut = error?.name === "TimeoutError" || error?.name === "AbortError";
+    if (!timedOut) throw error;
+    if (attempt < 3) return call(path, init, attempt + 1);
+    throw new Error(`Claude API ${path} reageerde niet binnen ${TIMEOUT_MS / 1000} s (${attempt} pogingen)`);
+  }
   if ((response.status === 429 || response.status >= 500) && attempt < 5) {
     const wait = Math.min(60_000, 2 ** attempt * 1000);
     await new Promise((resolve) => setTimeout(resolve, wait));
