@@ -73,6 +73,20 @@ import type { Study } from "@/data/studies";
  *   beweging op het werk)
  * Rapport: docs/actualiteit/2026-11-15-health-evidence.md.
  *
+ * Ronde 17-12-2026 (handmatig in een Claude-sessie, op verzoek van Roberto:
+ * "relevante onderzoeken van dit jaar"), acht publicaties uit 2026, PubMed-
+ * abstracts gelezen via E-utilities; bij Yao & Niu de volledige tekst bij
+ * Frontiers (nog geen PMID op 17-12-2026, alleen DOI):
+ * - DOI 10.3389/fnut.2026.1936501 (creatine, krachttraining en sit-to-stand)
+ * - PMID 43092893 (creatine, umbrella review van 45 reviews)
+ * - PMID 41963141 (krachttraining bij vrouwen over de levensloop)
+ * - PMID 42410632 (niet tot falen versus tot falen)
+ * - PMID 41951916 (geavanceerde methoden, netwerk-meta-analyse)
+ * - PMID 41810896 (Cochrane-review HIIT bij inactieve volwassenen)
+ * - PMID 41543030 (laagintensieve duurtraining bij werkende volwassenen)
+ * - PMID 41981687 (slaapkwaliteit 50-plus, netwerk-meta-analyse)
+ * Bijbehorende blog: "Wat er in 2026 veranderde in fitness".
+ *
  * Ronde 02-12-2026 (handmatig in een Claude-sessie; de geplande ronde van
  * 30-11 liep rood), scanvenster 30 november t/m 2 december 2026, voortbouwend
  * op de rondes van 27 en 30 november (PR #117), één publicatie:
@@ -984,5 +998,297 @@ export const studiesActualiteit: Study[] = [
       "caloriebeperking-training-vetvrije-skeletspiermassa",
       "eiwitinname-behoud-spiermassa-functie",
     ],
+  },
+  {
+    slug: "creatine-krachttraining-sit-to-stand-middelbaar-oud-2026",
+    pillar: "voeding",
+    rating: "C",
+    authors: "Yao Y, Niu X",
+    year: 2026,
+    journal: "Frontiers in Nutrition 13:1936501",
+    doi: "10.3389/fnut.2026.1936501",
+    // pmid: ontbreekt: op 17-12-2026 nog niet geïndexeerd in PubMed (DOI-conversie gaf geen PMID). Invullen bij eerste ronde na indexering.
+    url: "https://doi.org/10.3389/fnut.2026.1936501",
+    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review and meta-analysis" },
+    topic: {
+      nl: "Creatine naast krachttraining en opstaan uit een stoel bij volwassenen van middelbare leeftijd en ouder",
+      en: "Effects of creatine supplementation combined with resistance training on physical function in middle-aged and older adults: a systematic review and meta-analysis",
+    },
+    summary: {
+      nl: "Acht gerandomiseerde studies (408 deelnemers in de geanalyseerde groepen, gemiddelde leeftijd ongeveer 45 tot 69 jaar) vergeleken krachttraining met creatine met krachttraining met placebo. Vijf studies leverden bruikbare gegevens over sit-to-stand: een gemiddeld effect (Hedges' g = 0,50; 95% BI 0,09 tot 0,91; I2 = 23,3%). Over lopen, balans, vallen, traplopen en pijn was het bewijs beperkt en wisselend.",
+      en: "Eight randomised trials (408 participants in the analysed groups, mean age about 45 to 69 years) compared resistance training with creatine against resistance training with placebo. Five trials provided usable sit-to-stand data: a moderate effect (Hedges' g = 0.50; 95% CI 0.09 to 0.91; I2 = 23.3%). Evidence on walking, balance, falls, stair climbing and pain was limited and inconsistent.",
+    },
+    practice: {
+      nl: "Een aanvulling op de creatine-records in de bibliotheek, nu met een functionele maat die dichter bij het dagelijks leven ligt dan spiermassa. De training blijft de basis; creatine is hooguit een kleine aanvulling. De enige toegestane EU-claim (3 g per dag, herhaalde korte intensieve inspanning) wordt hier niet door uitgebreid.",
+      en: "An addition to the creatine records in the library, now with a functional measure closer to daily life than muscle mass. Training remains the foundation; creatine is at most a small add-on. The only authorised EU claim (3 g per day, repeated short high-intensity bouts) is not extended by this study.",
+    },
+    limitation: {
+      nl: "Slechts vijf studies in de meta-analyse; alle vijf met 'enige zorgen' over vertekening. Geen beoordeling van publicatiebias mogelijk. Deelnemers uiteenlopend (ook frailty, Parkinson, artrose); de inclusie liep op gemiddelde leeftijd van de studie, sommige studies kunnen jongere deelnemers hebben gehad dan 45. Schatting van enkele spreidingsmaten berust op een aanname.",
+      en: "Only five trials in the meta-analysis, all with 'some concerns' about bias. Publication bias could not be assessed. Participants varied (including frailty, Parkinson's, osteoarthritis); inclusion was based on study mean age, so some studies may have included participants younger than 45. Some standard deviations were estimated from an assumed correlation.",
+    },
+    conflictOfInterest: {
+      nl: "Auteurs melden geen commerciële of financiele belangenverstrengeling; financiering via Chinese sportwetenschappelijke onderzoeksfondsen.",
+      en: "Authors declare no commercial or financial conflict of interest; funded by Chinese sport-science research grants.",
+    },
+    plainTitle: { nl: "Helpt creatine u makkelijker uit een stoel omhoog?", en: "Does creatine help you rise from a chair more easily?" },
+    verdict: {
+      nl: "Mogelijk een beetje: gemiddeld effect op sit-to-stand (g = 0,50), maar met een breed betrouwbaarheidsinterval en weinig studies.",
+      en: "Possibly a little: moderate effect on sit-to-stand (g = 0.50), but with a wide confidence interval and few studies.",
+    },
+    forWhom: {
+      nl: "Volwassenen van middelbare leeftijd en ouder die krachttraining doen; gemiddelde leeftijd in de studies ongeveer 45 tot 69 jaar.",
+      en: "Middle-aged and older adults doing resistance training; mean age in the trials about 45 to 69 years.",
+    },
+    scale: { nl: "8 gerandomiseerde studies, 5 in de meta-analyse; 408 deelnemers in de geanalyseerde groepen.", en: "8 randomised trials, 5 in the meta-analysis; 408 participants in the analysed groups." },
+    caveat: {
+      nl: "Weinig studies met enige zorgen over kwaliteit. Over lopen, balans en vallen valt niets te zeggen. Het zegt niets over creatine zonder krachttraining.",
+      en: "Few studies with some concerns about quality. Nothing can be said about walking, balance or falls. It says nothing about creatine without strength training.",
+    },
+    lastUpdated: "2026-12-17",
+    relatedStudies: ["creatine-krachttraining-zestigplussers-2026", "creatine-vetvrije-massa-kracht-botdichtheid-postmenopauzaal"],
+  },
+  {
+    slug: "creatine-umbrella-review-gezondheid-prestatie-2026",
+    pillar: "voeding",
+    rating: "C",
+    authors: "Almeida NR, Santos MAF, Fernandes JR, Brito MA, Costa KF, Soto DAS, Pérez DV, Aedo-Muñoz E, Aidar FJ, Barreto LBM, Nóbrega OT, Brito CJ",
+    year: 2026,
+    journal: "Nutrients 18(22)",
+    doi: "10.3390/nu18223776",
+    pmid: "43092893",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43092893/",
+    studyType: { nl: "Umbrella review van systematische reviews met meta-analyse", en: "Umbrella review of systematic reviews and meta-analyses" },
+    topic: {
+      nl: "Creatine en gezondheids- en prestatie-uitkomsten: overzicht van 45 reviews",
+      en: "Creatine Supplementation Across Health and Performance Outcomes: An Umbrella Review of Systematic Reviews and Meta-Analyses",
+    },
+    summary: {
+      nl: "Een overzicht van 45 systematische reviews met meta-analyse. Creatine liet gunstige effecten zien op sommige maten van kracht, vermogen, vetvrije massa en fysieke functie, consistenter naast krachttraining. Bij uithoudingsvermogen, herstel, ontsteking en mentale gezondheid was het beeld wisselend. Serumcreatinine steeg; de GFR gemeten met Cr-EDTA en urinemarkers voor nierschade veranderden niet significant, maar bewijs over nierveiligheid op lange termijn is beperkt.",
+      en: "An overview of 45 systematic reviews with meta-analysis. Creatine showed favourable effects on selected measures of strength, power, lean mass and physical function, more consistent alongside resistance training. For endurance, recovery, inflammation and mental health the picture was mixed. Serum creatinine rose; GFR measured with Cr-EDTA and urinary kidney-injury markers did not change significantly, but long-term renal safety evidence is limited.",
+    },
+    practice: {
+      nl: "Dient als bovenlaag bij de losse creatine-records: de richting is consistent, de zekerheid niet. REZA noemt creatine nooit als vervanger van training en blijft bij de toegestane EU-claim. Bij nieraandoening of medicatie: eerst overleg met arts of apotheker.",
+      en: "Serves as an overarching layer above the individual creatine records: the direction is consistent, the certainty is not. REZA never presents creatine as a substitute for training and keeps to the authorised EU claim. With kidney disease or medication: talk to a doctor or pharmacist first.",
+    },
+    limitation: {
+      nl: "Geen enkele review haalde hoge betrouwbaarheid volgens AMSTAR-2 en bijna de helft werd als kritiek laag beoordeeld. 395 unieke studies leverden 1001 inclusies op: overeenstemming tussen reviews is geen onafhankelijke herhaling. Vooral gezonde of sportieve populaties.",
+      en: "No review achieved high confidence on AMSTAR-2 and nearly half were rated critically low. 395 unique studies accounted for 1001 inclusions: agreement between reviews is not independent replication. Mostly healthy or athletic populations.",
+    },
+    plainTitle: { nl: "Wat zeggen 45 reviews samen over creatine?", en: "What do 45 reviews together say about creatine?" },
+    verdict: {
+      nl: "Een gunstig effect op sommige maten van kracht en spiermassa naast krachttraining; elders wisselend, en de kwaliteit van de reviews zelf is beperkt.",
+      en: "A favourable effect on some measures of strength and lean mass alongside resistance training; mixed elsewhere, and the quality of the reviews themselves is limited.",
+    },
+    scale: { nl: "45 systematische reviews, 395 unieke primaire studies.", en: "45 systematic reviews, 395 unique primary studies." },
+    caveat: { nl: "Beoordeelt reviews, geen nieuwe trials; een kwart tot de helft van de reviews is van lage kwaliteit.", en: "Assesses reviews, not new trials; many of the reviews are of low quality." },
+    lastUpdated: "2026-12-17",
+  },
+  {
+    slug: "krachttraining-vrouwen-levensloop-kracht-lichaamssamenstelling-2026",
+    pillar: "training",
+    rating: "B",
+    authors: "Isenmann E, Geisler S, Havers T, Siegert F, Hemke F, Held S",
+    year: 2026,
+    journal: "Journal of Science and Medicine in Sport 29(10):1174-1185",
+    doi: "10.1016/j.jsams.2026.03.002",
+    pmid: "41963141",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41963141/",
+    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review and meta-analysis" },
+    topic: {
+      nl: "Krachttraining bij vrouwen over de levensloop: kracht en lichaamssamenstelling",
+      en: "It's never too late: The impact of resistance training on strength and body composition in females across the lifespan - A systematic review and meta-analysis",
+    },
+    summary: {
+      nl: "126 studies met 4.019 gezonde vrouwen (66,2% postmenopauzaal, gemiddeld 50,9 jaar). Krachttraining verbeterde de spierkracht bij vrouwen voor en na de overgang (SMD 1,50 en 1,46; geen verschil tussen groepen). Vetvrije massa nam toe (SMD 0,27) en vetmassa af (SMD 0,30). Leeftijd, frequentie, duur en aantal sessies hingen niet samen met de uitkomsten.",
+      en: "126 studies with 4,019 healthy women (66.2% postmenopausal, mean age 50.9). Resistance training improved strength in pre- and postmenopausal women (SMD 1.50 and 1.46; no subgroup difference). Functional mass increased (SMD 0.27) and fat mass decreased (SMD 0.30). Age, frequency, duration and number of sessions were not associated with outcomes.",
+    },
+    practice: {
+      nl: "Ondersteunt de lijn dat algemene krachtrichtlijnen ook voor vrouwen gelden, met individualisering belangrijker dan strikte indelingen op leeftijd of menopauze. Sluit aan bij de bestaande records over krachttraining bij vrouwen.",
+      en: "Supports the line that general strength guidelines also apply to women, with individualisation more important than strict divisions by age or menopause. Fits the existing records on strength training in women.",
+    },
+    limitation: {
+      nl: "Verband in gegroepeerde studies, kwaliteit beoordeeld met PEDro (uitkomst niet in het abstract). Grote spreiding in leeftijd (SD 19,2 jaar). Groepsgemiddelden zeggen niets over uw eigen respons. De auteurs spreken zelf van 'lijkt samen te hangen met'.",
+      en: "Pooled studies; quality assessed with PEDro (result not in the abstract). Wide age spread (SD 19.2 years). Group averages say nothing about your own response. The authors themselves say 'appears to be associated with'.",
+    },
+    plainTitle: { nl: "Werkt krachttraining bij vrouwen ook na de overgang?", en: "Does strength training work for women after menopause too?" },
+    verdict: { nl: "Ja, in vrijwel dezelfde mate als ervoor: kracht (SMD 1,46 versus 1,50), meer vetvrije massa en minder vetmassa.", en: "Yes, to almost the same degree as before: strength (SMD 1.46 vs 1.50), more lean mass and less fat mass." },
+    forWhom: { nl: "Gezonde vrouwen vanaf 18 jaar; twee derde postmenopauzaal.", en: "Healthy women aged 18 and over; two thirds postmenopausal." },
+    scale: { nl: "126 studies, 4.019 vrouwen.", en: "126 studies, 4,019 women." },
+    caveat: { nl: "Groepsgemiddelden; ze bepalen geen persoonlijke trainingsdosis.", en: "Group averages; they do not determine a personal training dose." },
+    lastUpdated: "2026-12-17",
+    relatedStudies: ["krachttraining-bij-vrouwen", "hoger-trainingsvolume-postmenopauzale-vrouwen"],
+  },
+  {
+    slug: "krachttraining-niet-tot-falen-versus-falen-2026",
+    pillar: "training",
+    rating: "C",
+    authors: "Wu S, Xie L, Zhao Z, Zheng X, Yin X, Hou J, Zhou K, Tang P",
+    year: 2026,
+    journal: "BMC Sports Science, Medicine and Rehabilitation 18(1)",
+    doi: "10.1186/s13102-026-01861-z",
+    pmid: "42410632",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42410632/",
+    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review and meta-analysis" },
+    topic: {
+      nl: "Krachttraining tot vlak voor spierfalen versus tot falen bij gezonde volwassenen",
+      en: "Effects of resistance training performed to repetition non-failure on exercise performance in healthy adults: a systematic review and meta-analysis",
+    },
+    summary: {
+      nl: "20 gerandomiseerde studies met 556 deelnemers. Trainen tot vóór falen gaf een iets grotere toename in dynamische kracht dan trainen tot falen (SMD 0,24; 95% BI 0,06 tot 0,42). Voor isometrische kracht, spiergroei, spieruithoudingsvermogen en vermogen was er geen significant verschil.",
+      en: "20 randomised trials with 556 participants. Training to non-failure gave a slightly larger gain in dynamic strength than training to failure (SMD 0.24; 95% CI 0.06 to 0.42). No significant differences for isometric strength, hypertrophy, muscular endurance or power.",
+    },
+    practice: {
+      nl: "Nuance bij de bestaande falen-records: tot het gaatje gaan lijkt niet nodig. Dat past bij REZA's keuze om sets zelden tot falen te doen, met minder herstelkosten.",
+      en: "A nuance to the existing failure records: going to the limit does not appear necessary. Fits REZA's choice to rarely take sets to failure, at lower recovery cost.",
+    },
+    limitation: {
+      nl: "Het abstract noemt geen risico-op-vertekeningbeoordeling of certaintybeoordeling. Subgroepen (deelnemers, volume, methode, duur) modereerden de uitkomst, dus het gemiddelde verbergt verschillen. Vooral gezonde volwassenen; auteurs vragen om onderzoek bij verschillende groepen en trainingsniveaus.",
+      en: "The abstract reports no risk-of-bias or certainty assessment. Subgroups (participants, volume, method, duration) moderated the result, so the average hides differences. Mostly healthy adults; the authors call for research across different groups and training levels.",
+    },
+    plainTitle: { nl: "Moet u tot het gaatje gaan?", en: "Do you have to train to the limit?" },
+    verdict: { nl: "Nee, niet voor de meeste uitkomsten; voor dynamische kracht was net niet tot falen zelfs iets beter (SMD 0,24).", en: "No, not for most outcomes; for dynamic strength stopping short of failure was even slightly better (SMD 0.24)." },
+    forWhom: { nl: "Gezonde volwassenen.", en: "Healthy adults." },
+    scale: { nl: "20 studies, 556 deelnemers.", en: "20 studies, 556 participants." },
+    caveat: { nl: "Klein verschil en een lage rating omdat kwaliteit niet uit het abstract blijkt; geen vrijbrief om nooit hard te trainen.", en: "Small difference and a low rating because quality is not clear from the abstract; not a licence to never train hard." },
+    lastUpdated: "2026-12-17",
+    relatedStudies: ["trainen-tot-spierfalen-kracht-hypertrofie", "afstand-tot-spierfalen-hypertrofie", "trainen-tot-falen-kracht-hypertrofie-vermogen"],
+  },
+  {
+    slug: "geavanceerde-krachttrainingsmethoden-netwerk-meta-analyse-2026",
+    pillar: "training",
+    rating: "B",
+    authors: "Cowley N, Nicholson V, Timmins R, Munteanu G, Weakley J",
+    year: 2026,
+    journal: "Sports Medicine 56(8):1955-1977",
+    doi: "10.1007/s40279-026-02428-1",
+    pmid: "41951916",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41951916/",
+    studyType: { nl: "Systematische review met Bayesiaanse netwerk-meta-analyse", en: "Systematic review with Bayesian network meta-analysis" },
+    topic: {
+      nl: "Geavanceerde krachttrainingsmethoden versus gewone krachttraining",
+      en: "The Effects of Advanced Resistance Training Prescription Methods on Strength, Power, Hypertrophy, and Performance Adaptations in Healthy Adults: A Systematic Review and Bayesian Network Meta-analysis",
+    },
+    summary: {
+      nl: "Een netwerk-meta-analyse van acht trainingsmethoden (gewone training en zeven geavanceerde varianten) bij gezonde volwassenen. Voor kracht en vermogen waren de verschillen tussen methoden niet te onderscheiden van nul (alle 95%-intervallen over nul). Flywheel-training gaf een groter effect op springprestatie; geen enkele methode gaf consequent betere spiergroei of sprintprestatie.",
+      en: "A network meta-analysis of eight training methods (traditional plus seven advanced variants) in healthy adults. For strength and power the differences between methods could not be distinguished from zero (all 95% intervals crossed zero). Flywheel training gave a larger effect on jump performance; no method consistently produced better hypertrophy or sprint performance.",
+    },
+    practice: {
+      nl: "Bij onervaren tot gemiddeld getrainde mensen is een vernuftige methode geen sneller pad dan goed uitgevoerde basis krachttraining. REZA kiest een methode op praktische gronden (tijd, herstel, voorkeur), niet omdat die 'beter' zou zijn.",
+      en: "For untrained to moderately trained people a clever method is not a faster route than well-executed basic strength training. REZA chooses a method on practical grounds (time, recovery, preference), not because it would be 'better'.",
+    },
+    limitation: {
+      nl: "Het abstract noemt het aantal studies en deelnemers niet. De auteurs wijzen op weinig onderzoek bij mensen met meer trainingsleeftijd en relatieve kracht. Rangordes zijn volgens de auteurs voorzichtig te interpreteren.",
+      en: "The abstract does not state the number of studies or participants. The authors point to little research in people with greater training age and relative strength. Rankings should be interpreted cautiously, the authors say.",
+    },
+    plainTitle: { nl: "Verslaat een slim trainingstrucje de basis?", en: "Does a clever training trick beat the basics?" },
+    verdict: { nl: "Meestal niet: voor kracht en vermogen geen aantoonbaar verschil tussen methoden.", en: "Mostly not: no demonstrable difference between methods for strength and power." },
+    forWhom: { nl: "Gezonde, onervaren tot gemiddeld getrainde volwassenen.", en: "Healthy, untrained to moderately trained adults." },
+    caveat: { nl: "Geen bewijs dat geavanceerde methoden slechter zijn; ze kunnen nuttig zijn voor wie ze prettig vindt of voor specifieke doelen (zoals flywheel en springen).", en: "No evidence that advanced methods are worse; they can be useful for those who like them or for specific goals (such as flywheel and jumping)." },
+    lastUpdated: "2026-12-17",
+    relatedStudies: ["acsm-position-stand-krachttraining"],
+  },
+  {
+    slug: "hiit-cardiometabole-gezondheid-inactieve-volwassenen-cochrane-2026",
+    pillar: "training",
+    rating: "A",
+    authors: "Strauss JA, Kirwan R, Ranasinghe C, Schwingshackl L, Shepherd SO, Chaplin M, Sguassero Y, Petkovic J, Villanueva G, Dwan K",
+    year: 2026,
+    journal: "Cochrane Database of Systematic Reviews 3:CD013617",
+    doi: "10.1002/14651858.CD013617.pub2",
+    pmid: "41810896",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41810896/",
+    studyType: { nl: "Cochrane-review met meta-analyse", en: "Cochrane systematic review with meta-analysis" },
+    topic: {
+      nl: "Hoogintensieve intervaltraining (HIIT) bij gezonde, inactieve volwassenen",
+      en: "High-intensity interval training for reducing cardiometabolic syndrome in healthy but sedentary populations",
+    },
+    summary: {
+      nl: "58 gerandomiseerde studies (2.075 deelnemers, 18 tot 64 jaar). Vergeleken met niet bewegen gaf HIIT waarschijnlijk meer VO2max (gemiddeld 5,98 ml/min/kg; bewijs van gemiddelde zekerheid) en een kleinere buikomvang (-3,56 cm; hoge zekerheid). Vergeleken met matig intensieve duurtraining was het VO2max-verschil klein (1,39 ml/min/kg; lage zekerheid); voor bloeddruk, buikomvang en triglyceriden was er geen duidelijk verschil.",
+      en: "58 randomised trials (2,075 participants, aged 18 to 64). Compared with no exercise, HIIT likely increased VO2max (mean 5.98 mL/min/kg; moderate-certainty evidence) and reduced waist circumference (-3.56 cm; high certainty). Compared with moderate continuous training the VO2max difference was small (1.39 mL/min/kg; low certainty); no clear difference for blood pressure, waist circumference or triglycerides.",
+    },
+    practice: {
+      nl: "Kort en pittig is een goed alternatief voor wie weinig tijd heeft, maar het is geen wondermiddel ten opzichte van matig intensief duurwerk. Alle studies waren onder begeleiding: voor een startend persoon ligt begeleiding voor de hand.",
+      en: "Short and hard is a good alternative for people short on time, but not a miracle compared with moderate-intensity continuous training. All studies were supervised, so supervision makes sense for a beginner.",
+    },
+    limitation: {
+      nl: "Geen studie rapporteerde sterfte of bijwerkingen, en het is onzeker of bijwerkingen werden bijgehouden. Veel studies hadden weinig deelnemers en onvoldoende detail over randomisatie. Alleen begeleide HIIT; geen langetermijnuitkomsten. Studies met overgewicht door medische aanleiding en sporters vielen af.",
+      en: "No study reported mortality or adverse events, and it is unclear whether adverse events were actively monitored. Many studies had few participants and too little detail on randomisation. Supervised HIIT only; no long-term outcomes. Studies of overweight due to a medical event and of athletes were excluded.",
+    },
+    plainTitle: { nl: "Is korte, pittige training beter voor uw conditie?", en: "Is short, hard training better for your fitness?" },
+    verdict: { nl: "Beter dan niets (+5,98 ml/min/kg VO2max); ten opzichte van matig intensief duurwerk slechts een klein voordeel (+1,39) met lage zekerheid.", en: "Better than nothing (+5.98 mL/min/kg VO2max); versus moderate-intensity continuous training only a small advantage (+1.39) with low certainty." },
+    forWhom: { nl: "Gezonde, inactieve volwassenen van 18 tot 64 jaar.", en: "Healthy, sedentary adults aged 18 to 64." },
+    scale: { nl: "58 studies, 2.075 deelnemers.", en: "58 trials, 2,075 participants." },
+    caveat: { nl: "Zekerheid wisselt per uitkomst van hoog tot zeer laag; geen gegevens over onbegeleide HIIT.", en: "Certainty ranges from high to very low per outcome; no data on unsupervised HIIT." },
+    lastUpdated: "2026-12-17",
+    relatedStudies: ["interval-training-versus-matig-intensief-duurtraining-ouderen"],
+  },
+  {
+    slug: "laagintensief-duurtraining-conditie-cardiometabool-werkende-volwassenen-2026",
+    pillar: "prestatie",
+    rating: "B",
+    authors: "Nuuttila OP, Matomäki P, Raitanen J, Sievänen H, Vasankari T",
+    year: 2026,
+    journal: "Scandinavian Journal of Medicine & Science in Sports 36(1):e70208",
+    doi: "10.1111/sms.70208",
+    pmid: "41543030",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41543030/",
+    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review and meta-analysis" },
+    topic: {
+      nl: "Laagintensieve duurtraining, conditie en cardiometabole risicofactoren bij werkende volwassenen",
+      en: "Effects of Low-Intensity Endurance Training on Aerobic Fitness and Risk Factors of Cardiometabolic Health in Working-Age Adults: A Systematic Review and Meta-Analysis",
+    },
+    summary: {
+      nl: "50 gerandomiseerde studies (824 deelnemers in de interventiegroepen, 18 tot 65 jaar) met uitsluitend laagintensieve duurtraining (onder de eerste ventilatoire drempel of lichter). Groot effect op relatieve VO2max (ES 0,94) en matig effect op de eerste drempel (ES 0,74); kleine effecten (|ES| 0,29 tot 0,44) op onder meer bloeddruk en cholesterol, niet op glucose. Hogere intensiteit hing samen met grotere VO2max-winst; voor de meeste uitkomsten was geen minimale intensiteit te vinden.",
+      en: "50 randomised trials (824 participants in the intervention groups, aged 18 to 65) with exclusively low-intensity endurance training (below the first ventilatory threshold or lighter). Large effect on relative VO2max (ES 0.94) and moderate effect on the first threshold (ES 0.74); small effects (|ES| 0.29 to 0.44) on blood pressure and cholesterol among others, not on glucose. Higher intensity was associated with greater VO2max gains; for most outcomes no minimum intensity was found.",
+    },
+    practice: {
+      nl: "Rustig duurwerk telt mee voor wie weinig herstel of tijd voor pittige sessies heeft. Het is geen reden om intensiteit te schrappen: hogere intensiteit hing samen met meer VO2max-winst.",
+      en: "Easy endurance work counts for those with little recovery or time for hard sessions. It is no reason to drop intensity: higher intensity was associated with more VO2max gain.",
+    },
+    limitation: {
+      nl: "Opvallend grote heterogeniteit tussen studies (I2 tot 0,79); verschillen in hoe intensiteit werd voorgeschreven. Vergelijkt laagintensief met controle, niet met pittiger trainen. Alleen volwassenen tot 65.",
+      en: "Notable heterogeneity between studies (I2 up to 0.79); differences in how intensity was prescribed. Compares low-intensity with control, not with harder training. Adults up to 65 only.",
+    },
+    plainTitle: { nl: "Telt rustig duurwerk ook voor uw conditie?", en: "Does easy endurance work count for your fitness?" },
+    verdict: { nl: "Ja: groot effect op VO2max (ES 0,94), al gaat hogere intensiteit samen met meer winst.", en: "Yes: large effect on VO2max (ES 0.94), although higher intensity goes with more gain." },
+    forWhom: { nl: "Gezonde volwassenen van 18 tot 65 jaar.", en: "Healthy adults aged 18 to 65." },
+    scale: { nl: "50 studies, 824 deelnemers in de interventiegroepen.", en: "50 trials, 824 participants in the intervention groups." },
+    caveat: { nl: "Sterk wisselende resultaten tussen studies.", en: "Results vary strongly between studies." },
+    lastUpdated: "2026-12-17",
+  },
+  {
+    slug: "slaapkwaliteit-niet-medicamenteuze-interventies-50-plus-netwerk-2026",
+    pillar: "herstel",
+    rating: "B",
+    authors: "Wang J, Yuan Y, Bai Y, Qiu B, Li Y, Wang T, Wang F, Wang Z, Xiong Z, Yang Y, Zhuang J",
+    year: 2026,
+    journal: "Archives of Public Health 84(1)",
+    doi: "10.1186/s13690-026-01892-5",
+    pmid: "41981687",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41981687/",
+    studyType: { nl: "Systematische review met Bayesiaanse netwerk-meta-analyse", en: "Systematic review with Bayesian network meta-analysis" },
+    topic: {
+      nl: "Niet-medicamenteuze interventies voor slaapkwaliteit bij volwassenen van 50 jaar en ouder",
+      en: "Non-pharmacological interventions for improving sleep quality in adults aged 50 years and older: a systematic review and network meta-analysis",
+    },
+    summary: {
+      nl: "132 gerandomiseerde studies met 10.872 deelnemers van 50 jaar en ouder met slaapproblemen (PSQI 5 of hoger) vergeleken 25 niet-medicamenteuze aanpakken. Negentien verbeterden de slaapkwaliteit ten opzichte van controle. De combinatie van duur- en krachttraining had het grootste effect (SMD -1,56; 95% geloofwaardigheidsinterval -2,08 tot -1,03); alleen die combinatie, acupressuur en duurtraining alleen overschreden de drempel voor een klinisch relevant verschil.",
+      en: "132 randomised trials with 10,872 participants aged 50 and older with sleep disturbances (PSQI 5 or higher) compared 25 non-pharmacological approaches. Nineteen improved sleep quality versus control. Combined aerobic and resistance training had the largest effect (SMD -1.56; 95% credible interval -2.08 to -1.03); only that combination, acupressure and aerobic exercise alone exceeded the threshold for a clinically important difference.",
+    },
+    practice: {
+      nl: "Een argument om training als onderdeel van herstel te zien, niet alleen als belasting. Het gaat om mensen met slaapproblemen en om zelfgerapporteerde slaapkwaliteit; REZA doet er geen gezondheidsclaim mee. Bij aanhoudende slaapklachten: huisarts.",
+      en: "An argument to see training as part of recovery, not only as load. It concerns people with sleep problems and self-reported sleep quality; REZA makes no health claim with it. For persistent sleep complaints: see a GP.",
+    },
+    limitation: {
+      nl: "Alleen mensen met slaapproblemen, uitkomst is een vragenlijst. Het abstract meldt geen risico op vertekening. Veel verschillende interventies, soms met weinig studies per aanpak. Een netwerk-meta-analyse vergelijkt deels indirect.",
+      en: "Only people with sleep problems; the outcome is a questionnaire. The abstract reports no risk of bias. Many different interventions, sometimes with few trials per approach. A network meta-analysis partly compares indirectly.",
+    },
+    plainTitle: { nl: "Helpt trainen bij slapen na uw vijftigste?", en: "Does training help sleep after 50?" },
+    verdict: { nl: "Bij mensen met slaapproblemen gaf een combinatie van duur- en krachttraining de grootste verbetering in slaapkwaliteit (SMD -1,56).", en: "In people with sleep problems, a combination of aerobic and resistance training gave the largest improvement in sleep quality (SMD -1.56)." },
+    forWhom: { nl: "Volwassenen van 50 jaar en ouder met slaapproblemen.", en: "Adults aged 50 and over with sleep problems." },
+    scale: { nl: "132 studies, 10.872 deelnemers.", en: "132 trials, 10,872 participants." },
+    caveat: { nl: "Zegt niets over mensen zonder slaapklachten; vervangt geen medische aanpak.", en: "Says nothing about people without sleep complaints; does not replace medical treatment." },
+    lastUpdated: "2026-12-17",
+    relatedStudies: ["acuut-slaaptekort-fysieke-prestaties", "slaapinterventies-sportprestatie-2023", "belang-slaap-sportprestatie-2025"],
   },
 ];
