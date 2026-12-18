@@ -50,6 +50,7 @@ export const en: Dictionary = {
     },
     locationLabel: "Registered office",
     kvkLabel: "Chamber of Commerce",
+    elders: { label: "Also by Roberto Djaló" },
   },
   a11y: {
     skipToContent: "Skip to content",
@@ -193,6 +194,18 @@ export const en: Dictionary = {
       body: [
         "Knowledge comes first. The research library is expanded every week and a new blog post appears every month. Anyone can read it, without an account and without a sales pitch. Where the evidence is thin, it says so.",
         "If you want to train personally, you can go to Yin Yang Health, the training practice of David Otten and Roberto, for one-on-one training outdoors. Roberto is also on the floor every week, teaching group classes at Open Air Baarn and Open Air Amersfoort.",
+        "The lawyer has not gone away. With REZA Legal, Roberto helps business owners with the legal side of AI and privacy, and REZA AI Solutions builds automation that takes work off business owners' hands. The same rule applies there as here: first the source, then the advice.",
+      ],
+    },
+    waar: {
+      title: "Where to find Roberto",
+      lead: "Five places, each with its own purpose. Choose what fits your question. The other websites are in Dutch.",
+      items: [
+        { key: "kennis", title: "Research and blogs", body: "What research says about training, nutrition and recovery, with the source attached. Here, on REZA Health & Performance.", linkLabel: "Go to the research library" },
+        { key: "personal", title: "One-on-one training", body: "Personal training at Yin Yang Health, outdoors in Amersfoort and Baarn, starting with a free trial programme.", linkLabel: "See one-on-one training" },
+        { key: "groep", title: "Group classes", body: "Training together at Open Air Baarn and Open Air Amersfoort, where Roberto teaches every week.", linkLabel: "See the group classes" },
+        { key: "legal", title: "Law and AI", body: "REZA Legal: the legal side of AI and privacy for business owners, such as rules for employees using AI.", linkLabel: "Go to REZA Legal" },
+        { key: "solutions", title: "Automation", body: "REZA AI Solutions: automation that takes over recurring work for business owners, with a person making the decisions.", linkLabel: "Go to REZA AI Solutions" },
       ],
     },
     naam: {
