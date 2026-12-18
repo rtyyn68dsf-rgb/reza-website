@@ -9,7 +9,7 @@ import { Chapter } from "@/components/ui/Chapter";
 import { CtaRow } from "@/components/ui/CtaRow";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { MarginNote, Spread } from "@/components/ui/Spread";
-import { partners, partnerUrl, type PartnerKey } from "@/data/partners";
+import { OPEN_AIR_INFO_PATH, openAirLessen, partnerPageUrl, partners, partnerUrl, type PartnerKey } from "@/data/partners";
 import { noBreak } from "@/lib/no-break";
 import { strengthGuideLabels, strengthGuidePath } from "@/lib/strength-guide";
 
@@ -26,6 +26,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
  * community → 4 waarom het werkt (buiten, sporten op zich met bron,
  * begeleiding) → 5 de eigen 1-op-1 training → 6 terug naar de
  * kennis voor wie nog niet zover is.
+ *
+ * 18-12-2026 (opdracht Roberto): onder de locaties een hoofdstuk met de vijf
+ * lessen van Open Air Baarn, elk met een eigen link naar de lespagina, en als
+ * slot de informatiepagina van Open Air. De proeflesknoppen blijven gelijk.
  *
  * Geen lestijden of prijzen: die staan op de websites van de locaties zelf
  * en zouden hier verouderen.
@@ -84,6 +88,68 @@ export default async function Groepslessen({ params }: { params: Promise<{ local
             ))}
           </ul>
           <p className="mt-5 text-small text-fg-subtle">{t.locations.note}</p>
+        </Spread>
+      </Chapter>
+
+      <Chapter ruled aria-labelledby="lessen">
+        <Spread>
+          <div className="measure">
+            <p className="label">{t.lessons.eyebrow}</p>
+            <h2 id="lessen" className="mt-3 max-w-[20ch]">
+              {noBreak(t.lessons.title)}
+            </h2>
+            <p className="mt-5 text-fg-muted">{t.lessons.lead}</p>
+          </div>
+          <ol className="mt-10 border-t border-rule">
+            {openAirLessen.map((les) => {
+              const item = t.lessons.items[les.key];
+              return (
+                <li key={les.key} className="grid gap-x-10 gap-y-4 border-b border-rule py-8 md:grid-cols-[15rem_minmax(0,1fr)]">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-h3 text-fg">{item.name}</h3>
+                    <p className="mt-2 text-small text-fg-subtle">{item.tag}</p>
+                  </div>
+                  <div className="measure min-w-0">
+                    <p className="text-fg">
+                      <span className="sr-only">{t.lessons.forLabel}: </span>
+                      {item.forWhom}
+                    </p>
+                    <p className="mt-3 text-fg-muted">{item.body}</p>
+                    <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-small text-fg-subtle" aria-label={item.name}>
+                      {item.facts.map((fact) => (
+                        <li key={fact}>{fact}</li>
+                      ))}
+                    </ul>
+                    <p className="mt-5">
+                      <a
+                        href={partnerPageUrl("openAirBaarn", les.path, `groepslessen_les_${les.key}`)}
+                        className="link inline-flex min-h-11 items-center"
+                        data-cta="secondary"
+                        data-cta-surface={`groepslessen_les_${les.key}`}
+                      >
+                        {t.lessons.linkLabel.replace("{name}", item.name)}
+                        {external}
+                      </a>
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="measure mt-10">
+            <h3 className="font-display text-h4 text-fg">{t.lessons.infoTitle}</h3>
+            <p className="mt-3 text-fg-muted">{t.lessons.infoBody}</p>
+            <Button
+              href={partnerPageUrl("openAirBaarn", OPEN_AIR_INFO_PATH, "groepslessen_over_open_air")}
+              variant="outline"
+              className="mt-6"
+              data-cta="secondary"
+              data-cta-surface="groepslessen_over_open_air"
+            >
+              {t.lessons.infoLink}
+              {external}
+            </Button>
+          </div>
         </Spread>
       </Chapter>
 
