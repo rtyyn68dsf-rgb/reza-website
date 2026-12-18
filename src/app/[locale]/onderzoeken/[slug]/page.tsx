@@ -9,6 +9,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates, buildBreadcrumbJsonLd, buildScholarlyArticleJsonLd, buildSocialCard, truncateForMeta } from "@/lib/seo";
 import { Chapter } from "@/components/ui/Chapter";
 import { CtaRow } from "@/components/ui/CtaRow";
+import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
 import { Spread } from "@/components/ui/Spread";
 import { cn } from "@/lib/cn";
 
@@ -308,6 +309,19 @@ export default async function StudyDetail({ params }: { params: Promise<{ locale
               </Link>
             ) : null}
           </nav>
+        </Chapter>
+      ) : null}
+
+      {/* Slotblok (18-12-2026): de lezer komt vaak via LinkedIn of Instagram voor dit ene onderzoek. Alleen Nederlands: het profiel is Nederlandstalig. */}
+      {locale === "nl" ? (
+        <Chapter tight>
+          <Spread>
+            <PerformanceProfileCard
+              placement={`onderzoek_${slug}`}
+              title="Wat betekent dit voor u?"
+              lead="Dit onderzoek zegt iets over groepen mensen. Wat het voor u betekent, hangt af van waar u nu staat."
+            />
+          </Spread>
         </Chapter>
       ) : null}
 

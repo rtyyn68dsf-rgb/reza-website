@@ -122,7 +122,7 @@ export const nl = {
       label: "Waar wilt u beginnen?",
       blogs: { title: "Blogs", description: "Eén vraag uit de praktijk per maand, helder uitgelegd.", meta: "{count} artikelen" },
       library: { title: "Onderzoeksbibliotheek", description: "Elke studie met bewijskracht, ook als het tegenvalt.", meta: "{count} publicaties" },
-      profile: { title: "Performance Profile", description: "Zie welke factor uw vooruitgang nu het meest remt.", meta: "4 minuten" },
+      profile: { title: "Performance Profile", description: "Zie waar uw route naar een sterker lichaam begint.", meta: "6 minuten" },
     },
     /** Regel boven de hero: studies uit de laatste actualiteitenronde (15-11-2026). */
     newResearch: {

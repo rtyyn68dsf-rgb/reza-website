@@ -210,7 +210,12 @@ export default async function BlogArtikel({ params }: { params: Promise<{ locale
       {locale === "nl" ? (
         <Chapter tight>
           <Spread>
-            <PerformanceProfileCard placement="blog_article" href={post.profielCtaUrl} />
+            <PerformanceProfileCard
+              placement={`blog_${slug}`}
+              href={post.profielCtaUrl}
+              title="Wat betekent dit voor u?"
+              lead="Dit artikel gaat over wat onderzoek laat zien bij groepen mensen. Wat het voor u betekent, hangt af van waar u nu staat."
+            />
           </Spread>
         </Chapter>
       ) : null}
