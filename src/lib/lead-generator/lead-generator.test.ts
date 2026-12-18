@@ -51,8 +51,12 @@ describe("Health-contract", () => {
     expect(JSON.stringify(l)).not.toContain("slecht-slapen-marker");
   });
 
-  it("staat alleen links naar het eigen domein toe", () => {
-    expect(safeBookingUrl("https://rezalegal.nl/contact")).toBe("https://rezahealthandperformance.nl/nl/contact");
+  it("staat alleen links naar het eigen domein en Yin Yang Health toe", () => {
+    expect(safeBookingUrl("https://rezalegal.nl/contact")).toBe("https://rezahealthandperformance.nl/nl/personal-training");
+    expect(safeBookingUrl("https://evil.example/yinyanghealth.nl")).toBe("https://rezahealthandperformance.nl/nl/personal-training");
+    const proeftraject =
+      "https://yinyanghealth.nl/gratis-proeftraject?utm_source=rezahealthandperformance&utm_medium=referral&utm_campaign=performance_profile&letter=C";
+    expect(safeBookingUrl(proeftraject)).toBe(proeftraject);
   });
 });
 
