@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import nextConfig from "../../next.config";
-import { partners, partnerUrl } from "./partners";
+import { OPEN_AIR_INFO_PATH, openAirLessen, partnerPageUrl, partners, partnerUrl } from "./partners";
 
 describe("doorverwijzingen (koerswijziging 11-11-2026)", () => {
   it("bevat de door Roberto aangeleverde adressen", () => {
@@ -14,6 +14,25 @@ describe("doorverwijzingen (koerswijziging 11-11-2026)", () => {
     expect(url.origin).toBe("https://openairbaarn.nl");
     expect([...url.searchParams.keys()].sort()).toEqual(["utm_campaign", "utm_content", "utm_medium", "utm_source"]);
     expect(url.searchParams.get("utm_campaign")).toBe("groepslessen");
+  });
+
+  it("bevat de vijf lespagina's en de infopagina van Open Air Baarn (18-12-2026)", () => {
+    expect(openAirLessen.map((les) => les.path)).toEqual([
+      "/outdoor-trainingen-in-baarn/functional-strength-in-baarn/",
+      "/outdoor-trainingen-in-baarn/krachttraining-in-baarn/",
+      "/outdoor-trainingen-in-baarn/h-i-i-t-in-baarn/",
+      "/outdoor-trainingen-in-baarn/urban-challenges-in-baarn/",
+      "/outdoor-trainingen-in-baarn/bootcamp-women-only-in-baarn/",
+    ]);
+    expect(OPEN_AIR_INFO_PATH).toBe("/over-open-air/");
+  });
+
+  it("linkt naar een lespagina met dezelfde UTM als de proefles", () => {
+    const url = new URL(partnerPageUrl("openAirBaarn", openAirLessen[2].path, "groepslessen_les_hiit"));
+    expect(url.origin + url.pathname).toBe("https://openairbaarn.nl/outdoor-trainingen-in-baarn/h-i-i-t-in-baarn/");
+    expect([...url.searchParams.keys()].sort()).toEqual(["utm_campaign", "utm_content", "utm_medium", "utm_source"]);
+    expect(url.searchParams.get("utm_campaign")).toBe("groepslessen");
+    expect(url.searchParams.get("utm_content")).toBe("groepslessen_les_hiit");
   });
 
   it("verwijst de vervallen dienstpagina's permanent door", async () => {
