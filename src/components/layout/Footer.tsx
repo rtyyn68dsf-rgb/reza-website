@@ -7,6 +7,7 @@ import { ConsentSettingsLink } from "@/components/analytics/ConsentSettingsLink"
 import { Button } from "@/components/ui/Button";
 import { Filamenten } from "@/components/diepte/Diepteveld";
 import { strengthGuidePath, strengthGuideTitle } from "@/lib/strength-guide";
+import { robertoElders, robertoEldersUrl } from "@/data/roberto-elders";
 
 /**
  * Footer (11-11-2026): het volledige REZA-logo, één rustige actie naar de
@@ -53,6 +54,18 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
         <div className="max-w-sm">
           <LogoLockup label={dictionary.meta.siteName} />
           <p className="mt-5 text-small text-fg-muted">{footer.tagline}</p>
+          {/* 18-12-2026: waar Roberto verder werkt, als rustige tekstregel. */}
+          <p className="mt-3 text-small text-fg-subtle">
+            {footer.elders.label}:{" "}
+            {(["legal", "solutions"] as const).map((key, index) => (
+              <span key={key}>
+                {index > 0 ? " · " : null}
+                <a href={robertoEldersUrl(key, `footer_${key}`)} className="link -my-3 inline-flex min-h-11 items-center">
+                  {robertoElders[key].name}
+                </a>
+              </span>
+            ))}
+          </p>
           <dl className="mt-6 text-small">
             <dt className="label">{footer.locationLabel}</dt>
             <dd className="mt-1 text-fg">{companyAddressLine}</dd>

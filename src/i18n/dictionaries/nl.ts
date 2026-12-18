@@ -63,6 +63,8 @@ export const nl = {
     },
     locationLabel: "Vestiging",
     kvkLabel: "KvK",
+    /** 18-12-2026: waar Roberto verder werkt, subtiel onder de slogan. */
+    elders: { label: "Ook van Roberto Djaló" },
   },
   a11y: {
     skipToContent: "Ga direct naar de inhoud",
@@ -236,6 +238,19 @@ export const nl = {
       body: [
         "De kennis staat voorop. De onderzoeksbibliotheek wordt elke week aangevuld en elke maand verschijnt er een nieuwe blog. Iedereen kan het lezen, zonder account en zonder verkooppraatje. Waar het bewijs dun is, staat dat erbij.",
         "Wie persoonlijk wil trainen, kan terecht bij Yin Yang Health, de trainingspraktijk van David Otten en Roberto, voor 1-op-1 training in de buitenlucht. Daarnaast staat Roberto elke week op de vloer, in de groepslessen van Open Air Baarn en Open Air Amersfoort.",
+        "De jurist is niet verdwenen. Met REZA Legal helpt Roberto ondernemers met de juridische kant van AI en privacy, en REZA AI Solutions bouwt voor ondernemers automatisering die werk uit handen neemt. Daar geldt dezelfde regel als hier: eerst de bron, dan het advies.",
+      ],
+    },
+    /** 18-12-2026: alle plekken waar u Roberto vindt. Dient ook als bestemming van de link in de Instagram- en LinkedIn-bio. */
+    waar: {
+      title: "Waar u Roberto vindt",
+      lead: "Vijf plekken, elk met een eigen doel. Kies wat bij uw vraag past.",
+      items: [
+        { key: "kennis", title: "Onderzoek en blogs", body: "Wat onderzoek zegt over training, voeding en herstel, met de bron erbij. Hier, op REZA Health & Performance.", linkLabel: "Naar de onderzoeksbibliotheek" },
+        { key: "personal", title: "1-op-1 training", body: "Persoonlijk trainen bij Yin Yang Health, buiten in Amersfoort en Baarn, met een gratis proeftraject om te beginnen.", linkLabel: "Bekijk de 1-op-1 training" },
+        { key: "groep", title: "Groepslessen", body: "Samen trainen bij Open Air Baarn en Open Air Amersfoort, waar Roberto elke week lesgeeft.", linkLabel: "Bekijk de groepslessen" },
+        { key: "legal", title: "Recht en AI", body: "REZA Legal: de juridische kant van AI en privacy voor ondernemers, zoals regels voor AI-gebruik door medewerkers.", linkLabel: "Naar REZA Legal" },
+        { key: "solutions", title: "Automatisering", body: "REZA AI Solutions: automatisering die terugkerend werk van ondernemers overneemt, met de mens die beslist.", linkLabel: "Naar REZA AI Solutions" },
       ],
     },
     naam: {

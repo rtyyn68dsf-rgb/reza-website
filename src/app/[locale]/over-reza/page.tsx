@@ -8,6 +8,8 @@ import { Chapter } from "@/components/ui/Chapter";
 import { CtaRow } from "@/components/ui/CtaRow";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { MarginNote, Spread } from "@/components/ui/Spread";
+import Link from "next/link";
+import { robertoEldersUrl } from "@/data/roberto-elders";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -20,18 +22,22 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
  * (13-12-2026). De alinea's zelf staan in het woordenboek en blijven woord voor
  * woord gelijk. De 1-op-1 training linkt sinds 18-12-2026 naar de brugpagina van Yin Yang Health.
  */
-const nuLinks = {
+const nuLinks: Record<Locale, Array<{ phrase: string; path?: string; href?: string }>> = {
   nl: [
     { phrase: "De onderzoeksbibliotheek", path: "/onderzoeken" },
     { phrase: "een nieuwe blog", path: "/blog" },
     { phrase: "Yin Yang Health", path: "/personal-training" },
     { phrase: "groepslessen van Open Air Baarn en Open Air Amersfoort", path: "/groepslessen" },
+    { phrase: "REZA Legal", href: robertoEldersUrl("legal", "over_reza_tekst") },
+    { phrase: "REZA AI Solutions", href: robertoEldersUrl("solutions", "over_reza_tekst") },
   ],
   en: [
     { phrase: "The research library", path: "/onderzoeken" },
     { phrase: "a new blog post", path: "/blog" },
     { phrase: "Yin Yang Health", path: "/personal-training" },
     { phrase: "group classes at Open Air Baarn and Open Air Amersfoort", path: "/groepslessen" },
+    { phrase: "REZA Legal", href: robertoEldersUrl("legal", "over_reza_tekst") },
+    { phrase: "REZA AI Solutions", href: robertoEldersUrl("solutions", "over_reza_tekst") },
   ],
 };
 
@@ -85,7 +91,7 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
               <p key={paragraph} className="mt-5 text-fg-muted">
                 {renderWithLinks(
                   paragraph,
-                  nuLinks[locale].map((link) => ({ phrase: link.phrase, href: `/${locale}${link.path}` })),
+                  nuLinks[locale].map((link) => ({ phrase: link.phrase, href: link.href ?? `/${locale}${link.path}` })),
                 )}
               </p>
             ))}
@@ -93,6 +99,49 @@ export default async function OverReza({ params }: { params: Promise<{ locale: L
             <h2 className="mt-14 text-h2">{t.naam.title}</h2>
             <p className="mt-5 text-fg-muted">{t.naam.body}</p>
           </div>
+        </Spread>
+      </Chapter>
+
+      {/* 18-12-2026: alle plekken waar u Roberto vindt; ook de bestemming van de bio-link op Instagram en LinkedIn (#waar-u-roberto-vindt). */}
+      <Chapter ruled aria-labelledby="waar-u-roberto-vindt">
+        <Spread>
+          <div className="measure">
+            <h2 id="waar-u-roberto-vindt" className="max-w-[18ch]">
+              {t.waar.title}
+            </h2>
+            <p className="mt-5 text-fg-muted">{t.waar.lead}</p>
+          </div>
+          <ul className="mt-8 border-t border-rule">
+            {t.waar.items.map((item) => {
+              const extern = item.key === "legal" || item.key === "solutions";
+              const href =
+                item.key === "legal" || item.key === "solutions"
+                  ? robertoEldersUrl(item.key, "over_reza_waar")
+                  : item.key === "kennis"
+                    ? `/${locale}/onderzoeken`
+                    : item.key === "personal"
+                      ? `/${locale}/personal-training`
+                      : `/${locale}/groepslessen`;
+              return (
+                <li key={item.key} className="grid gap-x-8 gap-y-2 border-b border-rule py-6 sm:grid-cols-[12rem_minmax(0,1fr)]">
+                  <h3 className="font-display text-h4 text-fg">{item.title}</h3>
+                  <div className="measure">
+                    <p className="text-fg-muted">{item.body}</p>
+                    {extern ? (
+                      <a href={href} className="link mt-2 inline-flex min-h-11 items-center" data-cta="secondary" data-cta-surface={`over_reza_waar_${item.key}`}>
+                        {item.linkLabel}
+                        <span className="sr-only"> ({dictionary.a11y.externalLink})</span>
+                      </a>
+                    ) : (
+                      <Link href={href} className="link mt-2 inline-flex min-h-11 items-center" data-cta="secondary" data-cta-surface={`over_reza_waar_${item.key}`}>
+                        {item.linkLabel}
+                      </Link>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </Spread>
       </Chapter>
 
