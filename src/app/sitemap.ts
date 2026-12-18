@@ -20,7 +20,6 @@ const ROUTES: RouteConfig[] = [
   { path: "/dossiers/krachttraining-na-vijftig", priority: 0.8, changeFrequency: "monthly" },
   { path: "/groepslessen", priority: 0.7, changeFrequency: "monthly" },
   { path: "/personal-training", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/strength-tracker", priority: 0.6, changeFrequency: "monthly" },
   { path: "/over-reza", priority: 0.6, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.5, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.4, changeFrequency: "yearly" },

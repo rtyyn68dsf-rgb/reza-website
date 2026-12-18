@@ -314,11 +314,6 @@
   }
 }
 
-/* Een verzonken vak in een raster (de vier omgevingen van de Strength Tracker). */
-.vak {
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--bone) 3%, transparent), transparent 60%);
-}
-
 /* ---------- 6. Rijen die een link zijn: licht dat meekomt ---------- */
 
 .rij-licht {

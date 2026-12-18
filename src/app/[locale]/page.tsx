@@ -7,7 +7,6 @@ import { Hero } from "@/components/home/Hero";
 import { LatestArticles } from "@/components/home/LatestArticles";
 import { Evidence } from "@/components/home/Evidence";
 import { Groups } from "@/components/home/Groups";
-import { Ahead } from "@/components/home/Ahead";
 
 export async function generateMetadata({
   params,
@@ -33,9 +32,9 @@ export async function generateMetadata({
  * doorverwijzen. Geen dienst meer om te verkopen.
  *
  * 1 Hero met "Stand van REZA" → 2 Nieuwste artikelen (de funnel vanaf
- * Instagram) → 3 De onderzoeksbibliotheek (live stand) → 4 Wat eraan komt:
- * Strength Tracker (zomer 2027) en in het verschiet (2028) → 5 Samen sporten:
- * groepslessen en 1-op-1 training. De Performance Profile staat sinds
+ * Instagram) → 3 De onderzoeksbibliotheek (live stand) → 4 Samen sporten:
+ * groepslessen en 1-op-1 training. Strength Tracker en Indoor High Performance
+ * Training staan sinds 18-12-2026 niet meer op de site (besluit Roberto). De Performance Profile staat sinds
  * 26-11-2026 als derde ingang in de hero (EntryRoutes), niet meer onderaan.
  *
  * De gouden knop gaat naar de artikelen. Waar de vorige versie (1-op-1,
@@ -51,7 +50,6 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
       <Hero locale={locale} dictionary={dictionary} />
       <LatestArticles locale={locale} dictionary={dictionary} />
       <Evidence locale={locale} dictionary={dictionary} />
-      <Ahead locale={locale} dictionary={dictionary} />
       <Groups locale={locale} dictionary={dictionary} />
     </>
   );

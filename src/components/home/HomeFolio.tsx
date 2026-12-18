@@ -7,9 +7,9 @@ import { metTelOp } from "@/components/diepte/met-tel-op";
 
 /**
  * "Stand van REZA" (11-11-2026), de signatuur van de homepage: op één vel
- * wat er nu is (bibliotheek en artikelen, live uit de data), wat eraan komt
- * (de Strength Tracker) en waar u kunt sporten (de groepslessen). Het
- * verschiet noemt alleen het jaar. Geen verzonnen cijfers.
+ * wat er nu is (bibliotheek en artikelen, live uit de data) en waar u kunt
+ * sporten (groepslessen en 1-op-1 training). Geen verzonnen cijfers.
+ * Strength Tracker en het verschiet (2028) zijn er op 18-12-2026 af (besluit Roberto).
  *
  * Onder 1024px staat het vel onder de ingangen (EntryRoutes), die de aantallen
  * van bibliotheek en blogs al tonen; die twee regels en de voetregel over het live tellen vallen daar weg (26-11-2026).
@@ -25,9 +25,8 @@ export function HomeFolio({ locale, dictionary }: { locale: Locale; dictionary: 
         rows={[
           { label: t.libraryLabel, value: <span className="numerals">{metTelOp(t.libraryValue, stats.total, { date: nbsp(stats.lastUpdated) })}</span>, className: "max-lg:hidden" },
           { label: t.articlesLabel, value: <span className="numerals">{metTelOp(t.articlesValue, publishedBlogPosts.length)}</span>, className: "max-lg:hidden" },
-          { label: t.appLabel, value: t.appValue, href: `/${locale}/strength-tracker` },
           { label: t.groupsLabel, value: t.groupsValue, href: `/${locale}/groepslessen` },
-          { label: t.nextLabel, value: <span className="numerals">{t.nextValue}</span> },
+          { label: t.personalLabel, value: t.personalValue, href: `/${locale}/personal-training` },
         ]}
       />
     </Folio>

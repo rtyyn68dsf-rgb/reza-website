@@ -16,7 +16,7 @@ type NavLink = { href: string; label: string; description?: string };
  * Header (koerswijziging 11 november 2026).
  *
  * Desktop (≥1280px, sinds 26-11-2026): vijf menu-items — Onderzoeksbibliotheek,
- * Strength Tracker, 1-op-1 training, Groepslessen, Over REZA — zonder uitklapmenu. Rechts de taalwissel
+ * 1-op-1 training, Groepslessen, Over REZA — zonder uitklapmenu. Rechts de taalwissel
  * en de enige gouden knop: de artikelen, de eerste bestemming van de funnel
  * (Instagram → artikel → bibliotheek). Op 1-op-1 training en Groepslessen,
  * die een eigen gouden hoofdactie hebben, is die knop omlijnd (13-12-2026).
@@ -43,7 +43,6 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
 
   const primary: NavLink[] = [
     { href: `/${locale}/onderzoeken`, label: nav.onderzoeken, description: nav.menu.descriptions.onderzoeken },
-    { href: `/${locale}/strength-tracker`, label: nav.strengthTracker, description: nav.menu.descriptions.strengthTracker },
     { href: `/${locale}/personal-training`, label: nav.personalTraining, description: nav.menu.descriptions.personalTraining },
     { href: `/${locale}/groepslessen`, label: nav.groepslessen, description: nav.menu.descriptions.groepslessen },
     { href: `/${locale}/over-reza`, label: nav.overReza, description: nav.menu.descriptions.overReza },
@@ -52,7 +51,7 @@ export function Header({ locale, dictionary }: { locale: Locale; dictionary: Hea
   const ctaHref = `/${locale}/blog`;
   // Eén gouden vlak per scherm (13-12-2026): op de pagina's met een eigen gouden hoofdactie is de blogknop een lijnknop.
   const ownGoldAction =
-    [`/${locale}/personal-training`, `/${locale}/groepslessen`, `/${locale}/strength-tracker`].some((href) => pathname === href || pathname.startsWith(`${href}/`)) ||
+    [`/${locale}/personal-training`, `/${locale}/groepslessen`].some((href) => pathname === href || pathname.startsWith(`${href}/`)) ||
     pathname.startsWith(`/${locale}/blog`) ||
     // Homepage: de onderzoeksbibliotheek is daar de ene gouden route (besluit Roberto 14-12-2026).
     pathname === `/${locale}` ||

@@ -22,6 +22,7 @@ describe("doorverwijzingen (koerswijziging 11-11-2026)", () => {
     expect(target("begeleiding")).toMatchObject({ destination: "/:locale/personal-training", permanent: false });
     expect(target("werkwijze")).toMatchObject({ destination: "/:locale/groepslessen", permanent: true });
     expect(target("maaltijdbriefing")).toMatchObject({ destination: "/:locale", permanent: true });
-    expect(target("strength-log")).toMatchObject({ destination: "/:locale/strength-tracker", permanent: true });
+    expect(target("strength-log")).toMatchObject({ destination: "/:locale", permanent: true });
+    expect(target("strength-tracker")).toMatchObject({ destination: "/:locale", permanent: true });
   });
 });

@@ -19,12 +19,10 @@ const leadLinks = {
   nl: [
     { phrase: "een blog", path: "/blog" },
     { phrase: "de bibliotheek", path: "/onderzoeken" },
-    { phrase: "de Strength Tracker", path: "/strength-tracker#wachtlijst" },
   ],
   en: [
     { phrase: "a blog post", path: "/blog" },
     { phrase: "the library", path: "/onderzoeken" },
-    { phrase: "the Strength Tracker", path: "/strength-tracker#wachtlijst" },
   ],
 };
 

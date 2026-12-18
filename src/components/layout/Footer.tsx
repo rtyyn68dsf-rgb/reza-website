@@ -30,7 +30,6 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
     {
       title: footer.groups.reza,
       links: [
-        { href: `/${locale}/strength-tracker`, label: nav.strengthTracker },
         { href: `/${locale}/personal-training`, label: nav.personalTraining },
         { href: `/${locale}/groepslessen`, label: nav.groepslessen },
         { href: `/${locale}/over-reza`, label: nav.overReza },

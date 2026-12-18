@@ -18,27 +18,26 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 /**
  * Woordgroepen in "Waar REZA nu aan werkt" die naar hun pagina linken
  * (13-12-2026). De alinea's zelf staan in het woordenboek en blijven woord voor
- * woord gelijk. De 1-op-1 training is bewust niet gelinkt (wacht op een besluit).
+ * woord gelijk. De 1-op-1 training linkt sinds 18-12-2026 naar de brugpagina van Yin Yang Health.
  */
 const nuLinks = {
   nl: [
     { phrase: "De onderzoeksbibliotheek", path: "/onderzoeken" },
     { phrase: "een nieuwe blog", path: "/blog" },
-    { phrase: "REZA Strength Tracker", path: "/strength-tracker" },
+    { phrase: "Yin Yang Health", path: "/personal-training" },
     { phrase: "groepslessen van Open Air Baarn en Open Air Amersfoort", path: "/groepslessen" },
   ],
   en: [
     { phrase: "The research library", path: "/onderzoeken" },
     { phrase: "a new blog post", path: "/blog" },
-    { phrase: "REZA Strength Tracker", path: "/strength-tracker" },
+    { phrase: "Yin Yang Health", path: "/personal-training" },
     { phrase: "group classes at Open Air Baarn and Open Air Amersfoort", path: "/groepslessen" },
   ],
 };
 
 /**
  * Over REZA (11-11-2026): het menselijke verhaal als hoofdtekst, daarna waar
- * REZA nu aan werkt (kennis, de Strength Tracker, het verschiet, de
- * doorverwijzing voor training). In de kantlijn wat vaststaat. Geen portret
+ * REZA nu aan werkt (kennis en de doorverwijzing voor training). In de kantlijn wat vaststaat. Geen portret
  * zolang er geen echte foto is; de pagina is typografisch compleet.
  */
 export default async function OverReza({ params }: { params: Promise<{ locale: Locale }> }) {

@@ -29,7 +29,9 @@ const nextConfig: NextConfig = {
       { source: "/:locale(nl|en)/begeleiding", destination: "/:locale/personal-training", permanent: false },
       { source: "/:locale(nl|en)/werkwijze", destination: "/:locale/groepslessen", permanent: true },
       { source: "/:locale(nl|en)/maaltijdbriefing", destination: "/:locale", permanent: true },
-      { source: "/:locale(nl|en)/strength-log", destination: "/:locale/strength-tracker", permanent: true },
+      // Strength Tracker van de site af (18-12-2026, besluit Roberto): oude adressen naar de homepage.
+      { source: "/:locale(nl|en)/strength-log", destination: "/:locale", permanent: true },
+      { source: "/:locale(nl|en)/strength-tracker", destination: "/:locale", permanent: true },
       { source: "/flows", destination: legalCampaign, permanent: true },
       { source: "/:locale(nl|en)/flows", destination: legalCampaign, permanent: true },
       { source: "/ai-solutions", destination: legalCampaign, permanent: true },
