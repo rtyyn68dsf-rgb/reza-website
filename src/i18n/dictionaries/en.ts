@@ -90,7 +90,7 @@ export const en: Dictionary = {
       label: "Where would you like to start?",
       blogs: { title: "Blog", description: "One question from practice each month, explained clearly.", meta: "{count} articles" },
       library: { title: "Research library", description: "Every study with its strength of evidence, even when it disappoints.", meta: "{count} publications" },
-      profile: { title: "Performance Profile", description: "See which factor is holding your progress back most right now.", meta: "4 minutes" },
+      profile: { title: "Performance Profile", description: "See where your route to a stronger body begins (in Dutch).", meta: "6 minutes" },
     },
     newResearch: {
       badge: "New",
