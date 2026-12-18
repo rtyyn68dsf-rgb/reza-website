@@ -5,7 +5,7 @@ import { LIBRARY_LAST_UPDATED, studies } from "@/data/studies";
 import { publishedBlogPosts } from "@/data/blog";
 import { locales } from "@/i18n/config";
 
-const PAGE_ROUTES = 12; // Home, onderzoeken, blog, groepslessen, personal-training (26-11-2026), strength-tracker, over-reza, contact, privacy, cookies, disclaimer (11-11-2026: begeleiding, werkwijze, maaltijdbriefing vervallen)
+const PAGE_ROUTES = 11; // 18-12-2026: strength-tracker eraf. Home, onderzoeken, blog, groepslessen, personal-training (26-11-2026), over-reza, contact, privacy, cookies, disclaimer (11-11-2026: begeleiding, werkwijze, maaltijdbriefing vervallen)
 
 describe("sitemap", () => {
   const entries = sitemap();

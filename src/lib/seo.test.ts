@@ -58,7 +58,7 @@ describe("buildPageMetadata", () => {
  * kruimel naar de homepage wijzen; elke pagina geeft nu haar echte pad mee.
  */
 describe("kruimelpad in JSON-LD", () => {
-  const pages = ["over-reza", "personal-training", "groepslessen", "strength-tracker", "onderzoeken", "blog", "contact", "privacy", "cookies", "disclaimer"];
+  const pages = ["over-reza", "personal-training", "groepslessen", "onderzoeken", "blog", "contact", "privacy", "cookies", "disclaimer"];
 
   it("eindigt op elke pagina bij de canonical van die pagina", () => {
     for (const page of pages) {

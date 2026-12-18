@@ -19,8 +19,6 @@ declare global {
 
 const STORAGE_KEY = "reza_analytics_consent";
 const CONSENT_EVENT = "reza-analytics-consent";
-/** Wordt door het wachtlijstformulier uitgestuurd na een geslaagde aanmelding; `detail` is de lijst ("app" of "2028"), nooit een e-mailadres. */
-export const WAITLIST_EVENT = "reza-waitlist-signup";
 
 function subscribeToConsent(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -139,15 +137,8 @@ export function AnalyticsConsent({ measurementId, privacyHref, brand }: Props) {
   useEffect(() => {
     if (choice !== "granted") return;
     document.addEventListener("click", trackMeaningfulAction);
-    // Conversie pas na een bevestigde aanmelding, met alleen de naam van de lijst.
-    const onSignup = (event: Event) => {
-      const list = (event as CustomEvent<unknown>).detail;
-      window.gtag?.("event", "waitlist_signup", { waitlist: list === "app" || list === "2028" ? list : "onbekend" });
-    };
-    window.addEventListener(WAITLIST_EVENT, onSignup);
     return () => {
       document.removeEventListener("click", trackMeaningfulAction);
-      window.removeEventListener(WAITLIST_EVENT, onSignup);
     };
   }, [choice]);
 

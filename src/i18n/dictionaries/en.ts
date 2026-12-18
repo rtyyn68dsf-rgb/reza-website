@@ -7,7 +7,8 @@ import { errorCopy } from "../error-copy";
  * drift apart silently. The tone matches the Dutch copy (precise, calm, no
  * superlatives) rather than translating sentence by sentence.
  *
- * 26 November 2026: one-on-one training is back (REZA Fit is gone). Since 18 December 2026 it runs through Yin Yang Health. See the
+ * 26 November 2026: one-on-one training is back (REZA Fit is gone). Since 18 December 2026 it runs through Yin Yang Health,
+ * and the Strength Tracker and Indoor High Performance Training are off the site. See the
  * comment at the top of `nl.ts` for what the site now does.
  */
 export const en: Dictionary = {
@@ -21,7 +22,6 @@ export const en: Dictionary = {
     overReza: "About REZA",
     onderzoeken: "Research library",
     blog: "Blog",
-    strengthTracker: "Strength Tracker",
     groepslessen: "Group classes",
     personalTraining: "One-on-one training",
     contact: "Contact",
@@ -33,7 +33,6 @@ export const en: Dictionary = {
     menu: {
       descriptions: {
         onderzoeken: "Open library of research, in plain language",
-        strengthTracker: "The health centre in your pocket · summer 2027",
         groepslessen: "Outdoor training in Baarn and Amersfoort",
         personalTraining: "At Yin Yang Health, one-on-one and outdoors",
         overReza: "Who is behind it and where REZA is heading",
@@ -105,12 +104,10 @@ export const en: Dictionary = {
       libraryValue: "{count} publications, updated on {date}",
       articlesLabel: "Blog posts",
       articlesValue: "{count} published, a new one every month",
-      appLabel: "Strength Tracker",
-      appValue: "In development, expected in summer 2027",
       groupsLabel: "Group classes",
       groupsValue: "Outdoors, in Baarn and Amersfoort",
-      nextLabel: "On the horizon",
-      nextValue: "2028",
+      personalLabel: "One-on-one training",
+      personalValue: "At Yin Yang Health, outdoors",
       footer: "Library and blog counts update live with every release.",
     },
     research: {
@@ -129,21 +126,6 @@ export const en: Dictionary = {
       lead: "It often starts with a question someone asks, on Instagram or after a class. Every month we work one out in a blog post, linked to the studies in the library.",
       ctaLabel: "All blog posts",
     },
-    app: {
-      eyebrow: "In development",
-      title: "REZA Strength Tracker",
-      tagline: "The health centre in your pocket.",
-      lead: "Training, nutrition, walking and health in one app. The difference is the link with your coach: your coach sees today's reps and how you felt, and adjusts to what actually happened rather than to what was planned. REZA Health & Performance is building it together with REZA Legal and REZA AI Solutions.",
-      pillars: [
-        { title: "Training", body: "Sets, reps, records and a plan that adapts to your recovery" },
-        { title: "Nutrition", body: "Meals and portions, with a daily overview" },
-        { title: "Walking", body: "Steps, distance, time and route" },
-        { title: "Health", body: "Measurements, goals, a daily check-in and the research library" },
-      ],
-      coachLine: "And your coach looks along with you, on all four.",
-      status: "Expected in summer 2027",
-      linkLabel: "Discover the Strength Tracker",
-    },
     groups: {
       eyebrow: "Training together",
       title: "Rather get moving yourself?",
@@ -151,23 +133,17 @@ export const en: Dictionary = {
       linkLabel: "About the group classes",
       personalLabel: "About one-on-one training",
     },
-    next: {
-      eyebrow: "On the horizon",
-      title: "Indoor High Performance Training",
-      lead: "REZA Health & Performance is preparing something new in high performance training, indoors. More on that in 2028.",
-      status: "Announced · 2028",
-    },
   },
   contact: {
     meta: {
       title: "Contact | REZA Health & Performance",
       description:
-        "A question about a blog post, a study, the Strength Tracker or a collaboration? Email REZA Health & Performance.",
+        "A question about a blog post, a study or a collaboration? Email REZA Health & Performance.",
     },
     hero: {
       eyebrow: "Contact",
       title: "Ask your question by email",
-      lead: "A question about a blog post or a study in the library, an idea for a collaboration or an interest in the Strength Tracker? Send an email. You'll get a personal reply.",
+      lead: "A question about a blog post or a study in the library, or an idea for a collaboration? Send an email. You'll get a personal reply.",
       note: "Would you like to train with a coach? Below are the two options: in a group or one-on-one.",
     },
     profileNotice:
@@ -192,7 +168,7 @@ export const en: Dictionary = {
     meta: {
       title: "About REZA: Roberto Djaló, lawyer and entrepreneur in sport | REZA",
       description:
-        "Who is behind REZA Health & Performance, why the knowledge is open to everyone and where REZA is heading: the Strength Tracker and, in 2028, something new.",
+        "Who is behind REZA Health & Performance, why the knowledge is open to everyone and where you can go to train yourself.",
     },
     eyebrow: "About REZA",
     margin: [
@@ -216,8 +192,6 @@ export const en: Dictionary = {
       title: "What REZA is working on now",
       body: [
         "Knowledge comes first. The research library is expanded every week and a new blog post appears every month. Anyone can read it, without an account and without a sales pitch. Where the evidence is thin, it says so.",
-        "Alongside that, REZA Health & Performance is building the REZA Strength Tracker: the health centre in your pocket, with training, nutrition, walking and health in one app and a coach who looks along with you. It is being developed together with REZA Legal and REZA AI Solutions and is expected in summer 2027.",
-        "And we are preparing something else: Indoor High Performance Training. We will say more about that in 2028.",
         "If you want to train personally, you can go to Yin Yang Health, the training practice of David Otten and Roberto, for one-on-one training outdoors. Roberto is also on the floor every week, teaching group classes at Open Air Baarn and Open Air Amersfoort.",
       ],
     },
@@ -518,142 +492,6 @@ export const en: Dictionary = {
       "This library isn't an appendix. It determines what REZA writes and where the limits sit on what we're willing to claim. Where the evidence is strong, we're definite. Where it's thin, we leave room for the idea that it could be different. New research is added every week.",
     ctaPrimary: "Read the blog",
     ctaSecondary: "Getting started yourself? See the group classes",
-  },
-  strengthTracker: {
-    meta: {
-      title: "REZA Strength Tracker: training, nutrition and health in one app | REZA",
-      description:
-        "Training, nutrition, walking and health in one app, with a coach who sees what you see. The REZA Strength Tracker is expected in summer 2027.",
-    },
-    eyebrow: "REZA Strength Tracker",
-    title: "The health centre in your pocket",
-    lead: "Training, nutrition, walking and health in one app. Most apps count reps. The Strength Tracker shows what they mean: how your body is adapting, how you recover and what the next step is. Your coach looks along with you and sees exactly the same picture.",
-    scopeNote: "What this page describes is being built and tested now. Some things may still change before launch.",
-    pillarsEyebrow: "What's inside",
-    pillarsTitle: "Four areas, one picture",
-    pillarsLead: "Each part works on its own. It gets interesting when you put them side by side. What you eat, how much you walk and how you feel then sits next to what you do in training. Only then do you see why a week went well or badly.",
-    pillars: [
-      {
-        title: "Training",
-        body: "Every set, every rep and every weight recorded, with your records alongside. When you're less recovered, the app suggests an adjusted plan for the day: never heavier than planned, with every change visible, and always the option to keep the original.",
-      },
-      {
-        title: "Nutrition",
-        body: "Record what you eat, with portions you correct yourself and a daily overview. No food bans and no false precision, just insight, plus feedback from your coach.",
-      },
-      {
-        title: "Walking",
-        body: "You start a walk yourself and the app tracks steps, distance, time and route. Your coach sees a summary, not exactly where you walked.",
-      },
-      {
-        title: "Health",
-        body: "Measurements, goals and records in one place. A short daily check-in on how you feel, a view of how quickly your body is adapting to training, and the same research library as on this website.",
-      },
-    ],
-    coach: {
-      eyebrow: "Coach and client",
-      title: "Your coach looks along with you",
-      lead: "This is where it differs from an ordinary training app. If you train under guidance, you link the app to your coach. Your coach then sees what was on the programme and what actually happened.",
-      itemsLabel: "What your coach sees",
-      items: [
-        "Today's reps and weights, set by set",
-        "How you felt: your check-in, and whether pain or illness is involved",
-        "What you ate and how much you walked, as a summary",
-        "Your measurements, goals and records over time",
-      ],
-      body: [
-        "A coach who sees this doesn't have to guess. A plateau, a week of bad nights or a knee that's playing up stands out before it becomes a setback. The conversation in class or the feedback in the app is then about what is really going on.",
-        "Feedback meant for you appears in the app. Notes your coach makes for themselves stay private. And if you report pain or illness, the app doesn't set up a workout for that day.",
-      ],
-    },
-    sections: [
-      {
-        title: "Why after eight weeks you no longer know where you started",
-        body: [
-          "Many people overestimate their own consistency and underestimate how gradually progress happens. That's not a character flaw but a memory problem: after eight weeks, you rarely remember exactly what weight you started with in week two.",
-          "With a few months of data you see things that are invisible in the moment. Whether your upper body progresses faster than your legs. Whether your performance drops in the week after a trip. Whether the weeks you felt worst were the weeks with the biggest jump in load. And whether a three-week plateau coincides with something outside the gym.",
-          "Those are the patterns you adjust a programme on. Without data that is an estimate, with data a decision.",
-        ],
-      },
-      {
-        title: "You decide what you share",
-        body: [
-          "Health data is personal. That's why REZA Legal is involved from the start. A coach only sees the data of clients linked to that coach, and nobody can make themselves a coach. For a walk, the coach sees the summary, not the route.",
-        ],
-      },
-      {
-        title: "Who is building it",
-        body: [
-          "REZA Health & Performance is developing the Strength Tracker together with REZA Legal and REZA AI Solutions. The app is being prepared for iOS and Android and is expected in summer 2027.",
-          "Until then there is nothing to download. Would you like to follow the build up close? Join the waitlist at the bottom of this page.",
-        ],
-      },
-    ],
-    closing: "Until the app is here: the library covers what research says about progression, training volume and recovery.",
-    ctaPrimary: "See the research library",
-    ctaSecondary: "Read the blog",
-  },
-  appLaunch: {
-    eyebrow: "The app",
-    title: "The Strength Tracker is coming to your phone",
-    lead: "The app brings training, nutrition, walking and health together in one place, linked to your coach. It is in development and is being prepared for iOS and Android.",
-    dateLabel: "Expected",
-    dateValue: "Summer 2027",
-    platformLabel: "Platforms",
-    platformValue: "iOS and Android, in preparation",
-    statusLabel: "Status",
-    statusValue: "In development",
-    folioTitle: "REZA Strength Tracker",
-    folioStatus: "Announced, not yet available",
-    previewCaption: "A preview of the sign-in screen. Not a working app, no real data.",
-    disclaimer: "There is nothing to download yet and you cannot sign in yet. What you see here is a preview of the sign-in screen, not a working app.",
-    screen: {
-      portal: "Strength Tracker",
-      emailLabel: "Email address",
-      emailPlaceholder: "name@example.com",
-      passwordLabel: "Password",
-      show: "SHOW",
-      signIn: "Sign in",
-      forgot: "Forgot your password?",
-      available: "Expected in summer 2027",
-      preview: "Preview · not yet in use",
-    },
-  },
-  waitlist: {
-    firstNameLabel: "First name",
-    optionalLabel: "optional",
-    emailLabel: "Email address",
-    emailPlaceholder: "name@example.com",
-    submitting: "Signing you up…",
-    privacyNote: "We only use your email address for these updates and never share it. You can unsubscribe at any time by replying to an update.",
-    privacyLinkLabel: "Privacy statement",
-    successTitle: "You're on the list.",
-    confirmationSent: "A confirmation is on its way to your inbox. Can't find it? Check your spam folder too.",
-    confirmationFailed: "Your sign-up has been received, but the confirmation email could not be sent.",
-    errors: {
-      required: "Please enter your email address.",
-      invalidEmail: "Please enter a valid email address.",
-      tooLong: "This field is too long.",
-      consent: "Tick the box if you'd like to receive the updates.",
-      rateLimited: "You've just signed up already. Please try again later.",
-      sendFailed: "Signing up didn't work just now. Please try again later, or email info@rezahealthandperformance.nl.",
-    },
-    app: {
-      eyebrow: "Waitlist",
-      title: "Watch while we build",
-      lead: "The Strength Tracker is being built by REZA Health & Performance, together with REZA Legal and REZA AI Solutions. On the waitlist you get a look behind the scenes: a regular update on new features, the choices we make and sneak peeks of what's coming. And you'll be the first to hear when the app goes live.",
-      consent: "Yes, keep me posted on the development of the REZA Strength Tracker.",
-      submit: "Put me on the waitlist",
-      successBody: "You'll get a regular update on the build, and a message as soon as the app goes live.",
-    },
-    horizon: {
-      eyebrow: "Waitlist",
-      title: "Be the first to know what's coming",
-      lead: "What happens in 2028 is something we're keeping to ourselves for now. Except for the people on the list: you'll be the first to hear what it is, where and when.",
-      consent: "Yes, keep me posted on what REZA Health & Performance is preparing for 2028.",
-      submit: "Keep me posted",
-      successBody: "You'll be the first to hear as soon as we can say more.",
-    },
   },
   blog: {
     meta: {
