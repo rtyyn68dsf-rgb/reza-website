@@ -7,7 +7,7 @@ import { errorCopy } from "../error-copy";
  * drift apart silently. The tone matches the Dutch copy (precise, calm, no
  * superlatives) rather than translating sentence by sentence.
  *
- * 26 November 2026: one-on-one training is back (REZA Fit is gone). See the
+ * 26 November 2026: one-on-one training is back (REZA Fit is gone). Since 18 December 2026 it runs through Yin Yang Health. See the
  * comment at the top of `nl.ts` for what the site now does.
  */
 export const en: Dictionary = {
@@ -35,7 +35,7 @@ export const en: Dictionary = {
         onderzoeken: "Open library of research, in plain language",
         strengthTracker: "The health centre in your pocket · summer 2027",
         groepslessen: "Outdoor training in Baarn and Amersfoort",
-        personalTraining: "Strength training based on research",
+        personalTraining: "At Yin Yang Health, one-on-one and outdoors",
         overReza: "Who is behind it and where REZA is heading",
       },
     },
@@ -147,7 +147,7 @@ export const en: Dictionary = {
     groups: {
       eyebrow: "Training together",
       title: "Rather get moving yourself?",
-      lead: "Roberto teaches outdoor group classes at Open Air Baarn and Open Air Amersfoort: coached, in a group that counts on you. Rather train one-on-one? REZA offers personal training focused on building strength, based on research.",
+      lead: "Roberto teaches outdoor group classes at Open Air Baarn and Open Air Amersfoort: coached, in a group that counts on you. Rather train one-on-one? Then you train at Yin Yang Health, the training practice of David Otten and Roberto.",
       linkLabel: "About the group classes",
       personalLabel: "About one-on-one training",
     },
@@ -171,7 +171,7 @@ export const en: Dictionary = {
       note: "Would you like to train with a coach? Below are the two options: in a group or one-on-one.",
     },
     profileNotice:
-      "Thank you for completing your Performance Profile. Would you like to act on your results with a coach? Choose below: training together in a group, or one-on-one training at REZA.",
+      "Thank you for completing your Performance Profile. Would you like to act on your results with a coach? Choose below: training together in a group, or one-on-one training at Yin Yang Health.",
     emailLabel: "Email",
     email: "info@rezahealthandperformance.nl",
     routes: {
@@ -183,7 +183,7 @@ export const en: Dictionary = {
       },
       personal: {
         title: "One-on-one",
-        description: "Personal training focused on building strength, based on research.",
+        description: "Personal strength training at Yin Yang Health, outdoors in the Amersfoort and Baarn area.",
         linkLabel: "See one-on-one training",
       },
     },
@@ -218,7 +218,7 @@ export const en: Dictionary = {
         "Knowledge comes first. The research library is expanded every week and a new blog post appears every month. Anyone can read it, without an account and without a sales pitch. Where the evidence is thin, it says so.",
         "Alongside that, REZA Health & Performance is building the REZA Strength Tracker: the health centre in your pocket, with training, nutrition, walking and health in one app and a coach who looks along with you. It is being developed together with REZA Legal and REZA AI Solutions and is expected in summer 2027.",
         "And we are preparing something else: Indoor High Performance Training. We will say more about that in 2028.",
-        "If you want to train personally, REZA offers one-on-one training: focused on building strength and based solely on what research shows. Roberto is also on the floor every week, teaching group classes at Open Air Baarn and Open Air Amersfoort.",
+        "If you want to train personally, you can go to Yin Yang Health, the training practice of David Otten and Roberto, for one-on-one training outdoors. Roberto is also on the floor every week, teaching group classes at Open Air Baarn and Open Air Amersfoort.",
       ],
     },
     naam: {
@@ -243,60 +243,72 @@ export const en: Dictionary = {
   },
   personalTraining: {
     meta: {
-      title: "One-on-one strength training based on research | REZA",
+      title: "One-on-one training at Yin Yang Health in Amersfoort and Baarn | REZA",
       description:
-        "Personal training focused on building strength and based solely on research: the training a doctor or physiotherapist would recommend, with someone beside you who keeps an eye on the dose.",
+        "Personal strength training, one-on-one and outdoors, at Yin Yang Health, run by David Otten and Roberto Djaló. With their documents and exercise library: every exercise with an explanation and an exercise card.",
     },
     eyebrow: "One-on-one training",
-    title: "Getting stronger, the way the research prescribes",
-    lead: "Your doctor or physiotherapist has been saying it for years: work on your strength. REZA turns that into a steady plan. One-on-one, focused on building muscle strength and based solely on what research shows.",
+    title: "One-on-one training at Yin Yang Health",
+    lead: "Would you like to train one-on-one? You do that at Yin Yang Health: the training practice of David Otten and Roberto Djaló, one-on-one and outdoors, in the Amersfoort and Baarn area. Everything they do is public, from the members' handbook to every exercise card. Their site is in Dutch.",
     facts: {
       formLabel: "Format",
-      formValue: "One-on-one",
-      focusLabel: "Focus",
-      focusValue: "Muscle strengthening",
-      basisLabel: "Basis",
-      basisValue: "Research, not trends",
+      formValue: "One-on-one, outdoors",
+      focusLabel: "Area",
+      focusValue: "Amersfoort and Baarn",
+      basisLabel: "Coaches",
+      basisValue: "David and Roberto",
     },
-    principlesTitle: "How the training works",
+    whyTitle: "Why strength training",
+    why: "The Health Council of the Netherlands advises adults to do muscle- and bone-strengthening activities at least twice a week. Yin Yang Health turns that into a personal plan, with someone beside you who sees every rep and matches the weight to your day.",
+    principlesTitle: "How Yin Yang Health works",
     principles: [
       {
-        title: "Strength at the core",
-        body: "The Health Council of the Netherlands advises adults to do muscle- and bone-strengthening activities at least twice a week. That advice is the starting point: the major muscle groups, with exercises you can still do ten years from now.",
+        title: "Measure first",
+        body: "You start with a baseline assessment. It places you in one of the sixteen training profiles, A1 to D4: who it is for, where the focus lies and what the next step takes. Retests show whether you are progressing.",
       },
       {
-        title: "The dose, watched",
-        body: "We start from what you can handle now and build the load step by step. Beside you is someone who sees every rep, corrects technique and adjusts the weight to your day rather than to a schedule.",
+        title: "A programme per profile",
+        body: "Each profile comes with two workouts from the sixteen training programmes, set out step by step. The basis is strength training: squat, deadlift, bench press and row. Beginners start simpler, with standing up from a bench or a wall push-up.",
       },
       {
-        title: "Only what is supported",
-        body: "Every choice traces back to research, and that research is public in the library. Where the evidence is thin, we say so. No trends, no promises the science doesn't keep.",
+        title: "Nutrition and recovery included",
+        body: "Alongside the training there are three nutrition routes, Optimized, Guided and Complete, and you choose one together. Your recovery is tracked too: if you need more rest, the training is adjusted.",
       },
     ],
+    documentsTitle: "The documents",
+    documentsLead: "Read how Yin Yang Health works before you start. All seven documents are public and open as a PDF (in Dutch).",
+    documentsMeta: "{paginas} pages · version {versie}",
+    documentsLink: "Open the PDF",
+    libraryTitle: "Exercise library",
+    libraryLead: "The 31 exercises from the sixteen training programmes, grouped by movement pattern. Each name leads to the explanation on yinyanghealth.nl: which muscles do the work, why the exercise works and how to do it. The exercise card is the same explanation as a PDF (in Dutch).",
+    libraryCard: "Exercise card (PDF)",
+    libraryAll: "See the exercise library on yinyanghealth.nl",
     forWhomTitle: "Who it's for",
     forWhom: [
       "Your doctor or physiotherapist told you to get stronger, and you want to do it well and safely.",
       "You want to keep doing what matters to you: lifting, climbing stairs, playing on the floor with the grandchildren.",
       "You've been inactive for a while and want to start again, with someone keeping an eye on the pace.",
     ],
-    sourcesLabel: "From the library",
+    sourcesLabel: "From the research library",
     sources: [
       { label: "Momma et al. 2022: muscle-strengthening activity and risk of major diseases", slug: "spierversterkende-activiteit-risico-ernstige-aandoeningen" },
       { label: "Lee 2020: grip strength and cause-specific mortality in older adults", slug: "knijpkracht-en-sterfte-bij-ouderen" },
     ],
     boundaryTitle: "Limits of the training",
     boundary:
-      "REZA trains within sport and general health. We don't diagnose and don't treat medical conditions; the training does not replace physiotherapy. If you're under treatment, we align with what your doctor or physiotherapist advises.",
-    closing: "Wondering whether one-on-one training suits you? Send an email with your question or situation. You'll get a personal reply.",
-    cta: "Email to get acquainted",
-    ctaSecondary: "Read the research first",
-    microcopy: "We discuss rates and scheduling in the first conversation, once it's clear what suits you.",
+      "The training sits within sport and general health. There is no diagnosis and no treatment of medical conditions, and the training does not replace physiotherapy. If you are under treatment, check with your doctor or physiotherapist first.",
+    transparency:
+      "Yin Yang Health is an independent business, a partnership of David Otten and Roberto Djaló, with its own offering, rates and terms. You sign up through yinyanghealth.nl.",
+    closing: "Wondering whether one-on-one training suits you? On the Yin Yang Health site you'll find the rates and the free trial. Rather ask a question first? Email David and Roberto.",
+    cta: "Go to Yin Yang Health",
+    ctaSecondary: "See the exercise library",
+    microcopy: "You'll go to yinyanghealth.nl, the Yin Yang Health website.",
   },
   groepslessen: {
     meta: {
       title: "Outdoor group classes in Baarn and Amersfoort | REZA",
       description:
-        "Coached training, in a group and in the open air: Roberto Djaló's group classes at Open Air Baarn and Open Air Amersfoort. Rather one-on-one? REZA offers that too.",
+        "Coached training, in a group and in the open air: Roberto Djaló's group classes at Open Air Baarn and Open Air Amersfoort. Rather one-on-one? Yin Yang Health offers that.",
     },
     eyebrow: "Group classes",
     title: "Training together, outdoors and coached",
@@ -341,7 +353,7 @@ export const en: Dictionary = {
     personal: {
       eyebrow: "One-on-one training",
       title: "Rather one-on-one?",
-      body: "Want personal attention on every rep? REZA offers one-on-one training focused on getting stronger and based solely on research: the training a doctor or physiotherapist would recommend, with someone beside you who keeps an eye on the dose.",
+      body: "Want personal attention on every rep? Then train one-on-one at Yin Yang Health, the training practice of David Otten and Roberto: focused on getting stronger, outdoors, with someone beside you who keeps an eye on the dose.",
       linkLabel: "See one-on-one training",
     },
     transparency:
