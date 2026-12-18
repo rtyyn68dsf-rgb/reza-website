@@ -18,8 +18,14 @@ export const BRAND_RULES = {
   internalSubjectPrefix: "Nieuw Performance Profile",
   confirmationSubject: "Uw Performance Profile van REZA Health & Performance",
   senderName: "REZA Health & Performance",
-  bookingHosts: ["rezahealthandperformance.nl", "www.rezahealthandperformance.nl"] as readonly string[],
-  fallbackBookingUrl: "https://rezahealthandperformance.nl/nl/contact",
+  // 18-12-2026: de knop van het Performance Profile gaat naar het gratis proeftraject van Yin Yang Health.
+  bookingHosts: [
+    "rezahealthandperformance.nl",
+    "www.rezahealthandperformance.nl",
+    "yinyanghealth.nl",
+    "www.yinyanghealth.nl",
+  ] as readonly string[],
+  fallbackBookingUrl: "https://rezahealthandperformance.nl/nl/personal-training",
   privacyUrl: "https://rezahealthandperformance.nl/nl/privacy",
   allowDiagnostics: false,
   timingLabels: {
@@ -39,10 +45,10 @@ export const BRAND_RULES = {
       "Dank u voor het invullen van uw Performance Profile. Hieronder vindt u de uitkomst nog eens rustig op een rij.",
     actionHeading: "Aanbevolen eerste stap",
     followUp:
-      // 26-11-2026: de knop (bookingUrl) wijst naar /nl/contact, waar de groepslessen en de 1-op-1 training staan (REZA Fit vervalt).
-      "Wilt u met uw uitslag aan de slag onder begeleiding? Via de knop hieronder ziet u waar dat kan: samen sporten in een groepsles, of 1-op-1 training bij REZA. U kunt ook eenvoudig op deze e-mail antwoorden.",
+      // 18-12-2026: de knop (bookingUrl) wijst naar het gratis proeftraject van Yin Yang Health.
+      "Wilt u met uw uitslag aan de slag onder begeleiding? Via de knop hieronder start u het gratis proeftraject bij Yin Yang Health: 1-op-1 of 1-op-2 training met David Otten en Roberto Djaló, buiten in Amersfoort en Baarn. U kunt ook eenvoudig op deze e-mail antwoorden.",
     disclaimer:
-      "Dit profiel geeft algemene inzichten over training, voeding, gewoontes, prestatie en herstel op basis van uw eigen antwoorden. Het is geen medische diagnose of behandeling. Heeft u pijn, klachten of medische vragen, bespreek die dan met uw huisarts of een andere bevoegde zorgprofessional.",
+      "Dit profiel geeft een vermoedelijk vertrekpunt en inzichten over training, herstel en voeding op basis van uw eigen antwoorden. Het is geen medische diagnose of behandeling. Heeft u pijn, klachten of medische vragen, bespreek die dan met uw huisarts of een andere bevoegde zorgprofessional.",
     signature: ["Met vriendelijke groet,", "", "REZA Health & Performance", "rezahealthandperformance.nl"],
     footer:
       "U ontvangt deze eenmalige bevestiging omdat dit e-mailadres is ingevuld bij het Performance Profile op profiel.rezahealthandperformance.nl. Dit is geen nieuwsbrief. Heeft u het profiel niet zelf ingevuld, beantwoord dan deze e-mail; wij verwijderen uw gegevens dan. Hoe wij met uw gegevens omgaan, leest u in onze privacyverklaring:",

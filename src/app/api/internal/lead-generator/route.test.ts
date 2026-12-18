@@ -179,11 +179,11 @@ describe("POST /api/internal/lead-generator (Health)", () => {
     expect(mail.sendInternalLeadMail).not.toHaveBeenCalled();
   });
 
-  it("vervangt een boekingslink naar een vreemd domein door de contactpagina", async () => {
+  it("vervangt een boekingslink naar een vreemd domein door de 1-op-1-brugpagina", async () => {
     const p = payload();
     (p.profile as Record<string, unknown>).bookingUrl = "https://evil.example/phish";
     await POST(request(p));
-    expect(mail.sendInternalLeadMail.mock.calls[0][0].profile.bookingUrl).toBe("https://rezahealthandperformance.nl/nl/contact");
+    expect(mail.sendInternalLeadMail.mock.calls[0][0].profile.bookingUrl).toBe("https://rezahealthandperformance.nl/nl/personal-training");
   });
 
   it("geeft 504 bij een provider-timeout en stuurt dan geen bevestiging", async () => {
