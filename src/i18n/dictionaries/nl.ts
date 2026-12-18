@@ -4,7 +4,7 @@ import { errorCopy } from "../error-copy";
  * Nederlandse content, primaire taal.
  *
  * Koerswijziging 11 november 2026 (besluit Roberto Djaló), bijgesteld op
- * 26 november 2026: REZA geeft weer 1-op-1 training (REZA Fit vervalt). De site is een
+ * 26 november 2026: REZA geeft weer 1-op-1 training (REZA Fit vervalt); sinds 18-12-2026 loopt die via Yin Yang Health. De site is een
  * plek om te informeren, te inspireren en door te verwijzen:
  * - kennis: de onderzoeksbibliotheek (wekelijks aangevuld) en de artikelen
  *   (maandelijks), de bestemming van de Instagram-funnel;
@@ -13,7 +13,7 @@ import { errorCopy } from "../error-copy";
  * - in het verschiet (2028): indoor high performance training, bewust zonder
  *   datum, naam of details;
  * - wie wil sporten: groepslessen bij Open Air Baarn en Open Air Amersfoort,
- *   1-op-1 training bij REZA zelf, sinds 26-11-2026 (adressen in src/data/partners.ts).
+ *   1-op-1 training bij Yin Yang Health (sinds 18-12-2026, via /personal-training; src/data/yin-yang-health.ts).
  * Waar de dienst-copy van vóór 11-11-2026 terechtkwam: CONTENT_MIGRATION_LEDGER.md.
  *
  * Vaste regel: geen verzonnen prijzen, testimonials, keurmerken of
@@ -51,7 +51,7 @@ export const nl = {
         onderzoeken: "Openbare bibliotheek met onderzoek, in gewone taal",
         strengthTracker: "Het gezondheidscentrum in uw broekzak · zomer 2027",
         groepslessen: "Buiten sporten in Baarn en Amersfoort",
-        personalTraining: "Krachttraining op basis van onderzoek",
+        personalTraining: "Bij Yin Yang Health, 1-op-1 en buiten",
         overReza: "Wie erachter zit en waar REZA naartoe gaat",
       },
     },
@@ -187,7 +187,7 @@ export const nl = {
     groups: {
       eyebrow: "Samen sporten",
       title: "Liever zelf in beweging?",
-      lead: "Roberto geeft groepslessen in de buitenlucht, bij Open Air Baarn en Open Air Amersfoort: onder begeleiding, in een groep die op u rekent. Liever persoonlijk? REZA geeft 1-op-1 training, gericht op spierversterking en gebaseerd op onderzoek.",
+      lead: "Roberto geeft groepslessen in de buitenlucht, bij Open Air Baarn en Open Air Amersfoort: onder begeleiding, in een groep die op u rekent. Liever persoonlijk? Dan traint u 1-op-1 bij Yin Yang Health, de trainingspraktijk van David Otten en Roberto.",
       linkLabel: "Over de groepslessen",
       personalLabel: "Over 1-op-1 training",
     },
@@ -217,7 +217,7 @@ export const nl = {
     },
     /** Getoond aan bezoekers die van de uitslag van het Performance Profile komen (?bron=performance-profile). */
     profileNotice:
-      "Dank u voor het invullen van uw Performance Profile. Wilt u met uw uitslag aan de slag onder begeleiding? Kies hieronder: samen sporten in een groep, of 1-op-1 training bij REZA.",
+      "Dank u voor het invullen van uw Performance Profile. Wilt u met uw uitslag aan de slag onder begeleiding? Kies hieronder: samen sporten in een groep, of 1-op-1 training bij Yin Yang Health.",
     /** Openbaar contactadres (staat ook in de disclaimer). */
     emailLabel: "E-mail",
     email: "info@rezahealthandperformance.nl",
@@ -230,7 +230,7 @@ export const nl = {
       },
       personal: {
         title: "1-op-1",
-        description: "Persoonlijke training gericht op spierversterking, gebaseerd op onderzoek.",
+        description: "Persoonlijke krachttraining bij Yin Yang Health, buiten in de regio Amersfoort en Baarn.",
         linkLabel: "Bekijk de 1-op-1 training",
       },
     },
@@ -266,7 +266,7 @@ export const nl = {
         "De kennis staat voorop. De onderzoeksbibliotheek wordt elke week aangevuld en elke maand verschijnt er een nieuwe blog. Iedereen kan het lezen, zonder account en zonder verkooppraatje. Waar het bewijs dun is, staat dat erbij.",
         "Daarnaast bouwt REZA Health & Performance aan de REZA Strength Tracker: het gezondheidscentrum in uw broekzak, met training, voeding, wandelen en gezondheid in één app en een coach die meekijkt. Dat gebeurt samen met REZA Legal en REZA AI Solutions. De app wordt verwacht in de zomer van 2027.",
         "En we bereiden nog iets voor: Indoor High Performance Training. Daarover vertellen we meer in 2028.",
-        "Wie persoonlijk wil trainen, kan bij REZA terecht voor 1-op-1 training: gericht op spierversterking en uitsluitend gebaseerd op wat onderzoek laat zien. Daarnaast staat Roberto elke week op de vloer, in de groepslessen van Open Air Baarn en Open Air Amersfoort.",
+        "Wie persoonlijk wil trainen, kan terecht bij Yin Yang Health, de trainingspraktijk van David Otten en Roberto, voor 1-op-1 training in de buitenlucht. Daarnaast staat Roberto elke week op de vloer, in de groepslessen van Open Air Baarn en Open Air Amersfoort.",
       ],
     },
     naam: {
@@ -299,67 +299,80 @@ export const nl = {
    * websites van de locaties zelf.
    */
   /**
-   * 1-op-1 training (26-11-2026, besluit Roberto): terug op de site, smal
-   * gehouden. Spierversterking als kern, uitsluitend onderbouwd. Geen
-   * prijzen, locatie of namen van trainers tot die vaststaan; de enige
-   * richtlijnclaim is de Beweegrichtlijn van de Gezondheidsraad (2017).
+   * 1-op-1 training (18-12-2026, go-to-market, besluit Roberto): de 1-op-1 training
+   * loopt via Yin Yang Health, de vof van David Otten en Roberto Djaló. Deze pagina is
+   * de brug: wat Yin Yang Health te vertellen heeft, met elk begrip gelinkt naar de
+   * vindplaats op yinyanghealth.nl (src/data/yin-yang-health.ts). Namen en regio mogen
+   * genoemd worden (Roberto, 18-12-2026). Geen bedragen op deze site.
    */
   personalTraining: {
     meta: {
-      title: "1-op-1 krachttraining op basis van onderzoek | REZA",
+      title: "1-op-1 training bij Yin Yang Health in Amersfoort en Baarn | REZA",
       description:
-        "Persoonlijke training gericht op spierversterking en uitsluitend gebaseerd op onderzoek: de training die een arts of fysiotherapeut u zou aanraden, met iemand naast u die de dosis bewaakt.",
+        "Persoonlijke krachttraining, 1-op-1 en in de buitenlucht, bij Yin Yang Health van David Otten en Roberto Djaló. Met de documenten en de oefenbibliotheek: elke oefening met uitleg en oefenkaart.",
     },
     eyebrow: "1-op-1 training",
-    title: "Sterker worden, zoals het onderzoek het voorschrijft",
-    lead: "Uw arts of fysiotherapeut zegt het al jaren: werk aan uw spierkracht. REZA maakt daar een vast plan van. 1-op-1, gericht op spierversterking en uitsluitend gebaseerd op wat onderzoek laat zien.",
+    title: "1-op-1 training bij Yin Yang Health",
+    lead: "Wilt u persoonlijk trainen? Dat doet u bij Yin Yang Health: de trainingspraktijk van David Otten en Roberto Djaló, 1-op-1 en in de buitenlucht, in de regio Amersfoort en Baarn. Alles wat zij doen, staat openbaar, van het ledenboek tot elke oefenkaart.",
     facts: {
       formLabel: "Vorm",
-      formValue: "1-op-1",
-      focusLabel: "Focus",
-      focusValue: "Spierversterking",
-      basisLabel: "Basis",
-      basisValue: "Onderzoek, geen trends",
+      formValue: "1-op-1, buiten",
+      focusLabel: "Regio",
+      focusValue: "Amersfoort en Baarn",
+      basisLabel: "Trainers",
+      basisValue: "David en Roberto",
     },
-    principlesTitle: "Hoe de training werkt",
+    whyTitle: "Waarom krachttraining",
+    why: "De Gezondheidsraad adviseert volwassenen om minstens twee keer per week spier- en botversterkende activiteiten te doen. Yin Yang Health maakt daar een persoonlijk plan van, met iemand naast u die elke herhaling ziet en het gewicht afstemt op uw dag.",
+    principlesTitle: "Hoe Yin Yang Health werkt",
     principles: [
       {
-        title: "Spierversterking als kern",
-        body: "De Gezondheidsraad adviseert volwassenen om minstens twee keer per week spier- en botversterkende activiteiten te doen. Dat advies is het uitgangspunt: de grote spiergroepen, met oefeningen die u ook over tien jaar nog kunt doen.",
+        title: "Eerst meten",
+        body: "U begint met een nulmeting. Daaruit volgt een van de zestien trainingsprofielen, van A1 tot D4: voor wie het is, waar de focus ligt en wat er nodig is voor de volgende stap. Met hertests ziet u of u vooruitgaat.",
       },
       {
-        title: "De dosis bewaakt",
-        body: "We beginnen bij wat u nu aankunt en bouwen de belasting stap voor stap op. Naast u staat iemand die elke herhaling ziet, de techniek bijstuurt en het gewicht aanpast aan uw dag in plaats van aan een schema.",
+        title: "Een programma per profiel",
+        body: "Bij elk profiel horen twee trainingen uit de zestien trainingsprogramma's, stap voor stap uitgewerkt. De basis is krachttraining: squat, deadlift, bankdrukken en roeien. Wie begint, start eenvoudiger, met opstaan van een bank of een push-up tegen de muur.",
       },
       {
-        title: "Alleen wat onderbouwd is",
-        body: "Elke keuze is terug te voeren op onderzoek, en dat onderzoek staat openbaar in de bibliotheek. Waar het bewijs dun is, zeggen we dat. Geen trends, geen beloftes die de wetenschap niet waarmaakt.",
+        title: "Voeding en herstel erbij",
+        body: "Naast de training zijn er drie voedingsroutes, Optimized, Guided en Complete, waaruit u samen kiest. Ook uw herstel wordt gevolgd: heeft u meer rust nodig, dan wordt de training aangepast.",
       },
     ],
+    documentsTitle: "De documenten",
+    documentsLead: "Lees vooraf hoe Yin Yang Health werkt. Alle zeven documenten zijn openbaar en als pdf te openen.",
+    documentsMeta: "{paginas} pagina's · versie {versie}",
+    documentsLink: "Open de pdf",
+    libraryTitle: "Oefenbibliotheek",
+    libraryLead: "De 31 oefeningen uit de zestien trainingsprogramma's, per bewegingspatroon. Elke naam leidt naar de uitleg op yinyanghealth.nl: welke spieren het werk doen, waarom de oefening werkt en hoe u haar uitvoert. De oefenkaart is dezelfde uitleg als pdf.",
+    libraryCard: "Oefenkaart (pdf)",
+    libraryAll: "Bekijk de oefenbibliotheek op yinyanghealth.nl",
     forWhomTitle: "Voor wie",
     forWhom: [
       "U heeft van uw arts of fysiotherapeut gehoord dat u sterker moet worden, en wilt dat goed en veilig doen.",
       "U wilt blijven kunnen wat u belangrijk vindt: tillen, traplopen, met de kleinkinderen op de grond spelen.",
       "U heeft een tijd stilgezeten en wilt weer beginnen, met iemand die het tempo bewaakt.",
     ],
-    sourcesLabel: "Uit de bibliotheek",
+    sourcesLabel: "Uit de onderzoeksbibliotheek",
     sources: [
       { label: "Momma e.a. 2022: spierversterkende activiteit en risico op ernstige aandoeningen", slug: "spierversterkende-activiteit-risico-ernstige-aandoeningen" },
       { label: "Lee 2020: knijpkracht en ziektespecifieke sterfte bij ouderen", slug: "knijpkracht-en-sterfte-bij-ouderen" },
     ],
     boundaryTitle: "Grenzen van de training",
     boundary:
-      "REZA traint binnen sport en algemene gezondheid. We stellen geen diagnoses en behandelen geen medische aandoeningen; de training vervangt geen fysiotherapie. Bent u onder behandeling, dan stemmen we af met wat uw arts of fysiotherapeut adviseert.",
-    closing: "Benieuwd of 1-op-1 training bij u past? Stuur een e-mail met uw vraag of situatie. U krijgt een persoonlijk antwoord.",
-    cta: "Mail voor een kennismaking",
-    ctaSecondary: "Lees eerst het onderzoek",
-    microcopy: "Tarieven en planning bespreken we in de kennismaking, zodra duidelijk is wat bij u past.",
+      "De training valt binnen sport en algemene gezondheid. Er worden geen diagnoses gesteld en geen medische aandoeningen behandeld, en de training vervangt geen fysiotherapie. Bent u onder behandeling, overleg dan eerst met uw arts of fysiotherapeut.",
+    transparency:
+      "Yin Yang Health is een zelfstandige onderneming, een vof van David Otten en Roberto Djaló, met een eigen aanbod, eigen tarieven en eigen voorwaarden. Aanmelden gaat via yinyanghealth.nl.",
+    closing: "Benieuwd of 1-op-1 training bij u past? Op de site van Yin Yang Health vindt u de tarieven en het gratis proeftraject. Liever eerst een vraag stellen? Mail David en Roberto.",
+    cta: "Naar Yin Yang Health",
+    ctaSecondary: "Bekijk de oefenbibliotheek",
+    microcopy: "U gaat naar yinyanghealth.nl, de site van Yin Yang Health.",
   },
   groepslessen: {
     meta: {
       title: "Groepslessen buiten in Baarn en Amersfoort | REZA",
       description:
-        "Sporten onder begeleiding, in een groep en in de buitenlucht: de groepslessen van Roberto Djaló bij Open Air Baarn en Open Air Amersfoort. Liever 1-op-1? Dat kan ook bij REZA.",
+        "Sporten onder begeleiding, in een groep en in de buitenlucht: de groepslessen van Roberto Djaló bij Open Air Baarn en Open Air Amersfoort. Liever 1-op-1? Dat kan bij Yin Yang Health.",
     },
     eyebrow: "Groepslessen",
     title: "Samen sporten, buiten en onder begeleiding",
@@ -404,7 +417,7 @@ export const nl = {
     personal: {
       eyebrow: "1-op-1 training",
       title: "Liever 1-op-1?",
-      body: "Wilt u persoonlijke aandacht voor elke herhaling? REZA geeft 1-op-1 training, gericht op sterker worden en uitsluitend gebaseerd op onderzoek: de training die een arts of fysiotherapeut u zou aanraden, met iemand naast u die de dosis bewaakt.",
+      body: "Wilt u persoonlijke aandacht voor elke herhaling? Dan traint u 1-op-1 bij Yin Yang Health, de trainingspraktijk van David Otten en Roberto: gericht op sterker worden, in de buitenlucht, met iemand naast u die de dosis bewaakt.",
       linkLabel: "Bekijk de 1-op-1 training",
     },
     transparency:

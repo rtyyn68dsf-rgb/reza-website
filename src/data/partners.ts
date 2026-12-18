@@ -3,8 +3,9 @@
  * 11 november 2026, besluit Roberto Djaló).
  *
  * Groepslessen buiten: Open Air Baarn en Open Air Amersfoort, waar Roberto
- * zelf lesgeeft. REZA Fit vervalt (26-11-2026): 1-op-1 training staat op de
- * eigen pagina /personal-training.
+ * zelf lesgeeft. REZA Fit vervalt (26-11-2026). 1-op-1 training loopt sinds
+ * 18-12-2026 via Yin Yang Health: brugpagina /personal-training, adressen in
+ * src/data/yin-yang-health.ts.
  *
  * Eén bron voor naam en adres, zodat een gewijzigde URL op één plek wordt
  * aangepast. De adressen zijn aangeleverd door Roberto op 11-11-2026; vanuit
