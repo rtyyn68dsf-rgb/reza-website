@@ -1,4 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import { createElement } from "react";
+import { afterEach, describe, expect, it } from "vitest";
+import { PerformanceProfileCard } from "@/components/performance-profile/PerformanceProfileCta";
 import {
   PERFORMANCE_PROFILE,
   PERFORMANCE_PROFILE_INSTAGRAM_BIO_URL,
@@ -20,6 +23,31 @@ describe("performance-profile", () => {
 
   it("gebruikt de definitieve naam, knoptekst en u-vorm", () => {
     expect(PERFORMANCE_PROFILE.cta).toBe("Maak mijn Performance Profile");
-    expect(PERFORMANCE_PROFILE.support).toBe("Ontdek in 4 minuten welke factor uw vooruitgang nu begrenst.");
+    expect(PERFORMANCE_PROFILE.support).toBe("Ontdek in zes minuten waar uw route naar een sterker lichaam begint.");
+  });
+
+  afterEach(() => cleanup());
+
+  it("slotblok onder een onderzoek: eigen kop, koppelzin en link per onderzoek (18-12-2026)", () => {
+    render(
+      createElement(PerformanceProfileCard, {
+        placement: "onderzoek_creatine-test",
+        title: "Wat betekent dit voor u?",
+        lead: "Dit onderzoek zegt iets over groepen mensen.",
+      }),
+    );
+    expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Wat betekent dit voor u?");
+    expect(screen.getByText("Dit onderzoek zegt iets over groepen mensen.")).toBeTruthy();
+    const link = screen.getByRole("link", { name: PERFORMANCE_PROFILE.cta }) as HTMLAnchorElement;
+    expect(new URL(link.href).searchParams.get("utm_content")).toBe("onderzoek_creatine-test");
+  });
+
+  it("beschrijft het profiel van 18-12-2026: zes minuten, Yin Yang-methode, gezondheid blijft op het apparaat", () => {
+    const { container } = render(createElement(PerformanceProfileCard, { placement: "test" }));
+    const text = container.textContent ?? "";
+    expect(text).toContain("ongeveer 6 minuten");
+    expect(text).toContain("methode van Yin Yang Health");
+    expect(text).toContain("verlaten uw apparaat niet");
+    expect(text).not.toMatch(/4 minuten/);
   });
 });

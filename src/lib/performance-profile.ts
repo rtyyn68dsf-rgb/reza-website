@@ -1,5 +1,6 @@
 /*
- * Performance Profile (24-09-2026): de online vragenlijst van vier minuten
+ * Performance Profile (24-09-2026; sinds 18-12-2026 op de Yin Yang-methode V7):
+ * de online vragenlijst van zes minuten
  * op profiel.rezahealthandperformance.nl (apart Vercel-project, zelfde
  * merk). Eén bron voor naam, knoptekst, ondersteunende zin en de link met
  * per plaatsing een eigen `utm_content`.
@@ -30,7 +31,7 @@ function resolveBaseUrl(): string {
 export const PERFORMANCE_PROFILE = {
   name: "Performance Profile",
   cta: "Maak mijn Performance Profile",
-  support: "Ontdek in 4 minuten welke factor uw vooruitgang nu begrenst.",
+  support: "Ontdek in zes minuten waar uw route naar een sterker lichaam begint.",
   baseUrl: resolveBaseUrl(),
 } as const;
 
