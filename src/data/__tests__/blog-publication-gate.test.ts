@@ -46,14 +46,15 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("publiceert precies dertien tweetalige, gereviewde artikelen en heeft geen concepten achter de poort", () => {
+  it("publiceert precies dertien tweetalige, gereviewde artikelen en houdt drie concepten achter de poort", () => {
     // 01-11-2026: novembereditie (zwaar of licht tillen) van review naar published; merge van de PR is het akkoord.
     // 13-11-2026: tweede novemberartikel (spierverlies vanaf dertig en de feestdagen) gepubliceerd na lezing en akkoord van Roberto.
     // 14-12-2026: vier artikelen (volle agenda, trainingspauze, goede voornemens, trainingsschema van ChatGPT)
     // gepubliceerd op verzoek en met akkoord van Roberto.
     // 17-12-2026: jaaroverzicht "Wat er in 2026 veranderde in fitness" gepubliceerd op verzoek van Roberto.
-    expect(blogPosts).toHaveLength(13);
-    expect(draftBlogPosts).toHaveLength(0);
+    // 19-12-2026: drie concepten (afvallen, avondtraining, beweegpauzes); wachten op lezing door Roberto.
+    expect(blogPosts).toHaveLength(16);
+    expect(draftBlogPosts).toHaveLength(3);
     expect(blogPosts.filter((post) => post.status === "review")).toEqual([]);
     expect(publishedBlogPosts).toHaveLength(13);
 
@@ -396,5 +397,54 @@ describe("maandeditie november 2026: zwaar of licht tillen", () => {
     expect(`${tekst}\n${en}`).not.toMatch(/[—–]/);
     // 01-11-2026: "8 tot 12 herhalingen" staat niet in het abstract van Schoenfeld 2021 (PMID 33671664).
     expect(`${tekst}\n${en}`).not.toMatch(/8 (tot|to) 12/);
+  });
+});
+
+describe("concepten van 19 december 2026", () => {
+  const SLUGS = [
+    "afvallen-met-of-zonder-medicatie-krachttraining",
+    "s-avonds-trainen-en-slaap",
+    "beweegpauzes-op-het-werk-hoofd-en-nek",
+  ];
+
+  it("blijven achter de poort: geen pagina, geen sitemap", () => {
+    expect(draftBlogPosts.map((post) => post.slug)).toEqual(SLUGS);
+    const urls = sitemap().map((entry) => entry.url);
+    for (const slug of SLUGS) {
+      expect(getPublishedBlogPost(slug)).toBeUndefined();
+      expect(urls.some((url) => url.endsWith(`/blog/${slug}`))).toBe(false);
+    }
+  });
+
+  it("linken alleen naar gepubliceerde artikelen, bestaande onderzoeken en pagina's in de eigen taal", () => {
+    const evidence = new Set(studies.map((s) => s.slug));
+    for (const post of draftBlogPosts) {
+      for (const slug of post.gerelateerdeSlugs) expect(getPublishedBlogPost(slug), slug).toBeDefined();
+      for (const locale of ["nl", "en"] as const) {
+        const tekst = post.inhoud.map((alinea) => alinea[locale]).join("\n");
+        for (const { href } of extractLinks(tekst)) {
+          if (href.startsWith("https://")) {
+            expect(locale).toBe("nl");
+            expect(href).toBe(post.profielCtaUrl);
+            continue;
+          }
+          expect(href.startsWith(`/${locale}/`), href).toBe(true);
+          const blog = href.match(/\/blog\/([^/]+)$/);
+          const studie = href.match(/\/onderzoeken\/([^/]+)$/);
+          if (blog) expect(getPublishedBlogPost(blog[1]), href).toBeDefined();
+          else if (studie) expect(evidence.has(studie[1]), href).toBe(true);
+          else expect([`/${locale}/groepslessen`, `/${locale}/personal-training`]).toContain(href);
+        }
+      }
+    }
+  });
+
+  it("gebruiken de u-vorm en geen gedachtestreepjes", () => {
+    for (const post of draftBlogPosts) {
+      const nl = [post.titel.nl, post.samenvatting.nl, ...post.inhoud.map((a) => a.nl)].join("\n");
+      const en = post.inhoud.map((a) => a.en).join("\n");
+      expect(nl).not.toMatch(/\b(je|jou|jouw)\b/i);
+      expect(`${nl}\n${en}`).not.toMatch(/[—–]/);
+    }
   });
 });
