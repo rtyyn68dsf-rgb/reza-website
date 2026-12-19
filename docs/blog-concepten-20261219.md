@@ -1,8 +1,7 @@
 # Drie blogconcepten: afvallen, avondtraining en beweegpauzes
 
 Datum: 19 december 2026. Handmatig in een Claude-sessie, op basis van een onderzoekssamenvatting die Roberto aanleverde.
-**Status (19-12-2026, na lezing en akkoord van Roberto): avondtraining en beweegpauzes gepubliceerd. Het afvalartikel blijft
-`draft` tot beslispunt 1 is bevestigd.** Het volledige dossier met 17 studies is niet aangeleverd; alleen de
+**Status: alle drie gepubliceerd op 19-12-2026 na lezing en akkoord van Roberto.** Het volledige dossier met 17 studies is niet aangeleverd; alleen de
 samenvatting. Wat hieronder staat, is daarom opnieuw bij de bron gecontroleerd.
 
 | Slug | Titel (NL) | Nieuwe bronnen (PMID) |
@@ -39,7 +38,8 @@ samenvatting. Wat hieronder staat, is daarom opnieuw bij de bron gecontroleerd.
 ## ⚠️ Beslispunten voor Roberto
 
 1. **Geneesmiddel op een commerciële site.** Publieksreclame voor receptgeneesmiddelen is verboden (Geneesmiddelenwet). Het
-   artikel noemt de stofnaam één keer, beveelt niets aan en verwijst naar de arts. Laat dit vóór publicatie juridisch nalezen.
+   artikel noemt de stofnaam één keer, beveelt niets aan en verwijst naar de arts. Juridisch akkoord van Roberto op
+   19-12-2026, met de stofnaam in de tekst.
 2. **Ik-vorm:** het slaapartikel bevat één zin "Dat is mijn lezing". Bevestigd met het akkoord van 19-12-2026.
 3. **Bibliotheekrecord gecorrigeerd (akkoord Roberto, 19-12-2026).** `caloriebeperking-training-vetvrije-skeletspiermassa` zei dat
    krachttraining vetvrije massa beter behield dan cardio. Het abstract (PMID 42144246) meldt geen significant verschil tussen

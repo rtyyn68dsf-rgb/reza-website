@@ -2009,7 +2009,7 @@ export const blogPosts: BlogPost[] = [
     gepubliceerdOp: "2026-12-17",
     laatstBijgewerktOp: "2026-12-17",
   },
-  // ---- Concept 19-12-2026: krachttraining tijdens afvallen, met of zonder medicatie. Niet gepubliceerd; gelezen door Roberto, wacht op juridische bevestiging (Geneesmiddelenwet). ----
+  // ---- Concept 19-12-2026: krachttraining tijdens afvallen, met of zonder medicatie. ----
   // Bronnen: PubMed-abstracts gelezen op 19-12-2026; van Green 2026 ook de volledige tekst (leeftijd, begeleiding, belangen).
   {
     slug: "afvallen-met-of-zonder-medicatie-krachttraining",
@@ -2115,7 +2115,25 @@ export const blogPosts: BlogPost[] = [
     ],
     profielCtaUrl:
       "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_afvallen_spierbehoud",
-    status: "draft",
+    status: "published",
+    // Gepubliceerd 19-12-2026 na lezing en juridisch akkoord van Roberto Djaló (Geneesmiddelenwet). Cijfers tegen de bronnen en Engels tegen Nederlands gecontroleerd door de redactie.
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-12-19",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: {
+        nl: "De nieuwe studie had 120 deelnemers van 50 tot 70 jaar zonder diabetes of hart- en vaatziekte, die onder begeleiding trainden; de fabrikant leverde het medicijn. Vetvrije massa is niet hetzelfde als spiermassa. De percentages per middel komen grotendeels uit verschillende studies en zijn niet rechtstreeks te vergelijken. Van die overzichtsstudie is alleen de samenvatting gelezen.",
+        en: "The new trial had 120 participants aged 50 to 70 without diabetes or cardiovascular disease, who trained under supervision; the manufacturer supplied the drug. Lean mass is not the same as muscle mass. The percentages per drug largely come from different studies and cannot be compared directly. Only the abstract of that review was read.",
+      },
+      medischeDisclaimer: {
+        nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch-, voedings- of trainingsadvies, geen aanbeveling van een geneesmiddel en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Bespreek medicatie altijd met uw arts en overleg ook voordat u met krachttraining begint als u medicijnen gebruikt of een aandoening heeft.",
+        en: "This article is intended solely as general educational information. It is not medical, nutritional or training advice, does not recommend any medicine and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Always discuss medication with your doctor, and also check before starting strength training if you take medication or have a medical condition.",
+      },
+    },
+    gepubliceerdOp: "2026-12-19",
+    laatstBijgewerktOp: "2026-12-19",
   },
   // ---- 19-12-2026: 's avonds trainen en slaap. ----
   // Bronnen: alleen de PubMed-abstracts gelezen op 19-12-2026.
