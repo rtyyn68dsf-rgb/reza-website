@@ -28,9 +28,11 @@ describe("NIEUW-markering", () => {
     }
   });
 
-  it("de ronde van 17 december markeert alleen haar acht records; eerdere records zijn niet meer nieuw", () => {
+  it("de correctie van 19 december markeert alleen het herziene record; eerdere records zijn niet meer nieuw", () => {
     const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug).sort();
-    expect(slugs).toEqual([
+    expect(slugs).toEqual(["caloriebeperking-training-vetvrije-skeletspiermassa"]);
+    // De acht records van de ronde van 17 december blijven opgenomen, maar zijn niet meer nieuw.
+    for (const slug of [
       "creatine-krachttraining-sit-to-stand-middelbaar-oud-2026",
       "creatine-umbrella-review-gezondheid-prestatie-2026",
       "geavanceerde-krachttrainingsmethoden-netwerk-meta-analyse-2026",
@@ -39,7 +41,11 @@ describe("NIEUW-markering", () => {
       "krachttraining-vrouwen-levensloop-kracht-lichaamssamenstelling-2026",
       "laagintensief-duurtraining-conditie-cardiometabool-werkende-volwassenen-2026",
       "slaapkwaliteit-niet-medicamenteuze-interventies-50-plus-netwerk-2026",
-    ]);
+    ]) {
+      const record = studies.find((s) => s.slug === slug);
+      expect(record?.lastUpdated, slug).toBe("2026-12-17");
+      expect(record && isNieuwInLaatsteRonde(record), slug).toBe(false);
+    }
     // De vier records van de ronde van 14 december blijven opgenomen, maar zijn niet meer nieuw.
     for (const slug of [
       "buiten-bewegen-depressieve-klachten-2026",

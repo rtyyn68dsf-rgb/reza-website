@@ -43,8 +43,8 @@ samenvatting. Wat hieronder staat, is daarom opnieuw bij de bron gecontroleerd.
 3. **Bibliotheekrecord gecorrigeerd (akkoord Roberto, 19-12-2026).** `caloriebeperking-training-vetvrije-skeletspiermassa` zei dat
    krachttraining vetvrije massa beter behield dan cardio. Het abstract (PMID 42144246) meldt geen significant verschil tussen
    trainingsvormen. Samenvatting, beperking en praktijktekst zijn in beide talen aangepast; de leeslaag klopte al. `lastUpdated`
-   is 2026-12-19. `LIBRARY_LAST_UPDATED` en `EVIDENCE_PUBLICATION_VERSION` staan nog op 17-12; bij de merge op de mergedatum
-   zetten. Let op: het label "Nieuw" verdwijnt dan bij de records van 17-12.
+   is 2026-12-19. Live sinds 19-12-2026 (PR #139). `LIBRARY_LAST_UPDATED` en `EVIDENCE_PUBLICATION_VERSION` daarna op
+   verzoek van Roberto op 19-12 gezet. Het label "Nieuw" staat nu alleen bij dit herziene record.
 
 ## Publiceren
 
