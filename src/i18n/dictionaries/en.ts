@@ -451,7 +451,7 @@ export const en: Dictionary = {
       folioTitle: "State of the library",
       folioStatus: "Live from the data",
       newLabel: "New",
-      newValue: "{count} added on {date}",
+      newValue: "{count} added or revised on {date}",
       newLink: "See what is new",
       pillarsLabel: "By pillar",
       distributionLabel: "Distribution by strength of evidence",

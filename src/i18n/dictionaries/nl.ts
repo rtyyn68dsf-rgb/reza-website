@@ -535,7 +535,7 @@ export const nl = {
       folioTitle: "Stand van de bibliotheek",
       folioStatus: "Live uit de data",
       newLabel: "Nieuw",
-      newValue: "{count} toegevoegd op {date}",
+      newValue: "{count} toegevoegd of herzien op {date}",
       newLink: "Bekijk wat er nieuw is",
       pillarsLabel: "Per pijler",
       distributionLabel: "Verdeling naar bewijskracht",
