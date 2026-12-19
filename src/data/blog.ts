@@ -2009,6 +2009,312 @@ export const blogPosts: BlogPost[] = [
     gepubliceerdOp: "2026-12-17",
     laatstBijgewerktOp: "2026-12-17",
   },
+  // ---- Concept 19-12-2026: krachttraining tijdens afvallen, met of zonder medicatie. Niet gepubliceerd; wacht op lezing door Roberto. ----
+  // Bronnen: PubMed-abstracts gelezen op 19-12-2026; van Green 2026 ook de volledige tekst (leeftijd, begeleiding, belangen).
+  {
+    slug: "afvallen-met-of-zonder-medicatie-krachttraining",
+    categorie: { nl: "Krachttraining & Voeding", en: "Strength Training & Nutrition" },
+    titel: {
+      nl: "Afvallen met of zonder afslankspuit: waarom uw spieren mee moeten trainen",
+      en: "Losing weight with or without medication: why your muscles need training too",
+    },
+    samenvatting: {
+      nl: "Wie veel gewicht verliest, verliest niet alleen vet. Een nieuwe studie bij mensen van 50 tot 70 jaar laat zien wat krachttraining daaraan verandert, en wat niet.",
+      en: "People who lose a lot of weight do not lose only fat. A new trial in people aged 50 to 70 shows what strength training changes about that, and what it does not.",
+    },
+    auteur: {
+      naam: "Roberto",
+      rol: { nl: "Oprichter, REZA Health & Performance", en: "Founder, REZA Health & Performance" },
+    },
+    seoTitle: {
+      nl: "Afvallen en spierbehoud: wat krachttraining doet | REZA Health & Performance",
+      en: "Weight loss and muscle: what strength training does | REZA Health & Performance",
+    },
+    seoDescription: {
+      nl: "Met krachttraining bleef in een nieuwe studie ongeveer 1 kilo meer vetvrije massa behouden en nam de kracht toe. Wat dat betekent als u afvalt.",
+      en: "In a new trial, strength training preserved about 1 kilo more lean mass and strength went up. What that means if you are losing weight.",
+    },
+    ogImage: "/og/reza-og-nl.png",
+    inhoud: [
+      {
+        nl: "De weegschaal geeft één getal. Dat getal zegt niet wat u kwijt bent. Wie flink afvalt, verliest vooral vet, maar ook een deel vetvrije massa, en daar horen uw spieren bij. Door de medicijnen die in de volksmond afslankspuit heten, stellen meer mensen de vraag hoe erg dat is en wat u eraan kunt doen.",
+        en: "The scale gives you one number. That number does not tell you what you have lost. People who lose a lot of weight lose mostly fat, but also some lean mass, and that includes muscle. Because of the new weight-loss injections, more people are asking how much that matters and what they can do about it.",
+      },
+      {
+        nl: "Dit artikel gaat over training. Of medicatie bij u past, bespreekt u met uw arts. Wij raden geen medicijn aan en ook geen medicijn af.",
+        en: "This article is about training. Whether medication is right for you is something to discuss with your doctor. We do not recommend any medicine, nor advise against one.",
+      },
+      { nl: "## Wat de nieuwe studie liet zien", en: "## What the new trial showed" },
+      {
+        nl: "Green en collega's volgden 120 volwassenen met overgewicht of obesitas, 50 tot 70 jaar oud en gemiddeld bijna 58. Iedereen kreeg 40 weken lang tirzepatide. De helft deed daarnaast drie keer per week krachttraining onder begeleiding, de andere helft hield het gewone leven aan. Het lot bepaalde wie in welke groep kwam.",
+        en: "Green and colleagues followed 120 adults with overweight or obesity, aged 50 to 70 and almost 58 on average. Everyone received tirzepatide for 40 weeks. Half of them also did supervised strength training three times a week, while the other half carried on as usual. Who ended up in which group was decided at random.",
+      },
+      {
+        nl: "Beide groepen vielen ruim 22 kilo af. Op de weegschaal was er dus geen verschil. Daaronder wel: zonder training ging er 4,67 kilo vetvrij weefsel af, met training 3,57 kilo. Dat scheelt ongeveer 1 kilo.",
+        en: "Both groups lost just over 22 kilos, so the scale showed no difference. Underneath there was one: without training people lost 4.67 kilos of lean tissue, with training 3.57 kilos. That is a difference of about 1 kilo.",
+      },
+      {
+        nl: "Bij kracht was het contrast groter. Wie niet trainde, werd zwakker: bij het strekken van de benen ging er 4,42 kilo af. Wie wel trainde, werd sterker, met 5,88 kilo erbij op dezelfde oefening, terwijl het lichaamsgewicht net zo hard daalde.",
+        en: "The contrast in strength was larger. Those who did not train became weaker, losing 4.42 kilos on the leg extension. Those who did train became stronger, gaining 5.88 kilos on the same exercise, while their body weight fell just as fast.",
+      },
+      { nl: "## En zonder medicatie?", en: "## And without medication?" },
+      {
+        nl: "Daar wijst het onderzoek dezelfde kant op. Deller en collega's bundelden in 2026 34 gerandomiseerde studies met 1.455 mensen met overgewicht die minder aten. Wie daarbij ook trainde, hield gemiddeld 0,87 kilo meer vetvrije massa over. Krachttraining en de combinatie met duurtraining kwamen er het gunstigst uit, maar het verschil tussen de trainingsvormen was niet overtuigend. Het onderzoek staat in onze bibliotheek onder [afvallen, training en vetvrije massa](/nl/onderzoeken/caloriebeperking-training-vetvrije-skeletspiermassa).",
+        en: "The research there points in the same direction. In 2026, Deller and colleagues pooled 34 randomised trials in 1,455 people with overweight who were eating less. Those who also exercised kept 0.87 kilos more lean mass on average. Strength training and its combination with endurance training had the most favourable estimates, but the difference between types of training was not convincing. The study is in our library under [weight loss, training and lean mass](/en/onderzoeken/caloriebeperking-training-vetvrije-skeletspiermassa).",
+      },
+      {
+        nl: "Genoeg eiwit helpt ook, al is het effect kleiner dan vaak wordt beweerd: gemiddeld 0,26 kilo extra behoud in [33 studies](/nl/onderzoeken/hogere-eiwitinname-vetvrije-massa-bij-afvallen-2026). Meer daarover leest u in ons artikel over [eiwitinname](/nl/blog/eiwitinname-hoeveelheid-timing).",
+        en: "Enough protein helps too, although the effect is smaller than often claimed: 0.26 kilos of extra lean mass preserved on average across [33 trials](/en/onderzoeken/hogere-eiwitinname-vetvrije-massa-bij-afvallen-2026). Read more in our article on [protein intake](/en/blog/eiwitinname-hoeveelheid-timing).",
+      },
+      { nl: "## Kost medicatie meer spier dan gewoon afvallen?", en: "## Does medication cost more muscle than dieting?" },
+      {
+        nl: "Dat is nog niet duidelijk. Eisa en Barood vergeleken in 2026 20 gerandomiseerde studies. Van het verloren gewicht was bij de medicijnen 25 tot 39 procent vetvrije massa, afhankelijk van het middel. Bij een leefstijlprogramma was dat ongeveer 26 procent, en bij een leefstijlprogramma met krachttraining 17,5 procent.",
+        en: "That is not clear yet. In 2026, Eisa and Barood compared 20 randomised trials. With the medicines, 25 to 39 percent of the weight lost was lean mass, depending on the drug. With a lifestyle programme it was about 26 percent, and with a lifestyle programme that included strength training 17.5 percent.",
+      },
+      {
+        nl: "Die percentages komen grotendeels uit verschillende studies met verschillende deelnemers. U kunt ze dus niet zomaar naast elkaar leggen alsof het één wedstrijd was.",
+        en: "Those percentages largely come from different trials with different participants. So you cannot simply line them up as if it had been one contest.",
+      },
+      { nl: "## Wat dit niet zegt", en: "## What this does not say" },
+      {
+        nl: "Vetvrije massa is niet hetzelfde als spier. De scan telt ook water en organen mee. Krachttraining remde het verlies in de nieuwe studie, maar voorkwam het niet. De deelnemers hadden geen diabetes of hart- en vaatziekte en trainden drie keer per week een uur met een begeleider. Of minder training hetzelfde doet, is hier niet onderzocht. Ook weten we niet of die ene kilo jaren later verschil maakt.",
+        en: "Lean mass is not the same as muscle. The scan also counts water and organs. In the new trial, strength training slowed the loss but did not prevent it. Participants had no diabetes or cardiovascular disease and trained for an hour three times a week with a supervisor. Whether less training does the same was not tested here. Nor do we know whether that one kilo makes a difference years later.",
+      },
+      {
+        nl: "Goed om te weten: fabrikant Eli Lilly leverde het medicijn, las het onderzoeksplan en een conceptversie van het artikel. Volgens de onderzoekers had het bedrijf geen rol in de uitvoering. Enkele auteurs kregen eerder sprekersvergoedingen van fabrikanten van deze middelen.",
+        en: "Good to know: the manufacturer, Eli Lilly, supplied the drug and reviewed the protocol and a draft of the paper. According to the researchers the company had no role in conducting the trial. Several authors have received speaker fees from manufacturers of these medicines.",
+      },
+      { nl: "## Eén stap voor morgen", en: "## One step for tomorrow" },
+      {
+        nl: "Bent u aan het afvallen? Zet dan twee vaste momenten voor krachttraining in uw agenda en schrijf per oefening op welk gewicht u gebruikt. Blijft dat gelijk of gaat het omhoog terwijl de weegschaal daalt, dan weet u iets wat de weegschaal niet laat zien. Twee keer is een haalbaar begin en niet de hoeveelheid uit de studie. Hoe weinig al zin heeft, leest u in ons artikel over [de minimale dosis krachttraining](/nl/blog/minimale-effectieve-dosis-krachttraining).",
+        en: "Are you losing weight? Put two fixed strength sessions in your diary and write down the weight you use for each exercise. If that holds steady or goes up while the scale goes down, you know something the scale does not show. Twice a week is a manageable start, not the amount used in the trial. How little is already worthwhile is covered in our article on [the minimum dose of strength training](/en/blog/minimale-effectieve-dosis-krachttraining).",
+      },
+      { nl: "## Wanneer u eerst overlegt", en: "## When to check first" },
+      {
+        nl: "Gebruikt u afslankmedicatie of andere medicijnen, eet u door de medicatie erg weinig, voelt u zich duizelig of zwak, of heeft u een aandoening? Overleg dan met uw arts voordat u begint met krachttraining. Verander nooit zelf iets aan uw medicatie op basis van een artikel.",
+        en: "Are you taking weight-loss medication or other medicines, eating very little because of it, feeling dizzy or weak, or do you have a medical condition? Then talk to your doctor before you start strength training. Never change your medication because of an article.",
+      },
+      {
+        nl: "Dit artikel is algemene uitleg en geen medisch advies. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_afvallen_spierbehoud). Wilt u trainen onder begeleiding? Kijk dan bij de [groepslessen](/nl/groepslessen) of de [1-op-1 training](/nl/personal-training).",
+        en: "This article is general education, not medical advice. Would you like to train with a coach? See the [group classes](/en/groepslessen) or [one-on-one training](/en/personal-training).",
+      },
+    ],
+    gerelateerdeSlugs: ["eiwitinname-hoeveelheid-timing", "minimale-effectieve-dosis-krachttraining"],
+    evidenceSlugs: ["caloriebeperking-training-vetvrije-skeletspiermassa", "hogere-eiwitinname-vetvrije-massa-bij-afvallen-2026"],
+    aanvullendeBronnen: [
+      {
+        citaat: "Green DJ, Haynes A, Underwood DR, Winterton ER, et al. Resistance exercise to attenuate lean mass loss during tirzepatide therapy for obesity: a randomized controlled trial. Nat Med 2026 (online 9 november 2026).",
+        doi: "10.1038/s41591-026-04752-5",
+        pmid: "43003902",
+      },
+      {
+        citaat: "Eisa N, Barood O. Lean Mass Changes With Incretin Therapy Versus Lifestyle Intervention: A Systematic Review and Meta-Analysis of Randomised Controlled Trials. Diabetes Obes Metab 2026;28(6):4818-4827.",
+        doi: "10.1111/dom.70666",
+        pmid: "41877354",
+      },
+    ],
+    profielCtaUrl:
+      "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_afvallen_spierbehoud",
+    status: "draft",
+  },
+  // ---- Concept 19-12-2026: 's avonds trainen en slaap. Niet gepubliceerd; wacht op lezing door Roberto. ----
+  // Bronnen: alleen de PubMed-abstracts gelezen op 19-12-2026.
+  {
+    slug: "s-avonds-trainen-en-slaap",
+    categorie: { nl: "Herstel & Slaap", en: "Recovery & Sleep" },
+    titel: {
+      nl: "Alleen 's avonds tijd om te trainen? Dit weten we over uw slaap",
+      en: "Only have time to train in the evening? What we know about your sleep",
+    },
+    samenvatting: {
+      nl: "'s Avonds trainen zou slecht zijn voor de nachtrust. Nieuwe overzichtsstudies vinden daar weinig bewijs voor, al spreken ze elkaar op één punt tegen.",
+      en: "Evening training is said to be bad for sleep. New reviews find little evidence for that, although they contradict each other on one point.",
+    },
+    auteur: {
+      naam: "Roberto",
+      rol: { nl: "Oprichter, REZA Health & Performance", en: "Founder, REZA Health & Performance" },
+    },
+    seoTitle: {
+      nl: "'s Avonds trainen en slaap: wat we weten | REZA Health & Performance",
+      en: "Evening training and sleep: what we know | REZA Health & Performance",
+    },
+    seoDescription: {
+      nl: "Slaapt u slechter als u 's avonds traint? Gemiddeld niet duidelijk, blijkt uit nieuwe overzichtsstudies. Wat dat betekent als alleen de avond vrij is.",
+      en: "Do you sleep worse after training in the evening? On average not clearly, new reviews show. What that means if evenings are all you have.",
+    },
+    ogImage: "/og/reza-og-nl.png",
+    inhoud: [
+      {
+        nl: "Het werk is klaar, er is gegeten en om half acht is er eindelijk ruimte. Dan komt de twijfel: lig ik straks wakker als ik nu nog ga trainen? Voor veel mensen met een volle dag is dat geen detail. Als de avond afvalt, valt de training af.",
+        en: "Work is done, dinner is over and at half past seven there is finally some room. Then comes the doubt: will I lie awake tonight if I train now? For many people with full days that is no small matter. If the evening is ruled out, so is the training.",
+      },
+      { nl: "## Ochtend en avond naast elkaar", en: "## Morning and evening side by side" },
+      {
+        nl: "Souabni en collega's zetten in 2026 25 studies op een rij die trainen in de ochtend vergeleken met trainen in de avond. Voor de meeste slaapmaten vonden ze geen duidelijk voordeel van de ochtend.",
+        en: "In 2026, Souabni and colleagues reviewed 25 studies comparing morning with evening exercise. For most measures of sleep they found no clear advantage for the morning.",
+      },
+      {
+        nl: "Op één punt was er wel verschil. Na trainen in de avond lagen mensen 's nachts wat langer wakker nadat ze eerst in slaap waren gevallen. De onderzoekers noemen dat een bescheiden effect en manen tot voorzichtigheid, omdat kleine studies het beeld kunnen vertekenen. Het verschil leek groter bij intensieve training.",
+        en: "On one point there was a difference. After evening exercise, people spent somewhat more time awake during the night after first falling asleep. The researchers call this a modest effect and urge caution, because small studies may be distorting the picture. The difference seemed larger with intense exercise.",
+      },
+      { nl: "## Een tweede overzicht zegt iets anders", en: "## A second review says something different" },
+      {
+        nl: "Jiao en collega's bundelden in december 2026 22 studies bij gezonde volwassenen naar één avondtraining en de nacht erna. Zij vonden juist een iets efficiëntere slaap: van de tijd in bed werd een groter deel geslapen. De totale slaapduur, de tijd om in slaap te vallen en de ervaren slaapkwaliteit veranderden niet aantoonbaar.",
+        en: "In December 2026, Jiao and colleagues pooled 22 studies in healthy adults on a single evening session and the night that followed. They found slightly more efficient sleep: a larger share of the time in bed was spent asleep. Total sleep time, time to fall asleep and perceived sleep quality did not demonstrably change.",
+      },
+      {
+        nl: "Dat lijkt te botsen met het eerste overzicht. Een deel van de verklaring kan zijn dat de vraag anders was: het ene overzicht vergelijkt avond met ochtend, het andere kijkt naar de nacht na één avondtraining. Dat is mijn lezing en geen uitkomst van de studies. Over de hoofdlijn zijn ze het eens: geen van beide laat zien dat trainen in de avond de nacht gemiddeld bederft.",
+        en: "That seems to clash with the first review. Part of the explanation may be that the question differed: one review compares evening with morning, the other looks at the night after one evening session. That is my reading, not a finding of the studies. On the main point they agree: neither shows that evening training ruins the night on average.",
+      },
+      { nl: "## En als u al slecht slaapt?", en: "## And if you already sleep badly?" },
+      {
+        nl: "Onderzoekers van het Leids Universitair Medisch Centrum lieten mensen van 60 tot 80 jaar met slapeloosheidsklachten twee weken 's ochtends bewegen en twee weken 's avonds, tussen half acht en half negen. Van 31 deelnemers waren er slaapgegevens. De ernst van de klachten verschilde niet aantoonbaar tussen de twee periodes. Na ochtendbeweging lag de nacht wel iets vroeger.",
+        en: "Researchers at Leiden University Medical Center had people aged 60 to 80 with symptoms of insomnia exercise in the morning for two weeks and in the evening, between half past seven and half past eight, for another two. Sleep data were available for 31 participants. The severity of their symptoms did not demonstrably differ between the two periods. After morning exercise the night did shift slightly earlier.",
+      },
+      {
+        nl: "Het is een kleine studie, dus een klein verschil kan gemist zijn. Breder gekeken hangt bewegen bij 50-plussers met slaapproblemen samen met een betere ervaren slaap. Dat onderzoek vindt u in onze bibliotheek onder [slaapkwaliteit na uw vijftigste](/nl/onderzoeken/slaapkwaliteit-niet-medicamenteuze-interventies-50-plus-netwerk-2026).",
+        en: "It is a small trial, so a small difference may have been missed. More broadly, exercise in people over 50 with sleep problems is linked to better perceived sleep. You can find that research in our library under [sleep quality after fifty](/en/onderzoeken/slaapkwaliteit-niet-medicamenteuze-interventies-50-plus-netwerk-2026).",
+      },
+      { nl: "## Maakt het tijdstip uit voor het resultaat?", en: "## Does the time of day matter for results?" },
+      {
+        nl: "Bij mensen met overgewicht maakte het voor de lichaamssamenstelling weinig uit of ze 's ochtends of later op de dag trainden. Dat leest u bij [tijdstip van trainen](/nl/onderzoeken/tijdstip-van-trainen-overgewicht-2026). Hoe u training in een drukke week past, staat in ons artikel over [krachttraining in een volle agenda](/nl/blog/krachttraining-volle-agenda-ondernemers).",
+        en: "In people with overweight it made little difference to body composition whether they trained in the morning or later in the day. See [time of day and training](/en/onderzoeken/tijdstip-van-trainen-overgewicht-2026). How to fit training into a busy week is covered in our article on [strength training with a full diary](/en/blog/krachttraining-volle-agenda-ondernemers).",
+      },
+      { nl: "## Wat dit niet zegt", en: "## What this does not say" },
+      {
+        nl: "Dit zijn gemiddelden van groepen. Sommige mensen slapen na een late, zware training echt slechter, en dan telt uw eigen ervaring. De samenvattingen geven geen grens in uren waarna trainen onverstandig wordt. Ze gaan bovendien over bewegen in het algemeen en niet alleen over krachttraining.",
+        en: "These are group averages. Some people really do sleep worse after a late, hard session, and then your own experience counts. The abstracts give no cut-off in hours after which training becomes unwise. They also cover exercise in general, not only strength training.",
+      },
+      { nl: "## Eén stap voor morgen", en: "## One step for tomorrow" },
+      {
+        nl: "Is de avond uw enige moment, gebruik het dan. Noteer twee weken lang elke ochtend een cijfer voor uw nacht en zet erbij of u de avond ervoor trainde. Ziet u een patroon, begin dan eerder of plan de zwaarste training op een andere dag. Ziet u niets, dan hoeft u er niet over te piekeren.",
+        en: "If the evening is your only slot, use it. For two weeks, write down a score for your night each morning and note whether you trained the evening before. If you see a pattern, start earlier or move the hardest session to another day. If you see nothing, there is no need to worry about it.",
+      },
+      { nl: "## Wanneer u beter eerst overlegt", en: "## When to check first" },
+      {
+        nl: "Slaapt u al weken slecht, snurkt u zwaar met ademstops of bent u overdag zo moe dat het gevaarlijk wordt? Ga dan naar uw huisarts. Dat geldt ook als u een hart- of vaatziekte heeft of medicijnen gebruikt en met zwaardere training wilt beginnen.",
+        en: "Have you been sleeping badly for weeks, do you snore heavily with pauses in breathing, or are you so tired during the day that it becomes dangerous? Then see your GP. The same applies if you have a heart or vascular condition or take medication and want to start harder training.",
+      },
+      {
+        nl: "Dit artikel is algemene uitleg en geen medisch advies. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_avondtraining_slaap). Wilt u trainen onder begeleiding? Kijk dan bij de [groepslessen](/nl/groepslessen) of de [1-op-1 training](/nl/personal-training).",
+        en: "This article is general education, not medical advice. Would you like to train with a coach? See the [group classes](/en/groepslessen) or [one-on-one training](/en/personal-training).",
+      },
+    ],
+    gerelateerdeSlugs: ["krachttraining-volle-agenda-ondernemers", "slaaptekort-en-prestatie"],
+    evidenceSlugs: ["slaapkwaliteit-niet-medicamenteuze-interventies-50-plus-netwerk-2026", "tijdstip-van-trainen-overgewicht-2026"],
+    aanvullendeBronnen: [
+      {
+        citaat: "Souabni M, Del Sordo GC, Saurel M, Peyrel P, et al. Effects of morning versus evening exercise on sleep: a systematic review of comparative studies with a meta-analysis of randomized controlled trials. Sleep Med Rev 2026;90:102358.",
+        doi: "10.1016/j.smrv.2026.102358",
+        pmid: "42632303",
+      },
+      {
+        citaat: "Jiao M, Bao Z, Li Z, Huang F, Peng X, Wang S. Effects of Acute Evening Exercise on Same-Night Sleep in Healthy Adults: A Systematic Review and Meta-Analysis. Behav Sleep Med 2026:1-19 (online 16 december 2026).",
+        doi: "10.1080/15402002.2026.2775485",
+        pmid: "43196447",
+      },
+      {
+        citaat: "Albalak G, Noordam R, van der Elst M, Drop T, et al. The effect of physical activity timing on insomnia and sleep quality: a randomized cross-over trial in older adults. Sleep Med 2027;149:109332 (online 23 oktober 2026).",
+        doi: "10.1016/j.sleep.2026.109332",
+        pmid: "42945713",
+      },
+    ],
+    profielCtaUrl:
+      "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_avondtraining_slaap",
+    status: "draft",
+  },
+  // ---- Concept 19-12-2026: beweegpauzes op het werk. Niet gepubliceerd; wacht op lezing door Roberto. ----
+  // Bronnen: PubMed-abstracts gelezen op 19-12-2026; van Zhuang 2026 ook delen van de volledige tekst (duur en frequentie van de pauzes).
+  {
+    slug: "beweegpauzes-op-het-werk-hoofd-en-nek",
+    categorie: { nl: "Gedrag & Gewoontes", en: "Behaviour & Habits" },
+    titel: {
+      nl: "Even opstaan van uw bureau: wat het wel en niet doet voor uw hoofd en uw nek",
+      en: "Getting up from your desk: what it does and does not do for your head and neck",
+    },
+    samenvatting: {
+      nl: "Korte pauzes tijdens het zitten lijken plannen en geheugen een klein beetje te helpen. Voor aandacht is dat niet aangetoond, en een andere stoel of een ander bureau lost nekklachten meestal niet op.",
+      en: "Short breaks from sitting seem to help planning and memory a little. For attention this has not been shown, and a different chair or desk usually does not solve neck complaints.",
+    },
+    auteur: {
+      naam: "Roberto",
+      rol: { nl: "Oprichter, REZA Health & Performance", en: "Founder, REZA Health & Performance" },
+    },
+    seoTitle: {
+      nl: "Beweegpauzes op het werk: wat helpt echt? | REZA Health & Performance",
+      en: "Movement breaks at work: what really helps? | REZA Health & Performance",
+    },
+    seoDescription: {
+      nl: "Korte beweegpauzes geven een klein effect op plannen en geheugen, met lage zekerheid. Wat onderzoek zegt over uw hoofd, uw nek en uw werkplek.",
+      en: "Short movement breaks have a small effect on planning and memory, with low certainty. What research says about your head, your neck and your desk.",
+    },
+    ogImage: "/og/reza-og-nl.png",
+    inhoud: [
+      {
+        nl: "Het is drie uur 's middags. U zit sinds de lunch achter uw scherm, leest dezelfde alinea voor de derde keer en trekt ongemerkt uw schouders op. Even opstaan voelt dan als een goed idee. Is het dat ook?",
+        en: "It is three in the afternoon. You have been at your screen since lunch, you are reading the same paragraph for the third time and your shoulders have crept up without you noticing. Getting up for a moment feels like a good idea. Is it?",
+      },
+      { nl: "## Voor uw hoofd: een klein effect", en: "## For your head: a small effect" },
+      {
+        nl: "Zhuang en collega's bundelden in 2026 21 experimenten met samen 433 deelnemers. Iedereen zat een keer lang achter elkaar en een andere keer met korte onderbrekingen om te staan of te bewegen. Met onderbrekingen ging het iets beter bij taken voor geheugen en voor wat onderzoekers executieve functies noemen: plannen, schakelen en u niet laten afleiden.",
+        en: "In 2026, Zhuang and colleagues pooled 21 experiments with 433 participants in total. Everyone sat for a long stretch on one occasion and, on another, with short breaks to stand or move. With breaks, people did slightly better on tasks for memory and for what researchers call executive function: planning, switching and resisting distraction.",
+      },
+      {
+        nl: "Bij aandacht vonden ze geen duidelijke verbetering. De zekerheid van het bewijs is laag, en de meeste metingen vonden plaats in een laboratorium of een nagebootste werkomgeving, rond één zitperiode. Over uw productiviteit na een maand pauzes nemen zegt dit dus niets.",
+        en: "For attention they found no clear improvement. The certainty of the evidence is low, and most measurements took place in a laboratory or a simulated workplace, around a single period of sitting. So this says nothing about your productivity after a month of taking breaks.",
+      },
+      { nl: "## Hoe lang en hoe vaak?", en: "## How long and how often?" },
+      {
+        nl: "Een vast recept is er niet. De pauzes in de experimenten duurden van een halve minuut tot een kwartier, en een onderbreking per halfuur kwam het vaakst voor. Wandelen gaf een redelijk constant beeld. De onderzoekers zeggen er zelf bij dat dit te weinig is voor een voorschrift.",
+        en: "There is no fixed recipe. The breaks in the experiments lasted from half a minute to a quarter of an hour, and one break every half hour was the most common. Walking gave a fairly consistent picture. The researchers themselves add that this is not enough for a prescription.",
+      },
+      { nl: "## Voor uw nek: verwacht niet te veel van een nieuwe stoel", en: "## For your neck: do not expect too much from a new chair" },
+      {
+        nl: "Bij nek- en schouderklachten op het werk denken veel mensen eerst aan een betere stoel of een ander bureau. Cochrane, bekend om strenge overzichtsstudies, bekeek in oktober 2026 20 studies met 2.478 deelnemers naar zulke ergonomische aanpassingen, waaronder meubilair en voorlichting. Vergeleken met niets doen of de gebruikelijke zorg maakten ze mogelijk weinig tot geen verschil voor pijn, en waarschijnlijk weinig tot geen verschil voor hoe goed mensen konden functioneren.",
+        en: "For neck and shoulder complaints at work, many people first think of a better chair or a different desk. In October 2026, Cochrane, known for its strict reviews, examined 20 studies with 2,478 participants on such ergonomic measures, including furniture and education. Compared with doing nothing or usual care, they may make little to no difference to pain, and probably make little to no difference to how well people could function.",
+      },
+      {
+        nl: "Dat is een oordeel over mensen die al klachten hebben, en over aanpassingen van de werkplek. Het bewijst niet dat opstaan zinloos is voor uw nek. Het betekent wel dat een duur bureau geen behandeling is.",
+        en: "That verdict concerns people who already have complaints, and changes to the workplace. It does not prove that getting up is pointless for your neck. It does mean that an expensive desk is not a treatment.",
+      },
+      { nl: "## Pauzes vervangen geen training", en: "## Breaks do not replace training" },
+      {
+        nl: "Opstaan is een aanvulling. De [richtlijn van de Wereldgezondheidsorganisatie](/nl/onderzoeken/who-richtlijnen-fysieke-activiteit-2020) adviseert volwassenen 150 tot 300 minuten matig intensief bewegen per week, en daarnaast op minstens twee dagen spierversterkende oefeningen. Hoe u dat klein begint, leest u in ons artikel over [de minimale dosis krachttraining](/nl/blog/minimale-effectieve-dosis-krachttraining).",
+        en: "Getting up is an addition. The [World Health Organization guideline](/en/onderzoeken/who-richtlijnen-fysieke-activiteit-2020) advises adults to do 150 to 300 minutes of moderate activity a week, plus muscle-strengthening exercise on at least two days. How to start small is covered in our article on [the minimum dose of strength training](/en/blog/minimale-effectieve-dosis-krachttraining).",
+      },
+      { nl: "## Eén stap voor morgen", en: "## One step for tomorrow" },
+      {
+        nl: "Koppel het opstaan aan iets wat u toch al doet. Loop tijdens elk telefoongesprek, of haal na elke vergadering zelf water. Zo hoeft u geen wekker te zetten. Waarom zo'n vaste koppeling helpt, staat in ons artikel over [gewoontes](/nl/blog/gewoontes-vormen-voor-consistentie).",
+        en: "Link getting up to something you already do. Walk during every phone call, or fetch your own water after every meeting. That way you do not need an alarm. Why such a fixed link helps is explained in our article on [habits](/en/blog/gewoontes-vormen-voor-consistentie).",
+      },
+      { nl: "## Wanneer u beter hulp zoekt", en: "## When to seek help" },
+      {
+        nl: "Houdt nek- of schouderpijn aan, straalt de pijn uit naar uw arm, of heeft u tintelingen of krachtverlies? Ga dan naar uw huisarts of fysiotherapeut. Werkt u in loondienst, dan kunt u ook bij de bedrijfsarts terecht.",
+        en: "Does neck or shoulder pain persist, does it radiate into your arm, or do you have tingling or loss of strength? Then see your GP or physiotherapist. If you are employed, you can also turn to your occupational physician.",
+      },
+      {
+        nl: "Dit artikel is algemene uitleg en geen medisch advies. Wilt u weten waar u nu staat? Maak het [Performance Profile](https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_beweegpauzes). Wilt u trainen onder begeleiding? Kijk dan bij de [groepslessen](/nl/groepslessen) of de [1-op-1 training](/nl/personal-training).",
+        en: "This article is general education, not medical advice. Would you like to train with a coach? See the [group classes](/en/groepslessen) or [one-on-one training](/en/personal-training).",
+      },
+    ],
+    gerelateerdeSlugs: ["gewoontes-vormen-voor-consistentie", "minimale-effectieve-dosis-krachttraining"],
+    evidenceSlugs: ["who-richtlijnen-fysieke-activiteit-2020"],
+    aanvullendeBronnen: [
+      {
+        citaat: "Zhuang M, Yin M, Liu Z, Xiao N, et al. Acute cognitive effects of interruptions to prolonged sitting with brief standing or physical activity breaks: a systematic review and three-level meta-analysis. Int J Behav Nutr Phys Act 2026;23(1).",
+        doi: "10.1186/s12966-026-01953-6",
+        pmid: "42443952",
+      },
+      {
+        citaat: "Mehta P, Stubbs PW, Tamminga SJ, Trøstrup J, et al. Ergonomic interventions for treating work-related complaints of the arm, neck or shoulder in adults. Cochrane Database Syst Rev 2026;10(10):CD014644.",
+        doi: "10.1002/14651858.CD014644.pub2",
+        pmid: "42946017",
+      },
+    ],
+    profielCtaUrl:
+      "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_beweegpauzes",
+    status: "draft",
+  },
 ];
 
 const evidenceSlugs = new Set(studies.map((study) => study.slug));
