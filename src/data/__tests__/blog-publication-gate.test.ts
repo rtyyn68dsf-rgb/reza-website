@@ -46,17 +46,18 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("publiceert precies dertien tweetalige, gereviewde artikelen en houdt drie concepten achter de poort", () => {
+  it("publiceert precies vijftien tweetalige, gereviewde artikelen en houdt één concept achter de poort", () => {
     // 01-11-2026: novembereditie (zwaar of licht tillen) van review naar published; merge van de PR is het akkoord.
     // 13-11-2026: tweede novemberartikel (spierverlies vanaf dertig en de feestdagen) gepubliceerd na lezing en akkoord van Roberto.
     // 14-12-2026: vier artikelen (volle agenda, trainingspauze, goede voornemens, trainingsschema van ChatGPT)
     // gepubliceerd op verzoek en met akkoord van Roberto.
     // 17-12-2026: jaaroverzicht "Wat er in 2026 veranderde in fitness" gepubliceerd op verzoek van Roberto.
-    // 19-12-2026: drie concepten (afvallen, avondtraining, beweegpauzes); wachten op lezing door Roberto.
+    // 19-12-2026: avondtraining en beweegpauzes gepubliceerd na lezing en akkoord van Roberto; afvallen met of
+    // zonder medicatie blijft concept tot de juridische bevestiging.
     expect(blogPosts).toHaveLength(16);
-    expect(draftBlogPosts).toHaveLength(3);
+    expect(draftBlogPosts).toHaveLength(1);
     expect(blogPosts.filter((post) => post.status === "review")).toEqual([]);
-    expect(publishedBlogPosts).toHaveLength(13);
+    expect(publishedBlogPosts).toHaveLength(15);
 
     for (const post of publishedBlogPosts) {
       expect(post.status).toBe("published");
@@ -93,7 +94,7 @@ describe("medische blogpublicatiepoort", () => {
   });
 
   it("sluit een niet-bestaand concept uit van lookup en metadata", async () => {
-    expect(generateStaticParams()).toHaveLength(13);
+    expect(generateStaticParams()).toHaveLength(15);
     const urls = sitemap().map((entry) => entry.url);
 
     expect(getPublishedBlogPost("tijdelijk-concept")).toBeUndefined();
@@ -320,6 +321,9 @@ describe("artikeltekst: tussenkoppen en inline links", () => {
       "trainingsschema-van-chatgpt-wat-onderzoek-zegt",
       // 17-12-2026: jaaroverzicht 2026 met koppen en links naar de bibliotheek.
       "wat-er-in-2026-veranderde-in-fitness",
+      // 19-12-2026: avondtraining en beweegpauzes hebben koppen en interne links.
+      "s-avonds-trainen-en-slaap",
+      "beweegpauzes-op-het-werk-hoofd-en-nek",
     ];
     for (const post of publishedBlogPosts.filter((p) => !opgemaakt.includes(p.slug))) {
       for (const alinea of post.inhoud) {
@@ -400,25 +404,28 @@ describe("maandeditie november 2026: zwaar of licht tillen", () => {
   });
 });
 
-describe("concepten van 19 december 2026", () => {
-  const SLUGS = [
-    "afvallen-met-of-zonder-medicatie-krachttraining",
-    "s-avonds-trainen-en-slaap",
-    "beweegpauzes-op-het-werk-hoofd-en-nek",
-  ];
+describe("artikelen van 19 december 2026", () => {
+  const CONCEPT = "afvallen-met-of-zonder-medicatie-krachttraining";
+  const LIVE = ["s-avonds-trainen-en-slaap", "beweegpauzes-op-het-werk-hoofd-en-nek"];
+  const posts = blogPosts.filter((post) => [CONCEPT, ...LIVE].includes(post.slug));
 
-  it("blijven achter de poort: geen pagina, geen sitemap", () => {
-    expect(draftBlogPosts.map((post) => post.slug)).toEqual(SLUGS);
+  it("twee staan live in beide talen, het afvalartikel blijft achter de poort", () => {
+    expect(posts).toHaveLength(3);
+    expect(draftBlogPosts.map((post) => post.slug)).toEqual([CONCEPT]);
     const urls = sitemap().map((entry) => entry.url);
-    for (const slug of SLUGS) {
-      expect(getPublishedBlogPost(slug)).toBeUndefined();
-      expect(urls.some((url) => url.endsWith(`/blog/${slug}`))).toBe(false);
+    expect(getPublishedBlogPost(CONCEPT)).toBeUndefined();
+    expect(urls.some((url) => url.endsWith(`/blog/${CONCEPT}`))).toBe(false);
+    for (const slug of LIVE) {
+      expect(getPublishedBlogPost(slug)?.gepubliceerdOp).toBe("2026-12-19");
+      for (const locale of ["nl", "en"]) {
+        expect(urls.some((url) => url.endsWith(`/${locale}/blog/${slug}`)), slug).toBe(true);
+      }
     }
   });
 
   it("linken alleen naar gepubliceerde artikelen, bestaande onderzoeken en pagina's in de eigen taal", () => {
     const evidence = new Set(studies.map((s) => s.slug));
-    for (const post of draftBlogPosts) {
+    for (const post of posts) {
       for (const slug of post.gerelateerdeSlugs) expect(getPublishedBlogPost(slug), slug).toBeDefined();
       for (const locale of ["nl", "en"] as const) {
         const tekst = post.inhoud.map((alinea) => alinea[locale]).join("\n");
@@ -440,7 +447,7 @@ describe("concepten van 19 december 2026", () => {
   });
 
   it("gebruiken de u-vorm en geen gedachtestreepjes", () => {
-    for (const post of draftBlogPosts) {
+    for (const post of posts) {
       const nl = [post.titel.nl, post.samenvatting.nl, ...post.inhoud.map((a) => a.nl)].join("\n");
       const en = post.inhoud.map((a) => a.en).join("\n");
       expect(nl).not.toMatch(/\b(je|jou|jouw)\b/i);
