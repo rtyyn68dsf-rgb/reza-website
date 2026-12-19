@@ -2009,7 +2009,7 @@ export const blogPosts: BlogPost[] = [
     gepubliceerdOp: "2026-12-17",
     laatstBijgewerktOp: "2026-12-17",
   },
-  // ---- Concept 19-12-2026: krachttraining tijdens afvallen, met of zonder medicatie. Niet gepubliceerd; wacht op lezing door Roberto. ----
+  // ---- Concept 19-12-2026: krachttraining tijdens afvallen, met of zonder medicatie. Niet gepubliceerd; gelezen door Roberto, wacht op juridische bevestiging (Geneesmiddelenwet). ----
   // Bronnen: PubMed-abstracts gelezen op 19-12-2026; van Green 2026 ook de volledige tekst (leeftijd, begeleiding, belangen).
   {
     slug: "afvallen-met-of-zonder-medicatie-krachttraining",
@@ -2117,7 +2117,7 @@ export const blogPosts: BlogPost[] = [
       "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_afvallen_spierbehoud",
     status: "draft",
   },
-  // ---- Concept 19-12-2026: 's avonds trainen en slaap. Niet gepubliceerd; wacht op lezing door Roberto. ----
+  // ---- 19-12-2026: 's avonds trainen en slaap. ----
   // Bronnen: alleen de PubMed-abstracts gelezen op 19-12-2026.
   {
     slug: "s-avonds-trainen-en-slaap",
@@ -2221,9 +2221,27 @@ export const blogPosts: BlogPost[] = [
     ],
     profielCtaUrl:
       "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_avondtraining_slaap",
-    status: "draft",
+    status: "published",
+    // Gepubliceerd 19-12-2026 na lezing en akkoord van Roberto Djaló. Cijfers tegen de abstracts en Engels tegen Nederlands gecontroleerd door de redactie.
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-12-19",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: {
+        nl: "Van de drie nieuwe studies zijn alleen de samenvattingen gelezen. De overzichtsstudies gaan over bewegen in het algemeen en spreken elkaar op één punt tegen. De Leidse studie was klein en ging over mensen van 60 tot 80 jaar met slapeloosheidsklachten. Groepsgemiddelden zeggen niets over uw persoonlijke nacht.",
+        en: "Only the abstracts of the three new studies were read. The reviews cover exercise in general and contradict each other on one point. The Leiden trial was small and involved people aged 60 to 80 with symptoms of insomnia. Group averages say nothing about your personal night.",
+      },
+      medischeDisclaimer: {
+        nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch of trainingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Raadpleeg een arts bij aanhoudende slaapklachten, en voordat u met zwaardere training begint als u een hart- of vaatziekte heeft of medicijnen gebruikt.",
+        en: "This article is intended solely as general educational information. It is not medical or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult a doctor if sleep complaints persist, and before starting harder training if you have a heart or vascular condition or take medication.",
+      },
+    },
+    gepubliceerdOp: "2026-12-19",
+    laatstBijgewerktOp: "2026-12-19",
   },
-  // ---- Concept 19-12-2026: beweegpauzes op het werk. Niet gepubliceerd; wacht op lezing door Roberto. ----
+  // ---- 19-12-2026: beweegpauzes op het werk. ----
   // Bronnen: PubMed-abstracts gelezen op 19-12-2026; van Zhuang 2026 ook delen van de volledige tekst (duur en frequentie van de pauzes).
   {
     slug: "beweegpauzes-op-het-werk-hoofd-en-nek",
@@ -2313,7 +2331,25 @@ export const blogPosts: BlogPost[] = [
     ],
     profielCtaUrl:
       "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_beweegpauzes",
-    status: "draft",
+    status: "published",
+    // Gepubliceerd 19-12-2026 na lezing en akkoord van Roberto Djaló. Cijfers tegen de abstracts en Engels tegen Nederlands gecontroleerd door de redactie.
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-12-19",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: {
+        nl: "De experimenten over beweegpauzes waren kortdurend en vonden vooral plaats in een laboratorium of nagebootste werkomgeving; de zekerheid van het bewijs is laag. De Cochrane-review gaat over ergonomische aanpassingen bij mensen met klachten, niet over beweegpauzes, en daarvan is alleen de samenvatting gelezen.",
+        en: "The experiments on movement breaks were short and mostly took place in a laboratory or simulated workplace; the certainty of the evidence is low. The Cochrane review covers ergonomic measures in people with complaints, not movement breaks, and only its abstract was read.",
+      },
+      medischeDisclaimer: {
+        nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch of trainingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Raadpleeg uw huisarts of fysiotherapeut bij aanhoudende of uitstralende pijn, tintelingen of krachtverlies.",
+        en: "This article is intended solely as general educational information. It is not medical or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult your GP or physiotherapist if you have persistent or radiating pain, tingling or loss of strength.",
+      },
+    },
+    gepubliceerdOp: "2026-12-19",
+    laatstBijgewerktOp: "2026-12-19",
   },
 ];
 
