@@ -46,18 +46,18 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("publiceert precies vijftien tweetalige, gereviewde artikelen en houdt één concept achter de poort", () => {
+  it("publiceert precies zestien tweetalige, gereviewde artikelen; er staan geen concepten open", () => {
     // 01-11-2026: novembereditie (zwaar of licht tillen) van review naar published; merge van de PR is het akkoord.
     // 13-11-2026: tweede novemberartikel (spierverlies vanaf dertig en de feestdagen) gepubliceerd na lezing en akkoord van Roberto.
     // 14-12-2026: vier artikelen (volle agenda, trainingspauze, goede voornemens, trainingsschema van ChatGPT)
     // gepubliceerd op verzoek en met akkoord van Roberto.
     // 17-12-2026: jaaroverzicht "Wat er in 2026 veranderde in fitness" gepubliceerd op verzoek van Roberto.
-    // 19-12-2026: avondtraining en beweegpauzes gepubliceerd na lezing en akkoord van Roberto; afvallen met of
-    // zonder medicatie blijft concept tot de juridische bevestiging.
+    // 19-12-2026: avondtraining en beweegpauzes gepubliceerd na lezing en akkoord van Roberto; daarna ook
+    // afvallen met of zonder medicatie, na zijn juridische akkoord.
     expect(blogPosts).toHaveLength(16);
-    expect(draftBlogPosts).toHaveLength(1);
+    expect(draftBlogPosts).toHaveLength(0);
     expect(blogPosts.filter((post) => post.status === "review")).toEqual([]);
-    expect(publishedBlogPosts).toHaveLength(15);
+    expect(publishedBlogPosts).toHaveLength(16);
 
     for (const post of publishedBlogPosts) {
       expect(post.status).toBe("published");
@@ -94,7 +94,7 @@ describe("medische blogpublicatiepoort", () => {
   });
 
   it("sluit een niet-bestaand concept uit van lookup en metadata", async () => {
-    expect(generateStaticParams()).toHaveLength(15);
+    expect(generateStaticParams()).toHaveLength(16);
     const urls = sitemap().map((entry) => entry.url);
 
     expect(getPublishedBlogPost("tijdelijk-concept")).toBeUndefined();
@@ -321,7 +321,8 @@ describe("artikeltekst: tussenkoppen en inline links", () => {
       "trainingsschema-van-chatgpt-wat-onderzoek-zegt",
       // 17-12-2026: jaaroverzicht 2026 met koppen en links naar de bibliotheek.
       "wat-er-in-2026-veranderde-in-fitness",
-      // 19-12-2026: avondtraining en beweegpauzes hebben koppen en interne links.
+      // 19-12-2026: de drie artikelen van die dag hebben koppen en interne links.
+      "afvallen-met-of-zonder-medicatie-krachttraining",
       "s-avonds-trainen-en-slaap",
       "beweegpauzes-op-het-werk-hoofd-en-nek",
     ];
@@ -405,16 +406,16 @@ describe("maandeditie november 2026: zwaar of licht tillen", () => {
 });
 
 describe("artikelen van 19 december 2026", () => {
-  const CONCEPT = "afvallen-met-of-zonder-medicatie-krachttraining";
-  const LIVE = ["s-avonds-trainen-en-slaap", "beweegpauzes-op-het-werk-hoofd-en-nek"];
-  const posts = blogPosts.filter((post) => [CONCEPT, ...LIVE].includes(post.slug));
+  const LIVE = [
+    "afvallen-met-of-zonder-medicatie-krachttraining",
+    "s-avonds-trainen-en-slaap",
+    "beweegpauzes-op-het-werk-hoofd-en-nek",
+  ];
+  const posts = blogPosts.filter((post) => LIVE.includes(post.slug));
 
-  it("twee staan live in beide talen, het afvalartikel blijft achter de poort", () => {
+  it("staan live in beide talen", () => {
     expect(posts).toHaveLength(3);
-    expect(draftBlogPosts.map((post) => post.slug)).toEqual([CONCEPT]);
     const urls = sitemap().map((entry) => entry.url);
-    expect(getPublishedBlogPost(CONCEPT)).toBeUndefined();
-    expect(urls.some((url) => url.endsWith(`/blog/${CONCEPT}`))).toBe(false);
     for (const slug of LIVE) {
       expect(getPublishedBlogPost(slug)?.gepubliceerdOp).toBe("2026-12-19");
       for (const locale of ["nl", "en"]) {
