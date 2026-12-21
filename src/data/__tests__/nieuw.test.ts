@@ -28,9 +28,18 @@ describe("NIEUW-markering", () => {
     }
   });
 
-  it("de correctie van 19 december markeert alleen het herziene record; eerdere records zijn niet meer nieuw", () => {
+  it("de ronde van 21 december markeert alleen haar drie nieuwe en één herziene record; eerdere records zijn niet meer nieuw", () => {
     const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug).sort();
-    expect(slugs).toEqual(["caloriebeperking-training-vetvrije-skeletspiermassa"]);
+    expect(slugs).toEqual([
+      "isometrisch-versus-dynamisch-trainen-bloeddruk-umbrella-2026",
+      "rusttijd-tussen-sets-maximale-kracht-2026",
+      "training-naast-caloriebeperking-45-plus-beenkracht-2026",
+      "training-rustbloeddruk-netwerk-meta-analyse-2023",
+    ]);
+    // Het op 19 december gecorrigeerde record blijft opgenomen, maar is niet meer nieuw.
+    const deller = studies.find((s) => s.slug === "caloriebeperking-training-vetvrije-skeletspiermassa");
+    expect(deller?.lastUpdated).toBe("2026-12-19");
+    expect(deller && isNieuwInLaatsteRonde(deller)).toBe(false);
     // De acht records van de ronde van 17 december blijven opgenomen, maar zijn niet meer nieuw.
     for (const slug of [
       "creatine-krachttraining-sit-to-stand-middelbaar-oud-2026",

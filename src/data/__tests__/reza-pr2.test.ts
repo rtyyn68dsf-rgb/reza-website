@@ -30,8 +30,9 @@ describe("REZA PR #2 studietoevoeging", () => {
     // 02-12-2026: + 1 uit de ronde van 02-12-2026 = 162 buiten PR #2; totaal 174.
     // 14-12-2026: + 4 uit de ronde van 14-12-2026 = 166 buiten PR #2; totaal 178.
     // 17-12-2026: + 8 uit de ronde van 17-12-2026 = 174 buiten PR #2; totaal 186.
-    expect(existing.length).toBe(174); // incl. 24 uit actualiteitenrondes
-    expect(studies).toHaveLength(186);
+    // 21-12-2026: + 3 uit de ronde van 21-12-2026 = 177 buiten PR #2; totaal 189.
+    expect(existing.length).toBe(177); // incl. 27 uit actualiteitenrondes
+    expect(studies).toHaveLength(189);
     expect(studiesRezaPr2).toHaveLength(12);
   });
 
@@ -106,7 +107,7 @@ describe("REZA PR #2 studietoevoeging", () => {
 
   it("the new studies should be reflected in the per-pillar counts", () => {
     const total = Object.values(studyCountByPillar).reduce((a, b) => a + b, 0);
-    expect(total).toBe(186);
+    expect(total).toBe(189);
   });
 
   it("the new studies should resolve via getStudyBySlug-style lookup", () => {

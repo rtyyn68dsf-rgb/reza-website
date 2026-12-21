@@ -104,6 +104,17 @@ import type { Study } from "@/data/studies";
  *   functie, 54 RCT's; eerste record over vitamine D)
  * - PMID 43168740 (buiten bewegen en depressieve klachten, 23 RCT's)
  * Rapport: docs/actualiteit/2026-12-14-health-evidence.md.
+ *
+ * Ronde 21-12-2026 (handmatig in een Claude-sessie), scanvenster 14 t/m
+ * 21 december 2026, drie publicaties, alle drie in volledige tekst gelezen:
+ * - PMID 43194899 (rust tussen sets en maximale kracht, 21 trials; eerste
+ *   record over rusttijd en kracht, naast het bestaande over spiergroei)
+ * - PMID 43195105 (training naast minder eten vanaf 45 jaar, 37 RCT's;
+ *   voegt beenkracht toe aan de bestaande records)
+ * - PMID 43194927 (isometrisch versus dynamisch trainen en bloeddruk,
+ *   umbrella review; nuanceert training-rustbloeddruk-netwerk-meta-analyse-2023,
+ *   dat in dezelfde ronde is herzien, zie studies100.ts)
+ * Rapport: docs/actualiteit/2026-12-21-health-evidence.md.
  */
 export const studiesActualiteit: Study[] = [
   {
@@ -1290,5 +1301,110 @@ export const studiesActualiteit: Study[] = [
     caveat: { nl: "Zegt niets over mensen zonder slaapklachten; vervangt geen medische aanpak.", en: "Says nothing about people without sleep complaints; does not replace medical treatment." },
     lastUpdated: "2026-12-17",
     relatedStudies: ["acuut-slaaptekort-fysieke-prestaties", "slaapinterventies-sportprestatie-2023", "belang-slaap-sportprestatie-2025"],
+  },
+  {
+    slug: "rusttijd-tussen-sets-maximale-kracht-2026",
+    pillar: "training",
+    rating: "B",
+    authors: "Men M, Wang D, Tian S, Xiong Z",
+    year: 2026,
+    journal: "Frontiers in Physiology 17:2032957",
+    doi: "10.3389/fphys.2026.2032957",
+    pmid: "43194899",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43194899/",
+    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review and meta-analysis" },
+    topic: {
+      nl: "Langere versus kortere rust tussen sets en de toename van maximale kracht",
+      en: "Longer versus shorter interset rest for strength adaptation during resistance training: a systematic review and meta-analysis of randomized trials",
+    },
+    summary: {
+      nl: "21 gerandomiseerde studies bij gezonde volwassenen, waarvan er 10 meetelden in minstens één meta-analyse. Bij hetzelfde trainingsvoorschrift was er geen duidelijk verschil in maximale kracht (1RM) tussen langere en kortere rust: bovenlichaam g 0,12 (95% BI -0,60 tot 0,85; 4 studies, 88 deelnemers) en onderlichaam g 0,23 (95% BI -0,36 tot 0,81; 8 studies, 165 deelnemers). De marges laten een voordeel in beide richtingen toe; gelijkwaardigheid is niet aangetoond.",
+      en: "21 randomised trials in healthy adults, 10 of which contributed to at least one meta-analysis. Under the same training prescription there was no clear difference in maximal strength (1RM) between longer and shorter rest: upper body g 0.12 (95% CI -0.60 to 0.85; 4 trials, 88 participants) and lower body g 0.23 (95% CI -0.36 to 0.81; 8 trials, 165 participants). The intervals allow an advantage in either direction; equivalence was not established.",
+    },
+    practice: {
+      nl: "Er is geen vaste rusttijd die voor iedereen het best is. REZA kijkt naar de volgende set: zakken gewicht, herhalingen of techniek weg, dan rust u langer. Is de tijd krap, dan kan korter, zolang het geplande werk haalbaar blijft.",
+      en: "No single rest time is best for everyone. REZA looks at the next set: if load, repetitions or technique drop off, you rest longer. If time is short, less rest is possible as long as the planned work remains achievable.",
+    },
+    limitation: {
+      nl: "De auteurs beoordelen de zekerheid voor maximale kracht als laag. Het zijn kleine studies van 4 tot 16 weken, vooral bij jonge volwassenen; enkele studies gingen over oudere mannen en vrouwen. Wat 'lang' en 'kort' is, verschilt per studie (20 tot 300 seconden). Het resultaat voor het onderlichaam leunt sterk op één studie.",
+      en: "The authors rate the certainty for maximal strength as low. The trials were small and lasted 4 to 16 weeks, mostly in young adults; a few studied older men and women. What counts as 'long' and 'short' differs per trial (20 to 300 seconds). The lower-body result depends heavily on one trial.",
+    },
+    plainTitle: { nl: "Hoe lang moet u rusten tussen sets?", en: "How long should you rest between sets?" },
+    verdict: { nl: "Dat is niet met zekerheid te zeggen: voor maximale kracht was er geen duidelijk verschil tussen langer en korter rusten.", en: "It cannot be said with certainty: for maximal strength there was no clear difference between longer and shorter rest." },
+    forWhom: { nl: "Gezonde volwassenen, getraind en ongetraind.", en: "Healthy adults, trained and untrained." },
+    scale: { nl: "21 studies; de analyses van maximale kracht telden 88 (bovenlichaam) en 165 (onderlichaam) deelnemers.", en: "21 trials; the maximal-strength analyses included 88 (upper body) and 165 (lower body) participants." },
+    caveat: { nl: "Geen duidelijk verschil is iets anders dan bewezen gelijk: een voordeel van langer of korter rusten blijft mogelijk.", en: "No clear difference is not the same as proven equal: an advantage of longer or shorter rest remains possible." },
+    lastUpdated: "2026-12-21",
+    relatedStudies: ["rustinterval-duur-spierhypertrofie-bayesiaans", "setvolume-per-training-kracht-spiergroei-2026", "acsm-position-stand-krachttraining"],
+  },
+  {
+    slug: "training-naast-caloriebeperking-45-plus-beenkracht-2026",
+    pillar: "voeding",
+    rating: "B",
+    authors: "Guo Z, Guo W, Zhao Y",
+    year: 2026,
+    journal: "Frontiers in Public Health 14:1982783",
+    doi: "10.3389/fpubh.2026.1982783",
+    pmid: "43195105",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43195105/",
+    studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review and meta-analysis" },
+    topic: {
+      nl: "Training naast caloriebeperking: lichaamssamenstelling en beenkracht bij mensen van middelbare en oudere leeftijd met overgewicht of obesitas",
+      en: "Incremental effects of exercise during caloric restriction on body composition and lower-limb maximal strength in middle-aged and older adults with overweight or obesity: a systematic review and meta-analysis",
+    },
+    summary: {
+      nl: "37 gerandomiseerde studies vergeleken minder eten met training en minder eten zonder training. Met training was de uitkomst gunstiger voor magere massa (gemiddeld verschil 0,68; 95% BI 0,37 tot 0,99), vetmassa (-1,36; 95% BI -1,89 tot -0,83) en maximale beenkracht (SMD 0,78; 95% BI 0,55 tot 1,01). Het extra gewichtsverlies was bescheiden (-0,64; 95% BI -1,09 tot -0,19).",
+      en: "37 randomised trials compared eating less with exercise and eating less without exercise. With exercise, results were more favourable for lean mass (mean difference 0.68; 95% CI 0.37 to 0.99), fat mass (-1.36; 95% CI -1.89 to -0.83) and maximal leg strength (SMD 0.78; 95% CI 0.55 to 1.01). The additional weight loss was modest (-0.64; 95% CI -1.09 to -0.19).",
+    },
+    practice: {
+      nl: "De weegschaal vertelt niet het hele verhaal. Wie minder eet en daarnaast traint, ziet op de weegschaal misschien weinig extra, terwijl vetmassa en beenkracht wel gunstiger uitpakken. Daarom volgt REZA bij afvallen ook de kracht. Bij medicatie of een aandoening: overleg eerst met uw huisarts.",
+      en: "The scale does not tell the whole story. People who eat less and also train may see little extra on the scale, while fat mass and leg strength do turn out more favourably. That is why REZA also tracks strength during weight loss. With medication or a medical condition: consult your GP first.",
+    },
+    limitation: {
+      nl: "Magere massa is niet hetzelfde als spiermassa; het gaat om behoud tijdens minder eten, niet om spiergroei. Beenkracht is alleen gemeten bij krachttraining en gecombineerde training, niet bij alleen duurtraining. Deelnemers wisten in welke groep zij zaten en de loting was vaak onvolledig beschreven. Het bewijs is te beperkt om één trainingsvorm of schema voor te schrijven.",
+      en: "Lean mass is not the same as muscle mass; this is about preservation while eating less, not muscle growth. Leg strength was only measured with resistance and combined training, not with endurance training alone. Participants knew which group they were in and allocation was often incompletely described. The evidence is too limited to prescribe one type of training or schedule.",
+    },
+    plainTitle: { nl: "Heeft trainen zin als u al minder eet?", en: "Is training worthwhile if you already eat less?" },
+    verdict: { nl: "Ja: het extra gewichtsverlies is bescheiden, maar magere massa, vetmassa en beenkracht (SMD 0,78) pakken gemiddeld gunstiger uit dan met alleen minder eten.", en: "Yes: the additional weight loss is modest, but lean mass, fat mass and leg strength (SMD 0.78) turn out more favourably on average than with eating less alone." },
+    forWhom: { nl: "Volwassenen van middelbare en oudere leeftijd (vanaf ongeveer 45 jaar) met overgewicht of obesitas.", en: "Middle-aged and older adults (from about 45 years) with overweight or obesity." },
+    scale: { nl: "37 gerandomiseerde studies; het abstract noemt het totale aantal deelnemers niet.", en: "37 randomised trials; the abstract does not state the total number of participants." },
+    caveat: { nl: "Zegt niets over mensen zonder overgewicht en wijst geen beste trainingsprogramma aan.", en: "Says nothing about people without overweight and does not identify a best training programme." },
+    lastUpdated: "2026-12-21",
+    relatedStudies: ["caloriebeperking-training-vetvrije-skeletspiermassa", "krachttraining-spierverlies-caloriebeperking-ouderen", "hogere-eiwitinname-vetvrije-massa-bij-afvallen-2026"],
+  },
+  {
+    slug: "isometrisch-versus-dynamisch-trainen-bloeddruk-umbrella-2026",
+    pillar: "prestatie",
+    rating: "B",
+    authors: "Liu R, Li Z, Hao K, Gao B",
+    year: 2026,
+    journal: "Frontiers in Physiology 17:1931645",
+    doi: "10.3389/fphys.2026.1931645",
+    pmid: "43194927",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43194927/",
+    studyType: { nl: "Umbrella review van meta-analyses", en: "Umbrella review of meta-analyses" },
+    topic: {
+      nl: "Isometrisch versus dynamisch trainen en de rustbloeddruk",
+      en: "The influence of muscle contraction patterns on the antihypertensive effects of exercise: an umbrella review of isometric versus dynamic exercise",
+    },
+    summary: {
+      nl: "Een overzicht van 23 meta-analyses (20.111 deelnemers). Vergeleken met controle ging zowel dynamisch trainen (bovendruk -5,73 mmHg; 95% BI -7,38 tot -4,09) als isometrisch trainen, waarbij u spieren aanspant zonder te bewegen (-7,26 mmHg; 95% BI -9,50 tot -5,02), samen met een lagere rustbloeddruk. Het verschil tussen beide was niet significant (-1,53 mmHg; 95% BI -4,21 tot 1,15). Dat bewijst niet dat ze gelijkwaardig zijn.",
+      en: "An overview of 23 meta-analyses (20,111 participants). Compared with control, both dynamic exercise (systolic -5.73 mmHg; 95% CI -7.38 to -4.09) and isometric exercise, in which you tense muscles without moving (-7.26 mmHg; 95% CI -9.50 to -5.02), were associated with lower resting blood pressure. The difference between them was not significant (-1.53 mmHg; 95% CI -4.21 to 1.15). This does not prove they are equivalent.",
+    },
+    practice: {
+      nl: "Geen reden om één vorm als de beste te presenteren. REZA kiest tussen stilhouden en bewegen op doel, belastbaarheid en voorkeur. Training vervangt geen medicatie of medische controle; bij hoge bloeddruk overlegt u eerst met uw huisarts.",
+      en: "No reason to present one form as the best. REZA chooses between holding still and moving based on goal, capacity and preference. Training does not replace medication or medical monitoring; with high blood pressure, consult your GP first.",
+    },
+    limitation: {
+      nl: "Het meeste bewijs is als zwak beoordeeld en dat voor isometrisch trainen is beperkt. De isometrische meta-analyses gebruiken grotendeels dezelfde kleine studies, en studies kunnen vaker zijn meegeteld. In alle gevoeligheidsanalyses viel het verschil in bovendruk in het voordeel van isometrisch uit, in twee daarvan significant. Isometrische studies gebruikten vaak handknijpen, dus de hoeveelheid spiermassa verschilde ook.",
+      en: "Most evidence was graded as weak and that for isometric exercise is limited. The isometric meta-analyses largely draw on the same small trials, and trials may have been counted more than once. In all sensitivity analyses the systolic difference favoured isometric exercise, significantly in two of them. Isometric trials often used handgrip, so the amount of muscle involved differed too.",
+    },
+    plainTitle: { nl: "Stilhouden of bewegen: wat doet meer voor de bloeddruk?", en: "Holding still or moving: which does more for blood pressure?" },
+    verdict: { nl: "Beide gingen samen met een lagere rustbloeddruk; een verschil tussen de twee is niet aangetoond, gelijkwaardigheid ook niet.", en: "Both were associated with lower resting blood pressure; no difference between the two was demonstrated, nor was equivalence." },
+    forWhom: { nl: "Volwassenen, met en zonder hoge bloeddruk.", en: "Adults, with and without high blood pressure." },
+    scale: { nl: "23 meta-analyses, 20.111 deelnemers.", en: "23 meta-analyses, 20,111 participants." },
+    caveat: { nl: "Een klein voordeel van isometrisch trainen is niet bevestigd en niet uitgesloten.", en: "A small advantage of isometric exercise is neither confirmed nor ruled out." },
+    lastUpdated: "2026-12-21",
+    relatedStudies: ["training-rustbloeddruk-netwerk-meta-analyse-2023", "gecombineerde-training-bloeddrukverlaging-2023", "training-versus-bloeddrukmedicatie-netwerk-meta-analyse"],
   },
 ];
