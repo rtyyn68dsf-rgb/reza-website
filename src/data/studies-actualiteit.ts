@@ -112,7 +112,8 @@ import type { Study } from "@/data/studies";
  * - PMID 43195105 (training naast minder eten vanaf 45 jaar, 37 RCT's;
  *   voegt beenkracht toe aan de bestaande records)
  * - PMID 43194927 (isometrisch versus dynamisch trainen en bloeddruk,
- *   umbrella review; nuanceert training-rustbloeddruk-netwerk-meta-analyse-2023)
+ *   umbrella review; nuanceert training-rustbloeddruk-netwerk-meta-analyse-2023,
+ *   dat in dezelfde ronde is herzien, zie studies100.ts)
  * Rapport: docs/actualiteit/2026-12-21-health-evidence.md.
  */
 export const studiesActualiteit: Study[] = [

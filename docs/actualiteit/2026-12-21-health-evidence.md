@@ -6,8 +6,8 @@ nemen. De vaste PubMed-scan is daarna alsnog gedraaid en beoordeeld, zodat de ro
 **Scanvenster:** 14 tot en met 21 december 2026 (`scripts/actualiteit/scan.py --bank health --van 2026-12-14 --tot 2026-12-21`).
 **Reviewer (inhoudelijke controle):** Claude (Opus 5.5). **Eindredactie:** Roberto Djaló: akkoord op opname van de drie
 onderzoeken op 21 december 2026; de recordteksten zelf heeft hij op dat moment nog niet gelezen (review in de PR).
-**Uitkomst:** 41 nieuwe PubMed-records. **3 opgenomen** (NEW EVIDENCE), waarvan 1 met een **CONFLICT** met een bestaand record
-(zie §3), 3 kandidaten, de rest afgewezen of zonder materiële wijziging.
+**Uitkomst:** 41 nieuwe PubMed-records. **3 opgenomen** (NEW EVIDENCE), waarvan 1 een **CONFLICT** gaf met een bestaand
+record; dat is na besluit van Roberto herzien (§3). 3 kandidaten, de rest afgewezen of zonder materiële wijziging.
 
 > Medische disclaimer: de evidence library is voorlichting. Ze vervangt geen diagnose, behandeling of persoonlijk medisch advies.
 
@@ -70,16 +70,26 @@ onderzoeken op 21 december 2026; de recordteksten zelf heeft hij op dat moment n
 6. **Verificatie:** 21-12-2026. 7. **Reviewer:** Claude; eindredactie Roberto.
 8. **Toegevoegde waarde:** nuanceert het bestaande bloeddrukrecord, zie §3.
 
-## 3. CONFLICT: beslispunt voor Roberto
+## 3. CONFLICT, besloten en verwerkt (MATERIAL CHANGE)
 
-Het bestaande record `training-rustbloeddruk-netwerk-meta-analyse-2023` (Edwards 2023, PMID 37491419, rating A) noemt isometrische
-training "de meest effectieve losse modaliteit" en krachttraining in de praktijkzin "een volwaardig middel tegen hoge bloeddruk".
-De nieuwe umbrella review vindt het bewijs onvoldoende om isometrisch boven dynamisch te stellen, en ook onvoldoende om ze gelijk te
-noemen. De auteurs bespreken Edwards 2023 zelf en noemen de twee methoden aanvullend.
+**Record:** `training-rustbloeddruk-netwerk-meta-analyse-2023` (Edwards 2023, PMID 37491419, doi 10.1136/bjsports-2022-106503).
 
-**Het bestaande record is niet gewijzigd.** Voorstel: "scoorde in de netwerkranking het hoogst" laten staan, "meest effectieve losse
-modaliteit" schrappen, en de praktijkzin voorzichtiger maken. De volledige tekst van Edwards 2023 is in deze ronde niet gelezen; dat
-moet eerst.
+**Conflict:** het record noemde isometrische training zonder voorbehoud "de meest effectieve losse modaliteit" en krachttraining
+"een volwaardig middel tegen hoge bloeddruk". PMID 43194927 vindt het bewijs onvoldoende om isometrisch boven dynamisch te stellen,
+en ook onvoldoende om ze gelijk te noemen.
+
+**Besluit:** Roberto Djaló, 21 december 2026: nuanceren.
+
+**Gelezen:** Edwards 2023 in volledige tekst (bjsm.bmj.com), zonder supplementen en zonder de tabellen 1 en 2 (niet meegeladen).
+Edwards concludeert zelf dat isometrische training het effectiefst is (SUCRA bovendruk 98,3%; significant verschil met duurtraining,
+HIIT en krachttraining). De auteurs vragen ook om voorzichtigheid: er zijn veel minder isometrische studies (24 van 358 effectgroottes)
+en het netwerk bevat geen rechtstreekse vergelijkingen met isometrische training. Voor de onderdruk was er geen significant verschil
+tussen de hoofdvormen.
+
+**Wijziging:** de conclusie is niet geschrapt maar aan de auteurs toegeschreven, met hun voorbehoud en de review uit 2026 ernaast.
+Samenvatting, beperkingen, praktijkzin en leeslaag zijn herzien (NL en EN); de praktijkzin doet geen behandelclaim meer en verwijst
+naar de huisarts. De handmatige leeslaag in `src/data/leeslaag/prestatie.ts` gaat voor op de gegenereerde. **Rating A is niet
+gewijzigd**: de vijf vormen samen zijn goed onderbouwd, de onderlinge rangorde minder. `lastUpdated` 2026-12-21.
 
 ## 4. Kandidaten (abstract gelezen, nog geen record)
 
@@ -119,4 +129,4 @@ is gemerged.
 ## Versie
 
 189 records (186 + 3). `LIBRARY_LAST_UPDATED` 2026-12-21, `EVIDENCE_PUBLICATION_VERSION` 2026.12.21. Bij een merge op een latere dag:
-beide, de drie `lastUpdated`-waarden en de bijbehorende tests op de mergedatum zetten.
+beide, de vier `lastUpdated`-waarden en de bijbehorende tests op de mergedatum zetten.

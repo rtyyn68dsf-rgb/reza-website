@@ -28,12 +28,13 @@ describe("NIEUW-markering", () => {
     }
   });
 
-  it("de ronde van 21 december markeert alleen haar drie records; eerdere records zijn niet meer nieuw", () => {
+  it("de ronde van 21 december markeert alleen haar drie nieuwe en één herziene record; eerdere records zijn niet meer nieuw", () => {
     const slugs = studies.filter(isNieuwInLaatsteRonde).map((s) => s.slug).sort();
     expect(slugs).toEqual([
       "isometrisch-versus-dynamisch-trainen-bloeddruk-umbrella-2026",
       "rusttijd-tussen-sets-maximale-kracht-2026",
       "training-naast-caloriebeperking-45-plus-beenkracht-2026",
+      "training-rustbloeddruk-netwerk-meta-analyse-2023",
     ]);
     // Het op 19 december gecorrigeerde record blijft opgenomen, maar is niet meer nieuw.
     const deller = studies.find((s) => s.slug === "caloriebeperking-training-vetvrije-skeletspiermassa");
