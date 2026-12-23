@@ -18,7 +18,7 @@
  *   PR_URL            concept-PR van deze run, indien er een is
  *   RUN_URL           link naar de run
  *   RUN_ID, RUN_ATTEMPT   voor de notice_key (dedupe in n8n)
- *   WACHT_BESTAND     tab-gescheiden bestand "titel<TAB>url" met open PR's met label te-reviewen
+ *   WACHT_BESTAND     tab-gescheiden bestand van wachtlijst.mjs: titel, PR-link, preview-link, controlepunten
  *   REZA_ROLBERICHT_KEY   header-sleutel van het webhook (GitHub-geheim, nooit in Git)
  *   REZA_ROLBERICHT_URL   optioneel, standaard het productie-webhook
  * Argument --dry-run: print de payload en verstuur niets.
@@ -32,6 +32,8 @@ const PROBLEEM_STATUSSEN = new Set(["broncontrole_onvolledig", "mislukt", "publi
 export const STANDAARD_URL = "https://n8n-lvxm.srv1964443.hstgr.cloud/webhook/reza-rolbericht";
 const MAX_TELEGRAM = 1500; // grens van het webhook
 const MAX_ONDERWERP = 150;
+const NIET_GETOOND = "meer in de e-mail";
+const UITLEG = "Lezen werkt zonder inloggen. Akkoord vraagt de GitHub-app of een ingelogde browser.";
 
 export function leesWacht(pad) {
   if (!pad || !existsSync(pad)) return [];
@@ -40,10 +42,38 @@ export function leesWacht(pad) {
     .map((regel) => regel.trim())
     .filter(Boolean)
     .map((regel) => {
-      const [titel, url] = regel.split("\t");
-      return { titel: (titel || "").trim(), url: (url || "").trim() };
+      const [titel, url, preview, controle] = regel.split("\t");
+      return { titel: (titel || "").trim(), url: (url || "").trim(), preview: (preview || "").trim(), controle: (controle || "").trim() };
     })
     .filter((item) => item.titel && item.url);
+}
+
+/** Eén wachtend item: eerst lezen (zonder login), dan wat te controleren, dan het akkoord. */
+function wachtRegels(item) {
+  const regels = [`- ${item.titel}`];
+  if (item.preview) regels.push(`  Lezen: ${item.preview}`);
+  if (item.controle) regels.push(`  Let op: ${item.controle.replace(/ \| /g, "; ")}`);
+  regels.push(`  Akkoord: ${item.url}`);
+  return regels;
+}
+
+/** Past zoveel items als binnen de Telegram-grens valt; de rest staat in de e-mail. */
+function telegramTekst(kopregels, wacht, slotregels) {
+  const slot = slotregels.join("\n");
+  const regels = [...kopregels];
+  if (!wacht.length) return [...regels, "", "Niets wacht op review.", slot].join("\n").trimEnd();
+  regels.push("", `Wacht op jou (${wacht.length}):`);
+  let getoond = 0;
+  for (const item of wacht) {
+    const kandidaat = [...regels, ...wachtRegels(item)];
+    if ([...kandidaat, "", NIET_GETOOND, slot].join("\n").length > MAX_TELEGRAM) break;
+    regels.push(...wachtRegels(item));
+    getoond += 1;
+  }
+  const rest = wacht.length - getoond;
+  if (rest) regels.push(`+ ${rest} ${NIET_GETOOND}`);
+  regels.push("", UITLEG);
+  return [...regels, slot].join("\n").trimEnd();
 }
 
 export function kop({ soort, uitkomst, claude, prUrl, status }) {
@@ -84,16 +114,21 @@ export function bouwBericht(invoer) {
   } else if (invoer.claude === "failure") {
     regels.push("De beoordeling is niet gelopen: controleer het API-tegoed en start de workflow opnieuw (docs/actualiteitstoets.md).");
   }
-  if (prUrl && !(invoer.vervolgstap || "").includes(prUrl)) regels.push(`Concept-PR: ${prUrl}`);
+  const opWacht = wacht.some((item) => item.url === prUrl);
+  if (prUrl && !opWacht && !(invoer.vervolgstap || "").includes(prUrl)) regels.push(`Concept-PR: ${prUrl}`);
+  const kopregels = [...regels];
   if (wacht.length) {
     regels.push("", `Wacht op jou (${wacht.length}):`);
-    for (const item of wacht) regels.push(`- ${item.titel}`, `  ${item.url}`);
+    for (const item of wacht) regels.push(...wachtRegels(item));
+    regels.push("", UITLEG);
   } else {
     regels.push("", "Niets wacht op review.");
   }
   if (runUrl) regels.push("", `Run: ${runUrl}`);
 
-  let telegram = regels.join("\n");
+  // De run-link geeft zonder login een 404; op Telegram staat hij alleen als er iets mis is.
+  const slotregels = probleem && runUrl ? ["", `Run: ${runUrl}`] : [];
+  let telegram = telegramTekst(kopregels, wacht, slotregels);
   if (telegram.length > MAX_TELEGRAM) telegram = `${telegram.slice(0, MAX_TELEGRAM - 2)}…`;
   const urgent = probleem || Boolean(prUrl) || wacht.length > 0;
   const onderwerp = `${titel} ${naam.toUpperCase()}: ${hoofd}`.slice(0, MAX_ONDERWERP);
