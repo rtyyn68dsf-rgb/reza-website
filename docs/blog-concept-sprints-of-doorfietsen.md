@@ -1,7 +1,6 @@
-# Blogconcept januari 2027: korte sprints of gewoon doorfietsen?
+# Blog januari 2027: korte sprints of gewoon doorfietsen?
 
-**Status: concept (28 december 2026). Niet gelezen door Roberto, niet gepubliceerd.** Slug `korte-sprints-of-doorfietsen`, `status: "draft"`.
-Mergen van deze PR zet het artikel niet online. Daarvoor zijn eerst een `review`-blok en datums nodig.
+**Status: gepubliceerd op 28 december 2026 na lezing en akkoord van Roberto.** Slug `korte-sprints-of-doorfietsen`.
 
 ## Waarom dit onderwerp
 
@@ -42,7 +41,7 @@ tabel 1 bevat ook een groep van 40 tot 50 jaar. Daarom staat er "volgens de onde
 De eerste versie kreeg een nee van de feitencontroleur: VO2max was verkeerd omschreven. Dat is hersteld. De laatste kleine punten uit de tweede
 ronde zijn daarna verwerkt; op die laatste zinnen is niet opnieuw beoordeeld.
 
-## ⚠️ Leeslijst voor Roberto
+## Leeslijst voor Roberto (gelezen, akkoord 28-12-2026)
 
 1. "Als u weer begint, zou ik kiezen voor doorfietsen in een matig tempo." Dit is een advies in uw naam, met de drie redenen erachter.
 2. Twee keer een half uur, later vier keer een minuut steviger. Dit is een praktisch voorstel, geen schema uit een studie.
