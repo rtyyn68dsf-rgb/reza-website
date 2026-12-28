@@ -1018,8 +1018,9 @@ export const studiesActualiteit: Study[] = [
     year: 2026,
     journal: "Frontiers in Nutrition 13:1936501",
     doi: "10.3389/fnut.2026.1936501",
-    // pmid: ontbreekt: op 17-12-2026 nog niet geïndexeerd in PubMed (DOI-conversie gaf geen PMID). Invullen bij eerste ronde na indexering.
-    url: "https://doi.org/10.3389/fnut.2026.1936501",
+    // PMID ingevuld bij de ronde van 28-12-2026, na indexering. Cijfers in het abstract zijn gelijk; inhoud en lastUpdated dus ongewijzigd.
+    pmid: "43225244",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43225244/",
     studyType: { nl: "Systematische review met meta-analyse", en: "Systematic review and meta-analysis" },
     topic: {
       nl: "Creatine naast krachttraining en opstaan uit een stoel bij volwassenen van middelbare leeftijd en ouder",

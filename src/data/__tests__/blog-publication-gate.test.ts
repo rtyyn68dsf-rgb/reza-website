@@ -46,7 +46,7 @@ describe("medische blogpublicatiepoort", () => {
     };
   }
 
-  it("publiceert precies zestien tweetalige, gereviewde artikelen; er staan geen concepten open", () => {
+  it("publiceert precies zestien tweetalige, gereviewde artikelen; er staat één concept open", () => {
     // 01-11-2026: novembereditie (zwaar of licht tillen) van review naar published; merge van de PR is het akkoord.
     // 13-11-2026: tweede novemberartikel (spierverlies vanaf dertig en de feestdagen) gepubliceerd na lezing en akkoord van Roberto.
     // 14-12-2026: vier artikelen (volle agenda, trainingspauze, goede voornemens, trainingsschema van ChatGPT)
@@ -54,8 +54,9 @@ describe("medische blogpublicatiepoort", () => {
     // 17-12-2026: jaaroverzicht "Wat er in 2026 veranderde in fitness" gepubliceerd op verzoek van Roberto.
     // 19-12-2026: avondtraining en beweegpauzes gepubliceerd na lezing en akkoord van Roberto; daarna ook
     // afvallen met of zonder medicatie, na zijn juridische akkoord.
-    expect(blogPosts).toHaveLength(16);
-    expect(draftBlogPosts).toHaveLength(0);
+    // 28-12-2026: concept voor de januari-editie (sprints of duurtraining) toegevoegd; nog niet gelezen door Roberto.
+    expect(blogPosts).toHaveLength(17);
+    expect(draftBlogPosts.map((post) => post.slug)).toEqual(["korte-sprints-of-doorfietsen"]);
     expect(blogPosts.filter((post) => post.status === "review")).toEqual([]);
     expect(publishedBlogPosts).toHaveLength(16);
 
@@ -99,6 +100,26 @@ describe("medische blogpublicatiepoort", () => {
 
     expect(getPublishedBlogPost("tijdelijk-concept")).toBeUndefined();
     expect(urls.some((url) => url.endsWith("/blog/tijdelijk-concept"))).toBe(false);
+  });
+
+  it("houdt het januari-concept achter de poort en vrij van gedachtestreepjes en dode bloglinks", async () => {
+    const slug = "korte-sprints-of-doorfietsen";
+    const concept = blogPosts.find((post) => post.slug === slug)!;
+    expect(concept.status).toBe("draft");
+    expect(getPublishedBlogPost(slug)).toBeUndefined();
+    expect(generateStaticParams().some((params) => params.slug === slug)).toBe(false);
+    expect(sitemap().some((entry) => entry.url.includes(slug))).toBe(false);
+    for (const locale of ["nl", "en"] as const) {
+      expect(await generateMetadata({ params: Promise.resolve({ locale, slug }) })).toEqual({});
+      const tekst = concept.inhoud.map((alinea) => alinea[locale]).join("\n");
+      expect(tekst).not.toMatch(/[–—]/);
+      for (const [, doel] of tekst.matchAll(/\]\(\/(?:nl|en)\/blog\/([^)]+)\)/g)) {
+        expect(getPublishedBlogPost(doel), doel).toBeDefined();
+      }
+      for (const [, doel] of tekst.matchAll(/\]\(\/(?:nl|en)\/onderzoeken\/([^)]+)\)/g)) {
+        expect(studies.some((study) => study.slug === doel), doel).toBe(true);
+      }
+    }
   });
 
   it("maakt voor een niet-bestaand concept geen canonical, Open Graph of metadata", async () => {
