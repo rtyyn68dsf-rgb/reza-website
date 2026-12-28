@@ -2418,8 +2418,25 @@ export const blogPosts: BlogPost[] = [
     ],
     profielCtaUrl:
       "https://profiel.rezahealthandperformance.nl/?utm_source=blog&utm_medium=organic&utm_campaign=januari_2027_sprints_of_duur",
-    // Concept van 28-12-2026 voor de januari-editie. Roberto heeft dit nog niet gelezen; review en datums volgen pas na zijn akkoord.
-    status: "draft",
+    status: "published",
+    // Gepubliceerd 28-12-2026 na lezing en akkoord van Roberto Djaló. Cijfers tegen de bronnen en Engels tegen Nederlands gecontroleerd door de redactie.
+    review: {
+      status: "gereviewd",
+      reviewerNaam: "Roberto Djaló",
+      gereviewdOp: "2026-12-28",
+      evidenceGeverifieerd: true,
+      vertalingenGeverifieerd: true,
+      beperkingen: {
+        nl: "De nieuwe vergelijking gaat vooral over jonge, weinig actieve volwassenen en programma's van 2 tot 16 weken. Van die studie is de volledige tekst gelezen, zonder de bijlagen; van de twee andere overzichtsstudies alleen de samenvatting. Over de veiligheid van sprints zonder begeleiding is weinig bekend. Het startschema en de tijdsberekening komen van de redactie en niet uit een studie.",
+        en: "The new comparison is mainly about young, largely inactive adults and programmes of 2 to 16 weeks. The full text of that study was read, without its supplements; of the two other reviews only the abstract was read. Little is known about the safety of unsupervised sprints. The starting schedule and the time calculation are ours and do not come from a study.",
+      },
+      medischeDisclaimer: {
+        nl: "Dit artikel is uitsluitend bedoeld als algemene educatieve informatie. Het is geen medisch of trainingsadvies en vervangt geen persoonlijke medische beoordeling, diagnose of behandeling. Resultaten verschillen per persoon en worden niet gegarandeerd. Overleg met uw huisarts voordat u met intensieve training begint als u klachten of een aandoening heeft of medicijnen gebruikt.",
+        en: "This article is intended solely as general educational information. It is not medical or training advice and does not replace a personal medical assessment, diagnosis or treatment. Results vary between individuals and are not guaranteed. Consult your GP before starting intensive training if you have symptoms or a medical condition, or take medication.",
+      },
+    },
+    gepubliceerdOp: "2026-12-28",
+    laatstBijgewerktOp: "2026-12-28",
   },
 ];
 
