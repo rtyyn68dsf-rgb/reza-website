@@ -1,6 +1,7 @@
 # Agenten voor de actualiteitstoets en het blog: REZA Health
 
-**Status: voorstel van 28 december 2026. Nog niet goedgekeurd door Roberto. Er is niets automatisch aangezet.**
+**Status:** ritme gekozen door Roberto op 28 december 2026: elke maandag een ronde, één blog per maand. Niets gaat vanzelf online.
+De rolverdeling is de werkwijze waarmee de ronde van 28 december is gedaan.
 
 De regels zelf staan al in `docs/actualiteitstoets.md`, `scripts/actualiteit/opdracht.md` en `scripts/blog/opdracht.md`. Dit
 document voegt alleen toe wie wat doet, en dat de schrijver nooit zijn eigen werk beoordeelt.
@@ -18,11 +19,11 @@ document voegt alleen toe wie wat doet, en dat de schrijver nooit zijn eigen wer
 De feitencontroleur en de lezer werken los van elkaar. Zij geven bevindingen met een vervangende zin en een cijfer. Onder de 8, of bij
 één blokkerend punt, gaat de tekst terug. Alles wat in Roberto's naam een advies of mening is, komt op een aparte leeslijst.
 
-## Voorgesteld ritme
+## Ritme
 
 - **Elke maandag:** ronde langs PubMed met een kort rapport, ook als er niets nieuws is.
-- **Eén blog per maand,** in de week vóór de eerste. Een tweede alleen als een ronde iets oplevert dat lezers direct raakt.
-- **Tot de automatische ronde weer werkt:** handmatig gestart in een Claude-sessie. Daarna pas beslissen over automatisch.
+- **Eén blog per maand,** in de laatste maandagronde van de maand, voor de maand erna.
+- **Tot de GitHub-workflow weer werkt:** de ronde loopt in een Claude-sessie. Daarna beslist Roberto of de workflow het overneemt.
 
 ## Wat blijft gelden
 
