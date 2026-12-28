@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { bepaalStatus, nieuweIdsUitDiff, LABELS } from "./ronde-status.mjs";
 import { bouwBericht, kop, isProbleem } from "./meld-telegram.mjs";
+import { controlepunten, previewPad } from "./wachtlijst.mjs";
 
 const PR = "https://github.com/rtyyn68dsf-rgb/REZA-Legal/pull/123";
 const gelezen = (id) => ({ id, bron: "rechtspraak.nl", status: "gelezen", volledige_tekst: true });
@@ -104,6 +105,39 @@ test("het bericht noemt status, vervolgstap en de PR-link, en een onvolledige ro
   assert.match(b.telegram_text, /Vervolgstap:/);
   assert.ok(b.telegram_text.includes(PR));
   assert.match(b.subject, /Broncontrole onvolledig/);
+});
+
+test("een wachtend item toont eerst de preview, dan de controlepunten en dan het akkoord", () => {
+  const preview = "https://x.vercel.app/blog/artikel";
+  const b = bouwBericht({ soort: "blog", naam: "legal", datum: "2026-11-01", claude: "success", prUrl: PR, runUrl: "https://x/run/1", wacht: [{ titel: "Blog", url: PR, preview, controle: "Kies de maand | Lees de citaten" }] });
+  assert.ok(b.telegram_text.indexOf(preview) < b.telegram_text.indexOf("Let op: Kies de maand; Lees de citaten"));
+  assert.ok(b.telegram_text.indexOf("Let op:") < b.telegram_text.indexOf(`Akkoord: ${PR}`));
+  assert.ok(!b.telegram_text.includes("Concept-PR:"));
+  assert.ok(!b.telegram_text.includes("https://x/run/1"), "de run-link geeft zonder login een 404");
+  assert.ok(b.email_text.includes("https://x/run/1"));
+});
+
+test("een lange wachtlijst blijft binnen de Telegram-grens met een verwijzing naar de e-mail", () => {
+  const wacht = Array.from({ length: 12 }, (_, i) => ({ titel: `PR ${i} ${"x".repeat(60)}`, url: `${PR}${i}`, preview: `https://x.vercel.app/${"y".repeat(70)}${i}`, controle: "z".repeat(140) }));
+  const b = bouwBericht({ soort: "actualiteit", naam: "health", datum: "2026-11-02", claude: "success", uitkomst: "CANDIDATES", wacht });
+  assert.ok(b.telegram_text.length <= 1500);
+  assert.match(b.telegram_text, /\+ \d+ meer in de e-mail/);
+  assert.ok(!b.telegram_text.endsWith("…"));
+  assert.ok(b.email_text.includes(`${PR}11`));
+});
+
+test("de preview opent het artikel als de PR de slug noemt, anders het overzicht", () => {
+  assert.equal(previewPad({ naam: "legal", titel: "Blog november 2026", body: "Slug: mijn-artikel (editie)" }), "/blog/mijn-artikel");
+  assert.equal(previewPad({ naam: "health", titel: "Blog november 2026", body: "Slug: `mijn-artikel`" }), "/nl/blog/mijn-artikel");
+  assert.equal(previewPad({ naam: "health", titel: "Blog november 2026", body: "" }), "/nl/blog");
+  assert.equal(previewPad({ naam: "legal", titel: "Actualiteitsronde legal 2026-11-02", body: "" }), "/jurisprudentiebank");
+  assert.equal(previewPad({ naam: "legal", titel: "Jurisprudentiebank: bronlaag", body: "" }), "/");
+});
+
+test("controlepunten komen uit de PR-tekst en niet uit de ruwe scan", () => {
+  const body = "Kern\n⚠️ Besluit gevraagd: rating\nControleer de citaten\nKies de maand\n<details>\n⚠️ scanregel\n</details>";
+  assert.deepEqual(controlepunten(body), ["Besluit gevraagd: rating", "Controleer de citaten"]);
+  assert.ok(controlepunten(`⚠️ ${"a".repeat(300)}`)[0].length <= 140);
 });
 
 test("zonder status blijft het bericht van de maandblog ongewijzigd", () => {
